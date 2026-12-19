@@ -1,0 +1,17 @@
+import {readdirSync,readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {Script} from 'node:vm';
+import assert from 'node:assert/strict';
+process.chdir(fileURLToPath(new URL('.',import.meta.url)));
+const run=(...args)=>execFileSync(process.execPath,args,{stdio:'inherit'});
+run('--test',...readdirSync('.').filter(p=>p.endsWith('.test.mjs')).sort());
+for(const script of ['gegenproben','regeltest','modell-eval','generate'])run(script+'.mjs');
+const html=readFileSync('November.html','utf8');
+const parts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert.equal(parts.length,1);
+new Script(parts[0][1]);
+assert(html.includes("default-src 'none'"));
+assert(!/<(?:script|link|img|iframe)\b[^>]+(?:src|href)\s*=\s*["']https?:/i.test(html));
+assert(!/\/\*[A-Z]+\*\/|@font:\S+@/.test(html));
+console.log('Eigenständige HTML-Datei erfolgreich gebaut und Syntax geprüft.');

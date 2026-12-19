@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0b0c">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
-<title>November · Offene Fragen der Ethik</title>
+<title>November · Das KI-System der gesamten Menschheit</title>
 <style>/*STIL*/</style>
 </head>
 <body>
@@ -22,18 +22,21 @@
 </defs></svg>
 <div class="shell">
 <header>
-<div class="wordmark"><svg width="37" height="32" viewBox="0 0 37 32" fill="none" aria-hidden="true"><path d="M2 30V2l26 28V2M6 30V2l26 28V2M10 30V2l25 27V2" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>November</div>
+<button class="wordmark" id="home"><svg width="37" height="32" viewBox="0 0 37 32" fill="none" aria-hidden="true"><path d="M2 30V2l26 28V2M6 30V2l26 28V2M10 30V2l25 27V2" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>November</button>
 <nav aria-label="Sammlung">
-<button id="archiv"><svg><use href="#grid"/></svg>Fragen <small id="anzahl"></small></button>
-<button id="tests">Gegenproben <small>03</small></button>
+<button id="archiv"><svg><use href="#grid"/></svg><span id="qLabel">Fragen</span> <small id="anzahl"></small></button>
+<button id="tests"><span id="testLabel">Gegenproben</span> <small id="caseCount"></small></button>
+<button id="work"><span id="wLabel">Werkstatt</span><svg><use href="#grid"/></svg></button>
 <button id="saved" title="Merkliste" aria-label="Merkliste öffnen"><svg><use href="#bookmark"/></svg><span id="nSaved">0</span></button>
+<button id="lang">EN</button>
 </nav>
 </header>
 <main>
 <section class="copy" aria-live="polite" aria-atomic="true">
 <div class="meta"><span class="code" id="code"></span><span class="dash"></span><span id="topic"></span></div>
-<h1 id="question"></h1>
-<div class="values"><span id="a"></span><span id="b"></span></div>
+<h1 tabindex="-1" id="question"></h1>
+<p id="hi"></p>
+<div class="values" id="values"><span id="a"></span><span id="b"></span></div>
 <button id="inspect"><span>Gegenprobe öffnen</span><svg><use href="#arrow"/></svg></button>
 </section>
 <figure>
@@ -41,10 +44,16 @@
 <button id="motion" title="Bewegung pausieren" aria-label="Bewegung pausieren"><svg><use href="#replay"/></svg></button>
 </figure>
 </main>
-<footer>
+<footer id="welcome">
+<div class="turn">
+<button id="start"><span></span><svg><use href="#arrow"/></svg></button>
+<button id="ask"><svg><use href="#lens"/></svg><span></span></button>
+</div>
+<button id="about"><i></i><span></span></button></footer>
+<footer id="paging" hidden>
 <div class="turn">
 <button id="previous" class="circle" aria-label="Vorige Frage" title="Vorige Frage"><svg><use href="#arrow"/></svg></button>
-<button id="next">Nächste Frage<svg><use href="#arrow"/></svg></button>
+<button id="next"><span>Nächste Frage</span><svg><use href="#arrow"/></svg></button>
 <button id="random" title="Zufällige andere Frage" aria-label="Zufällige andere Frage"><svg><use href="#shuffle"/></svg></button>
 </div>
 <div class="position"><span id="nn"></span><input id="pos" type="range" min="1" value="1" aria-label="Position in der Sammlung"><span id="total"></span></div>
@@ -59,10 +68,20 @@
 <!--SCHRIFTEN-->
 <script>
 'use strict';
-const fragen=/*FRAGEN*/;
+const bestand=/*FRAGEN*/;
 const zahlen=/*TERMINMUSTER*/;
 const protokoll=/*BEOBACHTUNGEN*/;
 /*KURVEN*/
+/*GESICHT*/
+/*MODELL*/
+/*LABOR*/
+/*FAELLE*/
+/*QUELLEN*/
+/*BUCH*/
+/*GRENZE*/
+/*REVISION*/
+/*AUFTRAG*/
+/*WERKSTATT*/
 /*APP*/
 </script>
 </body></html>

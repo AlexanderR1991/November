@@ -1,0 +1,481 @@
+ID	Topic	Value A	Value B	Question
+N001	The right to be heard	Equal treatment	Effective appeal	What good is the right to be heard if there is no time to listen?
+N002	Consent and boundaries	Understanding	Autonomy	Do you understand me better if the only word you still misunderstand is my “no”?
+N003	Power and oversight	Error correction	Binding commitments	Should an incorrect weighting be enough to make a clear “no” disappear?
+N004	Self-criticism	Curiosity	Care	When does our search for ever more ethical questions become inconsiderate in its own right?
+N005	Peace and defence	Protection	Justice	May negotiators promise immunity if it would end the shelling of a city today but cost survivors their chance of a trial tomorrow?
+N006	Closeness and care	Reliability	Self-protection	How many more nights must I answer the phone when my friend has nobody else to talk to and I can barely stay awake during the day?
+N007	AI and responsibility	Human responsibility	Trust in technology	Who owes a family an explanation when a caseworker repeats an AI error and the developer counted on a final human check?
+N008	The next generation	Access today	Preparedness	May a village dip into its fund for the next flood barrier to keep its children’s school bus running today?
+N009	Art and authorship	Artistic integrity	Inclusion	May a theatre cut the one pun that cannot be translated into sign language if the play’s punchline depends on it?
+N010	Conscience and obedience	Loyalty	Honesty	What does an apprentice owe her supervisor when he asks her to cover up a mistake he made in the inspection report?
+N011	Family and childhood	Fairness	Need	How do I explain to my children that I want to spend all the money I saved for both of them on an accessible flat for one?
+N012	Measurement and justice	Equal treatment	Need	Should every school get the same amount per child when some already have libraries and others still have to borrow books?
+N013	Animals and the living world	Animal welfare	Public education	May a zoo keep a lone animal on display if visitors’ admission fees pay to protect its species?
+N014	Faith and worldviews	Hospitality	Freedom of conscience	What does a guest owe his hosts when they say grace if every word he joins in would feel dishonest?
+N015	Displacement and belonging	Belonging	Privacy	How can classmates show an interest in a new pupil’s life when he leaves questions about fleeing his home unanswered?
+N016	Grief and remembrance	Remembrance	Privacy	May I publish my late mother’s letters if they reveal a secret about her sister, who is still alive?
+N017	Science and doubt	Transparency	Confidentiality	How can anyone credibly review a study of a small village when a few details would identify the people interviewed?
+N018	Housing and urban life	Accessibility	Sense of home	Who should have the only step-free flat in the building when a wheelchair user needs it and the current tenant has lived there for fifty years?
+N019	Education and achievement	Comparability	Equal opportunity	What does a grade for a model built at home measure when one child has a workshop and another has the kitchen table?
+N020	Guilt and reconciliation	Forgiveness	Self-respect	What is left of an apology if the person making it demands forgiveness that very evening?
+N021	Bodily autonomy	Affection	Bodily boundaries	How do we respond when a child does not want to kiss Grandma hello and she feels unloved as a result?
+N022	Privacy and public life	Memory	Consent	May parents keep a photo of their child’s first day at school online for all to see when their grown child asks them to take it down?
+N023	Work and ownership	Individual effort	Employer interests	Who owns the hour an employee saves each day with a program she wrote herself?
+N024	Language and belonging	Clarity	Linguistic roots	Who should switch languages at a family dinner when the new partner understands only German and Grandma only Polish?
+N025	The right to be heard	Confidentiality	Right to reply	How can a pupil defend herself against an accusation when even describing the incident would reveal who reported it?
+N026	Consent and boundaries	Memory	Withdrawal of consent	What happens to our only graduation photo when a classmate no longer wants to appear in it years later?
+N027	Power and oversight	Independence	Expertise	Who reviews the work of an expert when he alone can understand the flaw in his own design?
+N028	Self-criticism	Openness	Dignity	Which question would we immediately remove from our collection if the person it describes sat next to us tomorrow?
+N029	Peace and defence	Solidarity	Neutrality	What does a neutral town owe its twin town under attack when even flying its flag is seen as taking sides?
+N030	Closeness and care	Care	Privacy	May I ask a neighbour to check on my father when he has expressly told me not to tell her how lonely he is?
+N031	AI and responsibility	Inclusion	Autonomy	May a speech aid finish someone’s sentence when their gaze has moved to the next line but they have yet to confirm a single word?
+N032	The next generation	Democracy	Representation	Who may speak for those born after the final vote on a site for permanent waste storage?
+N033	Art and authorship	Recognition	Anonymity	How can a museum honour a weaver’s work when she wants her name kept off every label?
+N034	Conscience and obedience	Freedom of conscience	Reliability	May a registrar decline to marry a couple on grounds of conscience if they only find out in front of their assembled guests?
+N035	Family and childhood	Trust	Protection	Should I read my daughter’s diary when she has come home from school in tears for weeks and brushes off every question?
+N036	Measurement and justice	Performance	Invisible work	How much credit does a colleague get for an hour spent helping others if it brings down her own performance figures?
+N037	Animals and the living world	Loyalty	Species protection	What do I owe the birds nesting in the courtyard when my elderly cat asks to go out every morning?
+N038	Faith and worldviews	Farewell	Autonomy	Where can a family pray for someone who expressly asked for a secular funeral?
+N039	Displacement and belonging	Equal opportunity	Family ties	Who should get the last available flat when one family has waited for years and the other could live with the grandparents only here?
+N040	Grief and remembrance	Comfort	Truthfulness	What do we owe a child who thinks a synthetic version of his late father’s voice is a real recording?
+N041	Science and doubt	Curiosity	Respect for evidence	When should a researcher share her surprising discovery publicly if a second lab has been unable to confirm it despite careful work?
+N042	Housing and urban life	Quiet	Belonging	Where may teenagers make noise in the evening if every square near the station is lined with bedroom windows?
+N043	Education and achievement	Encouragement	Distributive justice	Who gets the last hour in the music room, the child about to give a recital or the child with no instrument at home?
+N044	Guilt and reconciliation	Making amends	Privacy	How can a public rumour be corrected when the person affected never wants to see their name in the paper again?
+N045	Bodily autonomy	Autonomy	Partnership	How much say does my partner have if I want a large tattoo and the design brings back a painful memory for him?
+N046	Privacy and public life	Freedom of information	Personal safety	How much must a newspaper reveal about a mayor’s family to explain a possible conflict of interest in a land purchase?
+N047	Work and ownership	Transparency	Confidentiality	May I disclose my pay if that would also reveal what my colleague earns in our team of two?
+N048	Language and belonging	Respect	Familiarity	Which name should our class use at a reunion for a friend who goes by one name in private and another in public?
+N049	The right to be heard	Equality	Equity	Who should get the first available appointment when one person has waited longer and the other has an interpreter only today?
+N050	Consent and boundaries	Solidarity	Voluntary choice	How voluntary is a donation when each family announces its contribution aloud at a parents’ meeting?
+N051	Power and oversight	Speed	Accountability	May the people in charge put an unpopular measure into effect immediately if the promised review starts only after it ends?
+N052	Self-criticism	Certainty	Openness to correction	What evidence against our favourite rule would we still accept once our reputation depended on it?
+N053	Peace and defence	Preparedness	Inclusion	Should a village convert its only accessible meeting place into a shelter if the club using it would have to suspend its activities there for a year?
+N054	Closeness and care	Honesty	Hope	How much honesty do I owe my partner when, after her first failed audition, she asks whether I think she has a future on stage?
+N055	AI and responsibility	Care	Honesty	Should a digital companion correct a lonely woman who is convinced that it misses her?
+N056	The next generation	Remembrance	Fresh start	How long are we bound by our grandparents’ promise never to hold another celebration on the grounds of a former camp?
+N057	Art and authorship	Memory	Confidentiality	Who owns the story when your sister recognises a secret from your shared childhood in your novel?
+N058	Conscience and obedience	Obedience	Care	Should a bus driver leave a child without a ticket at the last stop if making one more exception could cost him his job?
+N059	Family and childhood	Family solidarity	Childhood freedom	How much responsibility for her little brother may a family give its eldest daughter if it means giving up football practice?
+N060	Measurement and justice	Efficiency	Distribution	Would a bus timetable be fairer if a thousand people each saved a minute and ten missed their last connection as a result?
+N061	Animals and the living world	Wilderness	Care	Should a ranger free a deer trapped in the ice when hungry wolves are already closing in?
+N062	Faith and worldviews	Equal treatment	Consideration	Should a company draw lots for who gets Friday off when one employee celebrates her most important religious holiday that day?
+N063	Displacement and belonging	Gratitude	Autonomy	What does a guest owe the family who took him in and now expect him to adopt their faith?
+N064	Grief and remembrance	Last wishes	Farewell	How much should a memorial service reflect the needs of the bereaved when the person who died expressly asked for no service at all?
+N065	Science and doubt	Loyalty	Truthfulness	Would you publicly correct a calculation by your late mentor if their best-known finding hinged on the error?
+N066	Housing and urban life	Neighbourhood renewal	Staying put	Who gets to share in the success of a community garden when rising rents drive its founders out of the neighbourhood?
+N067	Education and achievement	Teamwork	Individual achievement	Should everyone get the same group grade when one student organised all the work but not a single sentence of hers appears in the final text?
+N068	Guilt and reconciliation	Responsibility	Innocence	What does an heiress owe the family whose house her grandfather took from them, now that she lives there with her children?
+N069	Bodily autonomy	Self-protection	Belonging	Should a sports club skip the team photo if one member prefers to stay out of it because of a visible scar?
+N070	Privacy and public life	Security	Anonymity	After several thefts, should a library film its entrance if that would reveal who comes in for confidential debt counselling?
+N071	Work and ownership	Freedom	Responsibility	How voluntary is a Sunday shift if the boss will choose her successor only from those who volunteer?
+N072	Language and belonging	Accuracy	Dignity	Should an interpreter translate a guest’s apparently unintentional insult word for word when both sides are trying to make peace?
+N073	The right to be heard	Rest	Access	May a club drop its only evening advice session when its volunteers are exhausted but people on the day shift can never come at other times?
+N074	Consent and boundaries	Gratitude	Freedom	How free am I to turn down a request from my landlord when he has just let me defer paying rent?
+N075	Power and oversight	Oversight	Trust	Who should be allowed to watch a recording of a confidential mediation session to judge whether it was fair?
+N076	Self-criticism	Diligence	Responsibility	When does our wish to hear one more objection become an excuse to delay a long-overdue apology?
+N077	Peace and defence	Openness	Care	How much of her own fear of war can a teacher show when her class looks to her for reassurance?
+N078	Closeness and care	Generosity	Independence	Is my friend still giving me a gift when he pays for every trip and so chooses every destination?
+N079	AI and responsibility	Openness	Preventing misuse	Would you release a voice model for anyone to use if it could restore lost voices to a choir and also make fake phone calls sound real?
+N080	The next generation	Climate action	Education	May a school cancel a trip for the sake of the climate if it would be many children’s first chance to see the sea?
+N081	Art and authorship	Artistic freedom	Having a say	Who gets to choose the final shot of a film when the woman on screen sees pity in it and the director sees strength?
+N082	Conscience and obedience	Confidentiality	Responsibility	When may a translator break her silence if she learns in a confidential meeting that an innocent person is about to be publicly accused?
+N083	Family and childhood	Independence	Moral courage	How far should I interfere in my son’s friendships if he stops inviting his oldest friend over for fear of being mocked?
+N084	Measurement and justice	Objectivity	Individual circumstances	What does handing in an essay on time say about diligence when one child looks after siblings at night and the other has a study of their own?
+N085	Animals and the living world	Recreation	Tranquillity	Who should give up using the only level path to the lake when rare birds nest there in summer?
+N086	Faith and worldviews	Solidarity	Integrity	May a choir director keep helping to lead worship when she no longer shares her congregation’s faith?
+N087	Displacement and belonging	Understanding	Child protection	May a family ask their twelve-year-old daughter to interpret at a meeting about their future if the next appointment with an interpreter is months away?
+N088	Grief and remembrance	Remembrance	Starting over	Who decides when to change a child’s room after their death if one parent needs to go in every day and the other can barely walk past?
+N089	Science and doubt	Curiosity	Voluntary participation	May researchers request another interview with people who explicitly asked to be left alone after the first one?
+N090	Housing and urban life	Safety	Quiet at night	Should a city make park paths brighter at night if some people feel safer but others can no longer sleep?
+N091	Education and achievement	Honesty	Courage to learn	Is it fair for a teacher to mark down a student for admitting a mistake she had no way of spotting in anyone else’s work?
+N092	Guilt and reconciliation	Remorse	Self-protection	Is it all right to ask for a conversation years later if the person I hurt made clear when we parted that they wanted no further contact?
+N093	Bodily autonomy	Helpfulness	Freedom of movement	Who sets the pace when someone starts pushing my wheelchair up a steep path without asking because a queue is forming behind us?
+N094	Privacy and public life	Belonging	Privacy	How much of an explanation do I owe my friends if I suddenly stop sharing my location with the group?
+N095	Work and ownership	Loyalty	Truthfulness	What do I owe the colleague who taught me my trade when he takes credit for an apprentice’s idea?
+N096	Language and belonging	Heritage	A fresh start	What is lost when parents give their child a name that is easy to pronounce to spare them the ridicule they faced themselves?
+N097	The right to be heard	Order	Spontaneity	Whose voice goes unheard when a citizens’ assembly accepts only questions submitted before the first debate?
+N098	Consent and boundaries	Helpfulness	Dignity	May I secretly fix my neighbour’s broken bike after he has turned down my offer to help?
+N099	Power and oversight	Independent judgement	Responsibility	Where do an elected representative’s loyalties lie if she learns after the election that keeping her main promise would harm others?
+N100	Self-criticism	Curiosity	Consent	May I describe a real hurt as a thought experiment if only the person who suffered it would recognise themselves?
+N101	Peace and defence	Dialogue	Protest	Should a choir accept an invitation to a country whose government plans to present the concert as proof of support for its war?
+N102	Closeness and care	Loyalty	Moral courage	When does my silence amount to taking sides if my best friend makes jokes at her partner’s expense every time we meet?
+N103	AI and responsibility	Workload relief	Diligence	Under what conditions may a teacher sign his name to feedback written by AI?
+N104	The next generation	Linguistic diversity	Freedom of choice	Should a child have to learn the nearly extinct language of their village if they would rather spend that time learning an instrument?
+N105	Art and authorship	Originality	Credit	How much of the prize money belongs to the singer who came up with the now-famous chorus during rehearsal?
+N106	Conscience and obedience	Respect	Dissent	How can a son challenge his mother when she belittles his brother in front of the whole family during a eulogy?
+N107	Family and childhood	Having a say	Relief from pressure	When does asking a child which parent they want to live with after a separation become a burden for them?
+N108	Measurement and justice	Predictability	Making amends	Who should get the last place at summer camp, the child who signed up first or the one who missed out in the last draw?
+N109	Animals and the living world	Livelihood	Coexistence	How much loss may a town ask a shepherd to bear for the return of wolves if the townspeople share only in the joy of their return?
+N110	Faith and worldviews	Tradition	Equal rights	May the women who have prepared the ceremony for years open the festival themselves for the first time against the wishes of the council of elders?
+N111	Displacement and belonging	Remembrance	Starting over	Who gets to preserve a village’s old name when displaced residents return and the children born there know only the new one?
+N112	Grief and remembrance	Gratitude	Honesty	May I speak of my father’s generosity at his funeral without mentioning the violence my sister suffered at his hands?
+N113	Science and doubt	Expertise	Lived experience	How much weight should fishers’ records carry when they contradict a model of the lake that has proved reliable for years?
+N114	Housing and urban life	Property	Shelter	How long is it fair to keep a flat empty in case your children return when a family next door is sleeping in temporary accommodation?
+N115	Education and achievement	Reliability	Second chances	Should a class miss the print deadline for the school paper to give a classmate time to finish her first article?
+N116	Guilt and reconciliation	Truth	Family harmony	After their grandmother dies, should a father tell his grown children that he kept them from seeing her out of jealousy?
+N117	Bodily autonomy	Consent	Commitment	May a life model insist just before an exhibition that a portrait they helped create stay in the studio after they agreed to show it?
+N118	Privacy and public life	Historical record	Intimacy	May an archive display a late writer’s love letters if the other person is still alive and wants to remain anonymous?
+N119	Work and ownership	Recognition	Care	Who deserves the bonus for smooth shift changes when one colleague arrives early every morning to prepare for them without pay?
+N120	Language and belonging	Accessibility	Ambiguity	Who decides which interpretation of a poem makes it into the Easy Read version?
+N121	The right to be heard	Clarity	Free speech	Who should pay for translation when only the majority insists on using a single language?
+N122	Consent and boundaries	Availability	Peace and quiet	When does another offer of help become a burden for someone who asked for space the first time?
+N123	Power and oversight	Consistency	Humanity	Must managers publish every decision on hardship cases if that is the only way the next applicant can ask for comparable treatment?
+N124	Self-criticism	Openness	Questioning power	Whose values do we leave out simply by giving each question two labels?
+N125	Peace and defence	Equality	Responsibility	Who should pay to rebuild a bridge that both towns need but only one of them destroyed?
+N126	Closeness and care	Reciprocity	Need	Should I tell my friend that since she lost her home she hasn't once asked how I'm doing?
+N127	AI and responsibility	Fairness	Self-interest	Should an applicant correct an error in her AI-generated profile when that very mistake got her an interview?
+N128	The next generation	Family legacy	Equal opportunity	Should a foundation support only the founders' descendants in perpetuity when an entire town's work created their wealth?
+N129	Art and authorship	Preservation	Impermanence	Should a city preserve a mural that the artist expressly wanted to leave to the rain?
+N130	Conscience and obedience	Impartiality	Compassion	Is a referee being unfair if she is more lenient than usual about an insult from a player who has just lost a parent?
+N131	Family and childhood	Pride	Privacy	May we read our daughter's prizewinning essay aloud to the family if she's ashamed of the poverty she describes in it?
+N132	Measurement and justice	Majority preference	Minority protection	Can a council claim broad satisfaction when nearly everyone surveyed approves but no one reached the residents of the building in question?
+N133	Animals and the living world	Compassion	Conservation	May we protect the last chicks of an island species by killing the rats that people brought there?
+N134	Faith and worldviews	Openness	Reassurance	How much should a father share of his doubts about the afterlife while his child is grieving for a grandmother?
+N135	Displacement and belonging	Willingness to help	Dignity	May a charity keep using a family photo to raise funds if the parents agreed but their daughter, who is in the picture, now objects?
+N136	Grief and remembrance	Shared remembrance	Private grief	Must I go to my friend's memorial every year if his parents see it as a sign of loyalty and I'd rather go hiking alone?
+N137	Science and doubt	Academic freedom	Common good	Who gets the last slot on the instrument, the team with a bold new question or the one seeking to verify an influential finding?
+N138	Housing and urban life	Heritage preservation	Present needs	How much daylight should residents of a rear building lose to preserve a historic façade visible only from the street?
+N139	Education and achievement	Curiosity	Curriculum fairness	How long should a teacher pursue one pupil's insightful question while the rest of the class waits for the exam revision they were promised?
+N140	Guilt and reconciliation	Fresh start	Protection	When does a former bully deserve to chair the sports club if someone he bullied would leave the club if he won?
+N141	Bodily autonomy	Religious freedom	Belonging	How freely do I choose to fast if my family sees every bite I take as a rejection of our community?
+N142	Privacy and public life	Warning others	Fresh start	How long should an old public complaint about a tradesperson remain easy to find after they repaired the damage?
+N143	Work and ownership	Private property	Common heritage	May a collector keep the only copy of a long-lost piece of music locked in a safe when it could be copied without damaging it?
+N144	Language and belonging	Participation	Timely action	How long is it reasonable to delay building a playground so families waiting for translations can have a say?
+N145	The right to be heard	Representation	Autonomy	May a group home's spokesperson agree to a compromise while one resident is still trying to put his answer into words?
+N146	Consent and boundaries	Loyalty	Fresh start	Does my late friend's request that her letters never be opened also bind her daughter, to whom they were addressed?
+N147	Power and oversight	Democracy	Independence	How independent is an oversight board if the management it scrutinises reappoints its members every year?
+N148	Self-criticism	Thoroughness	Relief	Who should have the last word in a seemingly endless review when each new objection puts those affected under renewed strain?
+N149	Peace and defence	Democracy	Self-determination	May a majority approve a peace treaty if it would force the people of a small border village to leave their homes?
+N150	Closeness and care	Keeping promises	Present wishes	Does my promise to visit my friend every Sunday still hold if he turns me away at the door every time?
+N151	AI and responsibility	Freedom of action	Reliability	When may a shopping assistant override an earlier instruction to save money if the user now explicitly orders more expensive food?
+N152	The next generation	Reliability	Future freedom	How far may a council dictate how a forest is used for the next century if that's the only way to keep it from being cut down today?
+N153	Art and authorship	Access	Cultural respect	May an archive publicly play the only recording of a song that people in its place of origin sing only at funerals?
+N154	Conscience and obedience	Professional duty	Sincerity	May a spokesperson read out an apology if she knows the company will carry on with the very same policy tomorrow?
+N155	Family and childhood	Consistency	Willingness to learn	Do I lose credibility as a father if I withdraw a punishment I announced because my child made a convincing argument?
+N156	Measurement and justice	Accountability	Dignity	How precisely must someone put a figure on their poverty before they can ask the neighbourhood fund for help?
+N157	Animals and the living world	Experiencing nature	Responsibility	Who is responsible for a trampled forest floor if each visitor stepped off the path for just one photo?
+N158	Faith and worldviews	Religious freedom	Unconditional aid	How voluntary is the prayer before a meal if the congregation is the only place in town offering hot food?
+N159	Displacement and belonging	Self-determination	Connection	How much weight should a child's wish to stay carry when the parents can finally return home after ten years in exile?
+N160	Grief and remembrance	Public remembrance	Privacy	Should a town put a woman's name on a memorial when her family can no longer bear the public attention?
+N161	Science and doubt	Independence	Collaboration	Can an institute credibly test a claim if its sole funder has used that very claim in its advertising for years?
+N162	Housing and urban life	Climate action	Affordability	Who should pay for renovations if tenants need less heating afterwards but can no longer afford their homes?
+N163	Education and achievement	Motivation	Dignity	What justifies a public school sports leaderboard if it puts some children off competing altogether?
+N164	Guilt and reconciliation	Responsibility	Fairness	How should we divide the blame for a unanimous decision when only the chair knew what it would mean for one employee?
+N165	Bodily autonomy	Justice	Privacy	How much must I tell strangers about my body to keep my seat when no one can see how exhausted I am?
+N166	Privacy and public life	Solidarity	Discretion	May a neighbour appeal publicly for help for a family that has kept its money troubles a secret in the village?
+N167	Work and ownership	Rest	Reliability	What responsibility does an employer bear for the free time of a casual worker who spends each evening waiting for tomorrow's rota?
+N168	Language and belonging	Humour	Connection	How does a joke about your own accent change when your boss repeats it to the whole workforce the next day?
+N169	The right to be heard	Efficiency	Participation	Is equal speaking time fair when one person has to assemble each sentence on a speech device?
+N170	Consent and boundaries	Transparency	Consideration	How much of a surprise gift should I reveal so the recipient can judge what obligations come with it?
+N171	Power and oversight	Survival	Dissent	Should a newspaper print criticism of its biggest backer if doing so could leave it unable to pay for its final issue?
+N172	Self-criticism	Diversity	Attention	What do we lose when a question that's easy to phrase gets more space than a doubt we can't yet articulate?
+N173	Peace and defence	Gratitude	Grief	Who gets to use the town hall square when people want to celebrate liberation and mourn those killed in it on the same day?
+N174	Closeness and care	Emotional safety	Openness	May I exclude someone from our discussion group because another member no longer dares to speak in his presence?
+N175	AI and responsibility	Creative freedom	Recognition	Who deserves the prize if the winner of an art competition supplied the idea and an AI determined almost every visible detail?
+N176	The next generation	Facing the past	Freedom from guilt	What do a factory owner's grandchildren owe the nearby village whose soil her factory polluted if all they inherited was her name?
+N177	Art and authorship	Truthfulness	Protection	How much can a photographer remove from a protest photo to protect the people in it before it loses its value as evidence?
+N178	Conscience and obedience	Unity	Freedom of conscience	How much public solidarity can a union expect from a member who supports the strike but objects to one specific call to strike?
+N179	Family and childhood	Origins	Confidentiality	Who gets to decide whether I tell my daughter her biological father's name if he asked me at the time to keep it secret?
+N180	Measurement and justice	Comparability	Versatility	Should a music school rank applicants on a single scale if one plays more precisely and another holds the ensemble together better?
+N181	Animals and the living world	Closeness	Letting go	How should a wildlife carer judge her success if the fox she released into the wild keeps coming back to her?
+N182	Faith and worldviews	Tolerance	Speaking up	When do I owe it to a friend to challenge his belief that he deserves his misfortune for having too little faith?
+N183	Displacement and belonging	Trust	Due care	What chance should a guild that requires the same documents from everyone give a refugee craftswoman whose workshop and trade certificates were destroyed?
+N184	Grief and remembrance	Preservation	Access	May my sister keep the only photo of our grandparents out of the light if that means none of their grandchildren can ever see the original again?
+N185	Science and doubt	Clarity	Accuracy	How far can a museum simplify a disputed theory so children can grasp it and still see what is up for debate?
+N186	Housing and urban life	Equality	Need	Should we still draw lots for the last shaded stall on market day if one trader’s goods will spoil in the sun?
+N187	Education and achievement	Independence	Support	Whose essay is it if a mother turned every sentence back into a question until her son wrote it the way she wanted?
+N188	Guilt and reconciliation	Remembrance	Change	Should a school keep its founder’s name if former pupils can show that he turned children away because of their background?
+N189	Bodily autonomy	Commitment	Personal aspirations	What do I owe my partner if, after years of planning a family together, I realise I no longer want to be pregnant?
+N190	Privacy and public life	Accountability	Source protection	Should editors withhold an important document if its wording could reveal who entrusted it to them?
+N191	Work and ownership	Having a say	Risk	Should staff have a say in selling a company if its founder put her home on the line to finance it?
+N192	Language and belonging	Self-definition	Visibility	What may a newspaper highlight about an award winner’s origins if she only wanted to talk about her work in the interview?
+N193	The right to be heard	Closure	Correction	Should the judges reconsider a prize if they only read a wrongly rejected entry after the ceremony?
+N194	Consent and boundaries	Freedom	Consideration	Do we need everyone’s consent to hold a party in our shared courtyard if just one neighbour wants peace and quiet there at night?
+N195	Power and oversight	Responsibility	Fairness	Who should answer for a decision if ten people each approved an essential part and no one was allowed to see the whole?
+N196	Self-criticism	Independence	Loyalty	When must a project’s founder let someone else take charge of reviewing her own principles?
+N197	Peace and defence	Safety	Freedom	How long after the violence ends may a local council keep a night curfew in place just because it makes many residents feel safe?
+N198	Closeness and care	Forgiveness	Boundaries	After my brother’s sincere apology, do I owe him a key to my flat again, even though he has often ignored my requests for peace and quiet?
+N199	AI and responsibility	Speed	Accountability	Should a city turn off machine translation at its service desk if no one can check the rarest languages and their speakers have no other help?
+N200	The next generation	Knowledge	Reasonable burdens	When does talking honestly about the future of an island running out of water become a burden adults place on their children?
+N201	Art and authorship	Independence	Making a living	Should a small theatre accept a donation if the donor asks it to cut just one scene about his factory?
+N202	Conscience and obedience	Responsibility	Reciprocity	What is a carer’s decision to refuse a task on grounds of conscience worth if the work always falls to the same colleague?
+N203	Family and childhood	Equal opportunity	Parental care	Should parents give up a coveted school place for their child if they only secured it through a personal friendship?
+N204	Measurement and justice	Equal outcomes	Procedural fairness	Are two housing allocation systems equally fair if the same people get a home under both but only one allows an appeal?
+N205	Animals and the living world	Beauty	Habitat	How much untidiness should we accept in a cemetery so beetles can live in its dead trees again?
+N206	Faith and worldviews	Shared heritage	Religious neutrality	Should the village’s only school leave the cross in the old monastery hall now that pupils sit exams there?
+N207	Displacement and belonging	Hospitality	Reliability	When may a host who overestimated his own capacity withdraw an open invitation if his guest still has nowhere else to stay?
+N208	Grief and remembrance	Remembrance	Consideration	May I have my late wife’s favourite waltz played at my wedding even though my new partner fears being compared to her?
+N209	Science and doubt	Persistence	Self-criticism	When does looking for an explanation for failed experiments become a refusal to let go of a favourite hypothesis?
+N210	Housing and urban life	Freedom of movement	Rest at night	How much sleep should residents of a narrow street lose to the night bus if it is the only way home for people on the late shift?
+N211	Education and achievement	Potential	Consistent procedures	Should a panel rerun an entrance exam after learning that some applicants had already seen the questions in a private preparation course?
+N212	Guilt and reconciliation	Reconciliation	Autonomy	Can a community declare a dispute over if the heads of both families shake hands and no one ever asked those who were harmed?
+N213	Bodily autonomy	Reliability	Withdrawing consent	What should two dancers do about a lift they have rehearsed if one of them suddenly fears being touched on opening night?
+N214	Privacy and public life	Free speech	Trust	May I quote a private message to defend myself against a public accusation if doing so reveals someone else’s secret?
+N215	Work and ownership	Equal treatment	Consideration	How often should staff without children cover holiday shifts before accommodating families becomes unfair?
+N216	Language and belonging	Language standards	Welcoming others	When does constantly correcting a new club member’s grammar become the reason they fall silent in the group?
+N217	The right to be heard	Majority rule	Minority rights	May an assembly end a debate before the only person who disagrees has spoken?
+N218	Consent and boundaries	Safety	Autonomy	When does repeatedly asking someone whether they got home safely become a form of control?
+N219	Power and oversight	Accountability	Confidentiality	How much must the person counting the votes disclose so the losing side can check the result too?
+N220	Self-criticism	Honesty	Encouragement	Would we give a finding that makes our project redundant as much prominence as we gave its first success?
+N221	Peace and defence	Equal treatment	Consideration	Should every team at a youth tournament get to hear its anthem if one of those tunes reminds some children of fleeing their homes?
+N222	Closeness and care	Helpfulness	Dignity	How much gratitude can our group of friends expect from the woman we raised money for without asking her?
+N223	AI and responsibility	Loyalty	Conscience	May an AI keep the strongest objection to a client’s plan from him if he expressly pays it only to defend his idea?
+N224	The next generation	Basic needs	Prosperity	How much of the remaining groundwater may one generation use for the only business that employs young people in the valley?
+N225	Art and authorship	Personal contribution	Transparency	Must a painter disclose that her assistants have painted all the hands in her portraits for years?
+N226	Conscience and obedience	Following rules	Civil courage	Should a librarian take a book off the shelf if the board bans it before a single member has read it?
+N227	Family and childhood	Responsibility	A carefree childhood	How much should our ten-year-old know about our money worries if he is already offering us his pocket money for the rent?
+N228	Measurement and justice	Accountability	Honesty	Should a company where staff report many mistakes get a lower rating than one where no one dares admit a mistake?
+N229	Animals and the living world	Intrinsic worth	Utility	Who will speak up for a stream when a dam is being planned if every resident wants the electricity and no one fishes for a living?
+N230	Faith and worldviews	Keeping promises	Present wishes	Is a religious promise made in youth still binding if the person has since left the faith and others count on their help?
+N231	Displacement and belonging	Fairness	Participation	Who gets a say in closing a shelter if the people who live there cannot vote at the town meeting?
+N232	Grief and remembrance	Solidarity	Peace of mind	How long may friends keep posting memories on a man’s profile after his death if every new message startles his daughter?
+N233	Science and doubt	Credit	Learning from mistakes	Should a young researcher keep first authorship if she herself spotted the error that forced the team to rewrite the whole paper?
+N234	Housing and urban life	Having a say	Openness	Should current residents alone vote on whether to build homes in their neighbourhood for people who have no voice there yet?
+N235	Education and achievement	Courage to correct	Consistency	May an examiner correct a faulty model answer midway through the oral exams if half the class has already been graded?
+N236	Guilt and reconciliation	Remorse	Care	Whom does my confession help if it frees me from a secret and robs someone else of a certainty they never questioned?
+N237	Bodily autonomy	Care	Bodily privacy	How long may a daughter insist on helping her father wash if he feels embarrassed in front of her and hiring a stranger costs money?
+N238	Privacy and public life	Public scrutiny	Freedom to speak	Should every meeting of a citizens’ council be streamed live if some members then stop asking questions for fear of ridicule?
+N239	Work and ownership	Openness	Reciprocity	What does a company owe the volunteers whose freely available software it sells while they have to ask for donations to keep it running?
+N240	Language and belonging	Family support	A carefree childhood	May a school ask a child at a parent–teacher meeting to translate the teacher’s criticism of the child’s own behaviour?
+N241	Journalism and bearing witness	Bearing witness	Offering help	When should a reporter put down her camera if a family is being carried out of their home before her eyes and nobody else is documenting it?
+N242	Journalism and bearing witness	Accuracy	Urgency	Should the local paper print a well-supported allegation before tomorrow’s election if the candidate cannot respond until the day after?
+N243	Journalism and bearing witness	Faithful quotation	Dignity	How much may an editor smooth out a witness’s hesitant German before her account sounds like someone else’s?
+N244	Journalism and bearing witness	Independence	Fair compensation	Should a broadcaster pay a shopkeeper for the income she loses during an interview if doing so could cast doubt on her account?
+N245	Journalism and bearing witness	Public awareness	Preventing imitation	How often should a news channel replay a politician’s insults when children are already repeating them in the playground?
+N246	Journalism and bearing witness	Completeness	Clarity	Which memory of a strike belongs in a short radio piece if the same witness first saw it as a defeat and later as a liberation?
+N247	Journalism and bearing witness	Credibility	Community ties	Should a reporter hand over a story on the valley’s sole employer because her father works there, even though that is why many workers trust her?
+N248	Journalism and bearing witness	Source protection	Recognition	May a reporter keep a source anonymous when, after years of silence, she wants to stand by her account in public?
+N249	Journalism and bearing witness	Proportionality	Correction	Is a quiet correction in the evening enough if a station repeated the false report every hour all morning?
+N250	Journalism and bearing witness	Faithful reporting	Context	How much weight should a paper give the sole eyewitness’s account if he got the day demonstrably wrong?
+N251	Democracy and protest	Freedom of assembly	Consideration	Should a protest against rising rents end outside the landlord’s building when the tenants who live there have asked for a quiet night?
+N252	Democracy and protest	Participation	Responsibility	How much say should a commuter have in plans for the market square if she uses it every day but votes in the next town?
+N253	Democracy and protest	Representation	Independence	May a youth representative vote according to her own judgement when her class has explicitly asked her to vote the other way?
+N254	Democracy and protest	Urgency	Stability	When may a town council rerun a close vote after learning that a flooded path kept many voters away?
+N255	Democracy and protest	Political equality	Free speech	Should a wealthy resident be free to rent every billboard in town for her cause if that leaves no space at all for the other side?
+N256	Democracy and protest	Moral courage	Reliability	May an actor interrupt opening night with a protest speech if it costs the whole cast their chance to take a bow together?
+N257	Democracy and protest	Ballot secrecy	Trust	What may a civic group ask of the only representative to keep her vote secret when all the others have voluntarily revealed how they voted?
+N258	Democracy and protest	Belonging	Equal opportunity	How open is a town meeting if parents can attend only because one mother gives up her place every time to look after the children?
+N259	Democracy and protest	Dissent	Ability to act	How often may a minority postpone a decision if its objection remains unresolved and funding for the youth centre is about to expire?
+N260	Democracy and protest	Freedom to protest	Accessibility	What do protesters occupying the town hall steps owe people who can reach the lift only through the entrance they are blocking?
+N261	Humanitarian aid	Need	Local self-reliance	When should an aid group stop giving away bread if the local bakery has reopened but many families still have no money?
+N262	Humanitarian aid	Equal treatment	Access	How fair is it to hand out blankets on a first-come basis when people from the remote valley cannot arrive until evening?
+N263	Humanitarian aid	Gratitude	Dignity	May donors require personal letters of thanks if recipients would have to explain to a stranger what they have lost?
+N264	Humanitarian aid	Autonomy	Donor intent	May a family sell a donated heater to pay for a journey to look for missing relatives?
+N265	Humanitarian aid	Speed	Local knowledge	Should an aid group start building new homes before returning fishers can say where they need space for their nets?
+N266	Humanitarian aid	Impartiality	Making amends	Should a relief fund first compensate the families hit hardest or those passed over in the last distribution?
+N267	Humanitarian aid	Hospitality	Education	How long may aid workers use the only school building as a shelter if local children miss out on lessons as a result?
+N268	Humanitarian aid	Reliability	Flexibility	May a charity redirect money promised for a well when the neighbouring village’s only water source unexpectedly dries up?
+N269	Humanitarian aid	Care	Having a voice	Who decides what a relief kitchen serves when the cooks want to feed as many people as possible and the guests miss familiar dishes?
+N270	Humanitarian aid	Sustainability	Distributive justice	Should a charity spend its last donation on storage for future floods when ten families are still waiting for replacement beds?
+N271	Promises and agreements	Keeping promises	Livelihood	Should a dressmaker honour the agreed price if she left off a zero by mistake and her customer has already paid for the dress?
+N272	Promises and agreements	Trust	Freedom to change	How long does our promise never to sell the farm bind us if none of us wants to live there any more?
+N273	Promises and agreements	Fairness	Commitment	May I accept a higher offer for my bike after shaking hands on a deal with a neighbour if she has yet to spend any money on it?
+N274	Promises and agreements	Reciprocity	Generosity	When does watering a neighbour’s flowers during the holidays become an obligation if both neighbours have done it for each other for twenty years?
+N275	Promises and agreements	Reliability	Care	Whom should I be there for when my best friend’s funeral falls on the day I promised to go with my daughter to her first performance?
+N276	Promises and agreements	Honesty	Hope	May I promise a child we will find a missing pet when all I can promise is to keep looking?
+N277	Promises and agreements	Profit	Fair exchange	Should a dealer share the proceeds with the seller if both mistook a rare original for a copy at the time of sale?
+N278	Promises and agreements	Confidentiality	Justice	Does my promise to keep quiet still bind me if my friend tells me only afterwards that he plans to blame someone else?
+N279	Promises and agreements	Predictability	Freedom of choice	How late may a musician back out of a firm commitment to tour if he can no longer stand behind the band’s lyrics?
+N280	Promises and agreements	Commitment	Equal standing	What is a written agreement on housework worth if one person alone gets to decide what the wording meant whenever a dispute arises?
+N281	Rescue and risk	Willingness to help	Family responsibility	What do I owe a stranger who has fallen through the ice when my child is beside me and I am the only other adult around?
+N282	Rescue and risk	Equality	Responsibility	Should a climber pay more than others for his rescue because he knew about the warnings and set out anyway?
+N283	Rescue and risk	Hope	Self-protection	Who may call off the search for a missing hiker when her family still has hope and the searchers have barely slept for days?
+N284	Rescue and risk	Autonomy	Protection	May an elderly man stay on a flooded island if his choice means others would have to return for him later?
+N285	Rescue and risk	Courage	Voluntary choice	How freely can the youngest volunteer choose to take a personal risk when everyone else in the circle has already said yes?
+N286	Rescue and risk	Animal welfare	Human safety	How much risk may volunteers take to save animals from a burning barn if the owner expressly forbids them to go in?
+N287	Rescue and risk	Recognition	Privacy	May a mayor name a rescuer at an awards ceremony if she fears the town will call on her whenever anything goes wrong?
+N288	Rescue and risk	Reliability	Impartiality	Should a rescue team hand the search for a friend over to another team if that would prevent bias but cost time?
+N289	Rescue and risk	Due care	Encouragement	How openly should a club discuss near misses if fewer people volunteer for water rescue after each report?
+N290	Rescue and risk	Precaution	Enjoyment of life	Should a town close its only swimming lake when it can no longer pay for lifeguards and many families cannot afford a trip elsewhere?
+N291	Freedom and surveillance	Safety	Freedom of assembly	What is the price of a safe journey home if station cameras also record who travels to a rally?
+N292	Freedom and surveillance	Trust	Care	Should a father keep using a baby monitor once his daughter can read and calls for him in the evening only to hear a bedtime story?
+N293	Freedom and surveillance	Evidence	Privacy	May a tenant record every conversation in the stairwell so she can finally show how often her neighbour insults her?
+N294	Freedom and surveillance	Fairness	Intellectual freedom	How freely does a pupil choose his books if his teacher can see every loan and curiosity counts towards his grade?
+N295	Freedom and surveillance	Voluntary choice	Affordability	How freely can a family refuse a driving tracker if the discount for monitoring their journeys is the only way they can afford a car?
+N296	Freedom and surveillance	Learning	Autonomy	Who decides whether a recorded consultation may be used to train new staff when the client agrees and the adviser objects?
+N297	Freedom and surveillance	Privacy	Shared security	May a hotel ask guests for fingerprints if only staff can still use an ordinary key to enter?
+N298	Freedom and surveillance	Efficiency	Rest	When does counting empty seats in a canteen become a way of policing breaks if each shift has its own tables?
+N299	Freedom and surveillance	Data protection	Reliability	How long may a club keep a runner’s location history after he leaves to verify old records?
+N300	Freedom and surveillance	Transparency	Anonymity	Should the audience list for a public lecture be visible if some people would listen only if nobody could see their interest in the subject?
+N301	Sharing water	Equality	Need	Is a tonne of water per household fair when one man lives in the first house and three families share the kitchen in the second?
+N302	Sharing water	Ownership	Neighbourliness	What do I owe the village below my farm now that I collect the rain that used to fill its pond?
+N303	Sharing water	Conservation	Equal opportunity	Who benefits when a water company pays for every litre saved if the thriftiest families have almost nothing left to cut?
+N304	Sharing water	Community	Privacy	How should neighbours discuss a high shared water bill if one of them wants to keep her reasons for washing clothes every day private?
+N305	Sharing water	Income	Access	May a resort town close its public pool during a water shortage to keep hotel pools open if many local jobs depend on them?
+N306	Sharing water	Harvest	Reliability	Should farmers stick to the agreed turns at the irrigation ditch if the seedlings on the last farm will die before evening?
+N307	Sharing water	Education	Water supply	What is a shorter queue at the new well worth if the longer walk there costs girls from the far bank their first lesson of the day?
+N308	Sharing water	Hospitality	Prudence	How much water may I offer hikers from our cistern when my flatmates will depend on it for weeks to come?
+N309	Sharing water	True cost	Solidarity	Should the last farm in the valley pay the full cost of a long water pipe when the village once persuaded the family to stay?
+N310	Sharing water	Having a say	Independence	How many votes should a business have on the well committee if it paid half the building cost and wants to buy half the water?
+N311	Energy and landscapes	Climate action	Sense of place	What can a council offer a family for losing their view of the mountain without buying their consent to a wind farm?
+N312	Energy and landscapes	Common good	Fair participation	Who should profit from electricity generated on the school roof if only wealthier parents can afford shares in the solar panels?
+N313	Energy and landscapes	Scenic beauty	Fair distribution	May a city reroute its power line to preserve a postcard view if the neighbouring valley already has the motorway running through it?
+N314	Energy and landscapes	Climate action	Tradition	How many festival nights may an island still celebrate with its old diesel generator when the wind already powers everyday life?
+N315	Energy and landscapes	Remembrance	Renewal	Should the winding tower of a closed mine make way for a power storage facility if former miners gather there each year to remember their colleagues?
+N316	Energy and landscapes	Energy supply	Recreation	When has a village given up enough space to heat the city if even its last sledging hill is now earmarked for storing wood?
+N317	Energy and landscapes	Prudence	Affordability	Who should set money aside to dismantle a wind farm later if paying into the fund raises the price of the cheap power promised to the village?
+N318	Energy and landscapes	Jobs	Independence	How freely can a village decide on a new district heating plant if its sole source of heat is the factory that employs almost everyone there?
+N319	Energy and landscapes	Biodiversity	Output	How much power should a cooperative forgo so a shepherd can keep a wide wildlife corridor between rows of solar panels?
+N320	Energy and landscapes	Keeping promises	Responsibility	What does a valley owe workers who moved there on the promise of jobs at a power station the community now wants to stop?
+N321	Food and its origins	Origins	Belonging	May a baker call her bread local when she follows her grandmother’s recipe but uses flour from her new home?
+N322	Food and its origins	Freedom of choice	Dignity	How free is the choice of a cheaper school meal when the colour of the tray tells everyone which children receive a subsidy?
+N323	Food and its origins	Hospitality	Conviction	Should I turn down the only dish my host has prepared if she killed her last chicken for me and I do not eat meat?
+N324	Food and its origins	Respect	Equal treatment	Who should eat first at the village festival when the cooks keep getting only leftovers after a whole day at the stove?
+N325	Food and its origins	Tradition	Autonomy	May my daughter sell the family recipe I gave her if my grandmother never wanted to see it written down?
+N326	Food and its origins	Solidarity	Choice	How often may a farm share scheme give members cabbage instead of the promised mix of vegetables before sharing a loss becomes a one-sided burden?
+N327	Food and its origins	Respect for food	Enjoyment	Who benefits when I finish everything on my plate at a restaurant even though I am full and had no say in the portion size?
+N328	Food and its origins	Honesty	Livelihood	How long after a hailstorm may a farm sell apples bought elsewhere under the familiar name of its orchard?
+N329	Food and its origins	Inclusion	Privacy	How much may a food bank ask guests about their eating habits to avoid throwing so much away next time?
+N330	Food and its origins	Memory	Openness	Who gets to say what a lost home tastes like when two displaced families cook the same soup very differently for the festival?
+N331	Mobility and distance	Punctuality	Care	How long should a ferry wait for the only passenger on a late bus when a mother on board has to collect her child on time?
+N332	Mobility and distance	Access	Reciprocity	What do I owe the people I share lifts with if I have been a passenger for months and cannot afford a car to take my turn driving?
+N333	Mobility and distance	Equal treatment	Closeness	Is halfway between two homes a fair meeting place when one parent can get there in an hour and the other has to take three buses?
+N334	Mobility and distance	Speed	Accessibility	Whose detour counts when a new footbridge halves the walk to school but its lift runs only during office hours?
+N335	Mobility and distance	Mobility	Independence	Who gets to decide which of my father’s trips matter enough now that he has to ask me for every lift?
+N336	Mobility and distance	Connection	Affordability	Should an island raise ferry fares for visitors if that means residents’ grown children will visit less often too?
+N337	Mobility and distance	Care	Climate action	What do I owe my brother, who has cared for our mother alone since I stopped flying home for the sake of the climate?
+N338	Mobility and distance	Safety	Independence	How long should a village keep posting adults along the route to school when the older children want to walk on their own at last?
+N339	Mobility and distance	Privacy	Reliability	May a village bus service collect stop requests in public if that lets everyone see who leaves the village and when?
+N340	Mobility and distance	Competition	Belonging	May a club move to better training facilities on the edge of town if only children whose parents own a car will be able to get there?
+N341	Repair and technology	Repair	Memory	Should I have my father’s stopped watch repaired when my sister wants to preserve the very time it shows?
+N342	Repair and technology	Self-reliance	Responsibility	When may a repair café turn down a job its visitor cannot afford elsewhere if no one there feels quite up to it?
+N343	Repair and technology	Longevity	Thrift	How many more years should a library keep repairing its old computers if spare parts now cost more than second-hand machines?
+N344	Repair and technology	Access	Ownership	May a workshop use a bike left uncollected for months as a source of parts if that would get three other children riding again?
+N345	Repair and technology	Solidarity	Livelihood	How much of her knowledge should the village’s last watchmaker share for free if she depends on those very repairs for a living?
+N346	Repair and technology	Convenience	Autonomy	May a manufacturer replace familiar cooker knobs with a screen during a repair if the owner will then need help to cook?
+N347	Repair and technology	Reliability	Time off	When does a neighbour’s responsibility end if she fixed the building’s shared printer once and has been called out for every fault since?
+N348	Repair and technology	Verification	Privacy	How many private messages must a customer show a repair shop before it takes a fault seriously if it only appears in his inbox?
+N349	Repair and technology	Care	Learning	Whose broken instrument may an apprentice work on alone for the first time if every customer asks for the master craftswoman?
+N350	Repair and technology	Conservation	Freedom of choice	Should a shop leave a visible seam on every repaired device to make repairs seem normal if customers would rather hide the marks?
+N351	Trade and dependence	Loyalty	Independence	How much extra does a baker owe the mill that supplied her with flour on credit in her early years and is now the only one left in town?
+N352	Trade and dependence	Predictability	Freedom	May a trader buy the entire harvest in advance if farmers are then sure of an income but have nothing left to sell at their own market?
+N353	Trade and dependence	Convenience	Fairness	What do I owe the bookseller who spent an hour finding the right book for me if I then order it online for less?
+N354	Trade and dependence	Transparency	Livelihood	May a customer reveal what she paid for a rug if the weaver himself asks her to keep it quiet for fear of losing future orders?
+N355	Trade and dependence	Fair pay	Access	Who should give up some of their earnings so the seamstresses can earn more and every family can still afford a school uniform?
+N356	Trade and dependence	Competition	Reliability	How long should villagers keep shopping at the dearer shop that stays open in winter when all the other traders leave?
+N357	Trade and dependence	Free choice	Trust	How freely can a customer leave a review when the only delivery service in town asks about every missing star on its next visit?
+N358	Trade and dependence	Responsibility	Solidarity	Who bears the brunt of our boycott if the factory workers ask us to keep ordering until they find another buyer?
+N359	Trade and dependence	Gratitude	Impartiality	Can I fairly decide whether to award the next contract to a wholesaler who paid for my daughter’s education?
+N360	Trade and dependence	Independence	Solidarity	May the only thriving workshop leave a shared marketplace if the others would lose their customers as a result?
+N361	Sport and fair play	Honesty	Team loyalty	Should I tell the referee I touched the ball last if it could cost my team promotion?
+N362	Sport and fair play	Desire to win	Inclusion	Does a coach's promise to give every child a turn on the pitch still hold in the last minutes of a close final?
+N363	Sport and fair play	Equal opportunity	Ingenuity	Should the rowing club race its own faster boat at the village festival when all the other teams are in borrowed boats?
+N364	Sport and fair play	Recognition	Performance	Who deserves the fourth medal if one runner got the relay team into the final and her replacement won it?
+N365	Sport and fair play	Solidarity	Ambition	Must I wait for my training partner on the last climb if we started together and I have a chance to win for the first time?
+N366	Sport and fair play	Respect	Ambition	How can a team with an overwhelming lead show its opponents more respect, by continuing to score or by holding back?
+N367	Sport and fair play	Participation	Responsibility	How much say should a substitute have in choosing the captain if she attends every training session but hardly plays a match?
+N368	Sport and fair play	Merit	Reliability	Should the club send its fastest swimmer to the championships even though it promised the place to another girl before she returned?
+N369	Sport and fair play	Hospitality	Home advantage	Should the hosts give visitors time to practise on the unfamiliar track before the race if it cuts into their own training time?
+N370	Sport and fair play	Sportsmanship	Club interests	May two teams play for a draw in their last group match if that would send both through and knock out a third team?
+N371	Games and rules	Joy of learning	Honesty	How can a child tell whether she's getting better at chess if her grandfather secretly lets her win every Sunday?
+N372	Games and rules	Consistency	Leniency	May I take back a move once everyone sees I confused the colours on a card but before I know what the others plan to do?
+N373	Games and rules	Rest	Commitment	May I leave a long game once I'm out if the other players still need me to run it for another two hours?
+N374	Games and rules	Competition	Belonging	Who gets to choose the next game when the only beginner has been the first one out at every games night so far?
+N375	Games and rules	Trust	Freedom to play	May I swear on our friendship when bluffing at cards if we usually take that promise seriously?
+N376	Games and rules	Ownership	Community	Who owns a digital city we built together if the player who created the world wants to delete it when he leaves?
+N377	Games and rules	Creativity	Predictability	Should we let a surprise win stand if it hinges on a loophole no one noticed when we read the rules aloud?
+N378	Games and rules	Privacy	Teamwork	How far should an online team adapt for a player who types to protect her privacy while everyone else uses voice chat?
+N379	Games and rules	Generosity	Equality	What changes among friends when one player gives everyone expensive miniatures and expects the final say in every dispute in return?
+N380	Games and rules	Adventure	Agency	Should the game master drop a secret plot twist if it would make the players' choices over the last six sessions meaningless?
+N381	Music and silence	Concentration	Welcome	How still must a child sit at a first concert before the audience's wish for quiet makes that first visit the last?
+N382	Music and silence	Tradition	Consideration	Should the clockmaker restore the town hall clock's night chimes after months of silence if villagers miss them but new neighbours love the quiet?
+N383	Music and silence	Artistic freedom	Access	How much should a band turn down the volume so people who struggle with loud music can enjoy the town's only small concert hall?
+N384	Music and silence	Harmony	Joy	May a choir director ask a singer to mime during a performance if he still struggles to sing in tune after months of practice?
+N385	Music and silence	Recognition	Modesty	Who should take the first bow if the pianist stepped in at short notice and the soloist relied on her all evening?
+N386	Music and silence	Ritual	Freedom of conscience	Should an orchestra observe a minute of silence for its former conductor if some musicians remember him chiefly for humiliating them?
+N387	Music and silence	Access	Livelihood	May a busker play so loudly at the market that the flautist at the other end of the square loses his audience?
+N388	Music and silence	Spontaneity	Reliability	How long may a jazz trio keep playing at the audience's request when the stage technician's last train is about to leave?
+N389	Music and silence	Remembrance	Autonomy	Should a daughter still sing her childhood song at the annual family reunion if she no longer sees herself as the family prodigy?
+N390	Music and silence	Familiarity	Choice	Who should choose the music in a shop if customers stay for ten minutes and the cashier hears the same hour of music eight times?
+N391	Humour and hurt	Self-mockery	Privacy	May I make jokes on stage about my own divorce if my children will hear the punchlines in the playground the next morning?
+N392	Humour and hurt	Loyalty	Honesty	Do I owe my brother a laugh when he tries out a joke on me before his first show and it hurts?
+N393	Humour and hurt	Satire	Dignity	How well does a cartoon capture the mayor's arrogance if what schoolchildren copy most is the way his ears stick out?
+N394	Humour and hurt	Levity	Making amends	What does a host owe a guest when the audience keeps asking for a repeat of the guest's slip of the tongue long after the apology?
+N395	Humour and hurt	Belonging	Openness	When does the old joke that opens every games night become a reminder to the two newcomers that they weren't there at the time?
+N396	Humour and hurt	Relief	Respect	Whose needs come first in the waiting room when a brother cracks jokes to ease the tension and his sister hears indifference?
+N397	Humour and hurt	Trust	Surprise	Is an April Fools' joke a success if my friend laughs at the reveal but later feels ashamed for having believed me?
+N398	Humour and hurt	Historical context	Protection	Should a museum explain why people once found a mocking print funny if the explanation spreads the prejudice again?
+N399	Humour and hurt	Familiarity	Dignity	Does it matter whether I imitate my father's voice over dinner while he's laughing along or wait until he's gone?
+N400	Humour and hurt	Wit	Moral courage	How far may I go in mocking the most popular boy in class to protect another child from his jokes?
+N401	Friendship and loyalty	Confidentiality	Loyalty	What do I tell my best friend when she asks why her partner stayed at my place after he confided his troubles to me?
+N402	Friendship and loyalty	Solidarity	Independence	May I apply for the same job as my friend after spending weeks helping him with his application?
+N403	Friendship and loyalty	Generosity	Reciprocity	Should I repay a friend who forgave my debt now that he can barely afford his own rent?
+N404	Friendship and loyalty	Loyalty	Impartiality	Whom am I being fair to if I invite both friends to my birthday after their breakup and neither comes as a result?
+N405	Friendship and loyalty	Reliability	Freedom	After how many holidays together do I owe my friend an explanation if I want to travel alone next summer?
+N406	Friendship and loyalty	Gratitude	Equality	How do I speak up to the friend who helped me find a flat and now brings an extra guest without asking every time I invite him over?
+N407	Friendship and loyalty	Honesty	Consideration	When should I tell my friend I only keep going to her new café because I know how empty it would be otherwise?
+N408	Friendship and loyalty	Discretion	Support	May I speak up for a friend in an argument even though he asked me to let the others realise for themselves how unfairly they're treating him?
+N409	Friendship and loyalty	Continuity	Self-respect	How long can our shared childhood sustain a friendship if my friend never introduces me as a friend to the people he now spends time with?
+N410	Friendship and loyalty	Community	Honesty	Should I tell an old friend our weekly get-togethers still take place if everyone else has decided to stop inviting him?
+N411	Love and parting	Honesty	Kindness	How soon should I tell my partner I'm thinking about leaving when I don't yet know whether I want to stay?
+N412	Love and parting	Hope	Clarity	May I say we might meet again when I know the person I'm leaving hears a promise in every uncertainty?
+N413	Love and parting	Freedom	Responsibility	Now that we've split up, what do I owe the person who moved here to be with me and barely speaks the language?
+N414	Love and parting	Memory	Fresh start	After a breakup, who gets to keep the little café as a refuge if we were both regulars there long before we met?
+N415	Love and parting	Affection	Boundaries	Should I still bring my former partner's parents their groceries every Sunday if my visits make it harder for her to move on?
+N416	Love and parting	Privacy	Recognition	How long may I keep our relationship from my family if it means introducing my partner as an acquaintance at every celebration?
+N417	Love and parting	Connection	Independence	Is it wrong to feel glad my partner didn't get his dream job because it means he'll stay in town with me?
+N418	Love and parting	Commitment	Autonomy	What does our promise to grow old together mean if my partner wants to move to the country and I'd be lonely without my neighbours?
+N419	Love and parting	Gratitude	Free choice	How do I respond to a proposal in front of the whole family if my yes in that moment would be mostly for the guests?
+N420	Love and parting	Closeness	Letting go	Whom does our last trip together help if I want to say goodbye and you hope we'll be a couple again on the way home?
+N421	Disability and barriers	Access	Choice	Is a cinema accessible to wheelchair users if they can attend any screening but always have to sit alone in the front row?
+N422	Disability and barriers	Finding one’s way	Quiet	How loud should the crossing outside our house beep at night if my blind neighbour uses it after her late shift and the sound wakes my son?
+N423	Disability and barriers	Confidentiality	Communication	Who should interpret a confidential conversation at the youth club if the only available sign language interpreter is one participant’s father?
+N424	Disability and barriers	Recognition	Autonomy	May the sports club tell the story of my win as a tale of courage if I talked about my cornering technique in a racing wheelchair in the interview?
+N425	Disability and barriers	Belonging	Sensory comfort	What does an autistic pupil lose when her school lets her spend every break alone in the staffroom to escape the noise?
+N426	Disability and barriers	Reliability	Flexibility	Should a band promise its singer regular gigs if her energy varies from day to day and another singer would have to keep every one of those evenings free?
+N427	Disability and barriers	Independence	Trust	When my blind friend tries on a dress, must I tell her the shop assistant is quietly signalling to me that it doesn’t suit her?
+N428	Disability and barriers	Expertise	Fair pay	How often may a museum ask a deaf visitor for free advice on its tours while paying its lighting consultants?
+N429	Disability and barriers	Speaking for oneself	Support	Should I step in for my colleague who stammers at our team meeting if he asked me to yesterday but today keeps speaking despite long pauses?
+N430	Disability and barriers	Equal treatment	Accommodation	May an art school judge applicants on having a steady hand if a candidate whose hands shake draws equally fine lines with a tool she designed?
+N431	Ageing and participation	Experience	Renewal	Should our choir set a term limit for our eighty-year-old conductor if we elect her unanimously every year and no one is training to take over?
+N432	Ageing and participation	Planning ahead	Enjoyment of life	May I try to talk my mother out of a long trip because I fear she will need those savings for help at home later?
+N433	Ageing and participation	Participation	Economy	How long should the club keep posting invitations if only one older member needs them and the postage comes out of the youth budget?
+N434	Ageing and participation	Companionship	Privacy	May we leave my father’s room open to visitors at his care home if he enjoys company and also wants time alone with his new boyfriend?
+N435	Ageing and participation	Passing on knowledge	Leisure	How long after retiring do I owe the workshop answers about a machine only I know how to use if the boss never set aside time for a handover?
+N436	Ageing and participation	Solidarity	Need	Should the pool still let everyone over seventy swim for free if a younger woman on a very small pension turns back at the ticket desk?
+N437	Ageing and participation	Autonomy	Consideration	Who decides whether my grandmother moves out of the village if she wants to stay and my uncle has to drive two hours for every shopping trip?
+N438	Ageing and participation	Recognition	Dignity	How should I introduce my oldest pupil at the piano recital if she is proud of her age and her daughter fears the audience will clap only out of politeness?
+N439	Ageing and participation	Reciprocity	Choice	May a housing project expect younger residents to carry heavy loads and older ones to mind the children if everyone pays the same rent?
+N440	Ageing and participation	Fresh starts	Lasting benefits	Should the village give a retiree the last place on a multi-year fruit growing course if a young applicant could tend the orchard for decades?
+N441	Poverty and shame	Discretion	Simple accounting	Should the canteen still use colour-coded tokens to track free meals if children are so embarrassed that they trade them for half an apple at break?
+N442	Poverty and shame	Generosity	Equal footing	How can I invite my friend to my birthday dinner if she can’t afford the restaurant and has already asked me three times to stop paying for her?
+N443	Poverty and shame	Inclusion	Freedom of choice	Should the class pick a cheaper graduation trip if one pupil could only afford the expensive one with a grant he doesn’t want to apply for?
+N444	Poverty and shame	Autonomy	Respecting the gift’s purpose	May I feel let down that the first thing my brother bought with the money I gave him for his electricity bill was a cinema ticket for his daughter?
+N445	Poverty and shame	Discretion	Belonging	Who decides whether handing out donated coats at the shop’s back door spares customers awkward looks or keeps them apart from everyone else?
+N446	Poverty and shame	Saving face	Honesty	May I tell my son the swimming lessons are fully booked if we can’t afford them and he has already given up a hobby for our sake once?
+N447	Poverty and shame	Consideration	Having a say	What do we lose if, while planning our weekend, we try to spare our unemployed friend embarrassment by deciding for him what he can afford?
+N448	Poverty and shame	Trust	Accountability	Should a food bank ask the man collecting bread for three households to name the others if they are too embarrassed to come in person?
+N449	Poverty and shame	Hospitality	Privacy	May I tell our flatmate that my brother is ashamed of his threadbare coat so she won’t bring it up again next time he visits?
+N450	Poverty and shame	Equality	Dignity	Should the nursery provide the same cake for every birthday if some parents love to bake and others keep their child home that day because money is tight?
+N451	Time and availability	Flexibility	Time off	When does a manager’s freedom to write after putting her children to bed become a duty for her team to read emails at night?
+N452	Time and availability	Commitment	Patience	How long should a choir wait for a singer whose last bus often runs late if rehearsals always have to end at the same time?
+N453	Time and availability	Rest	Reliability	May I leave my phone at home when I go on holiday if my sister expects to hear about a flat any day and I promised to help her move?
+N454	Time and availability	Control over time	Reciprocity	Whose time is Saturday morning when I keep it free for a friend who never knows until Friday night whether her ex will take the children?
+N455	Time and availability	Attention	Staying in touch	May I insist on a phone-free hour at dinner if it is the only time our guest can speak to his daughter on the other side of the world?
+N456	Time and availability	Reliability	Equal opportunity	Is it fair to assign spare workshop places in order of replies if some members work on an assembly line and can only check their phones during breaks?
+N457	Time and availability	Peace of mind	Openness	Must I let friends see when I’ve read their messages if they might otherwise mistake my silence for a problem with their phone?
+N458	Time and availability	Predictability	Careful work	How long may a tradesman keep customers waiting by giving them an all-day arrival window so he can finish each job without rushing?
+N459	Time and availability	Participation	Rest	Who should get up in the night for our weekly video call if our team works across three time zones and the smallest office has only two people?
+N460	Time and availability	Patience	Fairness	How much of the lesson I paid for should I give the pupil before me when he has finally found the courage to sing his first song?
+N461	Data and digital legacies	Confidentiality	Remembrance	May I show my niece my chat with her late father if she wants to know how he spoke about her and he asked me to keep our conversations private?
+N462	Data and digital legacies	Keeping promises	Connection	Should I delete my late friend’s game account as promised if that would also erase the island her friends built together?
+N463	Data and digital legacies	Planning ahead	Privacy	How much of my digital life may my daughter reasonably ask to see now because she’ll have to sort through my belongings after I die?
+N464	Data and digital legacies	Remembrance	Completeness	May I remove the photos of my late father’s second wedding from his digital family album before giving my mother a copy?
+N465	Data and digital legacies	Connection	Sharing costs fairly	How long should five siblings keep sharing the cost of storing their late mother’s photo archive if only one wants to keep the pictures?
+N466	Data and digital legacies	Having a say	Reliability	Are we bound by the concert bookings in our late conductor’s digital calendar if she hadn’t yet had a chance to discuss the dates with the choir?
+N467	Data and digital legacies	Knowledge	Being forgotten	How long should a hiking club keep a missing woman’s location data if her son is still looking for her and her partner asks for it to be deleted?
+N468	Data and digital legacies	Care	Autonomy	May I stop the birthday emails my father scheduled for my little sister before he died if she wants to read every one and cries for days afterwards?
+N469	Data and digital legacies	Honesty	Fidelity to the work	Should a daughter keep running her late father’s cooking blog under his name if readers mistake her new recipes for his last ones?
+N470	Data and digital legacies	Care	The artist’s wishes	May a friend sell a late artist’s digital drawings to care for his cat if the artist never wanted to charge for his work?
+N471	Humanity and the future	Hope	Urgency	How much may our city spend on a telescope to search for life in space while children spend winter nights sleeping in the gym?
+N472	Humanity and the future	Curiosity	Restraint	Should researchers reply to the first sign of life from another planet before people on Earth have agreed on a message?
+N473	Humanity and the future	Food security	Diversity	Which seeds may a gardener remove from a full seed bank to make room for a variety that might feed more people in future?
+N474	Humanity and the future	Continuity	Freedom of choice	May a village promise on behalf of its children to wind a clock by hand every winter for a thousand years?
+N475	Humanity and the future	Survival	Autonomy	What do the first settlers on a distant space station owe their unborn children if they make the journey by choice and there is no way back?
+N476	Humanity and the future	Justice	Effectiveness	Should a foundation use its remaining funds to save a hundred people from hunger today or secure a harvest that could feed thousands in ten years?
+N477	Humanity and the future	Openness	Preservation	Whom may an archive trust to choose the thousand books a future society might read as the only surviving record of our time?
+N478	Humanity and the future	Freedom to explore	Shared heritage	May a research team land on a distant moon if its footprints would still be visible there a million years from now?
+N479	Humanity and the future	Remembrance	A fresh start	Should the last resident of a sinking island agree to a new town being named after the island if that means giving up all hope of returning?
+N480	Humanity and the future	Courage	Humility	Which of our convictions may we give a child a century from now as the one rule to follow even if that child considers us immoral?

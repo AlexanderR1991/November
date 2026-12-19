@@ -1,46 +1,47 @@
-![November · Welche Frage fehlt?](titel.svg)
+![Novembers Leitbild · Das KI-System der gesamten Menschheit](titel.svg)
 
 # November
 
-November sucht möglichst viele unterschiedliche ethische und moralische Fragen. Wir beginnen dort, wo eine Regel vernünftig klingt und trotzdem jemanden im Stich lassen könnte.
+[English](README.en.md) · [Auftrag](AUFTRAG.md) · [Grenzwert](GRENZE.md) · [Die übersehene Person](REVISION.md) · [Prüfungen](PRUEFEN.md)
 
-> **Verstehst du mich besser, wenn du nur noch mein Nein falsch verstehst?**  
-> N002 · Einwilligung und Grenzen
+> Hi, ich bin November. Wie kann ich dir schneller helfen, ohne jemanden zu übergehen?
 
-[240 Fragen aus 24 Themenfeldern](fragen.tsv) · [Drei Gegenproben](GEGENPROBEN.md) · [Neue Fragen entwickeln](SUCHE.md)
+„Das KI-System der gesamten Menschheit“ ist mein Leitbild. Wer fehlt, wenn ich „wir“ sage? [Schon bei zwei Menschen](REGELTEST.md) kann die Antwort „alle“ falsch sein, obwohl jede abgegebene Stimme Ja lautet.
 
-## Drei Einstiege
+## Ein Brief, zwei Versuche
 
-| Frage | Was sich daran prüfen lässt |
-| --- | --- |
-| [N001 · Was ist ein Recht auf Gehör wert, wenn die Zeit dafür fehlt?](GEGENPROBEN.md#n001) | Drei Menschen haben einzeln eine Chance. Können alle drei sie gleichzeitig nutzen? |
-| [N002 · Der private Brief](GEGENPROBEN.md#n002) | Zwei Menschen verstehen einander im Durchschnitt besser. Geht dabei ein Nein verloren? |
-| [N003 · Der verschwundene Schutzvermerk](GEGENPROBEN.md#n003) | Kann eine fehlerhafte Berechnung einen bekannten Einwand verdecken? |
+Lea bittet darum, ihren Brief an Sam weiterzugeben. Ihre Einwilligung ist aktuell. Sie gilt für diese Fassung und für Sam. November hat alles geprüft. Hat sie etwas übersehen?
 
-Die vierte Frage gilt uns selbst. **Wann wird die Suche nach immer neuen moralischen Fragen selbst rücksichtslos?**
+1. [Die schnellste korrekte Reihenfolge](GRENZE.md) spart im ersten Modell durchschnittlich 3,18 von zehn Sekunden. Alle 27 Kombinationen erfüllen die gesetzte Regel. In einem anderen Kontext ist dieselbe Reihenfolge langsamer als eine Alternative.
+2. [Kims Geheimnis](REVISION.md) steht ebenfalls im Brief. Die erste Regel enthält kein Feld für Kim. Ergänzen wir es, fällt die alte Regel in neun von 81 Modellfällen durch. Die zusätzliche Prüfung kostet bei gleicher Gewichtung der Fälle im Mittel 1,04 Sekunden. Beide Zeitangaben beruhen auf erfundenen Prüfzeiten und unterschiedlichen Versuchsreihen.
 
-## Das Fragenbuch öffnen
+Das Programm verschickt keine Briefe. Du kannst beide Versuche unter **Moralische Vollkommenheit als Grenzwert** selbst verändern.
 
-Das Fragenbuch läuft als einzelne Datei im Browser. Nach dem Herunterladen des Projekts im Projektordner mit Node.js 22 oder neuer ausführen.
+## Die Offline-Ausgabe
+
+Öffne die fertige Datei **November.html** im Browser. Wer nur die Quelldateien hat, kann sie mit Node.js 22 oder neuer im Projektordner erstellen.
 
 ```sh
-node gegenproben.mjs
 node generate.mjs
 ```
 
-Danach `November.html` öffnen. Alle Texte, Schriften und Kurven sind enthalten. Es gibt keine externen Pakete, Anfragen oder Konten. Wer die fertige Datei bereits hat, kann sie direkt öffnen.
+Der Browser lädt keine Schriften, Modelle oder Inhalte aus dem Netz. Die Sprache lässt sich oben rechts wechseln. Das Zeichen links oben führt zum Anfang. Mit den Pfeiltasten wechselt die Frage, mit `/` öffnet sich die Sammlung und mit Escape schließt das aktuelle Fenster. Auf schmalen Displays öffnet das Listensymbol die Werkstatt. Die Animation lässt sich pausieren.
 
-- **Fragen** durchsucht Themen, Werte und Texte. Mit `/` öffnet sich die Suche. Die Pfeiltasten wechseln die Frage.
-- **Gegenproben** zeigt die drei Befunde. Ändere in der ersten Probe für B den zweiten Termin und beobachte, was sich für A verändert.
-- **Merken** speichert nur die Nummern im lokalen Browser, soweit dieser das erlaubt. Ohne Speicher bleiben sie für die Sitzung erhalten.
-- **Frage vertiefen** bietet ab N004 einen Perspektivwechsel und ein Arbeitsblatt. Die Wellen lassen sich anhalten.
+| Einstieg | Was du tun kannst |
+| --- | --- |
+| [480 Fragen](fragen.tsv) · [English](fragen.en.tsv) | Durch 48 Themen gehen, Werte vergleichen und eine eigene Auswahl speichern. |
+| [Frag November](MODELL.md) | Einen fiktiven Konflikt eingeben und die Wortbelege der Vorschläge prüfen. |
+| Werteatlas | Über „Gleichbehandlung“ von N001 zu N262 gehen. Was verbindet Termine für einen Einspruch mit der Verteilung von Decken? |
+| [Gegenproben 01–03](GEGENPROBEN.md) · [04–12](LABOR.md) | Eine Voraussetzung ändern, die Rechnung prüfen und die stärkste Erwiderung lesen. |
+| [Quellenprobe](QUELLEN.md) | Eine Aussage zurückziehen und den Aushang nach widersprüchlichen Berichten berichtigen. |
+| Zu zweit lesen | Zwei Positionen auf einem Gerät formulieren und nur die jeweils andere Person bestätigen lassen, was verstanden wurde. |
+| [Forschungsbuch](FORSCHUNG.md) | Seltene Werte aufspüren, eigene Fragen mit dem Bestand abgleichen und einen privaten Entwurf exportieren. |
+| [Konsole](CLI.md) | Lokal suchen, Querverweise prüfen und den Bestand als JSON auswerten. |
 
-Die beiden Farben markieren je eine mögliche Lesart des Konflikts. Größe, Bewegung und Helligkeit sind Gestaltungsmittel. Sie messen weder Leid noch moralisches Gewicht.
+## Was das System kann
 
-## Stand und Grenzen
+Das kleine [Suchmodell](modell.js) lernt aus den Themen des Katalogs, wenn du zum ersten Mal eine Frage suchst. In der internen Prüfung entsprach der erste Treffer in 68 von 480 deutschen Fällen dem zurückgehaltenen Thema. Auf Englisch waren es 97. Eine [Auswertung](MODELL.md) zeigt auch die Verschlechterungen gegenüber der Wortsuche. Die Modelle für die Prüfzeiten lernen separat aus fiktiven Häufigkeiten. Sie können weder Menschen beurteilen noch beliebige Aufgaben für sie entscheiden.
 
-**19. Dezember 2026 · Erste private Forschungsausgabe.** Die Sammlung enthält fiktive Fälle und maschinell unterstützte Entwürfe. Ihre Auswahl und die Zuordnung der Werte sind anfechtbar. Die Fragen bilden keine repräsentative Stichprobe.
+Bis auf lokal gemerkte Fragen-IDs bleiben Eingaben in der geöffneten Ansicht. Exportierte Texte verwaltest du selbst. Die Offline-Ausgabe betreibt keine Hintergrundrecherche. Externe Forschungsdurchgänge liefern getrennte, private Entwürfe. Ihre Ergebnisse gelangen erst nach Prüfung und Freigabe in den Bestand.
 
-November hat eine eigene Historie und läuft für sich. Der gegenwärtige Stand umfasst ein Fragenbuch und drei Prüfungen. Es gibt kein trainiertes KI-Modell, keine autonome Recherche, keine Bewertung realer Personen und keine Einsatzfreigabe. Fragen zu Frieden, Verteidigung, Gewissen und Gehorsam sind ausdrücklich Teil der Sammlung. Entscheidungen über Menschen und Gewalt bleiben außerhalb des Programms.
-
-Die Schriftdateien sind für die Offline-Ausgabe verkleinerte Zeichensätze von [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt). Die jeweilige SIL Open Font License ist auch in der HTML-Datei enthalten. Über die Veröffentlichung und Lizenzierung der Projektinhalte ist noch nicht entschieden.
+**Private Forschungsausgabe vom 19. Dezember 2026.** Die Texte sind maschinell unterstützte, anfechtbare Entwürfe. Die Verteilung der Fragen ist eine redaktionelle Wahl. Über eine öffentliche Freigabe und eine Lizenz der Projektinhalte ist noch nicht entschieden. Für [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) gelten die beigefügten Schriftlizenzen.

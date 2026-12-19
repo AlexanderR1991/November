@@ -37,3 +37,5 @@ node generate.mjs
 ```
 
 Die technische Prüfung erkennt fehlerhafte Spalten, doppelte Kennungen und normalisierte Textduplikate. Ob zwei anders formulierte Fragen denselben Konflikt wiederholen, bleibt eine redaktionelle Entscheidung.
+
+Die englische Fassung steht in [fragen.en.tsv](fragen.en.tsv). Eine neue Nummer muss in beiden Sprachen dieselbe Situation bezeichnen. Die Themenpaare müssen sich eindeutig entsprechen. Das [Forschungsbuch](FORSCHUNG.md) sammelt private Vorschläge, die [Konsole](CLI.md) zeigt seltene Wertbezeichnungen und Querverweise. Die gemeinsame Prüfung läuft mit `node pruefen.mjs`.

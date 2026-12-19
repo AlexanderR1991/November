@@ -1,0 +1,28 @@
+# November
+
+[Deutsch](README.md) · [480 questions](fragen.en.tsv) · [Search model](MODELL.md) · [Command line](CLI.md)
+
+> Hi, I’m November. How can I help you faster without overlooking anyone?
+
+**The AI system for all humanity** is an aspiration. Who is missing when I say “we”? If a library asks two people about staying open late and forgets to invite a third, unanimous replies still leave one voice unheard. Even three yes votes would leave a different question open. Who asked November to speak for them?
+
+## Two experiments with one letter
+
+Lea wants Sam to read her letter. The original model checks her current consent, the exact text and the intended recipient. It tests nine strategies on all 27 combinations of yes, no and unknown. One no stops the process. Uncertainty without a no needs clarification. Three yeses allow the letter through **in this fictional model**.
+
+In the first setting the fastest correct order saves an average of 3.18 out of 10 seconds. Change the frequencies and a different order wins. [The limit](GRENZE.md) concerns avoidable time loss under explicit assumptions. Moral perfection remains an ideal.
+
+Now add Kim’s secret to the letter. The original model would never notice. A [fourth check](REVISION.md) exposes nine differences across 81 equally weighted cases. The new procedure takes an additional 1.04 seconds on average in this second experiment. Neither experiment measures real people or sends letters.
+
+## Explore offline
+
+Open **November.html** and select EN. To build the file from source, run `node generate.mjs` with Node.js 22 or later. No package installation is needed. Use the arrow keys to navigate, `/` to search and Escape to close a view. Select the wordmark to return home. The workshop opens from the list icon on smaller screens.
+
+- Browse 48 topics, compare values across contexts and save selected question IDs locally.
+- Ask about a fictional situation. A statistical model trained in the browser retrieves relevant passages and shows matching words. On English held-out questions, the first result shared the chosen topic only 97 times out of 480. It does not generate free-form answers.
+- Reproduce twelve counterexamples, track a retracted source or invite another reader to check whether their position was understood.
+- Find a rarely mentioned value in the research notebook, test a new question against the collection and export a private text draft.
+
+Run `node pruefen.mjs` for the offline checks and model evaluation. Private research drafts remain separate from this edition. The application does not send your entries to a server. Notes disappear when you leave a worksheet unless you export them.
+
+Private research edition, 19 December 2026. The fictional cases are AI-assisted drafts. The collection cannot represent humanity. Release and licensing of the project content remain undecided. The two bundled fonts retain their respective licences.

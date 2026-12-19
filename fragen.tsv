@@ -239,3 +239,243 @@ N237	Körper und Selbstbestimmung	Fürsorge	Intimsphäre	Wie lange darf eine Toc
 N238	Privatsphäre und Öffentlichkeit	Öffentliche Kontrolle	Unbefangenheit	Soll jede Sitzung eines Bürgerrats live übertragen werden, wenn einige Mitglieder dann aus Angst vor Spott keine Fragen mehr stellen?
 N239	Arbeit und Eigentum	Offenheit	Gegenseitigkeit	Was schuldet ein Unternehmen den Freiwilligen, deren frei verfügbare Software es verkauft, während sie selbst um Spenden für den Betrieb bitten?
 N240	Sprache und Zugehörigkeit	Familiäre Hilfe	Kindliche Unbefangenheit	Darf eine Schule ein Kind bitten, beim Elterngespräch die Kritik der Lehrerin an seinem eigenen Verhalten zu übersetzen?
+N241	Journalismus und Zeugenschaft	Zeugenschaft	Beistand	Wann sollte eine Reporterin die Kamera weglegen, wenn vor ihren Augen eine Familie aus ihrem Haus getragen wird und niemand sonst den Vorgang dokumentiert?
+N242	Journalismus und Zeugenschaft	Genauigkeit	Dringlichkeit	Soll die Lokalzeitung vor der morgigen Wahl einen gut belegten Vorwurf drucken, wenn der Kandidat erst übermorgen dazu Stellung nehmen kann?
+N243	Journalismus und Zeugenschaft	Sprachliche Treue	Würde	Wie stark darf ein Redakteur das stockende Deutsch einer Zeugin glätten, bevor ihre Aussage wie die eines anderen Menschen klingt?
+N244	Journalismus und Zeugenschaft	Unabhängigkeit	Gerechte Vergütung	Soll ein Sender einer Ladenbesitzerin den Verdienstausfall für ein Interview ersetzen, wenn die Zahlung Zweifel an ihrer Aussage wecken könnte?
+N245	Journalismus und Zeugenschaft	Aufklärung	Schutz vor Nachahmung	Wie oft sollte ein Nachrichtensender die beleidigenden Worte eines Politikers wiederholen, wenn Kinder sie schon auf dem Schulhof nachrufen?
+N246	Journalismus und Zeugenschaft	Vollständigkeit	Verständlichkeit	Welche der beiden Erinnerungen an einen Streik gehört in den kurzen Radiobeitrag, wenn dieselbe Zeugin ihn erst als Niederlage und später als Befreiung erlebte?
+N247	Journalismus und Zeugenschaft	Glaubwürdigkeit	Verbundenheit	Soll eine Journalistin die Recherche über den einzigen Arbeitgeber im Tal abgeben, weil ihr Vater dort arbeitet und ihr gerade deshalb viele Beschäftigte vertrauen?
+N248	Journalismus und Zeugenschaft	Quellenschutz	Anerkennung	Darf ein Reporter eine Informantin weiterhin anonym nennen, obwohl sie nach Jahren des Schweigens öffentlich für ihre Aussage einstehen will?
+N249	Journalismus und Zeugenschaft	Verhältnismäßigkeit	Richtigstellung	Reicht eine leise Korrektur im Abendprogramm, wenn der Sender die falsche Meldung morgens zu jeder vollen Stunde wiederholt hat?
+N250	Journalismus und Zeugenschaft	Zeugentreue	Einordnung	Wie soll eine Zeitung den Bericht des einzigen Augenzeugen gewichten, wenn er sich nachweislich im Tag geirrt hat?
+N251	Demokratie und Protest	Versammlungsfreiheit	Rücksicht	Soll eine Demonstration gegen steigende Mieten vor dem Haus des Eigentümers enden, wenn seine Mieter dort um eine ruhige Nacht bitten?
+N252	Demokratie und Protest	Mitbestimmung	Verantwortung	Wie viel Gewicht sollte die Stimme einer Pendlerin bei der Planung des Marktplatzes haben, wenn sie ihn täglich nutzt, aber im Nachbarort wählt?
+N253	Demokratie und Protest	Repräsentation	Unabhängigkeit	Darf eine Jugendsprecherin bei der Abstimmung ihrem eigenen Urteil folgen, wenn ihre Klasse ihr ausdrücklich den gegenteiligen Auftrag gegeben hat?
+N254	Demokratie und Protest	Dringlichkeit	Beständigkeit	Wann darf eine Stadt eine knappe Abstimmung wiederholen, wenn erst nach der Auszählung bekannt wird, wie viele Menschen der überflutete Weg zum Wahllokal fernhielt?
+N255	Demokratie und Protest	Politische Gleichheit	Redefreiheit	Soll eine vermögende Bürgerin sämtliche Plakatflächen im Ort für ihr Anliegen mieten dürfen, wenn damit auch der letzte Platz für die Gegenseite entfällt?
+N256	Demokratie und Protest	Zivilcourage	Verlässlichkeit	Darf ein Schauspieler die Premiere für eine Protestrede unterbrechen, wenn das ganze Ensemble dafür die gemeinsame Verbeugung verliert?
+N257	Demokratie und Protest	Wahlgeheimnis	Vertrauen	Was darf eine Bürgerinitiative von der einzigen Vertreterin erfragen, die nach einer geheimen Wahl für sich behalten möchte, wem sie ihre Stimme gab?
+N258	Demokratie und Protest	Zugehörigkeit	Chancengleichheit	Wie offen ist eine Bürgerversammlung, wenn Eltern nur kommen können, weil eine Mutter jedes Mal auf ihre Teilnahme verzichtet und die Kinder betreut?
+N259	Demokratie und Protest	Dissens	Handlungsfähigkeit	Wie oft darf eine Minderheit dieselbe Entscheidung vertagen lassen, wenn ihr Einwand ungeklärt bleibt und die Finanzierung des Jugendhauses bald verfällt?
+N260	Demokratie und Protest	Protestfreiheit	Barrierefreiheit	Was schulden die Besetzer einer Rathaustreppe den Menschen, die den Aufzug im Gebäude nur über den besetzten Eingang erreichen können?
+N261	Humanitäre Hilfe	Bedarf	Lokale Selbstständigkeit	Wann sollte eine Hilfsorganisation auf kostenlose Brote verzichten, wenn die Bäckerei im Ort wieder öffnet und viele Familien noch kein Geld haben?
+N262	Humanitäre Hilfe	Gleichbehandlung	Erreichbarkeit	Wie gerecht ist die Verteilung von Decken nach Reihenfolge der Ankunft, wenn die Menschen aus dem abgelegenen Tal erst am Abend eintreffen können?
+N263	Humanitäre Hilfe	Dankbarkeit	Würde	Dürfen Spender persönliche Dankesbriefe verlangen, wenn die Empfänger dafür einem Fremden erklären müssten, was sie verloren haben?
+N264	Humanitäre Hilfe	Selbstbestimmung	Zweckbindung	Darf eine Familie den gespendeten Heizofen verkaufen, wenn sie mit dem Erlös die Fahrt zu ihren vermissten Angehörigen bezahlen möchte?
+N265	Humanitäre Hilfe	Schnelligkeit	Lokales Wissen	Soll eine Hilfsgruppe schon mit dem Bau neuer Häuser beginnen, wenn die Fischer erst nach ihrer Rückkehr sagen können, wo sie Platz für ihre Netze brauchen?
+N266	Humanitäre Hilfe	Unparteilichkeit	Wiedergutmachung	Soll ein Hilfsfonds zuerst die am stärksten betroffenen Familien entschädigen oder jene, die bei der letzten Verteilung übergangen wurden?
+N267	Humanitäre Hilfe	Gastfreundschaft	Bildung	Wie lange dürfen Helfer das einzige Schulgebäude als Notunterkunft beanspruchen, wenn der Unterricht für die Kinder des Ortes deshalb ausfällt?
+N268	Humanitäre Hilfe	Verlässlichkeit	Flexibilität	Darf ein Hilfswerk Geld für einen zugesagten Brunnen umwidmen, wenn im Nachbardorf unerwartet die einzige Wasserquelle versiegt?
+N269	Humanitäre Hilfe	Fürsorge	Selbstvertretung	Wer bestimmt den Speiseplan einer Notküche, wenn die Köchinnen möglichst viele Menschen satt bekommen wollen und die Gäste vertraute Gerichte vermissen?
+N270	Humanitäre Hilfe	Nachhaltigkeit	Verteilungsgerechtigkeit	Soll ein Hilfswerk seine letzte Spende in ein Lager für künftige Überschwemmungen stecken, wenn zehn Familien noch immer auf neue Betten warten?
+N271	Versprechen und Verträge	Worttreue	Existenzsicherung	Soll eine Näherin zum vereinbarten Preis liefern, wenn sie sich um eine Null verrechnet hat und die Kundin das Kleid längst bezahlt hat?
+N272	Versprechen und Verträge	Vertrauen	Veränderung	Wie lange bindet uns das Versprechen, den Hof nie zu verkaufen, wenn keiner von uns mehr dort leben möchte?
+N273	Versprechen und Verträge	Fairness	Verbindlichkeit	Darf ich das höhere Angebot für mein Fahrrad annehmen, nachdem ich es einer Nachbarin per Handschlag zugesagt habe und sie noch kein Geld dafür ausgegeben hat?
+N274	Versprechen und Verträge	Gegenseitigkeit	Großzügigkeit	Wann wird aus dem freiwilligen Blumengießen im Urlaub eine Verpflichtung, wenn beide Nachbarn es seit zwanzig Jahren füreinander tun?
+N275	Versprechen und Verträge	Verlässlichkeit	Fürsorge	Wem schulde ich meine Anwesenheit, wenn die Beerdigung meines besten Freundes auf den Tag fällt, an dem ich meiner Tochter die Begleitung zum ersten Auftritt versprach?
+N276	Versprechen und Verträge	Aufrichtigkeit	Zuversicht	Darf ich einem Kind versprechen, dass wir sein verschwundenes Tier finden, wenn ich nur versprechen kann, weiterzusuchen?
+N277	Versprechen und Verträge	Gewinn	Fairer Austausch	Soll eine Händlerin dem Verkäufer einen Teil des Erlöses nachzahlen, wenn beide beim Kauf das seltene Original für eine Kopie hielten?
+N278	Versprechen und Verträge	Vertraulichkeit	Gerechtigkeit	Gilt mein Versprechen zu schweigen auch dann, wenn mein Freund mich erst danach wissen lässt, dass er einem anderen die Schuld geben will?
+N279	Versprechen und Verträge	Planungssicherheit	Willensfreiheit	Wie spät darf ein Musiker seine feste Zusage für eine Tournee zurückziehen, wenn er die Texte der Band nicht mehr vertreten kann?
+N280	Versprechen und Verträge	Verbindlichkeit	Gleichberechtigung	Was ist eine schriftliche Vereinbarung über die Hausarbeit wert, wenn eine Person bei jedem Streit allein entscheiden darf, wie der Wortlaut gemeint war?
+N281	Rettung und Risiko	Hilfsbereitschaft	Verantwortung für Angehörige	Was schulde ich dem Fremden, der ins Eis eingebrochen ist, wenn mein Kind neben mir steht und ich der einzige andere Erwachsene weit und breit bin?
+N282	Rettung und Risiko	Gleichheit	Verantwortung	Soll ein Bergsteiger für seine Rettung mehr bezahlen als andere, weil er die Warnungen kannte und die Tour trotzdem begann?
+N283	Rettung und Risiko	Hoffnung	Selbstschutz	Wer darf die Suche nach einer vermissten Wanderin beenden, wenn ihre Familie noch Hoffnung hat und die Suchenden seit Tagen kaum geschlafen haben?
+N284	Rettung und Risiko	Selbstbestimmung	Schutz	Darf ein alter Mann auf der überschwemmten Insel bleiben, wenn sein Entschluss bedeutet, dass andere später für ihn zurückkehren müssten?
+N285	Rettung und Risiko	Mut	Freiwilligkeit	Wie frei entscheidet die jüngste Freiwillige über ein persönliches Risiko, wenn alle vor ihr im Kreis bereits zugesagt haben?
+N286	Rettung und Risiko	Tierwohl	Menschliche Sicherheit	Wie viel Gefahr dürfen freiwillige Helfer für die Tiere eines brennenden Stalls auf sich nehmen, wenn die Besitzerin es ihnen ausdrücklich untersagt?
+N287	Rettung und Risiko	Anerkennung	Privatsphäre	Darf ein Bürgermeister eine Retterin bei der Ehrung namentlich nennen, wenn sie fürchtet, künftig bei jedem Unglück im Ort gerufen zu werden?
+N288	Rettung und Risiko	Verlässlichkeit	Unparteilichkeit	Soll eine Rettungsgruppe die Suche nach einem Bekannten an eine andere Gruppe abgeben, wenn sie dadurch Zeit verliert und zugleich Befangenheit vermeidet?
+N289	Rettung und Risiko	Sorgfalt	Ermutigung	Wie offen sollte ein Verein über Beinaheunfälle sprechen, wenn nach jedem Bericht weniger Menschen freiwillig bei der Wasserrettung mithelfen?
+N290	Rettung und Risiko	Vorsorge	Lebensfreude	Soll eine Gemeinde den einzigen Badesee schließen, wenn sie die Aufsicht nicht mehr bezahlen kann und viele Familien sich keinen Ausflug leisten können?
+N291	Freiheit und Überwachung	Sicherheit	Versammlungsfreiheit	Was kostet ein sicherer Heimweg, wenn die Kameras am Bahnhof auch festhalten, wer zur Kundgebung fährt?
+N292	Freiheit und Überwachung	Vertrauen	Fürsorge	Soll ein Vater das Babyfon im Kinderzimmer weiter nutzen, wenn seine Tochter schon lesen kann und ihn abends nur noch zum Vorlesen ruft?
+N293	Freiheit und Überwachung	Beweissicherung	Privatsphäre	Darf eine Mieterin jedes Gespräch im Treppenhaus aufzeichnen, um endlich belegen zu können, wie oft ihr Nachbar sie beleidigt?
+N294	Freiheit und Überwachung	Fairness	Gedankenfreiheit	Wie frei wählt ein Schüler seine Bücher, wenn die Lehrerin jede Ausleihe sehen kann und Neugier in die Note einfließt?
+N295	Freiheit und Überwachung	Freiwilligkeit	Bezahlbarkeit	Wie frei ist die Entscheidung gegen einen Fahrtenrekorder, wenn sich eine Familie nur mit dem Rabatt für überwachte Fahrten ein Auto leisten kann?
+N296	Freiheit und Überwachung	Lernen	Selbstbestimmung	Wer darf entscheiden, ob eine aufgezeichnete Beratung zur Schulung neuer Kollegen verwendet wird, wenn der Kunde zustimmt und die Beraterin widerspricht?
+N297	Freiheit und Überwachung	Privatsphäre	Gemeinsame Sicherheit	Darf ein Hotel seine Gäste um einen Fingerabdruck bitten, wenn nur das Personal den Zugang mit einem gewöhnlichen Schlüssel behalten darf?
+N298	Freiheit und Überwachung	Effizienz	Erholung	Wann wird die Zählung freier Sitzplätze in einer Kantine zur Kontrolle der Pausen, wenn jeder Tisch einer festen Schicht zugeteilt ist?
+N299	Freiheit und Überwachung	Datenschutz	Verlässlichkeit	Wie lange darf ein Verein die Bewegungsdaten eines Läufers nach dessen Austritt behalten, um frühere Rekorde prüfen zu können?
+N300	Freiheit und Überwachung	Transparenz	Anonymität	Soll die Gästeliste eines öffentlichen Vortrags einsehbar sein, wenn einige Menschen nur zuhören würden, solange niemand von ihrem Interesse erfährt?
+N301	Wasser und Verteilung	Gleichheit	Bedarf	Ist eine Tonne Wasser pro Haushalt gerecht, wenn im ersten Haus ein Mann lebt und im zweiten drei Familien die Küche teilen?
+N302	Wasser und Verteilung	Eigentum	Nachbarschaft	Was schulde ich dem Dorf unterhalb meines Hofes, seit ich den Regen auffange, der früher seinen Teich füllte?
+N303	Wasser und Verteilung	Sparsamkeit	Chancengleichheit	Wen belohnt ein Wasserwerk, das für jeden eingesparten Liter Geld zahlt, wenn die sparsamsten Familien kaum noch etwas einsparen können?
+N304	Wasser und Verteilung	Gemeinsinn	Privatsphäre	Wie soll eine Hausgemeinschaft über ihre hohe Wasserrechnung sprechen, wenn eine Nachbarin den Grund für ihre tägliche Wäsche für sich behalten will?
+N305	Wasser und Verteilung	Einkommen	Teilhabe	Darf ein Ferienort das öffentliche Freibad schließen, um bei Wasserknappheit die Hotelpools offen zu halten, von denen viele Arbeitsplätze abhängen?
+N306	Wasser und Verteilung	Ernte	Verlässlichkeit	Gilt die vereinbarte Reihenfolge am Bewässerungsgraben auch dann, wenn die Setzlinge des letzten Hofs den Abend nicht überstehen werden?
+N307	Wasser und Verteilung	Bildung	Wasserversorgung	Was zählt die kürzere Schlange am neuen Brunnen, wenn die Mädchen vom anderen Ufer auf dem längeren Weg dorthin die erste Schulstunde verpassen?
+N308	Wasser und Verteilung	Gastfreundschaft	Vorsorge	Wie viel Wasser darf ich Wanderern aus unserer Zisterne anbieten, wenn meine Mitbewohner noch wochenlang daraus trinken müssen?
+N309	Wasser und Verteilung	Kostenwahrheit	Zusammenhalt	Soll der letzte Hof im Tal die lange Leitung zum Haus allein bezahlen, obwohl das Dorf ihn einst zum Bleiben überredet hat?
+N310	Wasser und Verteilung	Mitsprache	Unabhängigkeit	Wie viele Stimmen verdient der Betrieb im Brunnenrat, der den halben Bau bezahlt und künftig die Hälfte des Wassers kaufen will?
+N311	Energie und Landschaft	Klimaschutz	Ortsverbundenheit	Was darf eine Gemeinde einer Familie für den Verlust des freien Blicks auf den Berg anbieten, ohne ihre Zustimmung zum Windpark zu kaufen?
+N312	Energie und Landschaft	Gemeinwohl	Faire Beteiligung	Wer soll am Strom vom Schuldach verdienen, wenn nur die wohlhabenderen Eltern Anteile an der Solaranlage kaufen können?
+N313	Energie und Landschaft	Landschaftsschutz	Verteilungsgerechtigkeit	Darf eine Stadt ihre Stromleitung zum Schutz des Postkartenblicks ins Nachbartal verlegen, wo schon die Autobahn verläuft?
+N314	Energie und Landschaft	Klimaschutz	Tradition	Wie viele Festabende darf eine Insel noch mit ihrem alten Dieselgenerator feiern, wenn sie den Alltag längst mit Windstrom bestreitet?
+N315	Energie und Landschaft	Erinnerung	Erneuerung	Soll der Förderturm einer stillgelegten Zeche einem Stromspeicher weichen, wenn frühere Bergleute dort jedes Jahr ihrer Kollegen gedenken?
+N316	Energie und Landschaft	Versorgung	Erholung	Wann hat ein Dorf genug Platz für die Wärmeversorgung der Stadt abgegeben, wenn auch auf seiner letzten Rodelwiese Holz gelagert werden soll?
+N317	Energie und Landschaft	Vorsorge	Bezahlbarkeit	Wer soll heute für den späteren Rückbau des Windparks sparen, wenn die Rücklage den versprochenen günstigen Strom für das Dorf verteuert?
+N318	Energie und Landschaft	Arbeitsplätze	Eigenständigkeit	Wie frei kann ein Dorf über eine neue Heizzentrale entscheiden, wenn deren einzige Wärmequelle die Fabrik ist, die fast alle dort beschäftigt?
+N319	Energie und Landschaft	Artenvielfalt	Ertrag	Auf wie viel Strom soll eine Genossenschaft verzichten, damit die Schäferin zwischen den Solarreihen einen breiten Korridor für Wildtiere behält?
+N320	Energie und Landschaft	Versprechen	Verantwortung	Was schuldet ein Tal den Arbeitern, die auf sein Versprechen hin für ein Kraftwerk zugezogen sind, das es nun verhindern will?
+N321	Essen und Herkunft	Herkunft	Zugehörigkeit	Darf eine Bäckerin ihr Brot als heimisch verkaufen, wenn sie nach dem Rezept ihrer Großmutter mit Mehl aus ihrer neuen Heimat backt?
+N322	Essen und Herkunft	Wahlfreiheit	Würde	Wie frei ist die Wahl des billigeren Schulessens, wenn alle Kinder am farbigen Tablett sehen, wer den Zuschuss bekommt?
+N323	Essen und Herkunft	Gastfreundschaft	Überzeugung	Soll ich das einzige Gericht meiner Gastgeberin ablehnen, wenn sie für mich ihr letztes Huhn geschlachtet hat und ich kein Fleisch esse?
+N324	Essen und Herkunft	Respekt	Gleichbehandlung	Wer soll beim Dorffest zuerst essen, wenn die Köchinnen nach einem Tag am Herd zum wiederholten Mal nur die Reste bekommen?
+N325	Essen und Herkunft	Überlieferung	Selbstbestimmung	Darf meine Tochter unser Familienrezept verkaufen, wenn ich es ihr schenkte und meine Großmutter es nie aufgeschrieben sehen wollte?
+N326	Essen und Herkunft	Solidarität	Wahlfreiheit	Wie oft darf eine Erntegemeinschaft ihren Mitgliedern Kohl statt des versprochenen Gemüsemixes geben, bevor aus geteilter Not eine einseitige Last wird?
+N327	Essen und Herkunft	Wertschätzung	Genuss	Wem hilft es, wenn ich im Restaurant meinen Teller leer esse, obwohl ich längst satt bin und die Portion nicht selbst gewählt habe?
+N328	Essen und Herkunft	Ehrlichkeit	Existenzsicherung	Wie lange darf ein Hof nach einem Hagelsturm zugekaufte Äpfel unter dem vertrauten Namen seines Obstgartens verkaufen?
+N329	Essen und Herkunft	Teilhabe	Privatsphäre	Was darf die Tafel über die Essgewohnheiten ihrer Gäste erfragen, um beim nächsten Mal weniger wegzuwerfen?
+N330	Essen und Herkunft	Erinnerung	Offenheit	Wer darf den Geschmack eines verlorenen Heimatorts bestimmen, wenn zwei vertriebene Familien für das Fest dieselbe Suppe ganz verschieden kochen?
+N331	Mobilität und Entfernung	Pünktlichkeit	Fürsorge	Wie lange sollte eine Fähre auf die einzige Passagierin im verspäteten Bus warten, wenn eine Mutter an Bord ihr Kind pünktlich abholen muss?
+N332	Mobilität und Entfernung	Zugang	Gegenseitigkeit	Was schulde ich der Fahrgemeinschaft, wenn ich seit Monaten mitfahre und mir kein eigenes Auto leisten kann, um selbst zu fahren?
+N333	Mobilität und Entfernung	Gleichbehandlung	Nähe	Ist die Mitte zwischen zwei Wohnorten der faire Treffpunkt, wenn ein Elternteil den Weg in einer Stunde schafft und der andere drei Busse braucht?
+N334	Mobilität und Entfernung	Schnelligkeit	Zugänglichkeit	Wessen Umweg zählt bei der neuen Fußgängerbrücke, wenn sie den Schulweg halbiert und der Aufzug nur zu Bürozeiten läuft?
+N335	Mobilität und Entfernung	Mobilität	Eigenständigkeit	Wer darf für meinen Vater entscheiden, welche seiner Fahrten wichtig genug sind, seit er mich für jede Fahrt bitten muss?
+N336	Mobilität und Entfernung	Erreichbarkeit	Bezahlbarkeit	Soll eine Insel den Fährpreis für Gäste erhöhen, wenn dadurch auch die erwachsenen Kinder der Bewohner seltener zu Besuch kommen?
+N337	Mobilität und Entfernung	Fürsorge	Klimaschutz	Was schulde ich meinem Bruder, der unsere Mutter allein versorgt, seit ich aus Klimagründen nicht mehr nach Hause fliege?
+N338	Mobilität und Entfernung	Sicherheit	Selbstständigkeit	Wie lange soll ein Dorf den Schulweg mit Erwachsenen besetzen, wenn die älteren Kinder endlich allein gehen wollen?
+N339	Mobilität und Entfernung	Privatsphäre	Verlässlichkeit	Darf ein Dorfbus seine Haltewünsche öffentlich sammeln, wenn damit für alle sichtbar wird, wer wann das Dorf verlässt?
+N340	Mobilität und Entfernung	Wettbewerb	Zugehörigkeit	Darf ein Verein für bessere Trainingsbedingungen an den Stadtrand ziehen, wenn dann nur noch Kinder zum Training kommen können, deren Eltern ein Auto haben?
+N341	Reparatur und Technik	Reparatur	Erinnerung	Soll ich die stehen gebliebene Uhr meines Vaters reparieren lassen, wenn meine Schwester gerade die angezeigte Uhrzeit bewahren will?
+N342	Reparatur und Technik	Selbsthilfe	Verantwortung	Wann darf ein Reparaturcafé eine Arbeit ablehnen, die sich die Besucherin anderswo nicht leisten kann und die sich dort niemand ganz zutraut?
+N343	Reparatur und Technik	Langlebigkeit	Sparsamkeit	Wie viele Jahre sollte eine Bibliothek ihre alten Rechner noch reparieren, wenn die Ersatzteile inzwischen mehr kosten als gebrauchte Geräte?
+N344	Reparatur und Technik	Zugang	Eigentum	Darf eine Werkstatt ein seit Monaten nicht abgeholtes Fahrrad als Ersatzteilspender nutzen, wenn dadurch drei andere Kinder wieder fahren könnten?
+N345	Reparatur und Technik	Solidarität	Lebensunterhalt	Wie viel von ihrem Wissen sollte die letzte Uhrmacherin des Dorfes kostenlos weitergeben, wenn sie von genau diesen Reparaturen lebt?
+N346	Reparatur und Technik	Komfort	Selbstbestimmung	Darf ein Hersteller die vertrauten Knöpfe am Herd bei einer Reparatur durch einen Bildschirm ersetzen, wenn der Besitzer dann Hilfe beim Kochen braucht?
+N347	Reparatur und Technik	Verlässlichkeit	Feierabend	Wann endet die Verantwortung der Nachbarin, die einmal den Drucker der Hausgemeinschaft repariert hat und seither bei jeder Störung gerufen wird?
+N348	Reparatur und Technik	Nachprüfbarkeit	Privatsphäre	Wie viel aus seinem alten Handy muss ein Kunde einer Werkstatt zeigen, damit sie einen Fehler ernst nimmt, der nur in seinen Nachrichten auftritt?
+N349	Reparatur und Technik	Sorgfalt	Lernen	An wessen kaputtem Instrument darf eine Auszubildende zum ersten Mal allein arbeiten, wenn alle Kunden die Meisterin verlangen?
+N350	Reparatur und Technik	Ressourcenschonung	Entscheidungsfreiheit	Soll ein Laden reparierte Geräte nur mit sichtbarer Naht verkaufen, um Reparaturen normal zu machen, wenn Kunden die Spuren lieber verbergen würden?
+N351	Handel und Abhängigkeit	Treue	Unabhängigkeit	Wie viel Aufpreis schuldet eine Bäckerin der Mühle, die ihr in den ersten Jahren Mehl auf Kredit gab und heute als einzige im Ort übrig ist?
+N352	Handel und Abhängigkeit	Planbarkeit	Freiheit	Darf ein Händler die ganze Ernte im Voraus kaufen, wenn die Bauern dann sicher verdienen, aber am eigenen Markt nichts mehr anbieten können?
+N353	Handel und Abhängigkeit	Bequemlichkeit	Fairness	Was schulde ich der Buchhändlerin, die eine Stunde nach dem richtigen Buch für mich gesucht hat, wenn ich es danach günstiger im Netz bestelle?
+N354	Handel und Abhängigkeit	Offenheit	Lebensunterhalt	Darf eine Kundin den Einkaufspreis eines Teppichs öffentlich machen, wenn der Weber selbst sie aus Sorge um seine nächsten Aufträge um Schweigen bittet?
+N355	Handel und Abhängigkeit	Fairer Lohn	Zugang	Wer soll auf einen Teil seines Erlöses verzichten, damit die Näherinnen mehr verdienen und die Schuluniform für alle Familien bezahlbar bleibt?
+N356	Handel und Abhängigkeit	Wettbewerb	Verlässlichkeit	Wie lange sollte ein Dorf beim teureren Laden einkaufen, der im Winter auch dann öffnet, wenn alle anderen Händler wegbleiben?
+N357	Handel und Abhängigkeit	Freiwilligkeit	Vertrauen	Wie freiwillig ist die Bewertung einer Kundin, wenn der einzige Lieferdienst im Ort beim nächsten Besuch nach jedem fehlenden Stern fragt?
+N358	Handel und Abhängigkeit	Verantwortung	Solidarität	Wen trifft unser Boykott zuerst, wenn die Beschäftigten der Fabrik uns bitten, weiter zu bestellen, bis sie einen anderen Abnehmer gefunden haben?
+N359	Handel und Abhängigkeit	Dankbarkeit	Unparteilichkeit	Kann ich unbefangen über den nächsten Auftrag eines Großhändlers entscheiden, der meiner Tochter das Studium bezahlt hat?
+N360	Handel und Abhängigkeit	Eigenständigkeit	Zusammenhalt	Darf die einzige gut laufende Werkstatt eine gemeinsame Verkaufsplattform verlassen, wenn die anderen dann ihre Kundschaft verlieren?
+N361	Sport und Fairness	Ehrlichkeit	Mannschaftstreue	Sage ich der Schiedsrichterin, dass der Ball zuletzt meinen Fuß berührt hat, wenn das meine Mannschaft den Aufstieg kosten könnte?
+N362	Sport und Fairness	Siegeswille	Teilhabe	Gilt die Zusage der Trainerin, jedes Kind spielen zu lassen, auch in den letzten Minuten eines knappen Finales?
+N363	Sport und Fairness	Chancengleichheit	Erfindergeist	Soll der Ruderverein sein selbst entwickeltes, schnelleres Boot beim Dorffest einsetzen, wenn alle anderen in geliehenen Booten antreten?
+N364	Sport und Fairness	Anerkennung	Leistung	Wer verdient die vierte Medaille, wenn eine Läuferin die Staffel ins Finale gebracht und ihre Ersatzfrau dort den Sieg geholt hat?
+N365	Sport und Fairness	Zusammenhalt	Ehrgeiz	Muss ich am letzten Anstieg auf meinen Trainingspartner warten, wenn wir gemeinsam gestartet sind und ich zum ersten Mal gewinnen könnte?
+N366	Sport und Fairness	Respekt	Ehrgeiz	Wie begegnet eine deutlich überlegene Mannschaft ihren Gegnern mit mehr Respekt, indem sie weiter Tore schießt oder indem sie sich zurückhält?
+N367	Sport und Fairness	Mitbestimmung	Verantwortung	Wie viel zählt die Stimme der Ersatzspielerin bei der Wahl der Kapitänin, wenn sie jedes Training mitmacht und kaum ein Spiel bestreitet?
+N368	Sport und Fairness	Leistungsprinzip	Verlässlichkeit	Soll der Verein die schnellste Schwimmerin zur Meisterschaft schicken, obwohl er den Platz schon vor ihrer Rückkehr einem anderen Mädchen zugesagt hat?
+N369	Sport und Fairness	Gastfreundschaft	Heimvorteil	Muss der Gastgeber den Gästen vor dem Rennen Zeit zum Üben auf der ungewohnten Bahn geben, wenn dadurch seine eigene Trainingszeit schrumpft?
+N370	Sport und Fairness	Sportsgeist	Vereinsinteresse	Darf ein Team im letzten Gruppenspiel auf ein Unentschieden spielen, wenn das beiden Mannschaften genügt und eine dritte dadurch ausscheidet?
+N371	Spiel und Regeln	Lernfreude	Ehrlichkeit	Woran merkt ein Kind, dass es im Schach besser wird, wenn sein Großvater es jeden Sonntag heimlich gewinnen lässt?
+N372	Spiel und Regeln	Regeltreue	Nachsicht	Darf ich einen Zug zurücknehmen, nachdem alle sehen, dass ich die Farbe auf der Karte verwechselt habe, aber bevor ich weiß, was die anderen vorhaben?
+N373	Spiel und Regeln	Erholung	Verbindlichkeit	Darf ich eine lange Spielrunde verlassen, sobald ich ausgeschieden bin, wenn die anderen mich noch zwei Stunden als Spielleiter brauchen?
+N374	Spiel und Regeln	Wettbewerb	Zugehörigkeit	Wer sucht beim nächsten Spieleabend das Spiel aus, wenn die einzige Anfängerin bei allen bisherigen Treffen als Erste ausgeschieden ist?
+N375	Spiel und Regeln	Vertrauen	Spielfreiheit	Darf ich beim Bluffen im Kartenspiel auf unsere Freundschaft schwören, wenn wir uns sonst auf dieses Versprechen verlassen?
+N376	Spiel und Regeln	Eigentum	Gemeinschaft	Wem gehört eine gemeinsam gebaute digitale Stadt, wenn der Spieler, der die Welt angelegt hat, sie zum Abschied löschen möchte?
+N377	Spiel und Regeln	Kreativität	Berechenbarkeit	Soll eine Spielrunde einen überraschenden Sieg gelten lassen, wenn er auf einer Lücke beruht, die beim Vorlesen der Regeln niemand bemerkt hat?
+N378	Spiel und Regeln	Privatsphäre	Zusammenspiel	Wie viel Rücksicht schuldet ein Online-Team einer Mitspielerin, die aus Sorge um ihre Privatsphäre nur tippt, während alle anderen miteinander sprechen?
+N379	Spiel und Regeln	Großzügigkeit	Gleichheit	Was verändert sich im Freundeskreis, wenn ein Spieler allen teure Spielfiguren schenkt und dafür bei jedem Streit die letzte Entscheidung erwartet?
+N380	Spiel und Regeln	Abenteuerlust	Mitbestimmung	Soll die Spielleiterin eine geheime Wendung aufgeben, wenn dadurch die Entscheidungen der letzten sechs Abende bedeutungslos würden?
+N381	Musik und Stille	Konzentration	Willkommen	Wie still muss ein Kind bei seinem ersten Konzert sitzen, bevor der Wunsch des Publikums nach Ruhe den ersten Besuch zum letzten macht?
+N382	Musik und Stille	Tradition	Rücksicht	Soll der Uhrmacher die seit Monaten stumme Rathausuhr wieder nachts schlagen lassen, wenn das Dorf ihren Klang vermisst und die neuen Nachbarn die Stille lieben?
+N383	Musik und Stille	Ausdrucksfreiheit	Teilhabe	Wie viel leiser sollte eine Band spielen, damit der einzige kleine Konzertsaal der Stadt auch Menschen offensteht, denen die Lautstärke zusetzt?
+N384	Musik und Stille	Ausgewogenheit	Freude	Darf die Chorleiterin einen Sänger bitten, beim Auftritt nur die Lippen zu bewegen, wenn er den gemeinsamen Ton auch nach Monaten kaum trifft?
+N385	Musik und Stille	Anerkennung	Bescheidenheit	Wer sollte sich nach einem Konzert zuerst verbeugen, wenn die Pianistin kurzfristig eingesprungen ist und der Solist den ganzen Abend auf sie angewiesen war?
+N386	Musik und Stille	Ritual	Gewissensfreiheit	Soll das Orchester eine Schweigeminute für seinen früheren Dirigenten einlegen, wenn einige Musikerinnen sich vor allem an seine Demütigungen erinnern?
+N387	Musik und Stille	Teilhabe	Erwerb	Darf eine Straßenmusikerin am Markt so laut spielen, dass der Flötist am anderen Ende des Platzes seine Zuhörer verliert?
+N388	Musik und Stille	Spontaneität	Verlässlichkeit	Wie lange darf ein Jazztrio auf Wunsch des Publikums weiterspielen, wenn die letzte Bahn der Bühnentechnikerin gleich abfährt?
+N389	Musik und Stille	Erinnerung	Selbstbestimmung	Muss die Tochter beim jährlichen Familienfest noch das Lied ihrer Kindheit vorsingen, wenn ihr die Rolle des Wunderkinds längst fremd ist?
+N390	Musik und Stille	Vertrautheit	Wahlfreiheit	Wer entscheidet über die Musik im Laden, wenn die Kunden zehn Minuten bleiben und die Kassiererin dieselbe Stunde Musik achtmal hört?
+N391	Humor und Kränkung	Selbstironie	Privatheit	Darf ich auf der Bühne über meine eigene Scheidung lachen, wenn meine Kinder am nächsten Morgen die Pointen auf dem Schulhof hören?
+N392	Humor und Kränkung	Loyalität	Aufrichtigkeit	Schulde ich meinem Bruder ein Lachen, wenn er vor seinem ersten Auftritt einen Witz an mir ausprobiert, der mich verletzt?
+N393	Humor und Kränkung	Satire	Menschenwürde	Wie trifft eine Karikatur den Hochmut des Bürgermeisters, wenn die Kinder in der Schule vor allem seine abstehenden Ohren nachzeichnen?
+N394	Humor und Kränkung	Leichtigkeit	Wiedergutmachung	Was schuldet ein Moderator dem Gast, dessen Versprecher das Publikum noch lange nach der Entschuldigung als Zugabe fordert?
+N395	Humor und Kränkung	Zusammengehörigkeit	Offenheit	Wann wird der alte Witz, mit dem wir jeden Spieleabend eröffnen, für die beiden Neuen zur Erinnerung daran, dass sie damals nicht dabei waren?
+N396	Humor und Kränkung	Entlastung	Pietät	Wessen Bedürfnis zählt im Wartezimmer mehr, wenn ein Bruder vor Anspannung Witze macht und die Schwester darin Gleichgültigkeit hört?
+N397	Humor und Kränkung	Vertrauen	Überraschung	Ist ein Aprilscherz noch gelungen, wenn mein Freund über die Auflösung lacht und sich später schämt, mir geglaubt zu haben?
+N398	Humor und Kränkung	Kontexttreue	Schutz	Soll ein Museum neben einem alten Spottbild erklären, warum es einst lustig erschien, wenn die Erklärung das Vorurteil erneut verbreitet?
+N399	Humor und Kränkung	Vertrautheit	Würde	Wie verändert sich meine Parodie auf meinen Vater, wenn er beim Familienessen noch mitlacht und ich sie nach seinem Weggang wiederhole?
+N400	Humor und Kränkung	Schlagfertigkeit	Zivilcourage	Wie viel Spott darf ich gegen den beliebtesten Jungen der Klasse einsetzen, um ein anderes Kind vor seinen Witzen zu schützen?
+N401	Freundschaft und Loyalität	Vertraulichkeit	Loyalität	Was sage ich meiner besten Freundin, wenn sie mich fragt, warum ihr Partner bei mir übernachtet hat, und er mir seinen Kummer im Vertrauen erzählt hat?
+N402	Freundschaft und Loyalität	Verbundenheit	Unabhängigkeit	Darf ich mich auf dieselbe Stelle wie mein Freund bewerben, nachdem ich ihm wochenlang bei seiner Bewerbung geholfen habe?
+N403	Freundschaft und Loyalität	Großzügigkeit	Gegenseitigkeit	Muss ich einem Freund geliehenes Geld zurückgeben, wenn er mir die Schuld erlassen hat und sich jetzt selbst kaum noch die Miete leisten kann?
+N404	Freundschaft und Loyalität	Treue	Unparteilichkeit	Wem werde ich gerecht, wenn ich nach der Trennung zweier Freunde beide zu meinem Geburtstag einlade und deshalb keiner kommt?
+N405	Freundschaft und Loyalität	Verlässlichkeit	Freiheit	Wie viele gemeinsame Urlaube braucht es, bis ich meiner Freundin eine Erklärung schulde, wenn ich im nächsten Sommer allein verreisen will?
+N406	Freundschaft und Loyalität	Dankbarkeit	Gleichberechtigung	Wie widerspreche ich dem Freund, der mir eine Wohnung vermittelt hat und nun bei jeder Einladung ungefragt einen weiteren Gast mitbringt?
+N407	Freundschaft und Loyalität	Aufrichtigkeit	Rücksicht	Wann sollte ich meiner Freundin sagen, dass ich ihr neues Café nur noch besuche, weil ich weiß, wie leer es sonst wäre?
+N408	Freundschaft und Loyalität	Diskretion	Beistand	Darf ich mich im Streit für einen Freund einsetzen, obwohl er mich gebeten hat, andere selbst entdecken zu lassen, dass sie ihm Unrecht tun?
+N409	Freundschaft und Loyalität	Beständigkeit	Selbstachtung	Wie lange trägt unsere gemeinsame Kindheit eine Freundschaft, wenn mein Freund mich vor seinen neuen Bekannten nie als Freund vorstellt?
+N410	Freundschaft und Loyalität	Gemeinschaft	Ehrlichkeit	Soll ich einem alten Freund sagen, dass unser früherer Stammtisch weiterbesteht, wenn alle anderen beschlossen haben, ihn nicht mehr einzuladen?
+N411	Liebe und Abschied	Aufrichtigkeit	Schonung	Wie früh muss ich meiner Partnerin von Trennungsgedanken erzählen, wenn ich selbst noch nicht weiß, ob ich bleiben möchte?
+N412	Liebe und Abschied	Hoffnung	Klarheit	Darf ich beim Abschied ein Wiedersehen offenlassen, wenn ich weiß, dass mein Gegenüber jede Ungewissheit als Versprechen versteht?
+N413	Liebe und Abschied	Freiheit	Verantwortung	Was schulde ich nach der Trennung dem Menschen, der für mich in ein Land gezogen ist, dessen Sprache er kaum spricht?
+N414	Liebe und Abschied	Erinnerung	Neubeginn	Wer darf nach einer Trennung das kleine Café als Rückzugsort behalten, in dem wir beide schon vor unserer ersten Begegnung Stammgäste waren?
+N415	Liebe und Abschied	Zuneigung	Abgrenzung	Soll ich den Eltern meiner früheren Partnerin weiter jeden Sonntag den Einkauf bringen, wenn meine Besuche ihr den Abschied erschweren?
+N416	Liebe und Abschied	Privatheit	Anerkennung	Wie lange darf ich eine Beziehung vor meiner Familie geheim halten, wenn meine Partnerin deshalb auf jeder Feier als Bekannte vorgestellt wird?
+N417	Liebe und Abschied	Verbundenheit	Eigenständigkeit	Darf ich mich freuen, dass mein Partner seine Traumstelle nicht bekommen hat, wenn er deshalb bei mir in der Stadt bleibt?
+N418	Liebe und Abschied	Versprechen	Selbstbestimmung	Was bedeutet unser Versprechen, gemeinsam alt zu werden, wenn mein Partner aufs Land ziehen will und ich ohne meine Nachbarn vereinsamen würde?
+N419	Liebe und Abschied	Dankbarkeit	Freie Entscheidung	Wie gehe ich mit einem Heiratsantrag vor der ganzen Familie um, wenn mein Ja in diesem Moment vor allem den Gästen gelten würde?
+N420	Liebe und Abschied	Nähe	Loslassen	Wem hilft unsere letzte gemeinsame Reise, wenn ich mich verabschieden will und du auf der Rückfahrt wieder ein Paar sein möchtest?
+N421	Behinderung und Barrieren	Zugang	Wahlfreiheit	Ist ein Kino für Rollstuhlfahrer zugänglich, wenn sie zu jeder Vorstellung kommen können, aber stets allein in der ersten Reihe sitzen müssen?
+N422	Behinderung und Barrieren	Orientierung	Ruhe	Wie laut soll die Ampel vor unserem Haus nachts piepen, wenn meine blinde Nachbarin dort nach der Spätschicht die Straße überquert und mein Sohn davon aufwacht?
+N423	Behinderung und Barrieren	Vertraulichkeit	Verständigung	Wer sollte bei einem vertraulichen Gespräch im Jugendclub dolmetschen, wenn der einzige verfügbare Gebärdensprachdolmetscher der Vater eines Beteiligten ist?
+N424	Behinderung und Barrieren	Anerkennung	Selbstbestimmung	Darf der Sportverein meinen Sieg als Geschichte über Mut erzählen, wenn ich im Interview über meine Kurventechnik im Rennrollstuhl gesprochen habe?
+N425	Behinderung und Barrieren	Zugehörigkeit	Reizschutz	Was verliert eine autistische Schülerin, wenn die Schule ihr zum Schutz vor Lärm erlaubt, jede Pause allein im Lehrerzimmer zu verbringen?
+N426	Behinderung und Barrieren	Verlässlichkeit	Flexibilität	Soll eine Band ihrer Sängerin feste Auftritte zusagen, wenn ihre Kräfte von Tag zu Tag schwanken und eine zweite Sängerin sich dafür jeden Abend freihalten müsste?
+N427	Behinderung und Barrieren	Eigenständigkeit	Vertrauen	Muss ich meiner blinden Freundin beim Kleiderkauf sagen, dass die Verkäuferin mir heimlich zu verstehen gibt, ihr stehe das Kleid nicht?
+N428	Behinderung und Barrieren	Fachwissen	Faire Bezahlung	Wie oft darf ein Museum eine gehörlose Besucherin um kostenlosen Rat zu seinen Führungen bitten, während es den Beratern für die Beleuchtung ein Honorar zahlt?
+N429	Behinderung und Barrieren	Selbstvertretung	Entlastung	Soll ich in der Teamsitzung für meinen stotternden Kollegen einspringen, wenn er mich gestern darum gebeten hat und heute trotz langer Pausen weiterspricht?
+N430	Behinderung und Barrieren	Gleichbehandlung	Nachteilsausgleich	Darf eine Kunstschule bei der Aufnahme die ruhige Hand bewerten, wenn eine Bewerberin mit zitternden Händen mit einem eigenen Werkzeug ebenso feine Linien zieht?
+N431	Alter und Teilhabe	Erfahrung	Erneuerung	Soll unser Chor die Amtszeit seiner achtzigjährigen Leiterin begrenzen, wenn er sie jedes Jahr einstimmig wählt und niemand mehr für die Nachfolge übt?
+N432	Alter und Teilhabe	Vorsorge	Lebensfreude	Darf ich meiner Mutter die lange Reise ausreden, weil ich fürchte, dass ihre Ersparnisse später für die Hilfe zu Hause fehlen?
+N433	Alter und Teilhabe	Teilhabe	Wirtschaftlichkeit	Wie lange sollte der Verein noch Einladungen per Post verschicken, wenn nur ein älteres Mitglied sie braucht und das Porto aus der Jugendkasse kommt?
+N434	Alter und Teilhabe	Nähe	Privatsphäre	Dürfen wir im Heim die Tür zum Zimmer meines Vaters für spontane Besuche offen lassen, wenn er sich über Gesellschaft freut und mit seinem neuen Freund allein sein möchte?
+N435	Alter und Teilhabe	Wissensweitergabe	Freizeit	Wie lange nach meinem Ruhestand schulde ich der Werkstatt Auskunft über eine Maschine, die nur ich noch kenne und für die der Chef nie eine Übergabe eingeplant hat?
+N436	Alter und Teilhabe	Solidarität	Bedarf	Soll das Schwimmbad weiter allen über siebzig freien Eintritt geben, wenn eine jüngere Frau mit sehr kleiner Rente vor der Kasse umkehrt?
+N437	Alter und Teilhabe	Selbstbestimmung	Rücksicht	Wer entscheidet über den Auszug meiner Großmutter aus dem Dorf, wenn sie bleiben möchte und mein Onkel für jeden Einkauf zwei Stunden fahren muss?
+N438	Alter und Teilhabe	Anerkennung	Würde	Wie soll ich meine älteste Schülerin beim Klavierabend ankündigen, wenn sie stolz auf ihr Alter ist und ihre Tochter fürchtet, der Saal werde nur aus Höflichkeit klatschen?
+N439	Alter und Teilhabe	Gegenseitigkeit	Wahlfreiheit	Darf ein Wohnprojekt von seinen jüngeren Mitgliedern Hilfe beim Tragen erwarten und von den älteren das Hüten der Kinder, wenn alle dieselbe Miete zahlen?
+N440	Alter und Teilhabe	Neuanfang	Dauerhafter Nutzen	Soll die Gemeinde einer Rentnerin den letzten Platz im mehrjährigen Obstbaukurs geben, wenn ein junger Bewerber die Streuobstwiese noch Jahrzehnte betreuen könnte?
+N441	Armut und Scham	Diskretion	Einfache Abrechnung	Soll die Mensa für die Abrechnung weiter farbige Marken für das kostenlose Essen ausgeben, wenn Kinder sie aus Scham gegen einen halben Pausenapfel tauschen?
+N442	Armut und Scham	Großzügigkeit	Augenhöhe	Wie kann ich meine Freundin zum Geburtstagsessen einladen, wenn sie sich das Lokal nicht leisten kann und mich schon dreimal gebeten hat, nicht mehr für sie zu zahlen?
+N443	Armut und Scham	Teilhabe	Wahlfreiheit	Soll die Klasse eine billigere Abschlussfahrt wählen, wenn ein Mitschüler die teure Reise nur mit einem Zuschuss bezahlen könnte, den er nicht beantragen möchte?
+N444	Armut und Scham	Selbstbestimmung	Zweckbindung	Darf ich enttäuscht sein, dass mein Bruder von meinem Zuschuss zur Stromrechnung zuerst eine Kinokarte für seine Tochter gekauft hat?
+N445	Armut und Scham	Diskretion	Zugehörigkeit	Wer entscheidet, ob die Ausgabe gespendeter Mäntel am Hintereingang den Kunden des Kaufhauses peinliche Blicke erspart oder sie vom übrigen Publikum trennt?
+N446	Armut und Scham	Schutz vor Scham	Ehrlichkeit	Darf ich meinem Sohn sagen, der Schwimmkurs sei ausgebucht, wenn das Geld dafür fehlt und er schon einmal für uns auf sein Hobby verzichtet hat?
+N447	Armut und Scham	Rücksicht	Mitbestimmung	Was geht verloren, wenn wir unseren arbeitslosen Freund bei der Planung des Wochenendes schonen wollen und ohne ihn entscheiden, was ihm zu teuer wäre?
+N448	Armut und Scham	Vertrauen	Verantwortung	Soll eine Tafel den Mann, der Brot für drei Haushalte holt, nach den Namen der anderen fragen, wenn diese aus Scham selbst nicht kommen?
+N449	Armut und Scham	Gastfreundschaft	Privatsphäre	Darf ich unserer Mitbewohnerin verraten, dass sich mein Bruder für seine abgetragene Jacke schämt, damit sie ihn beim nächsten Besuch nicht wieder darauf anspricht?
+N450	Armut und Scham	Gleichheit	Würde	Soll die Kita zum Geburtstag jedes Kindes denselben Kuchen stellen, wenn manche Eltern gern backen und andere ihre Kinder am Geburtstag aus Geldnot zu Hause lassen?
+N451	Zeit und Erreichbarkeit	Flexibilität	Feierabend	Wann wird die Freiheit einer Chefin, nach dem Zubettbringen ihrer Kinder zu schreiben, zur Pflicht für ihr Team, abends noch die Post zu lesen?
+N452	Zeit und Erreichbarkeit	Verbindlichkeit	Geduld	Wie lange soll ein Chor auf eine Sängerin warten, deren letzter Bus oft zu spät kommt, wenn die Probe immer zur selben Zeit enden muss?
+N453	Zeit und Erreichbarkeit	Erholung	Verlässlichkeit	Darf ich im Urlaub mein Handy zu Hause lassen, wenn meine Schwester jeden Tag mit der Zusage für eine Wohnung rechnet und ich den Umzug versprochen habe?
+N454	Zeit und Erreichbarkeit	Freie Zeiteinteilung	Gegenseitigkeit	Wem gehört der Samstagmorgen, den ich für eine Freundin freihalte, die immer erst am Freitagabend weiß, ob ihr Ex die Kinder nimmt?
+N455	Zeit und Erreichbarkeit	Aufmerksamkeit	Erreichbarkeit	Darf ich beim Abendessen auf einer handyfreien Stunde bestehen, wenn unser Gast nur dann mit seiner Tochter am anderen Ende der Welt sprechen kann?
+N456	Zeit und Erreichbarkeit	Verlässlichkeit	Gleiche Chancen	Ist die Vergabe freier Werkstattplätze nach Eingang der Antworten fair, wenn manche Mitglieder am Fließband erst in der Pause aufs Handy schauen dürfen?
+N457	Zeit und Erreichbarkeit	Ruhe	Offenheit	Muss ich für Freunde sichtbar machen, wann ich ihre Nachrichten gelesen habe, wenn sie mein Schweigen sonst für ein Problem mit ihrem Telefon halten?
+N458	Zeit und Erreichbarkeit	Planbarkeit	Sorgfalt	Wie viel Wartezeit darf ein Handwerker seinen Kunden mit einem ganztägigen Ankunftsfenster zumuten, damit er jeden Auftrag in Ruhe beenden kann?
+N459	Zeit und Erreichbarkeit	Mitwirkung	Erholung	Wer sollte für unsere wöchentliche Videokonferenz nachts aufstehen, wenn unser Team in drei Zeitzonen arbeitet und das kleinste Büro nur zwei Leute hat?
+N460	Zeit und Erreichbarkeit	Geduld	Fairness	Wie viel meiner bezahlten Unterrichtsstunde gebe ich dem Schüler vor mir, wenn er endlich den Mut gefasst hat, sein erstes Lied vorzusingen?
+N461	Daten und Nachlass	Vertraulichkeit	Erinnerung	Darf ich meiner Nichte den Chat mit ihrem verstorbenen Vater zeigen, wenn sie wissen möchte, wie er über sie sprach, und er mir damals Vertraulichkeit abverlangt hat?
+N462	Daten und Nachlass	Treue zum Wunsch	Verbundenheit	Soll ich das Spielkonto meiner verstorbenen Freundin wie versprochen löschen, wenn damit auch die Insel verschwindet, die ihre Freunde gemeinsam gebaut haben?
+N463	Daten und Nachlass	Vorsorge	Privatsphäre	Wie viel von meinem digitalen Leben darf meine Tochter heute schon sehen wollen, weil sie sich später um meinen Nachlass kümmern soll?
+N464	Daten und Nachlass	Erinnerung	Vollständigkeit	Darf ich aus dem digitalen Familienalbum meines verstorbenen Vaters die Fotos seiner zweiten Hochzeit entfernen, bevor ich meiner Mutter eine Kopie schenke?
+N465	Daten und Nachlass	Verbundenheit	Faire Kostenverteilung	Wie lange sollen fünf Geschwister den Speicher für das Fotoarchiv ihrer Mutter gemeinsam bezahlen, wenn nur eines die Bilder behalten möchte?
+N466	Daten und Nachlass	Mitsprache	Verlässlichkeit	Binden uns die Konzertzusagen im digitalen Kalender unserer verstorbenen Chorleiterin, wenn sie die Termine noch nicht mit dem Chor besprechen konnte?
+N467	Daten und Nachlass	Wissen	Vergessen	Wie lange soll ein Wanderverein die Standortdaten einer vermissten Frau aufbewahren, wenn ihr Sohn weiter nach ihr sucht und ihre Partnerin um Löschung bittet?
+N468	Daten und Nachlass	Fürsorge	Selbstbestimmung	Darf ich die Geburtstagsmails stoppen, die mein Vater vor seinem Tod für meine kleine Schwester vorbereitet hat, wenn sie jede lesen will und danach tagelang weint?
+N469	Daten und Nachlass	Ehrlichkeit	Treue zum Werk	Soll eine Tochter die Kochseite ihres verstorbenen Vaters unter seinem Namen weiterführen, wenn die Leser ihre neuen Rezepte für seine letzten halten?
+N470	Daten und Nachlass	Fürsorge	Künstlerwille	Darf ein Freund die digitalen Zeichnungen eines Verstorbenen verkaufen, um dessen Katze zu versorgen, wenn der Künstler nie Geld für seine Bilder nehmen wollte?
+N471	Menschheit und Zukunft	Hoffnung	Dringlichkeit	Wie viel darf unsere Stadt für ein Teleskop zur Suche nach Leben im All ausgeben, während Kinder im Winter in der Turnhalle übernachten?
+N472	Menschheit und Zukunft	Neugier	Zurückhaltung	Soll ein Forschungsteam auf das erste Lebenszeichen von einem anderen Planeten antworten, bevor sich die Menschen auf der Erde auf eine Botschaft geeinigt haben?
+N473	Menschheit und Zukunft	Ernährungssicherheit	Vielfalt	Welche Samen darf eine Gärtnerin aus dem vollen Saatgutarchiv nehmen, um Platz für eine Sorte zu schaffen, die künftig mehr Menschen ernähren könnte?
+N474	Menschheit und Zukunft	Beständigkeit	Entscheidungsfreiheit	Darf ein Dorf im Namen seiner Kinder versprechen, eine Uhr tausend Jahre lang jeden Winter von Hand aufzuziehen?
+N475	Menschheit und Zukunft	Fortbestand	Selbstbestimmung	Was schulden die ersten Bewohner einer fernen Raumstation ihren ungeborenen Kindern, wenn sie selbst die Reise freiwillig antreten und eine Rückkehr unmöglich ist?
+N476	Menschheit und Zukunft	Gerechtigkeit	Wirksamkeit	Soll eine Stiftung mit ihrem letzten Geld heute hundert Menschen vor dem Hunger bewahren oder eine Ernte sichern, von der in zehn Jahren Tausende leben könnten?
+N477	Menschheit und Zukunft	Offenheit	Bewahrung	Wem darf ein Archiv die Auswahl der tausend Bücher anvertrauen, die eine künftige Gesellschaft als einzige Zeugnisse unserer Zeit lesen könnte?
+N478	Menschheit und Zukunft	Entdeckungsfreiheit	Gemeinsames Erbe	Darf ein Forscherteam auf einem fernen Mond landen, wenn seine Fußspuren dort noch in einer Million Jahren zu sehen wären?
+N479	Menschheit und Zukunft	Gedenken	Neubeginn	Soll die letzte Bewohnerin einer versinkenden Insel zustimmen, dass eine neue Stadt nach der Insel benannt wird, wenn damit jede Hoffnung auf Rückkehr erlischt?
+N480	Menschheit und Zukunft	Mut	Bescheidenheit	Welche unserer Überzeugungen dürften wir einem Kind in hundert Jahren als die eine Regel mitgeben, die es auch dann befolgen soll, wenn es uns für unmoralisch hält?

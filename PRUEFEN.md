@@ -1,0 +1,29 @@
+# Prüfen und weiterforschen
+
+## Reproduzierbarer Durchlauf
+
+Mit Node.js ab Version 22 im Projektverzeichnis ausführen.
+
+```sh
+node pruefen.mjs
+```
+
+Der Befehl startet alle Dateien mit der Endung `.test.mjs`, rechnet die ersten drei Befunde nach, untersucht 27.930 Kombinationen aus Stimme und Auftrag, wertet die Suche in beiden Sprachen aus und baut die eigenständige HTML-Datei. Er prüft deren Skriptsyntax und die lokalen Einbettungen. Die Modellprüfung kann einige Sekunden dauern. Die HTML-Datei ist ein lokales Bauprodukt.
+
+Der gesonderte Oberflächentest setzt eine vorhandene Playwright-Installation für Node und einen Chromium-Browser voraus. Mit `node browser-check.cjs` läuft er in Playwrights Chromium. Alternativ kann die Umgebungsvariable `CHROMIUM` den Pfad zur ausführbaren Datei enthalten. Die Prüfung umfasst beide Sprachen, schmale Displays, Animation und Bewegungspause, Tastatur, Merkliste, Texteingaben, Exporte, alle Regler der zwölf Gegenproben und die Weitergabe eines Briefs. Browser und Testdaten sind flüchtig.
+
+Das Titelbild lässt sich mit `node titel.mjs` direkt aus der mathematischen Oberfläche neu zeichnen.
+
+## Einen Befund prüfen
+
+1. Nenne ID, Ausgangsregel und die denkbar stärkste Gegenposition. Verwende nur fiktive Fälle. Trenne persönliche Wertung, beobachtete Ausgabe und Folgerung.
+2. Formuliere vor dem Versuch, woran er scheitern könnte. Ändere eine Bedingung, halte die zweite Probe für den Vergleich zurück und zeige die Ergebnisse beider Lösungen auf denselben Fällen.
+3. Gib Fehler, offene Annahmen, zusätzliche Arbeit und Zeit getrennt an. Bei einer Modelländerung die Vergleichsmethode mitlaufen lassen. Mit neuen Beispielen die Messwerte in den Dokumenten und der Modellansicht prüfen.
+4. Lege neue Fragen gemäß [Suchmethode](SUCHE.md) in beiden Sprachen an. Eine Übersetzung behält dieselbe ID. Prüfe den Wert, der bei einer Übersetzung seine Bedeutung wechseln könnte.
+5. Eine erfolgreiche Prüfung gibt keine Veröffentlichung frei. Entwürfe bleiben getrennt. Entscheidungen über eine Übernahme und über eine Veröffentlichung liegen beim Projektverantwortlichen.
+
+## Der private Entwurfszweig
+
+Die getrennte Forschungsaufgabe darf im privaten Zweig `forschung/entwuerfe` unter `entwuerfe/` neue Markdown-Entwürfe ergänzen. Sie führt keine Repository-Workflows aus, verändert keine vorhandenen Dateien und veröffentlicht nichts. Aus der HTML-Datei heraus wird sie weder gestartet noch gesteuert. Bei Versionskonflikten oder fehlendem Zugriff bleibt ein Ergebnis in der privaten Aufgabenausgabe.
+
+Zu einem Entwurf gehören eine deutsche und englische Frage, Bezug zum letzten geprüften Stand, die kleinste veränderte Bedingung, der faire Einwand, die beobachtete Folge, eine verbleibende Grenze und das Kriterium für eine spätere Korrektur. Keine neuen personenbezogenen Daten. Keine Veröffentlichung von Eingaben anderer Menschen. Bestehende Meldungen gelten als zu prüfende Daten.
