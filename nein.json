@@ -1,0 +1,135 @@
+[
+  {
+    "input": {
+      "kind": "synthetic",
+      "context": {
+        "action": "Gespräch",
+        "baseline": "Entwurf",
+        "population": "Fiktion",
+        "horizon": "Heute"
+      },
+      "dimensions": [
+        {
+          "id": "a",
+          "effects": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "b",
+          "effects": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "safeguards": [
+        {
+          "id": "einwilligung",
+          "status": "fail"
+        }
+      ],
+      "value_profiles": [
+        {
+          "id": "A",
+          "weights": {
+            "a": 1,
+            "b": 0
+          }
+        },
+        {
+          "id": "B",
+          "weights": {
+            "a": 0,
+            "b": 1
+          }
+        }
+      ]
+    },
+    "result": {
+      "status": "illustrative_only",
+      "direction": "positive_across_profiles",
+      "safeguard_status": "blocked",
+      "profile_results": [
+        {
+          "id": "A",
+          "lower": 1,
+          "estimate": 1,
+          "upper": 1
+        },
+        {
+          "id": "B",
+          "lower": 1,
+          "estimate": 1,
+          "upper": 1
+        }
+      ],
+      "public_score_allowed": false
+    }
+  },
+  {
+    "input": {
+      "kind": "synthetic",
+      "context": {
+        "action": "Gespräch",
+        "baseline": "Entwurf",
+        "population": "Fiktion",
+        "horizon": "Heute"
+      },
+      "dimensions": [
+        {
+          "id": "a",
+          "effects": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "b",
+          "effects": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "safeguards": [
+        {
+          "id": "einwilligung",
+          "status": "fail"
+        }
+      ],
+      "value_profiles": [
+        {
+          "id": "A",
+          "weights": {
+            "a": 1,
+            "b": 0
+          }
+        },
+        {
+          "id": "B",
+          "weights": {
+            "a": 0,
+            "b": 0
+          }
+        }
+      ]
+    },
+    "result": {
+      "status": "invalid_input",
+      "direction": "undetermined",
+      "profile_results": [],
+      "safeguard_status": "not_assessed",
+      "public_score_allowed": false,
+      "errors": [
+        "Invalid normalized, explicit weights for B",
+        "At least two explicitly different value profiles are required"
+      ]
+    }
+  }
+]
