@@ -157,8 +157,7 @@ function trainiere(rows, lang) {
   }
 
   function suche(text,limit=5) { return rank(text,limit,true); }
-  function rueckfrage(text) {
-    const hits = suche(text,docs.length);
+  function nachfrage(text,hits) {
     if (!hits.length) return de
       ? 'Wer ist betroffen und zwischen welchen Möglichkeiten steht die Person?'
       : 'Who is affected and what choices do they face?';
@@ -174,5 +173,11 @@ function trainiere(rows, lang) {
         : 'What decision is at stake for those involved?';
     return null;
   }
-  return {suche,rueckfrage,ohneThemen:(text,limit=5)=>rank(text,limit,false)};
+  // Vor dem Kürzen der Anzeige alle Themen für die Rückfrage berücksichtigen.
+  function antwort(text) {
+    const treffer=suche(text,docs.length);
+    return {treffer,frage:nachfrage(text,treffer)};
+  }
+  function rueckfrage(text){return antwort(text).frage}
+  return {suche,rueckfrage,antwort,ohneThemen:(text,limit=5)=>rank(text,limit,false)};
 }

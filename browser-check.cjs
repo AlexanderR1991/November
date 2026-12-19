@@ -13,11 +13,13 @@ const fs=require('node:fs');
   const get=async s=>p.locator(s).first().innerText();
   await p.goto('file://'+process.cwd()+'/November.html');await ev(()=>document.fonts.ready);
   assert(await ev(()=>still)); await go('#motion');await p.waitForTimeout(300);assert(await ev(()=>zeit>0));await go('#motion');
-  await go('#inspect');assert.equal(await get('.experiment .tag'),'Nachfragen   /   10 s'.replaceAll('   ',' '));
+  await go('#inspect');assert.equal(await get('.experiment .tag'),'Nachfragen / 10 s');
   await go('.experiment button');assert.match(await get('.experiment .tag'),/Stopp.*5 s/);
   await p.locator('#lage').selectOption('1');await go('summary');assert.equal(await p.locator('tbody tr').count(),9);await close();
   await go('#inspect');await go('#inside .solid');await p.locator('#kim-consent').selectOption('nein');assert.match(await get('.experiment .outcome:nth-child(2)'),/Stopp/);await close();
-  await go('#about');assert.equal(await get('.metrics div:nth-of-type(2) strong'),'2 / 3');
+  await go('#about');assert.equal(await get('#titre'),'Die elfte Stimme');
+  await go('.experiment button:nth-child(2)');assert.equal(await p.locator('.stimmen .found').count(),1);assert.match(await get('.experiment p'),/Platz 11/);
+  await go('.jump button:nth-child(2)');assert.equal(await get('.metrics div:nth-of-type(2) strong'),'2 / 3');
   await go('.experiment button');assert.match(await get('.outcome'),/vollständiger/);
   await go('.experiment button:nth-child(2)');assert.match(await get('.outcome'),/Nachtpersonal/);
   await p.locator('.votes select').nth(3).selectOption('4');assert.match(await get('.outcome'),/vollständiger/);await close();
@@ -47,6 +49,17 @@ const fs=require('node:fs');
   await p.getByText('Aushang berichtigen',{exact:true}).click();assert.equal(await p.locator('ol li').count(),4);await close();
   for(const lang of ['de','en']){
    if(lang==='en')await go('#lang');
+   await go('#film');
+   for(let c=0;c<3;c++){
+    await p.locator('.filmNav button').nth(c).click();
+    assert.equal(await get('.screenControls span'),'000 ms');
+    await p.locator('.chapters button').nth(3).click();
+    assert.equal(await get('.screenControls span'),'600 ms');
+    await p.locator('.screenControls select').selectOption('1');await go('.screenControls button');
+    await p.waitForFunction(()=>document.querySelector('.screenControls span').textContent==='800 ms');
+    await go('.cinema summary');assert((await get('.cinema details')).length>300);
+   }
+   await close();
    await go('#tests');assert.equal(await p.locator('.item').count(),12);
    for(let j=0;j<12;j++){
     await p.locator('.item').nth(j).click();
@@ -69,7 +82,7 @@ const fs=require('node:fs');
       if(!panel.open)for(const e of document.querySelectorAll('button:not([hidden])')){const rect=e.getBoundingClientRect();if(rect.width&&(rect.right>innerWidth+1||rect.left<0))too.push(name+':'+e.id)}
      }
      check('home');
-     for(const fn of [mandat,grenze,werkstatt,methode,eingabe,quellenProbe,()=>dialogZuZweit(0),()=>forschungsbuch(0),()=>atlas(fragen[0][1]),()=>vertiefen(43),()=>liste(),()=>proben(),...(typeof revision==='function'?[revision]:[])]){fn();check(fn.name||fn.toString())}
+     for(const fn of [elfteStimme,()=>kino(0),()=>kino(1),()=>kino(2),mandat,grenze,werkstatt,methode,eingabe,quellenProbe,()=>dialogZuZweit(0),()=>forschungsbuch(0),()=>atlas(fragen[0][1]),()=>vertiefen(43),()=>liste(),()=>proben(),...(typeof revision==='function'?[revision]:[])]){fn();check(fn.name||fn.toString())}
      for(let i=1;i<=12;i++){proben(i);check(i)}
      panel.close();return too
     });

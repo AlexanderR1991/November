@@ -27,8 +27,10 @@ function werkstatt(){
  [t('Gegenproben','Experiments'),t('Zwölf Behauptungen im Modell prüfen.','Examine twelve claims in small models.'),()=>proben()],
  [t('Quellenprobe','Source check'),t('Was bleibt, wenn eine Quelle widerruft?','What remains if a source retracts a claim?'),quellenProbe],
  [t('Das Leitbild','The vision'),t('Wer fehlt, wenn ich „wir“ sage?','Who is missing when I say “we”?'),mandat],
- [t('Das Modell','The model'),t('Wo die Suche scheitert.','Where the search fails.'),methode]
- ].forEach(([name,desc,fn],i)=>item(menue,'0'+(i+1),name,desc,fn));
+ [t('Das Modell','The model'),t('Wo die Suche scheitert.','Where the search fails.'),methode],
+ [t('Die elfte Stimme','The eleventh voice'),t('Wer fehlt unter den ersten fünf Treffern?','Who is missing from the first five results?'),elfteStimme],
+ [t('800 Millisekunden','800 milliseconds'),t('Drei fiktive Waffensysteme und ihre moralischen Konflikte.','Three fictional weapons systems and their ethical dilemmas.'),()=>kino()]
+ ].forEach(([name,desc,fn],i)=>item(menue,String(i+1).padStart(2,'0'),name,desc,fn));
  const row=element('div',inside,'','jump');
  element('div',row,f[0]+'  /  '+f[1],'tag');element('h3',inside,f[4]);
  const bar=element('div',inside,'','row');
@@ -99,7 +101,7 @@ function eingabe(){
   box.replaceChildren();
   const q=text.value.trim();
   if(!q){text.focus();return}
-  const engine=lokal(),hits=engine.suche(q),follow=engine.rueckfrage(q);
+  const engine=lokal(),antwort=engine.antwort(q),hits=antwort.treffer.slice(0,5),follow=antwort.frage;
   const head=element('p',box,follow||t('Welche Ähnlichkeit lenkt dich vielleicht in die falsche Richtung?','Which similarity could be leading you astray?'),'outcome');
   head.tabIndex=-1;head.focus({preventScroll:true});head.scrollIntoView({block:'center'});
   if(!hits.length)element('p',box,t('Kein gemeinsames Stichwort gefunden. Probiere einen Wert wie „Vertrauen“.','No words matched. Try a value such as “trust”.'));
@@ -107,6 +109,12 @@ function eingabe(){
    const f=fragen.find(r=>r[0]===result.id);
    const button=listRow(box,f);
    element('small',button,t('Wortbeleg · ','Word match · ')+(result.terms.length?result.terms.join(' · '):result.id));
+  }
+  const also=perspektive(antwort.treffer,fragen);
+  if(also&&also.place>5){
+   const details=element('details',box);
+   element('summary',details,t('Anderes Thema auf Platz '+also.place+' · ','Another topic at rank '+also.place+' · ')+also.other[1]);
+   listRow(details,also.other);
   }
  }
  link(weiter(),t('Wie zuverlässig ist die Suche?','How reliable is search?'),methode);

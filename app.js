@@ -19,13 +19,14 @@ function sprache(){
  $('testLabel').textContent=t('Gegenproben','Experiments');$('caseCount').textContent=kurztitel.length;
  $('wLabel').textContent=t('Werkstatt','Workshop');
  $('lang').textContent=t('EN','DE');label('lang',t('Switch to English','Auf Deutsch wechseln'));
+ label('film',t('Film · 800 Millisekunden','Film · 800 milliseconds'));
  label('home',t('November · Startseite','November · Home'));
  label('saved',t('Merkliste öffnen','Open bookmarks'));
  label('work',t('Werkstatt','Workshop'));
  label('previous',t('Vorige Frage','Previous question'));label('random',t('Zufällige andere Frage','Another random question'));
  label('pos',t('Position in der Sammlung','Position in the collection'));label('close',t('Schließen','Close'));
  write('start',t('Fragen erkunden','Explore questions'));write('ask',t('Eigene Frage stellen','Ask a question'));
- write('about',t('Wer fehlt, wenn ich „wir“ sage?','Who is missing when I say “we”?'));
+ write('about',t('Die elfte Stimme','The eleventh voice'));
  write('next',t('Nächste Frage','Next question'));play();
  if(startseite)home();else zeige(idx);
 }
@@ -43,7 +44,8 @@ function home(){
 }
 $('home').onclick=home;$('start').onclick=()=>go(idx);
 $('lang').onclick=()=>{lang=lang==='de'?'en':'de';sprache()};
-$('work').onclick=()=>werkstatt();$('ask').onclick=()=>eingabe();$('about').onclick=()=>mandat();
+$('film').onclick=()=>kino();
+$('work').onclick=()=>werkstatt();$('ask').onclick=()=>eingabe();$('about').onclick=()=>elfteStimme();
 let gespeicherte=new Set(),dauerhaft=true;
 const key='november.fragen.v1';
 try{const x=JSON.parse(localStorage.getItem(key)||'[]');
@@ -96,7 +98,7 @@ panel.addEventListener('click',e=>{
  const r=panel.getBoundingClientRect();
  if(e.target===panel&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))panel.close();
 });
-panel.addEventListener('close',()=>{if(!panel.open)inside.replaceChildren()});
+panel.addEventListener('close',()=>{if(!panel.open){inside.querySelector('video')?.pause();inside.replaceChildren()}});
 function go(i){
  if(panel.open)panel.close();zeige(i);
  $('question').focus({preventScroll:true});

@@ -239,3 +239,63 @@ th,td{border-bottom:1px solid var(--line);padding:8px 0}
  table{font-size:11.5px}
 }
 .experiment .tag{text-transform:none}
+nav #film{color:var(--bronze);gap:7px}
+nav #film svg{fill:currentColor;stroke-width:1;width:15px;height:15px}
+dialog:has(.cinema){width:min(1200px,96vw);background:var(--shade)}
+dialog:has(.cinema) .top{background:var(--shade);padding-block:14px}
+dialog:has(.cinema) #inside{padding-top:2px}
+.filmNav,.chapters,.screenControls{display:flex;align-items:center;gap:25px;flex-wrap:wrap}
+.filmNav{border-bottom:1px solid var(--line)}
+#inside .filmNav button,#inside .chapters button{
+ font:13px var(--mono);letter-spacing:.07em;color:#bbc1c5;min-height:44px;
+ padding:3px 4px;white-space:pre;border-bottom:1px solid transparent
+}
+#inside .filmNav button[aria-pressed=true],#inside .chapters button[aria-pressed=true]{color:var(--bronze);border-color:var(--bronze)}
+.stage{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:4%;align-items:center;min-height:300px}
+.stage canvas{position:static;aspect-ratio:820/800;height:auto;max-height:53svh;object-fit:contain}
+.lines{padding-left:4%}
+#inside .lines h3{font-size:clamp(34px,min(5vw,7.8svh),75px);margin:.48em 0 .45em;line-height:1;letter-spacing:-.04em;text-wrap:pretty}
+#inside .lines p{font-size:clamp(16px,1.34vw,21px);line-height:1.55;max-width:37ch;text-wrap:pretty}
+.screenControls{gap:16px;border-block:1px solid var(--line);padding:8px 0}
+.screenControls input{height:44px;min-width:80px;flex:1;accent-color:var(--bronze)}
+.screenControls button{min-width:88px;justify-content:flex-start}
+.screenControls span{font:14px var(--mono);color:var(--ice)}
+.screenControls select{color:#d7dce0;background:#171819;border:1px solid #494b4e;min-height:41px;padding:4px 12px;border-radius:4px;font-size:14px}
+.chapters{margin-top:5px}
+#inside .chapters button{letter-spacing:.015em}
+.cinema>.row{justify-content:space-between;margin-top:12px}
+.cinema details{margin-bottom:0}
+@media(min-width:761px) and (max-width:1070px){nav{gap:16px}nav #archiv svg{display:none}nav small{display:none}}
+@media(max-width:850px){nav #film span{display:none}nav #film{min-width:23px}}
+@media(max-width:760px){
+ dialog:has(.cinema) #inside{padding-inline:15px}
+ #inside .filmNav button,#inside .chapters button{letter-spacing:0;font:11px var(--mono);padding-inline:0;white-space:normal}
+ .filmNav,.chapters{gap:4px 12px;justify-content:space-between}
+ #inside .chapters button{min-height:36px;font:12px Text,Arial,sans-serif}
+ .stage{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}
+ .stage canvas{grid-row:1;max-height:min(32svh,280px)}
+ .lines{padding:0 3px;min-height:156px}
+ #inside .lines h3{font-size:clamp(29px,7vw,41px);margin:10px 0}
+ #inside .lines p{font-size:14px;margin:6px 0 15px;line-height:1.5}
+ .lines .tag{font-size:10px}
+ .screenControls{gap:0 9px;padding:2px 0;justify-content:space-between}
+ .screenControls button{font-size:13px;min-width:68px}
+ .screenControls span{font-size:12px}
+ .screenControls input{order:-1;flex:1 0 100%;height:28px}
+ .screenControls select{padding-inline:4px;font-size:12px;min-height:34px}
+}
+@media(max-width:450px){nav{gap:7px}nav #saved span{display:none}nav #film,nav #lang,nav #work,nav #saved{min-width:23px}}
+@media(max-width:368px){nav{gap:5px}nav #archiv{font-size:11px}.wordmark{font-size:11px}.wordmark svg{display:none}}
+.stimmen{display:flex;align-items:center;height:45px;gap:4px;padding-block:4px}
+.stimmen i{min-width:0;flex:1;background:#42464c;height:9px;transition:height .23s ease}
+.stimmen .on{background:var(--ice);height:22px}
+.stimmen .found{background:var(--bronze);height:36px}
+#about{font:14px Text,Arial,sans-serif}
+#about:hover{color:var(--ink)}
+#inside>.jump button{white-space:normal}
+@media(min-width:761px){#inside p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.stimmen i{transition:none}}
+#inside .filmNav button.screening{margin-left:auto;color:var(--bronze);font-family:Text,Arial,sans-serif;letter-spacing:0}
+.player video{display:block;width:100%;max-height:61svh;margin:16px auto 4px;background:#0b0c0e}
+.player small{padding-bottom:10px}
+@media(max-width:600px){#inside .filmNav button.screening{margin:0 auto;width:100%;font-size:13px}.filmNav:has(.screening){row-gap:0}}

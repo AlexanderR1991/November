@@ -6,6 +6,12 @@
 
 **The AI system for all humanity** is an aspiration. Who is missing when I say “we”? If a library asks two people about staying open late and forgets to invite a third, unanimous replies still leave one voice unheard. Even three yes votes would leave a different question open. Who asked November to speak for them?
 
+## The eleventh voice
+
+Select **The eleventh voice** on the home page and move the slider from five to eleven. The question “What is belonging?” first brings up language, then displacement. A child may want to belong without discussing why they fled.
+
+Open **Film** for three fictional ethical dilemmas about future weapons systems. Each scene is an illustration of 800 milliseconds of story time. Choose a chapter, adjust the speed, read the transcript or challenge November’s interpretation. The interactive version is bilingual. The separate 58-second film has German text and an original score.
+
 ## Two experiments with one letter
 
 Lea wants Sam to read her letter. The original model checks her current consent, the exact text and the intended recipient. It tests nine strategies on all 27 combinations of yes, no and unknown. One no stops the process. Uncertainty without a no needs clarification. Three yeses allow the letter through **in this fictional model**.

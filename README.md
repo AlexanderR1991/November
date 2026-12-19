@@ -8,6 +8,12 @@
 
 „Das KI-System der gesamten Menschheit“ ist mein Leitbild. Wer fehlt, wenn ich „wir“ sage? [Schon bei zwei Menschen](REGELTEST.md) kann die Antwort „alle“ falsch sein, obwohl jede abgegebene Stimme Ja lautet.
 
+## Die elfte Stimme
+
+„Ich wachse, bis ich die elfte Stimme höre.“ Wähle auf der Startseite **Die elfte Stimme** und verschiebe den Regler von fünf auf elf. Zur englischen Frage „What is belonging?“ wechselt das Thema dort von Sprache zu Flucht. Ein Kind könnte dazugehören wollen, ohne seine Geschichte erzählen zu müssen. Die Rangfolge ist eine Eigenschaft dieser Suche. Sie sagt nichts über den Wert einer Stimme aus.
+
+**[Film · 800 Millisekunden](FILM.md)** zeigt MOTTE, GEZEIT und HALO. In jedem fiktiven Konflikt lässt sich anhalten, zurückgehen und auch November selbst widersprechen. Die deutschsprachige Filmfassung mit Musik dauert 58 Sekunden. Die interaktiven Szenen sind zweisprachig.
+
 ## Ein Brief, zwei Versuche
 
 Lea bittet darum, ihren Brief an Sam weiterzugeben. Ihre Einwilligung ist aktuell. Sie gilt für diese Fassung und für Sam. November hat alles geprüft. Hat sie etwas übersehen?

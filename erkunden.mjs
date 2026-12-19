@@ -70,9 +70,9 @@ export function erkunde(args, input) {
         :'Wessen Anliegen bleibt neben „'+a+'“ und „'+b+'“ unsichtbar?'};
   }
   const model = trainiere(rows,lang);
-  const hits = model.suche(query,rows.length);
+  const {treffer:hits,frage}=model.antwort(query);
   return {...base,total:hits.length,results:hits.slice(0,limit).map(({id,terms})=>({...questions.get(id),terms})),
-    prompt:model.rueckfrage(query) || (en?'Who bears the consequences without having a say?'
+    prompt:frage || (en?'Who bears the consequences without having a say?'
       :'Wer trägt die Folgen, ohne mitentscheiden zu können?')};
 }
 

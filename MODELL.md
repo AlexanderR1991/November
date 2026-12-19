@@ -69,3 +69,9 @@ Beim Prüfen der ersten englischen Ausgabe fiel auf, dass „and“ als Wortbele
 - Die Beispiele kommen aus demselben Bestand. Ein Teil der Texte war bei der Entwicklung bekannt. Die Aufteilung trennt Trainings- und Testzeilen, ähnliche Situationen können in verschiedenen Gruppen stehen. Die Messung ersetzt keine unabhängige Untersuchung mit neuen Fragen.
 - Wortteile können täuschen. „Schulden“ kann eine Verpflichtung oder einen Geldbetrag meinen. Verneinung, Ironie, wechselnde Rollen und echte Einwilligung werden nicht zuverlässig erkannt.
 - Für eine stärkere Prüfung sollten unabhängige Personen vor der Auswertung neue fiktive Suchfälle und mehrere akzeptable Treffer festlegen. Fälle ganz ohne Entsprechung gehören dazu. Dann ließe sich messen, wann eine Rückfrage hilfreicher ist als eine Rangliste.
+
+## Die elfte Stimme in der Suche
+
+Die Oberfläche und die Konsole nutzen `antwort(text)`. Die Methode berechnet eine vollständige Rangliste und verwendet sie auch für die Rückfrage. Nur die Vorschau der Oberfläche ist auf fünf Treffer begrenzt. Liegt das erste andere Themenfeld weiter hinten, lässt sich die zugehörige Frage gesondert aufklappen. Die Suche behält keine Liste für spätere Anfragen. Ein eingesparter Rechengang ist keine gemessene Halbierung der Laufzeit.
+
+Mit dem englischen Katalog aus 480 Fragen liefert „What is belonging?“ auf Platz eins N024 und auf Platz elf N015. Die Gegenprobe „Who should decide about my life?“ ergibt N022 und N018. Wenn sich der Katalog ändert, müssen diese konkreten Testfälle und der erläuternde Text neu geprüft werden.
