@@ -2,13 +2,15 @@
 
 ## Reproduzierbarer Durchlauf
 
-Mit Node.js ab Version 22 im Projektverzeichnis ausführen.
+Im Projektverzeichnis mit Node.js 24 ausführen. Die Spieltests nutzen das eingebaute SQLite-Modul.
 
 ```sh
 node pruefen.mjs
 ```
 
 Der Befehl startet alle Dateien mit der Endung `.test.mjs`, rechnet die ersten drei Befunde nach, untersucht 27.930 Kombinationen aus Stimme und Auftrag, wertet die Suche in beiden Sprachen aus und baut die eigenständige HTML-Datei. Er prüft deren Skriptsyntax und die lokalen Einbettungen. Die Modellprüfung kann einige Sekunden dauern. Die HTML-Datei ist ein lokales Bauprodukt.
+
+Die Spielprüfung durchläuft alle 64 Wege auf Deutsch und Englisch. Die Serverprüfung nutzt flüchtige SQLite-Tabellen für Summen, ungültige Daten, Doppelsendungen und Widerruf. Die Freigabe über das Kontrollkästchen wird separat im Browser geprüft.
 
 Der gesonderte Oberflächentest setzt eine vorhandene Playwright-Installation für Node und einen Chromium-Browser voraus. Mit `node browser-check.cjs` läuft er in Playwrights Chromium. Alternativ kann die Umgebungsvariable `CHROMIUM` den Pfad zur ausführbaren Datei enthalten. Die Prüfung umfasst beide Sprachen, schmale Displays, Animation und Bewegungspause, Tastatur, Merkliste, Texteingaben, Exporte, alle Regler der zwölf Gegenproben und die Weitergabe eines Briefs. Browser und Testdaten sind flüchtig.
 

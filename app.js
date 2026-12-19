@@ -25,6 +25,7 @@ function sprache(){
  label('work',t('Werkstatt','Workshop'));
  label('previous',t('Vorige Frage','Previous question'));label('random',t('Zufällige andere Frage','Another random question'));
  label('pos',t('Position in der Sammlung','Position in the collection'));label('close',t('Schließen','Close'));
+ write('game',t('Spiel starten','Play'));
  write('start',t('Fragen erkunden','Explore questions'));write('ask',t('Eigene Frage stellen','Ask a question'));
  write('about',t('Die elfte Stimme','The eleventh voice'));
  write('next',t('Nächste Frage','Next question'));play();
@@ -33,15 +34,16 @@ function sprache(){
 function home(){
  startseite=true;document.body.classList.add('intro');
  $('welcome').hidden=$('hi').hidden=false;$('paging').hidden=true;
- $('code').textContent=t('Leitbild','Vision');$('topic').textContent=t('KI und Ethik','AI and ethics');
- $('question').textContent=t('Das KI-System der gesamten Menschheit.','The AI system for all humanity.');
+ $('code').textContent=t('Forschungsziel','Research aim');$('topic').textContent=t('KI und Ethik','AI and ethics');
+ $('question').textContent=t('Mit automatisierter Philosophie moralische Waffensysteme entwickeln.','Developing ethical weapons systems through automated philosophy.');
  $('question').className='vision';
- $('hi').textContent=t('Hi, ich bin November. Wie kann ich dir schneller helfen, ohne jemanden zu übergehen?','Hi, I’m November. How can I help you faster without overlooking anyone?');
+ $('hi').textContent=t('Wer darf ein Waffensystem moralisch nennen – und wer darf widersprechen?','Who gets to call a weapons system ethical, and who gets to challenge that judgment?');
  $('values').hidden=true;
  $('inspect').querySelector('span').textContent=t('Moralische Vollkommenheit als Grenzwert','Moral perfection as a limit');
  $('form').setAttribute('aria-label',t('Ein Gesicht aus bewegten mathematischen Linien.','A face drawn with moving mathematical curves.'));
  merkliste();zeichnen();
 }
+$('game').onclick=()=>spielStart();
 $('home').onclick=home;$('start').onclick=()=>go(idx);
 $('lang').onclick=()=>{lang=lang==='de'?'en':'de';sprache()};
 $('film').onclick=()=>kino();

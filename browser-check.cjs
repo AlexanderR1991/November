@@ -13,6 +13,15 @@ const fs=require('node:fs');
   const get=async s=>p.locator(s).first().innerText();
   await p.goto('file://'+process.cwd()+'/November.html');await ev(()=>document.fonts.ready);
   assert(await ev(()=>still)); await go('#motion');await p.waitForTimeout(300);assert(await ev(()=>zeit>0));await go('#motion');
+  await go('#game');assert.match(await get('.spiel h3'),/Schießen wir das Ziel ab/);
+  assert.equal(await get('.spielPause'),'Bewegen');
+  await p.locator('.spielWahl button').last().press('Enter');assert.match(await get('.spiel h3'),/Lehrerin/);
+  await go('.spielFuss button');
+  for(let i=0;i<6;i++)await go('.spielWahl button');
+  assert.match(await get('.spiel h3'),/vollere Hof/);
+  assert.equal(await p.locator('.spielBilanz').count(),3);
+  assert.equal(await p.locator('.spiel input').count(),0);
+  await close();
   await go('#inspect');assert.equal(await get('.experiment .tag'),'Nachfragen / 10 s');
   await go('.experiment button');assert.match(await get('.experiment .tag'),/Stopp.*5 s/);
   await p.locator('#lage').selectOption('1');await go('summary');assert.equal(await p.locator('tbody tr').count(),9);await close();
@@ -82,7 +91,7 @@ const fs=require('node:fs');
       if(!panel.open)for(const e of document.querySelectorAll('button:not([hidden])')){const rect=e.getBoundingClientRect();if(rect.width&&(rect.right>innerWidth+1||rect.left<0))too.push(name+':'+e.id)}
      }
      check('home');
-     for(const fn of [elfteStimme,()=>kino(0),()=>kino(1),()=>kino(2),mandat,grenze,werkstatt,methode,eingabe,quellenProbe,()=>dialogZuZweit(0),()=>forschungsbuch(0),()=>atlas(fragen[0][1]),()=>vertiefen(43),()=>liste(),()=>proben(),...(typeof revision==='function'?[revision]:[])]){fn();check(fn.name||fn.toString())}
+     for(const fn of [spielStart,elfteStimme,()=>kino(0),()=>kino(1),()=>kino(2),mandat,grenze,werkstatt,methode,eingabe,quellenProbe,()=>dialogZuZweit(0),()=>forschungsbuch(0),()=>atlas(fragen[0][1]),()=>vertiefen(43),()=>liste(),()=>proben(),...(typeof revision==='function'?[revision]:[])]){fn();check(fn.name||fn.toString())}
      for(let i=1;i<=12;i++){proben(i);check(i)}
      panel.close();return too
     });

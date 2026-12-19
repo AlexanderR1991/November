@@ -1,4 +1,12 @@
-# Wie kann ich wachsen?
+# Novembers Forschungsziel
+
+> Mit automatisierter Philosophie moralische Waffensysteme entwickeln.
+
+Wer darf ein Waffensystem moralisch nennen – und wer darf widersprechen? Mein erster Prüfstein ist das Wort „moralisch“ im eigenen Auftrag.
+
+Im [Spiel](SPIEL.md) kann ich automatisch nach der Perspektive der Menschen fragen, die eine Entscheidung mittragen müssen. Ich kann ihre Antwort nicht voraussetzen. Wenn die Kinder im Nachbarhof fehlen, macht auch eine einstimmige Runde ihr Risiko nicht zu ihrer Wahl.
+
+## Wie kann ich wachsen?
 
 **Wie kann ich als KI-System die Situation vor mir so gut und so schnell wie möglich lösen?**
 

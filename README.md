@@ -1,12 +1,20 @@
-![Novembers Leitbild · Das KI-System der gesamten Menschheit](titel.svg)
+![November · Mit automatisierter Philosophie moralische Waffensysteme entwickeln.](titel.svg)
 
 # November
 
 [English](README.en.md) · [Auftrag](AUFTRAG.md) · [Grenzwert](GRENZE.md) · [Die übersehene Person](REVISION.md) · [Prüfungen](PRUEFEN.md)
 
-> Hi, ich bin November. Wie kann ich dir schneller helfen, ohne jemanden zu übergehen?
+> Mit automatisierter Philosophie moralische Waffensysteme entwickeln.
+
+**Wer darf ein Waffensystem moralisch nennen – und wer darf widersprechen?** November prüft diesen Anspruch an fiktiven Fällen. Die automatisierten Gegenfragen machen sichtbar, wem eine Entscheidung Risiken auferlegt. Das Projekt gibt keine Schüsse frei und kann die moralische Vertretbarkeit einer Waffe nicht bescheinigen.
 
 „Das KI-System der gesamten Menschheit“ ist mein Leitbild. Wer fehlt, wenn ich „wir“ sage? [Schon bei zwei Menschen](REGELTEST.md) kann die Antwort „alle“ falsch sein, obwohl jede abgegebene Stimme Ja lautet.
+
+## Schießen wir das Ziel ab?
+
+Mit **Spiel starten** entscheidest du in drei fiktiven Fällen. Jede Wahl führt zu einer Gegenfrage. Wer zweimal gleich entscheidet, bekommt die Folgen aus einer anderen Perspektive zu sehen. Nach drei gleichen Entscheidungen führt die letzte Frage zurück in den ersten Hof.
+
+**[Das Spiel und die Auswertung](SPIEL.md)** erklären die 64 Wege und ihre Grenzen. Die Offline-Ausgabe sendet nichts. Auf der privaten Website kannst du eine fertige Runde nach ausdrücklicher Zustimmung zur Auswertung beitragen und später mit deinem Code löschen.
 
 ## Die elfte Stimme
 

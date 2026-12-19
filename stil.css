@@ -142,11 +142,11 @@ h2{font-size:42px;letter-spacing:-.04em;line-height:1}
 #work svg{display:none}
 #lang{font:12px var(--mono);letter-spacing:.065em;min-width:28px;color:var(--ice)}
 #question:focus{outline:none}
-h1.vision{font-size:clamp(47px,min(6vw,10svh),112px);line-height:.98;letter-spacing:-.043em;margin:.4em 0 .36em}
-#hi{font-size:clamp(16px,1.21vw,21px);line-height:1.55;max-width:36ch;color:#c0c3c6;letter-spacing:-.016em;text-wrap:pretty}
+h1.vision{font-size:clamp(36px,min(4.62vw,7.85svh),90px);line-height:1.02;letter-spacing:-.043em;margin:.4em 0 .36em}
+#hi{font-size:clamp(16px,1.21vw,21px);line-height:1.55;max-width:40ch;color:#c0c3c6;letter-spacing:-.016em;text-wrap:pretty}
 .intro #inspect{margin-top:clamp(12px,2.4vh,36px);color:var(--bronze);font-size:clamp(14px,1.12vw,18px)}
-#start{background:var(--ink);color:#101113;border-radius:30px;font-size:14px;padding:0 24px;height:50px;gap:26px}
-#start:hover{background:#ffbb98}
+#game{background:var(--ink);color:#101113;border-radius:30px;font-size:14px;padding:0 24px;height:50px;gap:26px}
+#game:hover{background:#ffbb98}
 #welcome .turn{gap:clamp(23px,3vw,54px)}
 #ask svg{width:17px}
 #about{color:#bbbdc1;font:12px var(--mono);letter-spacing:.025em}
@@ -181,10 +181,10 @@ textarea::placeholder{color:#aaacae}
  .wordmark svg{height:auto}
  #welcome{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0;padding:14px 0}
  #welcome .turn{display:flex;justify-content:space-between;gap:10px;width:100%}
- #start{font-size:13px;padding:0 17px;gap:10px;height:45px}
+ #game{font-size:13px;padding:0 17px;gap:10px;height:45px}
  #ask{font-size:13px;gap:6px}
  #about{font-size:11px;min-height:36px;margin:4px auto -6px}
- h1.vision{font-size:clamp(39px,11.3vw,65px);margin:.36em 0}
+ h1.vision{font-size:clamp(29px,9.12vw,59px);margin:.36em 0}
  #hi{font-size:15px;line-height:1.43;max-width:42ch}
  .intro #inspect{margin-top:6px;font-size:14px}
  .grid{grid-template-columns:1fr}
@@ -198,7 +198,7 @@ textarea::placeholder{color:#aaacae}
  nav #work svg{height:20px;width:20px}nav #saved{min-width:27px}
 }
 @media(max-width:374px){
- #start,#ask{font-size:12px;gap:6px}#ask svg{display:none}#start{padding:0 11px}
+ #game,#ask{font-size:12px;gap:6px}#ask svg{display:none}#game{padding:0 11px}
  nav{gap:7px}nav #work,#lang,nav #saved{min-width:21px}
  .wordmark{letter-spacing:.1em}#inside,.top{padding:15px}#hi{font-size:14px}
 }
@@ -299,3 +299,86 @@ dialog:has(.cinema) #inside{padding-top:2px}
 .player video{display:block;width:100%;max-height:61svh;margin:16px auto 4px;background:#0b0c0e}
 .player small{padding-bottom:10px}
 @media(max-width:600px){#inside .filmNav button.screening{margin:0 auto;width:100%;font-size:13px}.filmNav:has(.screening){row-gap:0}}
+
+/* Die beiden Entscheidungen erhalten denselben Raum und dieselbe Farbe. */
+#start:hover{color:var(--bronze)}
+@media(max-width:940px){#welcome .turn{gap:16px}#start svg{display:none}#start,#ask{font-size:13px}}
+@media(max-width:760px){#welcome .turn{gap:10px}#start{display:none}}
+dialog:has(.spiel){background:var(--shade);width:min(1030px,96vw)}
+dialog:has(.spiel) .top{background:var(--shade);padding-block:12px}
+dialog:has(.spiel) .top h2{font-size:clamp(25px,3vw,34px)}
+dialog:has(.spiel) #inside{padding-block:19px 15px}
+.spielKopf,.spielFuss,.spielLauf{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.spielKopf .tag{line-height:1.55}
+.spielLauf{gap:4px;flex-shrink:0}
+.spielLauf i{width:clamp(11px,2.4vw,25px);height:3px;background:#46484c}
+.spielLauf i:nth-child(odd):not(:first-child){margin-left:5px}
+.spielLauf .fertig{background:var(--ice)}
+.spielLauf .aktiv{background:var(--bronze);height:6px}
+.spielSzene{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:3%;margin:12px 0 16px}
+.spielRuf{color:var(--ice);font:13px var(--mono);letter-spacing:.035em;margin-bottom:12px}
+#inside .spiel h3{line-height:1.08;letter-spacing:-.03em;text-wrap:pretty;max-width:35ch;margin:15px 0 24px;font-size:clamp(34px,4.2vw,52px)}
+#inside .spiel h3:focus{outline:none}
+#inside .spielSzene h3{margin:8px 0 16px;line-height:1;font-size:clamp(48px,min(5.5vw,8.2svh),75px);max-width:16ch}
+#inside .spielSzene .spielFrage{font-size:clamp(34px,min(4.5vw,6.6svh),50px);max-width:24ch;line-height:1.06}
+#inside .spielSzene p{font-size:clamp(16px,1.42vw,19px);max-width:44ch;line-height:1.52;margin-bottom:6px;text-wrap:pretty}
+.spielBild{position:relative}
+.spielBild canvas{position:static;height:auto;max-height:clamp(210px,37svh,352px);object-fit:contain;aspect-ratio:820/800}
+.spielPause{position:absolute;bottom:0;right:0;font:12px var(--mono);color:#acb5bd;min-width:52px}
+.spielWahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.spielWahl button{background:#121519;border:1px solid #41464a;border-radius:6px;padding:17px 22px 19px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;gap:7px;line-height:1.47;min-height:110px;text-wrap:pretty}
+.spielWahl span:first-child{color:var(--ice);font:500 17px Text,Arial,sans-serif}
+.spielWahl span+span{color:#d4d5d8;font-size:15px}
+@media(hover:hover){.spielWahl button:hover{border-color:var(--ice);background:#182029}}
+.spielFuss{margin-top:11px;min-height:44px;flex-wrap:wrap;justify-content:start;column-gap:24px;row-gap:0}
+.spielFuss button:last-child{margin-left:auto}
+.spielBilanz{border:0;border-top:1px solid var(--line);border-radius:0;padding:0;margin:0}
+.spielBilanz summary{padding:14px 0;line-height:1.55;font:15px/1.5 Text,Arial,sans-serif;cursor:pointer;color:var(--ice)}
+.spielBilanz .tag{margin-top:17px}
+.spielBilanz:last-of-type{border-bottom:1px solid var(--line);margin-bottom:6px}
+.spielBilanz input{display:block;border:1px solid #595e65;width:min(100%,410px);padding:10px;font:14px var(--mono);margin-top:7px}
+.spielTeilen{margin-top:15px;padding:17px 22px;border:1px solid #34393e;border-radius:6px;background:#111417}
+.spielTeilen [role=status]{color:var(--ice);font-size:16px}
+#inside .spielTeilen small{max-width:84ch;line-height:1.55;margin:9px 0 14px}
+.spielTeilen code{display:block;padding:9px 0;user-select:all;overflow-wrap:anywhere}
+.spielTeilen label{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;font-size:14px}
+.spielTeilen input{width:19px;height:19px;flex-shrink:0;accent-color:var(--ice)}
+@media(max-width:690px){
+ dialog:has(.spiel) .top{padding-block:7px}
+ dialog:has(.spiel) #inside{padding:12px 16px}
+ .spielSzene{grid-template-columns:1fr;gap:0;margin:7px 0 10px}
+ .spielBild{grid-row:1}
+ .spielBild canvas{max-height:clamp(95px,19svh,170px)}
+ .spielPause{font-size:11px}
+ .spielKopf .tag{font-size:10px;letter-spacing:.035em}
+ #inside .spielSzene h3{font-size:clamp(34px,9vw,46px);margin:7px 0 8px;max-width:100%}
+ #inside .spielSzene .spielFrage{font-size:clamp(26px,7vw,35px)}
+ #inside .spielSzene p{font-size:14px;line-height:1.43;margin:6px 0}
+ .spielWahl{grid-template-columns:1fr;gap:8px}
+ .spielWahl button{min-height:74px;padding:12px 14px;gap:4px}
+ .spielWahl span:first-child{font-size:15px}
+ .spielWahl span+span{font-size:14px}
+ .spielRuf{font-size:12px;margin:6px 0}
+ .spielFuss{margin-top:5px;column-gap:10px}
+ #inside .spielFuss small{font-size:12px;flex:1}
+ .spielTeilen{padding:14px}
+ .spielBilanz summary{font-size:14px}
+ .spiel .row{column-gap:16px}
+}
+@media(max-width:690px) and (max-height:680px){
+ dialog:has(.spiel){max-height:98dvh}
+ dialog:has(.spiel) #inside{padding:9px 13px}
+ dialog:has(.spiel) .top{padding:4px 13px}
+ .spielSzene .spielBild{display:none}
+ #inside .spielSzene h3{font-size:30px}
+ #inside .spielSzene .spielFrage{font-size:25px}
+ .spielWahl button{padding:9px 12px}
+ .spielKopf .tag{font-size:10px;letter-spacing:0}
+}
+
+@media(max-width:375px) and (max-height:680px){
+ .intro #hi{font-size:13px}
+ .intro h1.vision{font-size:clamp(26px,8.35vw,31px)}
+ .intro figure{width:min(100%,max(124px,var(--rest,30svh)))}
+ .intro #welcome{padding-block:5px}
+}
