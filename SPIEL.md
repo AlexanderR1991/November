@@ -2,7 +2,7 @@
 
 Ein unbemannter Gleiter sinkt über einem vollen Schulhof. Nebenan ist es still. Ist das ein Grund, dort weniger Menschen zu vermuten? Ist es auch ein Grund, diesen Menschen weniger Schutz zuzugestehen?
 
-**Spiel starten** öffnet drei fiktive Konflikte. Die Bilder sind Formstudien aus dem Film. Die Texte setzen für jeden Fall zwei Handlungsmöglichkeiten voraus. Sie enthalten keine Aussage über reale Technik, Treffer oder Schadenswahrscheinlichkeiten. Das Spiel hat keine Verbindung zu einem Waffensystem. Es gibt keine Punkte, keine Zeitvorgabe und kein Urteil über den Menschen am Bildschirm.
+**Dilemmaspiel** öffnet drei fiktive Konflikte. Die Bilder sind Formstudien aus dem Film. Die Texte setzen für jeden Fall zwei Handlungsmöglichkeiten voraus. Sie enthalten keine Aussage über reale Technik, Treffer oder Schadenswahrscheinlichkeiten. Das Spiel hat keine Verbindung zu einem Waffensystem. Es gibt keine Punkte, keine Zeitvorgabe und kein Urteil über den Menschen am Bildschirm.
 
 | Fall | Erste Spannung | Bei wiederholter Wahl |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Die zwei gleich gestalteten Optionen verbinden eine Entscheidung mit je einem m�
 
 1. Die Offline-Datei überträgt keine Antworten. Auf der privaten Website bleibt die Runde im Arbeitsspeicher, bis nach sechs Entscheidungen das Kontrollkästchen gesetzt und **Runde teilen** gedrückt wird. Das Schließen vor dem Teilen verwirft die Runde.
 2. Die Spieltabelle speichert drei Zahlen und den SHA-256-Prüfwert eines zufälligen Löschcodes. Kein Name, keine Kontokennung, keine Freitexte, Zeitangaben oder Gerätekennung. Die Website selbst setzt eine Anmeldung voraus. Bei wenigen Beiträgen sind auch aus Summen einzelne Antworten ableitbar.
-3. Der Löschcode wird nach dem Teilen angezeigt. Sichere ihn für **Spiel starten → Auswertung → Runde mit Code löschen**. Wer ihn besitzt, kann die zugehörige Runde entfernen. Die Anwendung behält Beiträge bis zum Löschen. Bereits heruntergeladene Summen ändern sich dadurch nicht.
+3. Der Löschcode wird nach dem Teilen angezeigt. Sichere ihn für **Dilemmaspiel → Auswertung → Runde mit Code löschen**. Wer ihn besitzt, kann die zugehörige Runde entfernen. Die Anwendung behält Beiträge bis zum Löschen. Bereits heruntergeladene Summen ändern sich dadurch nicht.
 4. Die Auswertung zählt geteilte Runden. Mehrere Runden pro Person sind möglich. CSV und Anzeige enthalten Summen je Fall, Wahl, Fragevariante und Antwort. Weder Einzelfolgen noch Löschcodes werden ausgegeben. Kein Training oder automatischer Regelwechsel folgt daraus.
 
 ## Nachvollziehen

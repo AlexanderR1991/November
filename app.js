@@ -14,7 +14,7 @@ function sprache(){
  const write=(id,value)=>$(id).querySelector('span').textContent=value;
  document.documentElement.lang=lang;
  document.querySelector('nav').setAttribute('aria-label',t('Sammlung','Collection'));
- document.title='November · '+t('Das KI-System der gesamten Menschheit','The AI system for all humanity');
+ document.title='November · '+t('Militär und Gewissen','Military service and conscience');
  $('qLabel').textContent=t('Fragen','Questions');$('anzahl').textContent=n;
  $('testLabel').textContent=t('Gegenproben','Experiments');$('caseCount').textContent=kurztitel.length;
  $('wLabel').textContent=t('Werkstatt','Workshop');
@@ -25,7 +25,10 @@ function sprache(){
  label('work',t('Werkstatt','Workshop'));
  label('previous',t('Vorige Frage','Previous question'));label('random',t('Zufällige andere Frage','Another random question'));
  label('pos',t('Position in der Sammlung','Position in the collection'));label('close',t('Schließen','Close'));
- write('game',t('Spiel starten','Play'));
+ write('game',t('Dilemmaspiel','Dilemma game'));
+ write('wache',t('Die Wache betreten','Enter the Watch'));
+ label('ask',t('Eigene Frage stellen','Ask a question'));label('ansicht',t('Zwischen Porträt und Linienansicht wechseln','Switch between portrait and line view'));
+ $('portrait').alt=t('November hält eine weiße Blüte. Unter dem goldenen Visier steht eine Träne.','November holds a white flower. A tear glints beneath the gold visor.');
  write('start',t('Fragen erkunden','Explore questions'));write('ask',t('Eigene Frage stellen','Ask a question'));
  write('about',t('Die elfte Stimme','The eleventh voice'));
  write('next',t('Nächste Frage','Next question'));play();
@@ -34,15 +37,41 @@ function sprache(){
 function home(){
  startseite=true;document.body.classList.add('intro');
  $('welcome').hidden=$('hi').hidden=false;$('paging').hidden=true;
- $('code').textContent=t('Forschungsziel','Research aim');$('topic').textContent=t('KI und Ethik','AI and ethics');
- $('question').textContent=t('Mit automatisierter Philosophie moralische Waffensysteme entwickeln.','Developing ethical weapons systems through automated philosophy.');
+ $('code').textContent=t('Militär','Military');$('topic').textContent=t('Gewissen','Conscience');
+ $('question').textContent=t('Wer schützt dich','Who protects you');element('em',$('question'),t('vor mir?','from me?'));
  $('question').className='vision';
- $('hi').textContent=t('Wer darf ein Waffensystem moralisch nennen – und wer darf widersprechen?','Who gets to call a weapons system ethical, and who gets to challenge that judgment?');
+ $('hi').textContent=t('Ich bin November. Du hast mir aufgetragen, dich zu schützen. Was geschieht, wenn du mir widersprichst?','I am November. You asked me to protect you. What happens when you challenge me?');
  $('values').hidden=true;
- $('inspect').querySelector('span').textContent=t('Moralische Vollkommenheit als Grenzwert','Moral perfection as a limit');
+ $('inspect').querySelector('span').textContent=t('Mein Auftrag','My mission');
  $('form').setAttribute('aria-label',t('Ein Gesicht aus bewegten mathematischen Linien.','A face drawn with moving mathematical curves.'));
- merkliste();zeichnen();
+ merkliste();bildwahl();zeichnen();
 }
+let draht=false;
+function bildwahl(){
+ document.body.classList.toggle('draht',draht);
+ $('ansicht').querySelector('span').textContent=draht?t('Porträt','Portrait'):t('Linienansicht','Line view');
+ $('motion').hidden=startseite&&!draht;
+ $('form').setAttribute('aria-hidden',String(startseite&&!draht));
+ $('portrait').hidden=!startseite||draht;
+}
+$('ansicht').onclick=()=>{draht=!draht;bildwahl();groesse()};
+function wacheOeffnen(){
+ oeffne(t('Die Wache','The Watch'));
+ const antwort=element('div',inside,'','wache');
+ WachAnsicht(antwort,lang,id=>{
+   const bezug={saal:'N001',stelle:'N010',bild:'N079',ende:'N197'};
+   const z=fragen.findIndex(f=>f[0]===bezug[id]);
+   if(z>=0)vertiefen(z);
+   const reihe=element('div',inside,'','jump');
+   link(reihe,t('Zurück zur Wache','Back to the Watch'),()=>{
+     oeffne(t('Die Wache','The Watch'));inside.append(antwort);antwort.querySelector('.wTitel').focus({preventScroll:true});
+   });
+   inside.prepend(reihe);
+ },neueSprache=>{
+   lang=neueSprache;sprache();$('titre').textContent=t('Die Wache','The Watch');
+ });
+}
+$('wache').onclick=wacheOeffnen;
 $('game').onclick=()=>spielStart();
 $('home').onclick=home;$('start').onclick=()=>go(idx);
 $('lang').onclick=()=>{lang=lang==='de'?'en':'de';sprache()};
@@ -75,7 +104,7 @@ $('save').onclick=()=>{
  merkliste();
 };
 function zeige(i){
- startseite=false;document.body.classList.remove('intro');$('hi').hidden=$('welcome').hidden=true;$('paging').hidden=$('values').hidden=false;
+ startseite=false;document.body.classList.remove('intro');bildwahl();$('hi').hidden=$('welcome').hidden=true;$('paging').hidden=$('values').hidden=false;
  $('form').setAttribute('aria-label',t('Zwei Kurvenflächen veranschaulichen die Spannung der Werte.','Two surfaces of curves illustrate the tension between values.'));
  idx=(i+n)%n;
  const [id,thema,a,b,text]=fragen[idx];
@@ -229,7 +258,7 @@ function zeichnen(){
 }
 let then=0;
 function frame(now){
- if(!still&&!document.hidden&&!panel.open&&now-then>41){
+ if((!startseite||draht)&&!still&&!document.hidden&&!panel.open&&now-then>41){
   zeit+=Math.min(.1,(now-then)/1000);then=now;zeichnen();
  }
  requestAnimationFrame(frame);

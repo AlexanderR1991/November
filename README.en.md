@@ -2,6 +2,16 @@
 
 [Deutsch](README.md) · [480 questions](fragen.en.tsv) · [Search model](MODELL.md) · [Command line](CLI.md)
 
+> Who protects you from me?
+
+**[The Watch](wache/README.md)** takes place at a school after a ceasefire. On Monday each family receives an invitation. Mira thinks hers is a bill. By Thursday the town has signed the handover. Mira and her daughter are still at the gate.
+
+Choose **Enter the Watch**. Try a different assumption and challenge the rule even if you stand by your answer. The record distinguishes objections, missing evidence and deliberately open answers. **My mission** includes the pledge and the earlier research aim. **Line view** brings back the animated portrait.
+
+The [standalone package](FREIGABE.md) is a private draft. It excludes the original game data and artwork. No public release or licence has been approved.
+
+## Earlier research aim
+
 > Developing ethical weapons systems through automated philosophy.
 
 **Who gets to call a weapons system ethical, and who gets to challenge that judgment?** November tests this ambition through fictional cases. Automated counterquestions bring people who would bear the risks into view. The project cannot authorise the use of force or certify a weapon as ethical.
@@ -24,7 +34,7 @@ Now add Kim’s secret to the letter. The original model would never notice. A [
 
 ## Do we shoot it down?
 
-Select **Play** for three fictional dilemmas. Both choices lead to a counterquestion. Repeat a decision and the next question challenges the principle behind it. The game has 64 paths and no moral score. On the private site, completed rounds can be submitted voluntarily. Save the deletion code to withdraw later under **Play → Results**. The totals count rounds, not individuals. Anyone can play more than once.
+Select **Dilemma game** for three fictional dilemmas. Both choices lead to a counterquestion. Repeat a decision and the next question challenges the principle behind it. The game has 64 paths and no moral score. On the private site, completed rounds can be submitted voluntarily. Save the deletion code to withdraw later under **Dilemma game → Results**. The totals count rounds, not individuals. Anyone can play more than once.
 
 ## Explore offline
 

@@ -120,23 +120,35 @@ function spielStart(){
   if(body.action==='stats'?!Number.isSafeInteger(obj.total):obj.ok!==true)throw Error();
   return obj;
  }
+ async function loeschen(receipt){
+  const eigeneRunde=receipt.toLowerCase()===beleg;
+  // Ein Widerruf gilt in der Oberfläche schon vor der Antwort des Servers.
+  if(eigeneRunde){zugestimmt=false;zustand='loeschenOffen'}
+  await anfrage({action:'delete',receipt});
+  if(eigeneRunde)zustand='geloescht';
+ }
  function teilen(box){
   const gruppe=element('section',box,'','spielTeilen');
   const meldung=element('div',gruppe);meldung.setAttribute('role','status');
   const aktion=element('div',gruppe);
   function aktualisieren(){
    aktion.replaceChildren();
-   const fertig=zustand==='geteilt',offen=zustand==='ungewiss';
-   meldung.textContent=wartet?t('Wird verarbeitet …','Processing …'):fertig?t('Runde geteilt. Hebe deinen Löschcode auf.','Round shared. Keep your deletion code.'):offen?t('Bestätigung fehlt. Mit demselben Code kannst du erneut senden oder löschen.','No confirmation received. Retry or delete with this same code.'):zustand==='geloescht'?t('Deine Runde ist aus der Auswertung entfernt.','Your round is no longer in the results.'):t('Freiwillig zur Forschung beitragen','Contribute to the study · optional');
+   const teilenOffen=zustand==='teilenOffen',loeschenOffen=zustand==='loeschenOffen';
+   if(wartet)meldung.textContent=t('Wird verarbeitet …','Processing …');
+   else if(zustand==='geteilt')meldung.textContent=t('Runde geteilt. Hebe deinen Löschcode auf.','Round shared. Keep your deletion code.');
+   else if(teilenOffen)meldung.textContent=t('Bestätigung fehlt. Mit demselben Code kannst du erneut senden oder löschen.','No confirmation received. Retry or delete with this same code.');
+   else if(loeschenOffen)meldung.textContent=t('Löschen nicht bestätigt. Bitte versuche es mit demselben Code erneut.','Deletion not confirmed. Please retry with the same code.');
+   else if(zustand==='geloescht')meldung.textContent=t('Deine Runde ist aus der Auswertung entfernt.','Your round is no longer in the results.');
+   else meldung.textContent=t('Freiwillig zur Forschung beitragen','Contribute to the study · optional');
    if(zustand==='geloescht')return;
    if(beleg){
     element('code',aktion,beleg);
     element('small',aktion,t('Zum späteren Löschen brauchst du diesen Code. Bereits exportierte Summen bleiben unverändert.','Keep this code to delete later. Previously exported totals will not change.'));
     const reihe=element('div',aktion,'','row');
-    link(reihe,t('Löschcode sichern','Save deletion code'),()=>datei('November-'+t('Loeschcode','Deletion-code'),[t('Spiel starten → Auswertung → Runde mit Code löschen','Play → Results → Delete using a code'),beleg]));
+    link(reihe,t('Löschcode sichern','Save deletion code'),()=>datei('November-'+t('Loeschcode','Deletion-code'),[t('Dilemmaspiel → Auswertung → Runde mit Code löschen','Dilemma game → Results → Delete using a code'),beleg]));
     if(wartet)return;
-    link(reihe,t('Runde löschen','Delete round'),()=>sende('delete'));
-    if(offen)link(reihe,t('Erneut teilen','Retry sharing'),()=>sende('save'));
+    link(reihe,loeschenOffen?t('Löschen erneut versuchen','Retry deletion'):t('Runde löschen','Delete round'),()=>sende('delete'));
+    if(teilenOffen)link(reihe,t('Erneut teilen','Retry sharing'),()=>sende('save'));
    }else{
     element('small',aktion,t('Für die private Auswertung speichert November deine sechs Antworten ohne Namen oder Kontokennung. Mit einem Löschcode kannst du sie wieder entfernen. Bei wenigen Runden können Antworten erkennbar sein.','November stores your six answers for private analysis without your name or account ID. You can remove them with a deletion code. With few rounds, answers may be identifiable.'));
     const row=element('div',aktion,'','row');
@@ -148,7 +160,7 @@ function spielStart(){
    }
   }
   async function sende(action){
-   if(wartet)return;
+   if(wartet||(action==='save'&&!zugestimmt))return;
    if(!beleg){
     if(!globalThis.crypto?.randomUUID){meldung.textContent=t('Sicheres Teilen ist hier nicht verfügbar.','Secure sharing is unavailable here.');return}
     beleg=crypto.randomUUID();
@@ -158,9 +170,12 @@ function spielStart(){
    navigation.forEach(b=>b.disabled=true);
    wartet=true;aktualisieren();
    try{
-    await anfrage(action==='save'?{action,receipt:beleg,codes:spielCodes(antworten)}:{action,receipt:beleg});
-    zustand=action==='save'?'geteilt':'geloescht';
-   }catch{zustand='ungewiss'}
+    if(action==='delete')await loeschen(beleg);
+    else{
+     await anfrage({action,receipt:beleg,codes:spielCodes(antworten)});
+     zustand='geteilt';
+    }
+   }catch{if(action==='save')zustand='teilenOffen'}
    wartet=false;
    navigation.forEach(b=>b.disabled=false);
    if(box.isConnected)aktualisieren();
@@ -170,7 +185,7 @@ function spielStart(){
  function auswertung(){
   const box=bereich(ausTitel);
   const row=element('div',box,'','row');
-  link(row,navZurueck,anzeigen);
+  const zurRunde=link(row,navZurueck,anzeigen);
   link(row,loeschTitel,()=>{entfernen.open=true;code.focus()});
   const entfernen=element('details',box,'','spielBilanz');
   element('summary',entfernen,t('Einwilligung zurückziehen','Withdraw consent'));
@@ -179,14 +194,13 @@ function spielStart(){
   const del=link(entfernen,t('Runde löschen','Delete round'),async()=>{
    const r=code.value.trim();
    if(!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(r)){info.textContent=t('Bitte prüfe den Löschcode.','Check the deletion code.');return}
-   del.disabled=true;
+   del.disabled=zurRunde.disabled=true;
    try{
-    await anfrage({action:'delete',receipt:r});
-    if(r.toLowerCase()===beleg)zustand='geloescht';
+    await loeschen(r);
     code.value='';info.textContent=t('Zu diesem Code ist keine Runde mehr gespeichert.','No round remains stored for this code.');
     laden();
    }catch{info.textContent=t('Löschen nicht bestätigt. Bitte erneut versuchen.','Deletion not confirmed. Please try again.')}
-   del.disabled=false;
+   del.disabled=zurRunde.disabled=false;
   });
   const info=element('small',entfernen);info.setAttribute('role','status');
   const ergebnis=element('div',box);

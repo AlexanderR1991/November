@@ -16,6 +16,12 @@ Der gesonderte Oberflächentest setzt eine vorhandene Playwright-Installation f�
 
 Das Titelbild lässt sich mit `node titel.mjs` direkt aus der mathematischen Oberfläche neu zeichnen.
 
+## Die Wache
+
+`node pruefen.mjs` prüft zusätzlich die neun Kombinationen aus Akte und Zusatzfrage, alle 216 Wege durch die zweisprachigen Einzelfälle, die getrennte Erfassung eines Widerspruchs sowie den [Paketbau](FREIGABE.md). Die Tests zum bisherigen Dilemmaspiel simulieren auch einen abgebrochenen Löschversuch. Nach diesem darf die Runde nur erneut zum Löschen angeboten werden.
+
+`node wache-check.cjs` prüft die eigenständige und die eingebettete Fassung mit denselben Tastatureingaben. Nach dem Paketbau lässt sich auch der entpackte Ordner als Argument übergeben. Voraussetzung wie bei `browser-check.cjs`. Bei fünf Breiten von 320 bis 1366 Pixeln werden das Wechseln von Sprachen und Belegen, Fokus, privater Textdownload, Rückkehr aus dem Archiv und Neubeginn kontrolliert. Beide Offline-Fassungen dürfen keine HTTP-Anfrage senden.
+
 ## Einen Befund prüfen
 
 1. Nenne ID, Ausgangsregel und die denkbar stärkste Gegenposition. Verwende nur fiktive Fälle. Trenne persönliche Wertung, beobachtete Ausgabe und Folgerung.

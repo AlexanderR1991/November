@@ -12,7 +12,7 @@ const fs=require('node:fs');
   const ev=f=>p.evaluate(f), go=async s=>p.locator(s).first().click(),close=async()=>{await p.keyboard.press('Escape');await p.waitForFunction(()=>!panel.open&&!inside.firstChild)};
   const get=async s=>p.locator(s).first().innerText();
   await p.goto('file://'+process.cwd()+'/November.html');await ev(()=>document.fonts.ready);
-  assert(await ev(()=>still)); await go('#motion');await p.waitForTimeout(300);assert(await ev(()=>zeit>0));await go('#motion');
+  assert(await ev(()=>still)); await go('#ansicht');await go('#motion');await p.waitForTimeout(300);assert(await ev(()=>zeit>0));await go('#motion');
   await go('#game');assert.match(await get('.spiel h3'),/Schießen wir das Ziel ab/);
   assert.equal(await get('.spielPause'),'Bewegen');
   await p.locator('.spielWahl button').last().press('Enter');assert.match(await get('.spiel h3'),/Lehrerin/);
@@ -24,7 +24,7 @@ const fs=require('node:fs');
   await close();
   await go('#inspect');assert.equal(await get('.experiment .tag'),'Nachfragen / 10 s');
   await go('.experiment button');assert.match(await get('.experiment .tag'),/Stopp.*5 s/);
-  await p.locator('#lage').selectOption('1');await go('summary');assert.equal(await p.locator('tbody tr').count(),9);await close();
+  await p.locator('#lage').selectOption('1');await p.getByText('Alle neun Strategien vergleichen',{exact:true}).click();assert.equal(await p.locator('tbody tr').count(),9);await close();
   await go('#inspect');await go('#inside .solid');await p.locator('#kim-consent').selectOption('nein');assert.match(await get('.experiment .outcome:nth-child(2)'),/Stopp/);await close();
   await go('#about');assert.equal(await get('#titre'),'Die elfte Stimme');
   await go('.experiment button:nth-child(2)');assert.equal(await p.locator('.stimmen .found').count(),1);assert.match(await get('.experiment p'),/Platz 11/);
@@ -91,7 +91,7 @@ const fs=require('node:fs');
       if(!panel.open)for(const e of document.querySelectorAll('button:not([hidden])')){const rect=e.getBoundingClientRect();if(rect.width&&(rect.right>innerWidth+1||rect.left<0))too.push(name+':'+e.id)}
      }
      check('home');
-     for(const fn of [spielStart,elfteStimme,()=>kino(0),()=>kino(1),()=>kino(2),mandat,grenze,werkstatt,methode,eingabe,quellenProbe,()=>dialogZuZweit(0),()=>forschungsbuch(0),()=>atlas(fragen[0][1]),()=>vertiefen(43),()=>liste(),()=>proben(),...(typeof revision==='function'?[revision]:[])]){fn();check(fn.name||fn.toString())}
+     for(const fn of [wacheOeffnen,spielStart,elfteStimme,()=>kino(0),()=>kino(1),()=>kino(2),mandat,grenze,werkstatt,methode,eingabe,quellenProbe,()=>dialogZuZweit(0),()=>forschungsbuch(0),()=>atlas(fragen[0][1]),()=>vertiefen(43),()=>liste(),()=>proben(),...(typeof revision==='function'?[revision]:[])]){fn();check(fn.name||fn.toString())}
      for(let i=1;i<=12;i++){proben(i);check(i)}
      panel.close();return too
     });
