@@ -382,3 +382,102 @@ dialog:has(.spiel) #inside{padding-block:19px 15px}
  .intro figure{width:min(100%,max(124px,var(--rest,30svh)))}
  .intro #welcome{padding-block:5px}
 }
+
+/* Die Wache. Porträt und das mathematische Gesicht teilen eine Bühne. */
+#ansicht,#wache{display:none}
+.intro{--bronze:#e1c18b;--ice:#e7d5b9;--line:#d4c9a638;background:#090e0d}
+.intro.draht{background:var(--shade)}
+.intro .shell{isolation:isolate;position:relative}
+.intro header,.intro footer{position:relative;z-index:2}
+.intro .wordmark svg{color:#ebc991}
+#portrait{position:absolute;inset:0 0 0 auto;width:60%;height:100%;object-fit:cover;object-position:51% 42%;z-index:-1;pointer-events:none;
+ mask-image:linear-gradient(to right,transparent,#000 30%,#000 99%),linear-gradient(to bottom,#0006,#000 18%,#000 76%,#0004);
+ mask-composite:intersect}
+.intro:not(.draht) #form{visibility:hidden}
+.intro:not(.draht) figure{align-self:stretch;width:100%;aspect-ratio:auto}
+.intro #ansicht{position:absolute;bottom:1%;right:0;display:flex;padding:5px 14px;min-height:44px;background:#090c09bf;border:1px solid #e8dfc754;border-radius:26px;font-size:.875rem;gap:8px;color:#f8e9cc}
+.intro.draht #ansicht{right:auto;left:0;bottom:0}
+#ansicht svg{width:18px;height:18px;stroke-width:1.15}
+#ansicht:hover{border-color:var(--bronze)}
+.intro main{grid-template-columns:52% 48%;padding-block:3.4svh}
+.intro .meta{letter-spacing:.18em;color:#e6d3b1;font-size:.84rem;gap:18px}
+.intro .dash{width:44px;background:#a89169}
+.intro h1.vision{font-size:clamp(3.2rem,min(6.7vw,10.4svh),8.5rem);margin:.37em 0 .36em;line-height:1.01;letter-spacing:-.043em}
+.intro h1.vision em{display:block;color:#ecd1a3;font-family:Georgia,'Times New Roman',serif;font-size:.92em;letter-spacing:-.052em;font-weight:400;line-height:1.14}
+.intro #hi{font-size:clamp(1.05rem,1.34vw,1.375rem);max-width:38ch;color:#d0d5cf;text-wrap:pretty;line-height:1.62}
+.intro .actions,.intro #wache{display:flex;align-items:center}
+.intro .actions{gap:clamp(20px,2.4vw,48px);margin-top:clamp(24px,4.7svh,60px);flex-wrap:wrap}
+.intro #wache{border-radius:3px;background:#e8c994;color:#12150f;min-height:56px;padding:12px 25px;gap:13px;font-size:1rem;font-weight:500;box-shadow:0 5px 30px #04050038}
+.intro #wache:hover{background:#ffdfaa}
+.intro #wache svg{width:22px;height:22px;stroke-width:1.5}
+.intro #inspect{margin:0;color:#e9e4d8;font-size:1rem;gap:10px}
+.intro #inspect:after{background:#d6bd88a8}
+.intro #inspect svg,.intro #welcome svg use[href="#arrow"]{display:none}
+.intro #game{background:none;color:#f1ddba;font-size:.96rem;padding:0;gap:0;min-height:44px;font-weight:500}
+.intro #game svg,.intro #start svg{display:none}
+.intro #game:before{content:'';display:block;width:11px;height:11px;border:1px solid #e8c994;transform:rotate(45deg);margin:0 14px 0 3px}
+.intro #game:hover,.intro #inspect:hover{color:#ffdc9e}
+.intro #about i{background:var(--bronze);box-shadow:none}
+.intro #about,.intro #start,.intro #ask{color:#dddcd4;font-size:.94rem}
+.intro #welcome button:hover{color:var(--bronze)}
+dialog:has(.wache){width:min(980px,96vw);background:#0d1211;color:#f7f1e7;border:1px solid #414840}
+dialog:has(.wache) .top{background:#0d1211;padding-block:12px;border-color:#374039}
+dialog:has(.wache) .top h2{font-size:2.1rem}
+dialog:has(.wache) #inside{padding-top:6px}
+dialog:has(.wache) details{margin:0}
+@media(min-width:761px) and (max-width:1040px){
+ .intro #wache{padding:10px 16px;font-size:.92rem}
+ .intro #inspect{font-size:.93rem}
+ .intro .actions{gap:18px}
+ .intro #portrait{width:56%}
+ .intro #welcome button{font-size:.9rem}
+}
+@media(max-width:760px){
+ .intro main{display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:0 0 22px}
+ .intro #portrait{width:100%;height:100%;position:absolute;object-position:50% 43%;mask-image:linear-gradient(to bottom,#0006,#000 19%,#000 64%,transparent 100%)}
+ .intro .shell{grid-template-rows:auto 1fr auto}
+ .intro:not(.draht) #portrait{height:clamp(328px,54svh,640px);object-position:48% 43%}
+ .intro:not(.draht) figure{order:-1;flex:1;min-height:clamp(165px,32svh,460px)}
+ .intro.draht figure{order:-1;align-self:center;width:min(78vw,38svh);margin-top:8px}
+ .intro.draht #ansicht{left:-6vw;bottom:0}
+ .intro.draht #motion{left:auto;right:-6vw}
+ .intro #ansicht{bottom:8%;padding:0 11px;font-size:.8rem}
+ .intro #ansicht span{display:none}
+ .intro.draht #ansicht span{display:block}
+ .intro .meta{font-size:.76rem;gap:10px;letter-spacing:.14em}
+ .intro .dash{width:26px}
+ .intro h1.vision{font-size:clamp(2.6rem,min(12vw,7.2svh),4.6rem);margin:.31em 0;line-height:1}
+ .intro #hi{font-size:1rem;line-height:1.48}
+ .intro #wache{font-size:.94rem;padding:10px 16px;min-height:48px;gap:8px}
+ .intro #wache svg{width:18px;height:18px}
+ .intro #inspect{font-size:.9rem}
+ .intro .actions{gap:18px;margin-top:18px}
+ .intro #welcome{gap:2px;justify-content:space-between;padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+ .intro #welcome .turn{display:contents}
+ .intro #welcome button{font-size:.84rem}
+ .intro #game:before,.intro #about i,.intro #ask svg{display:none}
+ .intro #welcome #about{margin:0;min-height:44px}
+}
+@media(max-width:520px){
+ .intro #welcome #ask span{font-size:0}
+ .intro #welcome #ask{order:3;gap:0}
+ .intro #welcome #ask svg{display:block;margin-inline:8px;width:20px;height:20px}
+ .intro #welcome #start{display:none}
+ .intro .copy{margin-top:-12px}
+}
+@media(max-width:375px){
+ .intro #wache{padding-inline:10px;font-size:.86rem}
+ .intro #wache svg{display:none}
+ .intro #inspect{font-size:.875rem}
+ .intro h1.vision{font-size:2.35rem}
+ .intro #hi{font-size:1rem}
+}
+@media(max-width:760px) and (max-height:520px){
+ .intro:not(.draht) figure{min-height:120px}
+ .intro:not(.draht) #portrait{height:250px;object-position:center 42%}
+}
+
+.eid{padding:0 0 0 1.5rem;margin:.75rem 0 0;color:#e3e3da;font-size:1rem}
+.eid li{padding:.44rem 0 .44rem .6rem;line-height:1.55}
+.eid li::marker{font:normal .86rem var(--mono);color:var(--bronze)}
+.wEintrag .wText{line-height:1.45}

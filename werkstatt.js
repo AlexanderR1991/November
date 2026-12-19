@@ -30,6 +30,7 @@ function werkstatt(){
  [t('Das Modell','The model'),t('Wo die Suche scheitert.','Where the search fails.'),methode],
  [t('Die elfte Stimme','The eleventh voice'),t('Wer fehlt unter den ersten fünf Treffern?','Who is missing from the first five results?'),elfteStimme],
  [t('800 Millisekunden','800 milliseconds'),t('Drei fiktive Waffensysteme und ihre moralischen Konflikte.','Three fictional weapons systems and their ethical dilemmas.'),()=>kino()],
+ [t('Die Wache','The Watch'),t('Vier zivile Einwände nach dem Waffenstillstand.','Four civilian objections after a ceasefire.'),wacheOeffnen],
  [t('Das Spiel','The game'),t('Schießen wir das Ziel ab? Drei fiktive Entscheidungen und ihre Folgen.','Do we shoot it down? Three fictional decisions and their consequences.'),()=>spielStart()]
  ].forEach(([name,desc,fn],i)=>item(menue,String(i+1).padStart(2,'0'),name,desc,fn));
  const row=element('div',inside,'','jump');

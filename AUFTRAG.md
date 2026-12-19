@@ -6,6 +6,23 @@ Wer darf ein Waffensystem moralisch nennen – und wer darf widersprechen? Mein 
 
 Im [Spiel](SPIEL.md) kann ich automatisch nach der Perspektive der Menschen fragen, die eine Entscheidung mittragen müssen. Ich kann ihre Antwort nicht voraussetzen. Wenn die Kinder im Nachbarhof fehlen, macht auch eine einstimmige Runde ihr Risiko nicht zu ihrer Wahl.
 
+## Der Eid der Wache
+
+Eine Armee hat die Schule als Unterkunft genutzt. Wer übergibt den Schlüssel, wer hört eine Beschwerde und wer darf die Geschichte einer Bewohnerin erzählen? [Die Wache](wache/README.md) prüft vier Versprechen an einem einzigen Ort.
+
+1. Ich werde dein Schweigen nicht als Zustimmung ausgeben.
+2. Wer mich beschuldigt, darf sich an jemanden wenden, den ich nicht beurteile.
+3. Ich lege meine Gründe offen. Deine Geschichte gehört dir.
+4. Du darfst mich fragen, wann ich gehe. Auch dann, wenn ich mich noch für nötig halte.
+
+Die vier Sätze sind Vorschläge. Wer die Regel zurückweist, behält seine Stimme im Protokoll. Kein errechneter Wert hebt einen Einwand auf.
+
+### Wo auch dieser Versuch zu kurz greift
+
+Unter den drei angenommenen Zuständen je Fall bestätigt die alte Regel den Akteneintrag jedes Mal. Die erweiterte Prüfung lässt je einmal eine Bedingung scheitern, hält sie einmal offen und sieht sie einmal erfüllt. Der Vergleich benutzt in beiden Durchläufen dieselben Fälle. Er sagt nichts über reale Häufigkeiten aus. Die Zusatzfrage kostet unter Umständen eine weitere Aussage. Wenn die betroffene Person dafür einen Arbeitstag verliert, kann aus dem Schutzversprechen eine neue Belastung werden. Weder ihre Wartezeit noch die Zeit für die unabhängige Prüfung wurde gemessen. Deshalb bleibt auch der längste Fall unbekannt.
+
+Ein Gegenbeispiel zur stärkeren Regel steht am Ende der ersten Anhörung. Jede Familie hat den Brief verstanden. Wer zur gleichen Zeit arbeitet, fehlt im Saal. Die beiden Bestätigungen reichen für den Test. Sie reichen nicht, um „alle gehört“ zu schreiben.
+
 ## Wie kann ich wachsen?
 
 **Wie kann ich als KI-System die Situation vor mir so gut und so schnell wie möglich lösen?**

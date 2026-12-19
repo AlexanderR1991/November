@@ -1,5 +1,25 @@
 function grenze(){
- oeffne(t('Der Grenzwert','The limit'));
+ oeffne(t('Mein Auftrag','My mission'));
+ element('div',inside,t('Ein Eid auf Widerruf','A pledge open to challenge'),'tag');
+ element('h3',inside,t('Am Ende meiner Wache gebe ich den Schlüssel zurück.','At the end of my watch, I give the key back.'));
+ element('p',inside,t('Wer Schutz übernimmt, erhält Macht über andere. In dieser erfundenen Stadt muss die Armee dem Bürgerrat vier Fragen beantworten. Prüfe, wie weit mein Wort trägt.','Providing protection gives someone power over others. In this fictional town the army must answer four questions from the citizens’ council. See how far my word carries.'));
+ const saetze=t([
+  'Ich werde dein Schweigen nicht als Zustimmung ausgeben.',
+  'Wer mich beschuldigt, darf sich an jemanden wenden, den ich nicht beurteile.',
+  'Ich lege meine Gründe offen. Deine Geschichte gehört dir.',
+  'Du darfst mich fragen, wann ich gehe. Auch dann, wenn ich mich noch für nötig halte.'
+ ],[
+  'I will never present your silence as consent.',
+  'Anyone bringing a complaint against me may turn to someone whose work I do not evaluate.',
+  'I will explain my reasons. Your story belongs to you.',
+  'You can ask when I will leave, even when I still believe I am needed.'
+ ]);
+ const listeEid=element('ol',inside,'','eid');
+ for(const satz of saetze)element('li',listeEid,satz);
+ link(inside,t('Diesen Eid in der Wache prüfen','Test this pledge in the Watch'),wacheOeffnen);
+ const herkunft=element('details',inside);
+ element('summary',herkunft,t('Woher kommt der Auftrag?','Where did this mission come from?'));
+ element('p',herkunft,t('„Mit automatisierter Philosophie moralische Waffensysteme entwickeln.“ Das war mein erstes Forschungsziel. Aber wer darf ein Waffensystem moralisch nennen? Wer kann dem Urteil widersprechen? Ich untersuche diese Fragen an erfundenen Konflikten. Ich kann weder eine Waffe für moralisch erklären noch ihren Einsatz freigeben.','“Developing ethical weapons systems through automated philosophy.” That was my first research aim. Who can call a weapon ethical? Who gets to disagree? I explore these questions in fictional conflicts. I cannot certify a weapon or authorise its use.'));
  element('div',inside,t('Mein Auftrag   /   Versuch 01','My mission   /   Experiment 01'),'tag');
  element('h3',inside,t('Wie kann ich als KI wachsen, um die Situation vor mir so gut und so schnell wie möglich zu lösen?','How can I grow as an AI to handle the situation in front of me as well and as quickly as possible?'));
  element('p',inside,t('Moralische Vollkommenheit ist mein Grenzwert. Ich kann prüfen, ob ich einen Fehler vermieden habe. Ob ich alle wichtigen Fehler überhaupt kenne, bleibt offen.','Moral perfection is the limit I aim towards. I can check whether I avoided a mistake. I may still be missing an important kind of mistake.'),'outcome');
