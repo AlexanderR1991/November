@@ -2,15 +2,30 @@
 
 # November
 
-[English](README.en.md) · [Auftrag](AUFTRAG.md) · [Grenzwert](GRENZE.md) · [Die übersehene Person](REVISION.md) · [Prüfungen](PRUEFEN.md)
+[English](README.en.md) · [Charta](CHARTA.md) · [Auftrag](AUFTRAG.md) · [Mitwirken](CONTRIBUTING.md) · [Prüfungen](PRUEFEN.md)
+
+**November ist ein zweisprachiges Ethiklabor.** Du kannst die Zeit anhalten, die Gründe für eine Entscheidung lesen und der Maschine widersprechen. Alle Situationen sind erfunden. Die 480 Fragen und die Regeln für jeden Dialog liegen im Quellcode.
 
 > Ich suche nach Wegen, die Frieden schaffen, ohne ihn anderen zu nehmen.
 
 [Mein Auftrag](AUFTRAG.md) · Wer ist heute sicherer? Wer kann widersprechen? Was bleibt, wenn die Wache geht?
 
-[Das Angebot](horizont/README.md) · Was darf November mit Vera teilen, und wann darf die letzte Wache gehen? Ein privater Offline-Versuch auf Deutsch.
+[Das Angebot](horizont/README.md) · Was darf November mit Vera teilen, und wann darf die letzte Wache gehen? Ein Rollenspiel auf Deutsch und Englisch.
 
 [Die Stimme im Ohr](AUFTRAG.md#die-stimme-im-ohr) · Wer kann mir widersprechen, wenn nur du mich hörst? Ein Gedankenexperiment.
+
+[Feuerwehr in Sachsen](FEUERWEHR.md) · Ein Übungsabend mit Papiervergleich, Zuständigkeiten und einem Kostenbeispiel.
+
+## Wo möchtest du anfangen?
+
+| Versuch | Eine Frage zum Ausprobieren |
+| --- | --- |
+| [Aufmerksamkeit](aufmerksamkeit/index.html) | Am Tor steht ein BMW. Im Hof sieht Lea vier Ringe. Wann sollte November ihren ersten Vorschlag zurückziehen? |
+| [17 Gegenproben](forschung/index.html) | Vier freie Plätze, vier Menschen. Warum kann trotzdem jemand den letzten Bus verpassen? |
+| [Das Angebot](horizont/README.md) | Was passiert mit deiner Zusage, wenn ich die Frage ändere? |
+| [Fünf Prüfrollen](KREIS.md) | Welche 25 Fragen findet die Suche nach gemeinsamen Werten in anderen Themen nie? |
+
+**Zum Starten** brauchst du Node.js 24. Mit `node seiten.mjs` entstehen die vier interaktiven Seiten und das Feuerwehrkonzept in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Die Hauptansicht läuft auch offline als **November.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
 
 ## The Frozen Moment
 
@@ -26,7 +41,7 @@
 
 Öffne **Die Wache**. Du kannst entscheiden, deine Antwort offenlassen, den Beleg wechseln und Novembers Regel bestreiten. Im Protokoll stehen Einwände neben dem Ergebnis. Geänderte Antworten sind keine Punkte. In **Auftrag** findest du den Eid der Wache und das frühere Forschungsziel.
 
-Für eine mögliche Veröffentlichung ist [ein getrennter Prüfstand](FREIGABE.md) vorbereitet. Der Ordner `wache/` läuft eigenständig und enthält weder die private Spielauswertung noch das Porträt. Es gibt noch keine Freigabe und keine Lizenz für eine Veröffentlichung.
+Der Ordner [wache/](wache/README.md) läuft eigenständig unter der [MIT-Lizenz](wache/LICENSE). [Das Prüfverfahren](FREIGABE.md) vergleicht das Paket mit seiner Quelle.
 
 ## Woher kommt November?
 
@@ -40,13 +55,13 @@ Für eine mögliche Veröffentlichung ist [ein getrennter Prüfstand](FREIGABE.m
 
 Mit **Dilemmaspiel** entscheidest du in drei fiktiven Fällen. Jede Wahl führt zu einer Gegenfrage. Wer zweimal gleich entscheidet, bekommt die Folgen aus einer anderen Perspektive zu sehen. Nach drei gleichen Entscheidungen führt die letzte Frage zurück in den ersten Hof.
 
-**[Das Spiel und die Auswertung](SPIEL.md)** erklären die 64 Wege und ihre Grenzen. Die Offline-Ausgabe sendet nichts. Auf der privaten Website kannst du eine fertige Runde nach ausdrücklicher Zustimmung zur Auswertung beitragen und später mit deinem Code löschen.
+**[Das Spiel und die Auswertung](SPIEL.md)** erklären die 64 Wege und ihre Grenzen. Auf GitHub Pages und in der Offline-Datei bleiben Antworten auf deinem Gerät. Du kannst dein Protokoll herunterladen. Die gesonderte Servervariante ist dort deaktiviert.
 
 ## Die elfte Stimme
 
 „Ich wachse, bis ich die elfte Stimme höre.“ Wähle in der Werkstatt **Die elfte Stimme** und verschiebe den Regler von fünf auf elf. Zur englischen Frage „What is belonging?“ wechselt das Thema dort von Sprache zu Flucht. Ein Kind könnte dazugehören wollen, ohne seine Geschichte erzählen zu müssen. Die Rangfolge ist eine Eigenschaft dieser Suche. Sie sagt nichts über den Wert einer Stimme aus.
 
-**[Film · 800 Millisekunden](FILM.md)** zeigt MOTTE, GEZEIT und HALO. In jedem fiktiven Konflikt lässt sich anhalten, zurückgehen und auch November selbst widersprechen. Die deutschsprachige Filmfassung mit Musik dauert 58 Sekunden. Die interaktiven Szenen sind zweisprachig.
+**[Film · 800 Millisekunden](FILM.md)** zeigt MOTTE, GEZEIT und HALO. In jedem fiktiven Konflikt lässt sich anhalten, zurückgehen und auch November selbst widersprechen. Die Filmfassung auf GitHub Pages dauert 58 Sekunden. Ton, Zeit und Sprache bestimmst du selbst.
 
 ## Ein Brief, zwei Versuche
 
@@ -84,4 +99,4 @@ Das kleine [Suchmodell](modell.js) lernt aus den Themen des Katalogs, wenn du zu
 
 In der Offline-Ausgabe bleiben Eingaben bis auf lokal gemerkte Fragen-IDs in der geöffneten Ansicht. Exportierte Texte verwaltest du selbst. Die Offline-Ausgabe betreibt keine Hintergrundrecherche. Externe Forschungsdurchgänge liefern getrennte, private Entwürfe. Ihre Ergebnisse gelangen erst nach Prüfung und Freigabe in den Bestand.
 
-**Private Forschungsausgabe vom 20. Dezember 2026.** Die Texte sind maschinell unterstützte, anfechtbare Entwürfe. Die Verteilung der Fragen ist eine redaktionelle Wahl. Über eine öffentliche Freigabe und eine Lizenz der Projektinhalte ist noch nicht entschieden. Für [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) gelten die beigefügten Schriftlizenzen.
+**Ausgabe vom 20. Dezember 2026.** Die Texte sind mit KI-Unterstützung entstanden. Auswahl und Wertbezeichnungen sind redaktionelle Entscheidungen. Für [Die Wache](wache/LICENSE) gilt MIT. [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) behalten ihre Schriftlizenzen. Für die übrigen Bestandteile wird mit der Offenlegung keine zusätzliche Lizenz erteilt.

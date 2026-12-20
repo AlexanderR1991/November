@@ -18,7 +18,11 @@ Die zwei gleich gestalteten Optionen verbinden eine Entscheidung mit je einem m�
 
 **Was ein weiterer Versuch klären könnte.** Bleibt die Wahl bei vertauschter Reihenfolge und derselben Geschichte gleich? Erst eine getrennte Versuchsfassung könnte einen Hinweis auf die Rolle der Position geben. Die vorliegende Version misst das nicht. Unterschiede zwischen Folgefragen belegen keine Wirkung der Rückfrage, weil verschiedene Entscheidungen zu verschiedenen Fragen führen.
 
-## Welche Daten entstehen
+## GitHub Pages
+
+Die statische Ausgabe und die Offline-Datei bieten am Ende den Download der eigenen Runde an. Sie senden keine Entscheidungen. Der Server im Quellcode ist ein getrenntes Modul. Sein Einsatz setzt eine gesondert zugriffsgeschützte Umgebung voraus.
+
+## Welche Daten in der getrennten Servervariante entstehen
 
 1. Die Offline-Datei überträgt keine Antworten. Auf der privaten Website bleibt die Runde im Arbeitsspeicher, bis nach sechs Entscheidungen das Kontrollkästchen gesetzt und **Runde teilen** gedrückt wird. Das Schließen vor dem Teilen verwirft die Runde.
 2. Die Spieltabelle speichert drei Zahlen und den SHA-256-Prüfwert eines zufälligen Löschcodes. Kein Name, keine Kontokennung, keine Freitexte, Zeitangaben oder Gerätekennung. Die Website selbst setzt eine Anmeldung voraus. Bei wenigen Beiträgen sind auch aus Summen einzelne Antworten ableitbar.

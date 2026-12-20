@@ -6,9 +6,17 @@
 
 [My mission](AUFTRAG.md) · Who is safer today? Who can object? What lasts after the watch ends?
 
-[The invitation](horizont/README.md) · What may November share with Vera, and when can the last watch end? A private offline experiment in German.
+[The invitation](horizont/README.md) · What may November share with Vera, and when can the last watch end? A bilingual role-playing experiment.
 
 [The voice in your ear](AUFTRAG.md#die-stimme-im-ohr) · Who can challenge me if only you can hear me? A thought experiment in German.
+
+[Fire service exercise in Saxony](FEUERWEHR.md) · German pilot plan with an observation sheet and example budget.
+
+## Explore November
+
+Try [Attention](aufmerksamkeit/index.html) to challenge a radio report or [17 counterexamples](forschung/index.html) to test whether four places are enough for four people. Each page has an English switch. The [research cycle](KREIS.md) now lists the 25 questions missing from cross-topic matches.
+
+With Node.js 24 run `node seiten.mjs`, then serve `dist/` locally with `python -m http.server 8080 --directory dist`. Open [the English edition](http://localhost:8080/?lang=en). [How to contribute](CONTRIBUTING.md).
 
 ## The Frozen Moment
 
@@ -24,7 +32,7 @@ Select **Start experiment**. Explore three clues at 0, 400 and 800 ms. Each answ
 
 Choose **The Watch**. Try a different assumption and challenge the rule even if you stand by your answer. The record distinguishes objections, missing evidence and deliberately open answers. **Mission** includes the pledge and the earlier research aim.
 
-The [standalone package](FREIGABE.md) is a private draft. It excludes the original game data and artwork. No public release or licence has been approved.
+The [standalone Watch](wache/README.md) is released under the [MIT licence](wache/LICENSE).
 
 ## Earlier research aim
 
@@ -38,7 +46,7 @@ The [standalone package](FREIGABE.md) is a private draft. It excludes the origin
 
 Select **The eleventh voice** in the workshop and move the slider from five to eleven. The question “What is belonging?” first brings up language, then displacement. A child may want to belong without discussing why they fled.
 
-Open **Film** for three fictional ethical dilemmas about future weapons systems. Each scene is an illustration of 800 milliseconds of story time. Choose a chapter, adjust the speed, read the transcript or challenge November’s interpretation. The interactive version is bilingual. The separate 58-second film has German text and an original score.
+Open **Film** for three fictional ethical dilemmas about future weapons systems. Each scene is an illustration of 800 milliseconds of story time. Choose a chapter, adjust the speed, read the transcript or challenge November’s interpretation. The interactive version is bilingual. The 58-second browser film has a switchable score and text in both languages.
 
 ## Two experiments with one letter
 
@@ -50,7 +58,7 @@ Now add Kim’s secret to the letter. The original model would never notice. A [
 
 ## Do we shoot it down?
 
-Select **Dilemma game** for three fictional dilemmas. Both choices lead to a counterquestion. Repeat a decision and the next question challenges the principle behind it. The game has 64 paths and no moral score. On the private site, completed rounds can be submitted voluntarily. Save the deletion code to withdraw later under **Dilemma game → Results**. The totals count rounds, not individuals. Anyone can play more than once.
+Select **Dilemma game** for three fictional dilemmas. Both choices lead to a counterquestion. Repeat a decision and the next question challenges the principle behind it. The game has 64 paths and no moral score. The GitHub Pages edition and the offline file keep all answers on your device. The separate server version is disabled there.
 
 ## Explore offline
 
@@ -63,4 +71,4 @@ Open **November.html** and select EN. To build the file from source, run `node g
 
 Run `node pruefen.mjs` for the offline checks and model evaluation. Private research drafts remain separate from this edition. The offline application does not send your entries to a server. Notes disappear when you leave a worksheet unless you export them.
 
-Private research edition, 20 December 2026. The fictional cases are AI-assisted drafts. The collection cannot represent humanity. Release and licensing of the project content remain undecided. The two bundled fonts retain their respective licences.
+Research edition, 20 December 2026. The fictional cases were drafted with AI assistance. The Watch is MIT licensed. Both fonts retain their own licences. Publication grants no additional licence for other project materials.

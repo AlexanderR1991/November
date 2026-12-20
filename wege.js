@@ -65,6 +65,7 @@ function wege(){
   const bar=element('div',legal);
   const local=(title,url)=>{const a=element('a',bar,title);a.href=url;return a};
   local(t('Offline-Ausgabe','Offline edition'),'./November.html').download='November.html';
+  local(t('Übungsbogen','Exercise plan (DE)'),'./feuerwehr.html');
   local(t('Fragen als TSV','Questions as TSV'),en?'./fragen.en.tsv':'./fragen.tsv');
   const info=link(bar,t('Daten und Quellen','Data and sources'),()=>{
     oeffne(t('Daten und Quellen','Data and sources'));

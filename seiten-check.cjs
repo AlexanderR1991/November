@@ -60,6 +60,13 @@ const server=createServer((req,res)=>{
       assert.equal(await q('#memory').getAttribute('data-state'),expected);
       await fit(expected);
     }
+    if(lang==='de'){
+      await nav('#paper');await fit('paper');
+      assert.equal(await q('table').count(),4);
+      assert.match(await q('body').innerText(),/1.854/);
+      assert.equal(await q('article a[href^="https:"]').count()>2,true);
+      await nav('nav a:first-child');
+    }
     await nav('#home');await home();
     await nav('#weg-angebot');await fit('offer');
     assert.equal(await q('html').getAttribute('lang'),lang);
