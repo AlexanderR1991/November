@@ -12,13 +12,13 @@ node seiten.mjs
 node ausgabe.mjs
 ```
 
-Der letzte Befehl erzeugt ausschließlich in einem **neuen** Ordner `ausgabe/November-Public` eine vollständige Kopie nach [Dateiliste](freigabe.json). Bereits vorhandene Ordner werden nicht überschrieben. Die Prüfsummen liegen in `ausgabe/SHA256SUMS`. Die Tests für den Browser stehen in [PRUEFEN.md](PRUEFEN.md). Der Workflow bietet die gebaute Fassung nach grünen Prüfungen als ZIP an.
+Der letzte Befehl erzeugt ausschließlich in einem **neuen** Ordner `ausgabe/November` eine vollständige Kopie nach [Dateiliste](freigabe.json). Bereits vorhandene Ordner werden nicht überschrieben. Die Prüfsummen liegen in `ausgabe/SHA256SUMS`. Die Tests für den Browser stehen in [PRUEFEN.md](PRUEFEN.md). Der Workflow bietet die gebaute Fassung nach grünen Prüfungen als ZIP an.
 
 ## Veröffentlichen
 
-Der Ordner `November-Public` enthält den Quelltext und die fertige `index.html`. Er kann in ein getrenntes Repository mit neuer Historie übernommen werden. In GitHub unter **Settings → Pages** die Quelle **Deploy from a branch**, **main** und **/ (root)** auswählen. Der Zweig aktualisiert die Website mit jeder Übernahme. Prüfe deshalb Änderungen vor dem Merge. Nach einem neuen Bau die zuvor geprüften Dateien aus `dist/` vollständig aktualisieren.
+Die Website verwendet im bestehenden Repository `November` den Zweig `gh-pages` mit dem Ordner `/ (root)`. In den [Pages-Einstellungen](https://github.com/AlexanderR1991/November/settings/pages) ist dafür **Deploy from a branch** vorgesehen. Nur die geprüften Dateien aus `dist/` gehören auf diesen Zweig. Das Veröffentlichen erfolgt nach menschlicher Freigabe.
 
-Für eine reine Webkopie ohne den Quellbaum genügt der Inhalt von `dist/`. Der Prüfworkflow hat Leserechte. Der private Forschungskreis bleibt ausschließlich im Ursprungsprojekt aktiv. Veröffentlichungen enthalten keine Ergebnisse zukünftiger Forschungsaufträge.
+Der Link **Quellcode als ZIP** liefert die in `freigabe.json` unter `quellen` aufgeführten Dateien einschließlich Bauanleitung, Tests und Lizenzen. Die ZIP-Datei lässt sich unabhängig vom Repository herunterladen. Sie enthält weder Zweige noch die Git-Historie. Der private Forschungskreis bleibt im ursprünglichen Repository. Der Prüfworkflow vergleicht jeden entpackten Dateiinhalt mit der geprüften Quelle.
 
 ## Die Wache getrennt weitergeben
 

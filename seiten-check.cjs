@@ -4,7 +4,7 @@ const {readFileSync}=require('node:fs');
 const {createServer}=require('node:http');
 const {once}=require('node:events');
 const {join}=require('node:path');
-const prefix='/November-Public/';
+const prefix='/November/';
 const server=createServer((req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;
   if(path==='/favicon.ico')return res.writeHead(204).end();
@@ -13,7 +13,7 @@ const server=createServer((req,res)=>{
   if(!/^[a-zA-Z0-9._/-]+$/.test(part)||part.includes('..'))return res.writeHead(400).end();
   try{
     const body=readFileSync(join(__dirname,'dist',part));
-    res.writeHead(200,{'Content-Type':part.endsWith('.html')?'text/html; charset=utf-8':'text/plain; charset=utf-8'}).end(body);
+    res.writeHead(200,{'Content-Type':part.endsWith('.html')?'text/html; charset=utf-8':part.endsWith('.zip')?'application/zip':'text/plain; charset=utf-8'}).end(body);
   }catch{res.writeHead(404).end()}
 });
 (async()=>{
@@ -43,6 +43,11 @@ const server=createServer((req,res)=>{
     const suffix=lang==='en'?'?lang=en':'';
     const home=async()=>{assert.equal(await q('html').getAttribute('lang'),lang);assert.equal(await q('.punkte i').count(),480);assert.equal(await q('.punkte .frei').count(),25);await fit('home')};
     await p.goto(root+suffix);await home();
+    if(width===390){
+      const [download]=await Promise.all([p.waitForEvent('download'),enter('#quellcode')]);
+      assert.equal(download.suggestedFilename(),'November-Quellcode.zip');
+      assert.deepEqual(readFileSync(await download.path()),readFileSync('dist/November-Quellcode.zip'));
+    }
     await enter('#mehr');await enter('#luecken');assert.equal(await q('#inside .item').count(),25);
     await enter('#inside .item');assert.match(await q('#code').innerText(),/007/);
     await enter('#home');await enter('#daten');await fit('privacy');await p.keyboard.press('Escape');

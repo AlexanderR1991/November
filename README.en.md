@@ -16,6 +16,8 @@
 
 Try [Attention](aufmerksamkeit/index.html) to challenge a radio report or [17 counterexamples](forschung/index.html) to test whether four places are enough for four people. Each page has an English switch. The [research cycle](KREIS.md) now lists the 25 questions missing from cross-topic matches.
 
+Select **Explore more**, then **Download source ZIP** for the files needed to build this edition. The site uses the `gh-pages` branch of this repository.
+
 With Node.js 24 run `node seiten.mjs`, then serve `dist/` locally with `python -m http.server 8080 --directory dist`. Open [the English edition](http://localhost:8080/?lang=en). [How to contribute](CONTRIBUTING.md).
 
 ## The Frozen Moment
