@@ -2,6 +2,8 @@
 
 [Deutsch](README.md) · [480 questions](fragen.en.tsv) · [Search model](MODELL.md) · [Command line](CLI.md)
 
+[The invitation](horizont/README.md) · What may November share with Vera, and when can the last watch end? A private offline experiment in German.
+
 ## The Frozen Moment
 
 “Over here on the east bank, we’d …” The radio cuts out. The last ferry leaves before the hearing. Six households said yes and one said no. Five replies are missing. Would you cancel the only evening the hall is available?

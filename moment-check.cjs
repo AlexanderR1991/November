@@ -55,6 +55,7 @@ const fs=require('node:fs');
         await p.keyboard.press('Escape');
       }
     }
+    await require('./horizont/browser.cjs')(p);
     assert.deepEqual(errors,[]);
     console.log('The Frozen Moment · 5 Breiten, Tastatur, beide Sprachen, Rückblick, Export, Widersprüche, Charta, kein Netz');
   }finally{await b.close()}

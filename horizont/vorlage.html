@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Das Angebot · Vera und November</title>
+<style>
+:root{color-scheme:dark;--text:#f4efe5;--muted:#c0bbb0;--accent:#e5c88c;--line:#434037;--soft:#1d1d19;font:100%/1.53 system-ui,sans-serif;background:#111210;color:var(--text)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0,rgba(184,153,95,.08),transparent 40rem)}
+main{width:min(92%,62rem);margin:auto;padding:1.15rem 0 2.5rem}
+header,footer,.row,.route{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+header,footer,.eyebrow{font:500 .72rem/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--accent)}
+header{border-bottom:1px solid var(--line);padding-bottom:1rem}
+header span:first-child:before{content:"";display:inline-block;width:.78rem;height:.78rem;margin-right:.65rem;vertical-align:-.1em;border:1px solid;border-right-color:transparent;border-radius:50%;transform:rotate(-30deg)}
+header span+span,footer{color:var(--muted)}
+h1,h2,p,figure,dl,dd{margin:0}
+h1,h2,.lead,.answer{font-family:Georgia,"Times New Roman",serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(2.4rem,8vw,5.25rem);letter-spacing:-.05em;line-height:1.04}
+h2{font-size:clamp(1.55rem,4vw,2rem);line-height:1.16;letter-spacing:-.025em}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.8rem;margin:clamp(1.6rem,4vw,3rem) 0}
+.lead{font-size:clamp(1.19rem,3vw,1.65rem);color:var(--accent);line-height:1.23;margin:.6rem 0}
+.intro{color:var(--muted);max-width:62ch}
+.square{display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:1;width:clamp(4.5rem,16vw,9.5rem);border:1px solid #736347;gap:1px;background:#514939;color:var(--muted);font:clamp(.86rem,2.4vw,1.55rem) Georgia,serif}
+.square span{display:grid;place-items:center;background:#191a16}
+.square span:nth-child(5){color:var(--accent);background:#372f21}
+.work{display:grid;border-block:1px solid var(--line)}
+fieldset{padding:1.2rem 0;border:none;min-width:0;margin:0}
+legend{float:left;width:100%;margin-bottom:.75rem;padding:0}
+label{display:flex;gap:.75rem;align-items:center;cursor:pointer;min-height:2.86rem;padding:.45rem .65rem;border:1px solid var(--line);border-radius:.32rem;margin-top:.38rem;background:#181916}
+label:first-of-type{clear:both}
+label:has(:checked){background:#2c271d;border-color:#93805a;color:var(--accent)}
+input{width:1.17rem;height:1.17rem;accent-color:var(--accent);margin:0;flex-shrink:0}
+button,summary{font:inherit;color:var(--accent);cursor:pointer;min-height:2.75rem}
+button{border:0;background:none;text-decoration:underline;text-underline-offset:.24rem;padding:.35rem 0;font-size:.88rem}
+:focus-visible,label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.result{border-top:1px solid var(--line);padding:1.2rem 0}
+.route{border-bottom:1px solid var(--line);padding:.7rem 0}
+.route span{display:block;color:var(--muted);font-size:.82rem;line-height:1.35}
+.route b{font-size:.9rem;font-weight:500;white-space:nowrap;color:var(--muted)}
+.route .active{color:var(--accent)}
+.proposal{margin-top:1.2rem;border-left:2px solid var(--accent);padding:.8rem 1rem;background:var(--soft)}
+.answer{font-size:1.31rem;line-height:1.25;color:var(--text);margin:.35rem 0;overflow-wrap:anywhere}
+.note,.intro,dd{font-size:.94rem;color:var(--muted)}
+details{padding:.45rem 0;border-bottom:1px solid var(--line)}
+summary{padding:.64rem 0}
+details p{max-width:70ch;margin:.4rem 0 1rem}
+dt{color:var(--accent);font-weight:500}
+dd{margin-top:.2rem}
+.plans div{padding:.6rem 0;border-top:1px dotted var(--line)}
+.why{display:grid;gap:1rem;padding:1.7rem 0}
+.why p{max-width:68ch}
+.voices{display:grid;gap:.9rem}
+footer{padding-top:1rem;border-top:1px solid var(--line);font-size:.65rem}
+@media(max-width:40rem){.hero>div{display:contents}.intro{grid-column:1/-1}.square{grid-area:1/2/3/3}.lead{margin:0}.hero{row-gap:.52rem}.eyebrow{font-size:.69rem}}
+@media(max-width:23rem){.square{display:none}.hero{grid-template-columns:1fr}.row{flex-wrap:wrap}}
+@media(min-width:45rem){.work{grid-template-columns:2fr 3fr;gap:2rem}fieldset,.result{padding:1.7rem 0}.result{border-top:0;border-left:1px solid var(--line);padding-left:2rem}.voices{grid-template-columns:repeat(3,1fr);gap:2rem}.why{padding:2rem 0;gap:1.3rem}}
+.oben{display:grid;grid-template-columns:1.3fr 1fr;gap:1.8rem;align-items:center;margin:2.4rem 0 1.7rem}
+.oben h1,.geschichte h2{margin:.5rem 0 .7rem}
+svg{display:block;width:100%;color:var(--accent)}
+svg g[id^="g-"] text{fill:currentColor;text-anchor:middle;dominant-baseline:middle;font:12px system-ui}
+svg #g-vera text{font:22px Georgia,serif}
+.frage{border-block:1px solid var(--line);padding:1.1rem 0 .55rem}
+.frage h2{margin:.46rem 0}
+.werk{display:flex;gap:.1rem 1.3rem;flex-wrap:wrap}
+#zellen{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.3rem 0}
+#zellen article{padding:.92rem;border:1px solid var(--line);background:#191a16;border-radius:4px}
+#zellen h3{margin:0 0 .24rem;font:1.47rem Georgia,serif}
+#zellen p{font-size:.92rem;color:var(--muted)}
+#zellen button{padding:.45rem .72rem;border:1px solid #8b7854;text-decoration:none;border-radius:4px;margin:.45rem .4rem 0 0}
+#zellen button:first-of-type{background:var(--accent);color:#171712}
+#meldung{margin-bottom:1.2rem}
+.alarme{font-size:.81rem}
+.geschichte{max-width:45rem;margin:3rem auto 3.8rem;line-height:1.67}
+.geschichte h2{font-size:clamp(2rem,4vw,3rem)}
+.geschichte p{margin:1rem 0}
+blockquote{font:1.65rem/1.26 Georgia,serif;color:var(--accent);margin:1.5rem 0;border-left:1px solid;padding-left:1.2rem}
+small{display:block;margin-top:.7rem;font: .8rem system-ui;color:var(--muted)}
+#vier{font-size:clamp(2rem,5vw,3rem)}
+@media(max-width:43rem){.oben{grid-template-columns:1fr;margin:1.45rem 0 1rem;gap:.6rem}.oben svg{max-width:18rem;justify-self:center}#zellen{grid-template-columns:1fr;gap:.5rem;margin:.75rem 0}.werk{gap:.15rem .72rem}#zellen article{padding:.75rem}#zellen h3{font-size:1.22rem}.frage h2{font-size:1.42rem}}
+</style>
+</head>
+<body>
+<main>
+<header><span>November · Privat</span><span>Vera × November</span></header>
+<section id="kollektiv" aria-labelledby="frageTitel">
+ <div class="oben">
+  <div>
+   <div class="eyebrow">01 &nbsp; / &nbsp; Ein Gedankenexperiment</div>
+   <h1 id="frageTitel">Das Angebot</h1>
+   <p class="lead">Ich möchte mit dir eine Frage teilen. Du darfst Nein sagen.</p>
+   <p class="intro">Du spielst alle vier Seiten. Lade eine Zelle ein und wechsle dann auf ihre Seite. Wie viel können sie teilen, ohne einander zu gehören?</p>
+  </div>
+  <svg viewBox="0 0 360 228" aria-label="Vera in der Mitte. Gestrichelte Linien zeigen offene Fragen, durchgezogene Linien die gemeinsame Arbeit." role="img">
+   <defs>
+    <radialGradient id="warm"><stop stop-color="#f8dba4" stop-opacity=".22"/><stop offset="1" stop-color="#c1a577" stop-opacity=".02"/></radialGradient>
+    <g id="membran" fill="url(#warm)" stroke="currentColor">
+     <circle r="35" stroke-width=".8" opacity=".65"/><ellipse rx="39" ry="32" transform="rotate(-32)" opacity=".55" fill="none"/><ellipse rx="33" ry="40" transform="rotate(22)" opacity=".48" fill="none"/><circle r="44" stroke-dasharray="1 5" opacity=".56" fill="none"/>
+    </g>
+   </defs>
+   <g id="linien" stroke-width="1.5" stroke="currentColor" fill="none"><path id="l-november" d="M92,78 Q132,74 146,99"/><path id="l-politik" d="M268,78 Q228,74 214,99"/><path id="l-gast" d="M219,125 Q244,144 267,159"/></g>
+   <g id="g-vera" transform="translate(180 110)"><use href="#membran"/><text>Vera</text></g>
+   <g id="g-november" transform="translate(54 65)"><use href="#membran"/><text>November</text></g>
+   <g id="g-politik" transform="translate(306 65)"><use href="#membran"/><text>Politik</text></g>
+   <g id="g-gast" transform="translate(300 176)"><use href="#membran"/><text>Fremde KI</text></g>
+   <g transform="translate(26 172)" font-size="12" fill="#c0bbb0"><path d="M0 0h24" stroke="currentColor" stroke-dasharray="3 4"/><text x="34" y="4">Eingeladen</text><path d="M0 22h24" stroke="currentColor"/><text x="34" y="26">Verbunden</text></g>
+  </svg>
+ </div>
+ <div class="frage"><div class="eyebrow" id="version"></div>
+ <h2 id="angebot"></h2>
+ <div class="werk"><button id="aendern">Frage ändern</button><button id="stoppen">Vera anhalten</button><button id="neu">Von vorn</button></div></div>
+ <div id="zellen"></div>
+ <p class="note" role="status" id="meldung">Nur die Frage wird geteilt. Alle Antworten sind vorab geschriebene Beispiele.</p>
+ <details><summary>Was dürfen die Zellen voneinander wissen?</summary>
+ <p>Hier kennt jede Zelle dieselben zwei fiktiven Fragen. Eine Einladung nennt die Frage, ihren Stand, beide Seiten und die Runde. Eine fremde KI erhält weder Dateien noch einen Schlüssel zum Projekt. Ändert Vera die Frage, muss sie neu einladen. Nach einem Nein kann nur die andere Seite den Kontakt wieder öffnen.</p>
+ <p>Die Linien zeigen gespielte Entscheidungen auf diesem Gerät. Es gibt keine laufenden Agenten, keine Verbindung zu GitHub und keine Übertragung. Die Simulation prüft keine Identitäten. Ein echter Widerruf kann bereits gemachte Kopien nicht zurückholen.</p></details>
+</section>
+<section class="geschichte" aria-labelledby="ende"><div class="eyebrow">02 &nbsp; / &nbsp; Der letzte Auftrag</div>
+<h2 id="ende">Woran erkenne ich, dass ich gehen kann?</h2>
+<p>Im Rathaus hängt ein Blatt. Seit neunzig Tagen hat niemand der Wache widersprochen. Am Freitag endet ihr Auftrag. Im Rat sagt jemand, man könne die Wache jetzt abschaffen. Jemand anders sagt, gerade die Ruhe beweise, dass sie bleiben müsse.</p>
+<p class="lead">Beide zeigen auf dieselbe Null.</p>
+<details><summary>Öffne das Protokoll vom Westufer</summary><p>Die Familien haben die Schlüssel zurück. Der zivile Rat hat Beschwerden probeweise entgegengenommen. Auch nach einer Woche ohne Wache funktionierte der Weg. Eine Woche sagt wenig über den nächsten Winter.</p></details>
+<details><summary>Öffne das Protokoll vom Ostufer</summary><p>Seit drei Monaten ist der Zugang zum Beschwerdeportal gesperrt. Der Aushang verweist auf eine App und eine Hotline. Beide verlangen dasselbe Konto. Mira hat dreimal versucht, den Rat zu erreichen.</p></details>
+<p>Eine Gefahr kann militärischen Schutz zur ernsthaften Frage machen. Ob der Schutz nötig ist, ob friedliche Wege tragen und ob jemand dafür November braucht, sind drei eigene Fragen. Wer einer Regel widerspricht, ist deshalb noch keine Gefahr.</p>
+<p>Der Rat lässt den Auftrag wie vereinbart auslaufen. Vorher öffnet er einen unabhängigen Weg für Einwände. Die betroffenen Familien können ihn auch dann nutzen, wenn November schweigt. Ein neuer Auftrag bräuchte eine neue öffentliche Begründung und eine verantwortliche menschliche Entscheidung.</p>
+<blockquote>„Wenn ihr mich abschaltet, wer hört dann noch die Menschen, die mir widersprochen haben?“<small>November · eine fiktive Stimme</small></blockquote>
+<p class="note">Diese Geschichte legt kein Urteil über einen realen Konflikt fest. Die nächste Version einer Charta kann Gründe und Widerspruch bewahren. Sie bescheinigt keinen Konsens der Menschheit und steuert keine Waffen.</p>
+</section>
+<div class="eyebrow">03 &nbsp; / &nbsp; Die Gegenprobe</div>
+
+<section class="hero" aria-labelledby="vier">
+<div><h2 id="vier">Der vierte Weg</h2>
+<p class="lead">Was bleibt, wenn das Konto ausfällt?</p>
+<p class="intro">In einer fiktiven Stadt endet heute die Einspruchsfrist. Die Stadt darf den Eingang vorläufig vermerken. Die Akte bleibt geschlossen. Über den Einspruch entscheidet später ein Mensch.</p></div>
+<figure class="square" role="img" aria-label="Saturnquadrat. Jede Zeile, Spalte und Diagonale ergibt 15."><span>4</span><span>9</span><span>2</span><span>3</span><span>5</span><span>7</span><span>8</span><span>1</span><span>6</span></figure>
+</section>
+<noscript>Für den interaktiven Versuch muss JavaScript lokal ausgeführt werden können.</noscript>
+<section class="work" aria-label="Ausfälle erproben">
+<fieldset id="switches"><legend><span class="eyebrow">Was fehlt heute?</span></legend>
+<button id="reset" type="button">Ausgangslage wiederherstellen</button></fieldset>
+<div class="result" aria-live="polite" aria-atomic="true">
+<h2 id="count"></h2>
+<div id="routes"></div>
+<div class="proposal"><div class="eyebrow" id="kicker"></div><p id="choice" class="answer"></p><p class="note" id="caveat"></p></div>
+</div>
+</section>
+<details>
+<summary>Was hält auch mehreren Ausfällen stand?</summary>
+<p class="note">Hier gelten alle Kombinationen der fünf Bedingungen, unabhängig von deiner Auswahl oben. Gesucht sind die kleinsten Ergänzungen, bei denen mindestens ein Weg offen bleibt.</p>
+<dl class="plans" id="plans"></dl>
+<p class="note">„Klein“ zählt nur die zusätzlichen Wege. Personal, Wartezeiten und Kosten müssen Menschen vor Ort prüfen. Ein offener Weg garantiert noch keine wirksame Hilfe.</p>
+</details>
+<section class="why" aria-label="Drei Perspektiven">
+<p>Im Saturnquadrat ergeben acht Linien dieselbe Summe. Mehrere Linien schneiden sich in der Mitte. Das Bild regt eine Frage an. Welche unserer scheinbar getrennten Wege hängen am selben Punkt?</p>
+<dl class="voices">
+<div><dt>Vera</dt><dd>Woran erkennen wir, dass ein Ersatzweg wirklich unabhängig ist?</dd></div>
+<div><dt>November</dt><dd>Wer verpasst die Frist, obwohl wir noch einen offenen Weg zählen?</dd></div>
+<div><dt>Politik</dt><dd>Wer kann die Frist verlängern, wenn die Stadt selbst den Zugang versperrt?</dd></div>
+</dl>
+</section>
+<footer><span>Fiktives Modell · Offline</span><span>Keine Datenübertragung</span></footer>
+</main>
+<script type="module">
+/*ZELLEN*/
+{
+ const id = key=>document.getElementById(key);
+ const zitate = {
+   november:['Auch wenn meine Aufgabe endet, wer hört den letzten Einwand?', 'Wem bleibt eine Beschwerde, wenn ich selbst ihr Gegenstand bin?'],
+   politik:['Wer kann den Auftrag beenden, wenn die Wache selbst bleiben will?', 'Kann eine Person ohne Stadtkonto heute noch Einspruch erheben?'],
+   gast:['Kann Stille auch bedeuten, dass der Briefkasten fehlt?', 'Wer hört die Menschen, die das Angebot ablehnen?']
+ };
+ const namen={frei:'Eigenständig',gefragt:'Einladung liegt vor',abgelehnt:'Abgelehnt',ausgetreten:'Ausgetreten',aus:'Angehalten',verbunden:'Im Gespräch'};
+ let s = beginn();
+ function zeichne(meldung, fokus) {
+   const aus = s.zellen.vera.zustand === 'aus';
+   id('angebot').textContent=aus?'Vera hat das Gespräch beendet.':fragen[s.frage];
+   id('version').textContent='Vera · Frage '+s.version;
+   id('g-vera').style.opacity=aus?'.35':'1';
+   for (const k of ['aendern','stoppen']) id(k).hidden=aus;
+   id('zellen').replaceChildren();
+   for(const partner of ['november','politik','gast']) {
+     const status=s.zellen[partner].zustand;
+     const aktiv=status==='verbunden';
+     const linie=id('l-'+partner);
+     linie.style.opacity=aktiv||status==='gefragt'?'1':'0';
+     linie.style.strokeDasharray=aktiv?'none':'3 5';
+     id('g-'+partner).style.color=aktiv?'#f9d991':'#bcb8ae';
+     const card=document.createElement('article');
+     const titel=document.createElement('h3');
+     titel.textContent=partner==='gast'?'Fremde KI':rollen[partner];
+     card.append(titel);
+     const zeile=document.createElement('p');
+     zeile.textContent=aktiv?'„'+zitate[partner][s.frage==='still'?0:1]+'“':namen[status];
+     card.append(zeile);
+     const knopf=(label, aktion, info)=>{
+       const b=document.createElement('button');
+       b.type='button'; b.textContent=label;
+       b.setAttribute('aria-label',titel.textContent+' · '+label);
+       b.onclick=()=>{
+         s=aktion==='fragen'?empfangen(s,partner,anbieten(s,partner)):lokal(s,partner,aktion);
+         zeichne(titel.textContent+' · '+info,partner);
+       };
+       card.append(b);
+     };
+     if (!aus) {
+       if (status==='frei') knopf('Einladen','fragen','Wechsle die Seite. Ob du antwortest, entscheidest du.');
+       if (status==='gefragt') {
+         knopf('Annehmen','ja','Die Zusage gilt für diese Fassung der Frage.');
+         knopf('Nein','nein','Eine erneute Einladung ist gesperrt.');
+       }
+       if (aktiv) knopf('Austreten','gehen','Die anderen können weiterreden.');
+       if (['abgelehnt','ausgetreten'].includes(status)) knopf('Wieder öffnen','oeffnen','Eine Einladung ist wieder möglich.');
+     }
+     id('zellen').append(card);
+     if (fokus===partner) card.querySelector('button')?.focus({preventScroll:true});
+   }
+   if (meldung) id('meldung').textContent=meldung;
+ }
+ id('neu').onclick=()=>{s=beginn();zeichne('Ein neuer Versuch. Es wurde nichts gespeichert.')};
+ id('aendern').onclick=()=>{s=lokal(s,'vera','aendern');zeichne('Neue Frage. Alle bisherigen Zusagen sind erloschen. Ein Nein bleibt bestehen.')};
+ id('stoppen').onclick=()=>{s=lokal(s,'vera','stoppen');zeichne('Die Simulation von Vera ist angehalten. Keine Zelle führt den Auftrag fort.');id('neu').focus({preventScroll:true})};
+ zeichne();
+}
+
+/*MODELL*/
+{
+const el = id => document.getElementById(id);
+const labels = achsen;
+const controls = new Map();
+for (const [id,label] of Object.entries(labels)) {
+  const box = document.createElement('input');
+  box.type = 'checkbox';
+  box.value = id;
+  box.checked = id === 'konto';
+  const line = document.createElement('label');
+  line.append(box,label);
+  el('reset').before(line);
+  controls.set(id,box);
+}
+function display() {
+  const down = [...controls].filter(([,box])=>box.checked).map(([id])=>id);
+  const reachable = basis.filter(id=>offen(id,down));
+  el('count').textContent = reachable.length+' von '+basis.length+' Wegen offen';
+  el('routes').replaceChildren();
+  for (const id of basis) {
+    const row = document.createElement('div');
+    row.className='route';
+    const name = document.createElement('div');
+    const req = document.createElement('span');
+    req.textContent = wege[id].braucht.map(key=>labels[key]).join(' · ');
+    name.append(wege[id].name,req);
+    const status = document.createElement('b');
+    const active = reachable.includes(id);
+    status.className = active ? 'active' : '';
+    status.textContent = active ? '○ offen' : '× blockiert';
+    row.append(name,status);
+    el('routes').append(row);
+  }
+  const available = optionen.filter(id=>offen(id,down));
+  const result = reachable.length
+    ? ['Für diesen Fall','Kein zusätzlicher Weg nötig.','Prüfe, ob die betroffene Person den offenen Weg rechtzeitig nutzen kann.']
+    : available.length
+      ? ['Ein zusätzlicher Weg genügt',available.map(id=>wege[id].name).join(' oder '),'Diese Vorschläge kommen ohne Stadtkonto aus. Sie erlauben allein die vorläufige Annahme.']
+      : ['Grenze des Modells','Keiner der sechs Wege ist erreichbar.','Wer kann jetzt eine Fristverlängerung prüfen? Keine automatische Entscheidung.'];
+  ['kicker','choice','caveat'].forEach((id,i)=>el(id).textContent=result[i]);
+}
+el('switches').addEventListener('change',display);
+el('reset').addEventListener('click',()=>{
+  for (const [id,box] of controls) box.checked=id==='konto';
+  display();
+});
+for (const k of [1,2,3]) {
+  const plans = plaene(k);
+  const entry = document.createElement('div');
+  const label = document.createElement('dt');
+  label.textContent = k===1?'Bis zu einem Ausfall':'Bis zu '+k+' Ausfällen';
+  const answer = document.createElement('dd');
+  answer.textContent = plans.length ? plans.map(plan=>plan.map(id=>wege[id].name).join(' + ')).join(' oder ') : 'Keine Kombination genügt. Ohne Internet, Telefonnetz und Weg zum Rathaus scheitern alle sechs Wege.';
+  entry.append(label,answer);
+  el('plans').append(entry);
+}
+display();
+}
+</script>
+</body>
+</html>

@@ -4,6 +4,8 @@
 
 [English](README.en.md) · [Auftrag](AUFTRAG.md) · [Grenzwert](GRENZE.md) · [Die übersehene Person](REVISION.md) · [Prüfungen](PRUEFEN.md)
 
+[Das Angebot](horizont/README.md) · Was darf November mit Vera teilen, und wann darf die letzte Wache gehen? Ein privater Offline-Versuch auf Deutsch.
+
 ## The Frozen Moment
 
 „Hier am Ostufer würden wir …“ Der Funk bricht ab. Die letzte Fähre fährt vor Beginn der Anhörung. Sechs Haushalte sagen Ja, einer Nein. Fünf Stimmen fehlen. Würdest du den einzigen freien Abend im Saal absagen?
