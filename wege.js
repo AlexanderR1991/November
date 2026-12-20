@@ -1,7 +1,32 @@
+// Die öffentliche Seite beginnt mit dem Projekt. Den kurzen Dialog erreicht
+// man unterhalb der Einsatzübung. Seine Leseposition überlebt den Sprachwechsel.
+let imDialog=false;
+function einstieg(neu){
+  if(neu)imDialog=false;
+  if(imDialog){ufer.anzeigen(neu);return}
+  ufer.anzeigen(true);
+  $('code').textContent=t('KI-Forschung','AI research');
+  $('topic').textContent=t('Prototyp','Prototype');
+  const title=$('question');
+  title.className='gruss';
+  title.textContent=t('Hi, ich bin ', 'Hi, I’m ');
+  const name=element('span',title,'November');
+  element('i',name,'.');
+  $('hi').textContent=t('Ich bin ein offenes KI-Forschungsprojekt für Rettungskräfte. In meinen Übungen zeige ich dir, woher eine Meldung kommt, was noch unklar ist und wer sie weitergeben darf.', 'I’m an open AI research project for first responders. My exercises trace where a report comes from, what remains uncertain and who can pass it on.');
+  const wahl=$('ufer');
+  wahl.replaceChildren();
+  const bar=element('div',wahl,'','startLinks');
+  const ziel=element('a',bar,t('Einsatz durchspielen','Run the exercise'),'startKnopf');
+  ziel.id='rettung';ziel.href='./einsatz/'+(lang==='en'?'?lang=en':'');
+  const papier=element('a',bar,t('Für Behörden','For authorities'),'nachUnten');
+  papier.href='#behoerden';papier.id='zumPapier';
+  element('p',wahl,t('Fiktive Szenarien · Keine Einsatzfreigabe','Fictional scenarios · Training prototype only'),'rahmen');
+}
 // Übersicht der statischen Ausgabe. Die Einzelseite November.html bleibt unabhängig.
 function wege(){
   const root=$('wege');
   if(!root)return;
+  const fuss=$('welcome');
   root.replaceChildren();
   const en=lang==='en', suffix=en?'?lang=en':'';
   const picture=(box,path)=>{
@@ -16,9 +41,29 @@ function wege(){
     box.append(svg);
   };
   const accent='#ffa07c',ice='#bdd7ef';
-  const heading=element('div',root,'','wegTitel');
-  element('p',heading,t('Weitere Experimente','More experiments'),'kennung');
-  element('h2',heading,t('Wer kann mir widersprechen?','Who can challenge me?'));
+  const papier=element('section',root,'','behoerden');
+  papier.id='behoerden';papier.tabIndex=-1;
+  const links=element('div',papier);
+  element('p',links,t('Für Behörden und Feuerwehr','For public authorities and fire services'),'kennung');
+  element('h2',links,t('Wer erfährt von der Korrektur?', 'Who hears about a correction?'));
+  const rechts=element('div',papier);
+  element('p',rechts,t('Zwei Übungsabende für eine Gemeinde in Sachsen. Die Feuerwehr vergleicht Papier und Bildschirm. Erreicht eine Korrektur auch die Gruppe, die noch mit der ersten Meldung arbeitet?', 'Two training sessions for a municipality in Saxony. The fire service compares paper and a screen. Does a correction reach the crew still using the first report?'));
+  const papierLinks=element('div',rechts,'','papierLinks');
+  const voll=element('a',papierLinks,t('Positionspapier lesen ↗','Read the paper (DE) ↗'));
+  voll.id='positionspapier';voll.href='./feuerwehr.html';
+  const pdf=element('a',papierLinks,t('Kurzfassung · PDF, 1 Seite ↓','Brief · PDF, 1 page (DE) ↓'));
+  pdf.id='kurzfassung';pdf.href='./November-Entscheidungsvorlage.pdf';pdf.download='November-Entscheidungsvorlage.pdf';
+  const fall=element('section',root,'','rettungsFall');
+  const szene=element('a',fall);
+  szene.href='./einsatz/'+suffix;szene.id='weg-einsatz';szene.setAttribute('aria-label',t('Unfallszene im Planspiel öffnen','Open the crash scene in the exercise'));
+  szene.append($('unfall').content.cloneNode(true));
+  const fallText=element('div',fall);
+  element('p',fallText,t('Animiertes Gedankenspiel  /  01','Animated scenario  /  01'),'kennung');
+  element('h2',fallText,t('Pkw verunfallt, Person eingeklemmt','Car crash, person trapped'));
+  element('p',fallText,t('Ein Anruf, zwei Fahrzeuge. Folge der Meldung in sieben Schritten. Trenne den Übungsserver, prüfe die Quellen oder spiele eine Rückmeldung an die Leitstelle durch.', 'One call, two cars. Follow the report in seven steps. Disconnect the training server, check the sources or simulate an update to dispatch.'));
+  element('a',fallText,t('Vom Notruf zur Rückmeldung →','From call to update →'),'fallLink').href=szene.href;
+  const weitere=element('div',root,'','weiteres');
+  element('p',weitere,t('Weitere Übungen','More exercises'),'kennung');
   const opts=[
     ['aufmerksamkeit',t('Aufmerksamkeit','Attention'),t('Im Funk heißt es BMW. Im Hof sieht Lea vier Ringe. Reden beide vom selben Wagen?', 'The radio says BMW. Lea sees four rings in the yard. Is it the same car?'),
       [['M1 30H22L28 21L36 51L44 8L52 39L58 30H126',ice],['M1 38H62L67 27L71 40L80 13L88 49L96 33L103 38H126',accent]]],
@@ -36,7 +81,27 @@ function wege(){
     element('h3',a,title);
     element('p',a,desc);
   }
+  const heading=element('div',root,'','wegTitel');
+  element('p',heading,t('Novembers Auftrag','November’s mission'),'kennung');
+  element('h2',heading,t('Ich suche nach Wegen, die Frieden schaffen, ohne ihn anderen zu nehmen.','I look for ways to build peace without taking it away from others.'));
+  element('p',heading,t('Vera fragt, woher wir etwas wissen. November fragt, wer die Folgen trägt. Beide Stimmen sind geschrieben. Du kannst beiden widersprechen.','Vera asks how we know. November asks who bears the consequences. Both voices are scripted. You can challenge them both.'));
+  const einblick=element('div',heading,'','einblick');
+  link(einblick,t('Wer schützt dich vor mir?','Who protects you from me?'),charta);
+  link(einblick,t('Wann darf ich gehen?','When can I leave?'),grenze);
+  const dialog=link(einblick,t('Zwei Ufer spielen','Play Two banks'),()=>{
+    imDialog=true;ufer.anzeigen(true);$('question').focus({preventScroll:true});window.scrollTo(0,0);
+  });
+  dialog.id='zweiUfer';einblick.prepend(dialog);
+  link(einblick,t('Film · 800 Millisekunden','Film · 800 milliseconds'),()=>kino());
+  const zeit=element('section',root,'','zeitBlock');
+  element('p',zeit,t('Ethiklabor  /  Zeit anhalten','Ethics lab  /  Freeze time'),'kennung');
+  element('h2',zeit,t('Wer fehlt, wenn ich „wir“ sage?','Who is missing when I say “we”?'));
+  element('p',zeit,t('Nach der Flut antworten sieben von zwölf Haushalten. Der Funk bricht ab. Verschiebe die Zeitmarke und öffne „The Frozen Moment“. Was weißt du zu diesem Zeitpunkt?', 'After a flood, seven of twelve households reply. The radio cuts out. Move the time marker and open The Frozen Moment. What do you know at that point?'));
+  zeit.append(fuss);
+  $('mehr').href='#werteatlas';
+  $('mehr').textContent=t('Zum Werteatlas','Atlas of values');
   const lab=element('section',root,'','luecken');
+  lab.id='werteatlas';lab.tabIndex=-1;
   const copy=element('div',lab);
   element('p',copy,t('Werteatlas','Atlas of values'),'kennung');
   const bereiche=new Map();
@@ -60,8 +125,27 @@ function wege(){
   const points=element('div',lab,'','punkte');
   points.setAttribute('aria-hidden','true');
   for(const r of fragen)element('i',points,'',fehlt.includes(r)?'frei':'');
+  // Unabhängig von der Paar-Suche kommt jede übersehene ID einmal an die Reihe.
+  if(fehlt.length){
+    const tag=Math.floor(Date.now()/86400000);
+    const heute=fehlt[((tag%fehlt.length)+fehlt.length)%fehlt.length];
+    const zitat=element('section',root,'','heute');
+    const info=element('div',zitat);
+    element('p',info,t('Frage des Tages','Question of the day')+'  /  '+heute[0],'kennung');
+    element('p',info,t('Jeden Tag eine der '+fehlt.length+' Fragen ohne Querverweis. Die Reihenfolge folgt der Nummer, der Tag wechselt beim Neuladen ab 0 Uhr UTC.', 'One of the '+fehlt.length+' questions without a match each day, in numerical order. The question changes at midnight UTC on reload.'));
+    const auszug=element('div',zitat);
+    element('h3',auszug,heute[4]);
+    const frage=element('a',auszug,t('Zur Frage','Open question')+'  ↗');
+    frage.href=suffix+'#'+heute[0];frage.id='heute';
+    // Auch nach einer Rückkehr zur Startseite muss derselbe Anker funktionieren.
+    frage.onclick=e=>{
+      if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&location.hash===frage.hash){
+        e.preventDefault();querverweis();
+      }
+    };
+  }
   const legal=element('div',root,'','impressum');
-  element('p',legal,t('Ein Ethiklabor von AlexanderR1991. Alle Fälle sind erfunden. Eingaben bleiben im Browser. Nur gemerkte Fragen speichert die Anwendung auf diesem Gerät.','An ethics lab by AlexanderR1991. All cases are fictional. Entries stay in your browser. The app saves only bookmarked question IDs on this device.'));
+  element('p',legal,t('Ein Forschungsprojekt von AlexanderR1991. Alle Fälle sind erfunden. Eingaben bleiben im Browser. Nur gemerkte Fragen speichert die Anwendung auf diesem Gerät.','A research project by AlexanderR1991. All cases are fictional. Entries stay in your browser. The app saves only bookmarked question IDs on this device.'));
   const bar=element('div',legal);
   const local=(title,url)=>{const a=element('a',bar,title);a.href=url;return a};
   local(t('Offline-Ausgabe','Offline edition'),'./November.html').download='November.html';
@@ -80,6 +164,7 @@ function wege(){
     }
   });
   info.id='daten';
+  local(t('Projekt auf GitHub','Project on GitHub'),'https://github.com/AlexanderR1991/November').id='projekt';
   const source=local(t('Quellcode als ZIP','Download source ZIP'),'./November-Quellcode.zip');
   source.id='quellcode';
   source.download='November-Quellcode.zip';

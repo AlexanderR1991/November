@@ -43,6 +43,35 @@ const server=createServer((req,res)=>{
     const suffix=lang==='en'?'?lang=en':'';
     const home=async()=>{assert.equal(await q('html').getAttribute('lang'),lang);assert.equal(await q('.punkte i').count(),480);assert.equal(await q('.punkte .frei').count(),25);await fit('home')};
     await p.goto(root+suffix);await home();
+    assert.equal(await q('meta[property="og:image"]').getAttribute('content'),'https://alexanderr1991.github.io/November/teilen.png');
+    assert.equal(await q('#projekt').getAttribute('href'),'https://github.com/AlexanderR1991/November');
+    assert.match(await q('#question').textContent(),/November\./);
+    assert.equal(await q('#rettung').getAttribute('href'),'./einsatz/'+suffix);
+    assert.equal(await q('#weg-einsatz #sz-pkw').count(),1);
+    assert.equal(await q('#positionspapier').getAttribute('href'),'./feuerwehr.html');
+    assert.equal(await q('#kurzfassung').getAttribute('href'),'./November-Entscheidungsvorlage.pdf');
+    const heutige=(await q('#heute').getAttribute('href')).split('#')[1];
+    assert.match(heutige,/^N[0-9]{3}$/);
+    await enter('#heute');
+    await q('body:not(.intro)').waitFor();
+    assert.equal((await q('#code').innerText()).replace(' / ',''),heutige);
+    await enter('#home');
+    await enter('#heute');
+    await q('body:not(.intro)').waitFor();
+    await enter('#home');
+    await enter('#luecken');
+    assert((await q('#inside .item em b').allTextContents()).includes(heutige));
+    await p.keyboard.press('Escape');
+    await enter('#zweiUfer');
+    await enter('#ufer [data-ziel=ost]');
+    await enter('#ufer [data-ziel=west]');
+    await enter('#ufer [data-ziel=dialog]');
+    await enter('#ufer [data-ziel=macht]');await fit('dialog');
+    await enter('#lang');
+    assert.equal(await q('#ufer').getAttribute('data-szene'),'macht');
+    assert.equal(new URL(p.url()).search,lang==='de'?'?lang=en':'');
+    await enter('#lang');
+    await enter('#home');await home();
     if(width===390){
       const [download]=await Promise.all([p.waitForEvent('download'),enter('#quellcode')]);
       assert.equal(download.suggestedFilename(),'November-Quellcode.zip');
@@ -68,6 +97,13 @@ const server=createServer((req,res)=>{
     if(lang==='de'){
       await nav('#paper');await fit('paper');
       assert.equal(await q('table').count(),4);
+      assert.equal(await q('article section').count(),5);
+      if(width===1280){
+        const print=await p.pdf({preferCSSPageSize:true});
+        const pages=(print.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
+        console.log('Druckfassung des Positionspapiers',pages,'Seiten');
+        assert.equal(pages,5);
+      }
       assert.match(await q('body').innerText(),/1.854/);
       assert.equal(await q('article a[href^="https:"]').count()>2,true);
       await nav('nav a:first-child');
@@ -91,6 +127,7 @@ const server=createServer((req,res)=>{
     assert.match(await q('#code').innerText(),/435/);await fit('question');
    }
   }
+  await require('./einsatz/browser.cjs')(p,root);
   assert.deepEqual(errors,[]);
   console.log('Pages · DE/EN, 4 Breiten, Unterpfad, Rückwege, 25 Verweise, 17 Befunde, Film und Widerruf geprüft.');
  }finally{server.close();await b.close()}

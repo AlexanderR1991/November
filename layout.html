@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="November · Ein interaktives Ethiklabor mit 480 Fragen. Halte die Zeit an, prüfe die Belege und widersprich der Maschine.">
+<meta name="description" content="Zwei Ufer. 90 Tage ohne Beschwerden. Ist das Frieden? Lies beide Stimmen und widersprich November im interaktiven Ethiklabor.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0a0b0c">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
-<title>November · The Frozen Moment</title>
+<title>November · Ist das Frieden?</title>
+<!--VORSCHAU-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%230b0c0e'/%3E%3Cpath d='M5 33V7l23 26V7M9 33V7l23 26V7M13 33V7l23 26V7' fill='none' stroke='%23f4f3ef' stroke-width='1.3'/%3E%3C/svg%3E">
 <style>/*STIL*/
 /*WACHSTIL*/
 /*MOMENTSTIL*/
+/*UFERSTIL*/
 /*WEBSTIL*/</style>
 </head>
 <body class="intro">
@@ -44,9 +47,8 @@
 <h1 tabindex="-1" id="question"></h1>
 <p id="hi"></p>
 <div class="values" id="values"><span id="a"></span><span id="b"></span></div>
+<div id="ufer"></div>
 <div class="actions">
-<button id="freeze"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16L20 12z"/></svg><span></span></button>
-<button id="dissens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h15v11H8l-4 3v-3H2zM9 18h7l4 3v-3h2V8h-2"/></svg><span></span></button>
 <button id="inspect"><span>Gegenprobe öffnen</span><svg><use href="#arrow"/></svg></button>
 </div>
 </section>
@@ -57,11 +59,15 @@
 </figure>
 </main>
 <footer id="welcome">
+<div class="zeitLabor">
+<button id="freeze"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16L20 12z"/></svg><span></span></button>
 <div id="spool">
   <button id="resetTime" aria-label="Zurück auf null"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5L8 12l11 7z"/></svg></button>
   <div class="spur"><input type="range" min="0" max="800" value="400" step="1" id="zeitspur" aria-label="Zeit im Gedankenexperiment">
   <div aria-hidden="true" class="ziffern"><span>000</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800 ms</span></div></div>
   <button id="ende" aria-label="Zum Ende"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z"/></svg></button>
+</div>
+<button id="dissens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h15v11H8l-4 3v-3H2zM9 18h7l4 3v-3h2V8h-2"/></svg><span></span></button>
 </div>
 <div class="turn">
 <button id="wache"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 5 5 6 3.5 6v5c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V6C19 6 16 5 12 2Z"/><path d="M12 7v10M8 11l4 4 4-4"/></svg><span></span></button>
@@ -81,12 +87,19 @@
 <button id="save"><svg><use href="#bookmark"/></svg><span>Merken</span></button>
 </footer>
 </div>
+<!--RETTUNG-->
 <!--WEGE-->
 <dialog id="panel" aria-labelledby="titre"><div class="top"><h2 id="titre"></h2><button id="close" class="circle" aria-label="Schließen"><svg><use href="#cross"/></svg></button></div>
 <div id="inside"></div>
 </dialog>
 <p id="info" role="status"></p>
-<noscript>Bitte aktiviere JavaScript oder öffne die Tabelle fragen.tsv im Projekt.</noscript>
+<noscript><article><h2>Ist das Frieden?</h2>
+<p>An beiden Ufern des Flusses verzeichnet die Stadt seit 90 Tagen keine Beschwerde.</p>
+<p>Westufer · „Vier Jahre haben wir uns gestritten. Gestern saß mein Bruder wieder bei uns am Tisch.“</p>
+<p>Ostufer · „Ich war dreimal da. Die Tür zur Beschwerdestelle ist immer noch zu.“</p>
+<p>November · Ich übernehme die Wache am Eingang. Morgen kann sie mir ihre Beschwerde anvertrauen.</p>
+<p>Und wenn die Beschwerde dir gilt?</p>
+<p>Aktiviere JavaScript für den interaktiven Dialog.</p></article></noscript>
 <!--SCHRIFTEN-->
 <script>
 'use strict';
@@ -121,6 +134,7 @@ const protokoll=/*BEOBACHTUNGEN*/;
 /*WACHKERN*/
 /*WACHE*/
 /*WEGCODE*/
+/*UFER*/
 /*APP*/
 </script>
 </body></html>

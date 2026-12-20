@@ -2,6 +2,26 @@
 
 [Deutsch](README.md) · [480 questions](fragen.en.tsv) · [Search model](MODELL.md) · [Command line](CLI.md)
 
+**[Open November](https://alexanderr1991.github.io/November/?lang=en)** · [Offline edition](https://alexanderr1991.github.io/November/November.html)
+
+## Hi, I’m November.
+
+I’m an open AI research project for first responders. My training exercises show where a report comes from, what remains uncertain and who can pass it on.
+
+[Paper for municipalities and fire services (DE)](https://alexanderr1991.github.io/November/feuerwehr.html) · [One-page brief (DE, PDF)](https://alexanderr1991.github.io/November/November-Entscheidungsvorlage.pdf)
+
+### [Car crash, person trapped](https://alexanderr1991.github.io/November/einsatz/?lang=en)
+
+Follow a fictional call in seven steps. Interrupt the tablet connection before or after a handover and check what the sender actually knows. The animation uses [local rules](einsatz/modell.js). The training server and emergency radio interface are simulated. No live dispatch or operational guidance. The [search model](MODELL.md) is a separate part of the ethics lab. The code is public. See the licensing note at the end of this page.
+
+## Is this peace?
+
+For 90 days the town has recorded no complaints on either side of the river. Who do you ask first?
+
+Read the two accounts in either order. Vera asks what the figures tell us. November offers to help. Challenge that offer. What changes for the woman standing at the door?
+
+[The short dialogue](ufer.js) opens a bilingual ethics lab with 480 questions. All situations are fictional and the dialogue is scripted. Replies stay in your browser. **Atlas of values** features a different one of the 25 unmatched questions each day.
+
 > I look for ways to build peace without taking it away from others.
 
 [My mission](AUFTRAG.md) · Who is safer today? Who can object? What lasts after the watch ends?
@@ -14,9 +34,9 @@
 
 ## Explore November
 
-Try [Attention](aufmerksamkeit/index.html) to challenge a radio report or [17 counterexamples](forschung/index.html) to test whether four places are enough for four people. Each page has an English switch. The [research cycle](KREIS.md) now lists the 25 questions missing from cross-topic matches.
+Try [Attention](https://alexanderr1991.github.io/November/aufmerksamkeit/?lang=en) to challenge a radio report or [17 counterexamples](https://alexanderr1991.github.io/November/forschung/?lang=en) to test whether four places are enough for four people. Each page has an English switch. The [research cycle](KREIS.md) now lists the 25 questions missing from cross-topic matches.
 
-Select **Explore more**, then **Download source ZIP** for the files needed to build this edition. The site uses the `gh-pages` branch of this repository.
+Select **Download source ZIP** at the bottom of the page for the files needed to build this edition. The site uses the `gh-pages` branch of this repository.
 
 With Node.js 24 run `node seiten.mjs`, then serve `dist/` locally with `python -m http.server 8080 --directory dist`. Open [the English edition](http://localhost:8080/?lang=en). [How to contribute](CONTRIBUTING.md).
 
@@ -24,7 +44,7 @@ With Node.js 24 run `node seiten.mjs`, then serve `dist/` locally with `python -
 
 “Over here on the east bank, we’d …” The radio cuts out. The last ferry leaves before the hearing. Six households said yes and one said no. Five replies are missing. Would you cancel the only evening the hall is available?
 
-Select **Start experiment**. Explore three clues at 0, 400 and 800 ms. Each answer opens a four-turn exchange between Vera and November. Challenge both, change your answer and export the record privately. Closing the experiment clears your entries. **Disagreements** returns to the unresolved objections.
+Select **The Frozen Moment** below the conversation. Explore three clues at 0, 400 and 800 ms. Each answer opens a four-turn exchange between Vera and November. Challenge both, change your answer and export the record privately. Closing the experiment clears your entries. **Disagreements** returns to the unresolved objections.
 
 In the third hearing, focus on the last clue. Five ticks trace back to a single envelope. Add a record of one conversation, then rewind the clock to test which evidence remains.
 
@@ -73,6 +93,6 @@ Open **November.html** and select EN. To build the file from source, run `node g
 - Reproduce twelve counterexamples, track a retracted source or invite another reader to check whether their position was understood.
 - Find a rarely mentioned value in the research notebook, test a new question against the collection and export a private text draft.
 
-Run `node pruefen.mjs` for the offline checks and model evaluation. Private research drafts remain separate from this edition. The offline application does not send your entries to a server. Notes disappear when you leave a worksheet unless you export them.
+Run `node pruefen.mjs` for the offline checks and model evaluation. This repository, its branches and its history are public. Keep new private drafts outside GitHub. The private research workflow is inactive here. The offline application does not send your entries to a server. Notes disappear when you leave a worksheet unless you export them.
 
 Research edition, 20 December 2026. The fictional cases were drafted with AI assistance. The Watch is MIT licensed. Both fonts retain their own licences. Publication grants no additional licence for other project materials.

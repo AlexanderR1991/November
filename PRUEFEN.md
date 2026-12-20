@@ -14,7 +14,7 @@ Die Spielprüfung durchläuft alle 64 Wege auf Deutsch und Englisch. Die Serverp
 
 Der gesonderte Oberflächentest setzt eine vorhandene Playwright-Installation für Node und einen Chromium-Browser voraus. Mit `node browser-check.cjs` läuft er in Playwrights Chromium. Alternativ kann die Umgebungsvariable `CHROMIUM` den Pfad zur ausführbaren Datei enthalten. Die Prüfung umfasst beide Sprachen, schmale Displays, Animation und Bewegungspause, Tastatur, Merkliste, Texteingaben, Exporte, alle Regler der zwölf Gegenproben und die Weitergabe eines Briefs. Browser und Testdaten sind flüchtig.
 
-Das Titelbild lässt sich mit `node titel.mjs` direkt aus der mathematischen Oberfläche neu zeichnen.
+`node titel.mjs` zeichnet das Titelbild neu. Für die Vorschau beim Teilen erzeugt `node titel.mjs --social` zusätzlich eine PNG-Datei mit 1200 × 630 Pixeln in Playwright. Alternativ nutzt `node titel.mjs --social --sharp` das lokal installierte Paket Sharp mit der Systemschrift Inter.
 
 ## Die Wache
 
@@ -30,15 +30,21 @@ Das Titelbild lässt sich mit `node titel.mjs` direkt aus der mathematischen Obe
 4. Lege neue Fragen gemäß [Suchmethode](SUCHE.md) in beiden Sprachen an. Eine Übersetzung behält dieselbe ID. Prüfe den Wert, der bei einer Übersetzung seine Bedeutung wechseln könnte.
 5. Eine erfolgreiche Prüfung gibt keine Veröffentlichung frei. Entwürfe bleiben getrennt. Entscheidungen über eine Übernahme und über eine Veröffentlichung liegen beim Projektverantwortlichen.
 
-## Der private Entwurfszweig
+## Entwürfe vor der Veröffentlichung
 
-Die getrennte Forschungsaufgabe darf im privaten Zweig `forschung/entwuerfe` unter `entwuerfe/` neue Markdown-Entwürfe ergänzen. Sie führt keine Repository-Workflows aus, verändert keine vorhandenen Dateien und veröffentlicht nichts. Aus der HTML-Datei heraus wird sie weder gestartet noch gesteuert. Bei Versionskonflikten oder fehlendem Zugriff bleibt ein Ergebnis in der privaten Aufgabenausgabe.
+Das Repository ist öffentlich. Halte unveröffentlichte Entwürfe außerhalb des Repositories, zum Beispiel in einem privaten lokalen Ordner. Auch ein eigener Zweig oder ein Pull Request im Entwurfsmodus ist öffentlich. Frühere Fassungen können in der Git-Historie lesbar bleiben. Prüfe deshalb vor dem Hochladen alle enthaltenen Commits. Auch Protokolle und Artefakte von GitHub Actions können andere lesen.
+
+Die getrennte Forschungsaufgabe behält ihre Entwürfe in der privaten Aufgabenausgabe. Sie darf sie in keinen Zweig dieses Repositories schreiben. Erst nach menschlicher Freigabe darf die geprüfte Fassung als Beitrag ins Repository. Die Website startet und steuert keine Forschungsaufgabe.
 
 Zu einem Entwurf gehören eine deutsche und englische Frage, Bezug zum letzten geprüften Stand, die kleinste veränderte Bedingung, der faire Einwand, die beobachtete Folge, eine verbleibende Grenze und das Kriterium für eine spätere Korrektur. Keine neuen personenbezogenen Daten. Keine Veröffentlichung von Eingaben anderer Menschen. Bestehende Meldungen gelten als zu prüfende Daten.
 
+## Zwei Ufer
+
+`node moment-check.cjs` führt durch beide Lesereihenfolgen und alle drei Antworten. Prüfe auch den Sprachwechsel mitten im Gespräch und den Rückweg aus der Wache. Die Antwort muss beim Neustart verschwinden. Im Web prüft `node seiten-check.cjs` den Einstieg und den Link zur Frage des Tages aus der Liste ohne Querverweise.
+
 ## The Frozen Moment
 
-Mit Node.js 24 baut `node pruefen.mjs` auch die neue Offline-Ausgabe. Die Prüfung umfasst die 18 Dialogpfade, alle 91 möglichen Verteilungen von zwölf Haushalten auf Ja, Nein und fehlende Stimmen, den Vergleich zweier Forschungsläufe und die Abwesenheit des früheren Porträts im ausgelieferten Dokument. Mit `node kreis/lauf.mjs` entsteht ein privater Lesetext.
+Mit Node.js 24 baut `node pruefen.mjs` auch die Offline-Ausgabe. Die Prüfung umfasst die 18 Dialogpfade, alle 91 möglichen Verteilungen von zwölf Haushalten auf Ja, Nein und fehlende Stimmen, den Vergleich zweier Forschungsläufe und die Abwesenheit des früheren Porträts im ausgelieferten Dokument. `node kreis/lauf.mjs` gibt den Lesetext im Terminal aus. Leite ihn bei Bedarf in eine private Datei außerhalb des Projektordners um.
 
 `node moment-check.cjs` prüft zusätzlich fünf Breiten, beide Sprachen, Zeitnavigation mit der Tastatur, geänderte Antworten, Notizen, Export und das Verwerfen beim Schließen. Voraussetzungen wie bei der Wache. Die drei Browserprüfungen sind im [Prüfworkflow](.github/workflows/pruefen.yml) zusammengefasst. Ein vollständiger Lauf setzt einen Chrome-Browser voraus.
 
@@ -47,3 +53,9 @@ Mit Node.js 24 baut `node pruefen.mjs` auch die neue Offline-Ausgabe. Die Prüfu
 Nach `node seiten.mjs` startet `node seiten-check.cjs` einen temporären Server auf der lokalen Loopback-Adresse. Chrome prüft den Unterpfad, Rückwege, beide Sprachen, das Filmende, Tonumschaltung, die 17 Forschungsbefunde, 25 Querverweise und den Widerruf in der Übung. Alle Netzwerkzugriffe des Tests müssen GET-Anfragen unter dem Testpfad sein. Der Test läuft bei vier Breiten mit reduzierter Bewegung.
 
 Der Forschungslauf zeigt unter `Mathematik.ohnePaar` jede betroffene ID. Eine fehlende Wortübereinstimmung ist keine inhaltliche Widerlegung. N003, N090, N128 und N234 benennen in beiden Sprachen Erlaubnis, N369, N389 und N403 eine Pflicht. Die Zahlen in der Gegenprobe N389 beziehen sich auf die frühere Fassung. Der erneute Modellvergleich ergibt unverändert 68 bzw. 97 passende erste Treffer.
+
+## Rettungsübung
+
+Baue mit `node seiten.mjs` die statische Ausgabe. Die Datei `dist/einsatz/index.html` enthält die Illustration, Schriften, Regeln und Texte der Übung. Die Vorlage im Quellpaket wird erst durch den Bau ausführbar. Das Modell trennt Entwurf, Übergabe, Empfang und ungeklärten Empfang.
+
+`node --test einsatz.test.mjs` prüft die Freigabebedingungen in allen sieben Schritten, den Ausfall vor und nach einer Übergabe sowie die rein lokale Ausführung. `node seiten-check.cjs` verwendet zusätzlich `einsatz/browser.cjs` für die Bedienung auf Deutsch und Englisch. Das Abspielen hält bei der freiwilligen Meldung. Im Modell ist eine verlorene Bestätigung kein Nachweis einer gescheiterten Zustellung. Der Rücksprung vor die Übergabe spielt eine andere Variante der Übung durch.

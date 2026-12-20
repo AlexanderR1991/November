@@ -1,10 +1,32 @@
-![November · The Frozen Moment](titel.svg)
+[![Hi, ich bin November. KI-Forschung für Rettungskräfte](titel.svg)](https://alexanderr1991.github.io/November/)
 
 # November
 
 [English](README.en.md) · [Charta](CHARTA.md) · [Auftrag](AUFTRAG.md) · [Mitwirken](CONTRIBUTING.md) · [Prüfungen](PRUEFEN.md)
 
-**November ist ein zweisprachiges Ethiklabor.** Du kannst die Zeit anhalten, die Gründe für eine Entscheidung lesen und der Maschine widersprechen. Alle Situationen sind erfunden. Die 480 Fragen und die Regeln für jeden Dialog liegen im Quellcode.
+**[November öffnen](https://alexanderr1991.github.io/November/)** · [English edition](https://alexanderr1991.github.io/November/?lang=en) · [Offline-Ausgabe](https://alexanderr1991.github.io/November/November.html)
+
+## Hi, ich bin November.
+
+Ich bin ein offenes KI-Forschungsprojekt für Rettungskräfte. In meinen Übungen zeige ich dir, woher eine Meldung kommt, was noch unklar ist und wer sie weitergeben darf.
+
+**Für Gemeinden, Feuerwehr und IT** · [Positionspapier für Sachsen](https://alexanderr1991.github.io/November/feuerwehr.html) · [Entscheidungsvorlage als PDF](https://alexanderr1991.github.io/November/November-Entscheidungsvorlage.pdf)
+
+### [Pkw verunfallt, Person eingeklemmt](https://alexanderr1991.github.io/November/einsatz/)
+
+Eine Anruferin vermutet, jemand sei eingeklemmt. Eine weitere Meldung nennt einen BMW. Welcher Satz erreicht die Einsatzkräfte? Die Animation verfolgt den Weg der Information in sieben Schritten. Trenne in Schritt sechs die Verbindung vor oder nach der Freigabe. Was darf im Rückblick als zugestellt gelten?
+
+[![Fiktive Übung mit Unfallwagen und Feuerwehrfahrzeug](einsatz/szene.svg)](https://alexanderr1991.github.io/November/einsatz/)
+
+Die Übung läuft lokal im Browser. Der Übungsserver und die Schnittstelle zum BOS-Funk sind Teil der Zeichnung. Es gibt keine Anbindung, automatische Alarmierung oder Einsatzfreigabe. Das [Modell im Planspiel](einsatz/modell.js) folgt festen Regeln. Das getrennte [Suchmodell](MODELL.md) arbeitet mit den Fragen des Ethiklabors. Der Quellcode ist öffentlich. Die Lizenzhinweise stehen am Ende dieser Seite.
+
+## Ist das Frieden?
+
+Seit 90 Tagen verzeichnet die Stadt an beiden Ufern des Flusses keine einzige Beschwerde. Wen fragst du zuerst?
+
+Lies die beiden Stimmen in deiner Reihenfolge. Vera fragt, was die Zahl belegt. November macht ein Angebot. Du kannst es anfechten. Verändert sich dadurch etwas für die Frau, die vor der Tür steht?
+
+[Der kurze Dialog](ufer.js) eröffnet ein zweisprachiges Ethiklabor mit 480 Fragen. Alle Situationen sind erfunden, die Dialoge geschrieben. Auf der Website bleiben deine Antworten im Browser. Unter **Zum Werteatlas** kommt jeden Tag eine der 25 Fragen zu Wort, die bei der Suche über gemeinsame Werte bisher fehlen.
 
 > Ich suche nach Wegen, die Frieden schaffen, ohne ihn anderen zu nehmen.
 
@@ -14,26 +36,26 @@
 
 [Die Stimme im Ohr](AUFTRAG.md#die-stimme-im-ohr) · Wer kann mir widersprechen, wenn nur du mich hörst? Ein Gedankenexperiment.
 
-[Feuerwehr in Sachsen](FEUERWEHR.md) · Ein Übungsabend mit Papiervergleich, Zuständigkeiten und einem Kostenbeispiel.
+[Feuerwehr in Sachsen](FEUERWEHR.md) · Zwei Übungsabende mit Papiervergleich, Zuständigkeiten und einem Kostenbeispiel.
 
 ## Wo möchtest du anfangen?
 
 | Versuch | Eine Frage zum Ausprobieren |
 | --- | --- |
-| [Aufmerksamkeit](aufmerksamkeit/index.html) | Am Tor steht ein BMW. Im Hof sieht Lea vier Ringe. Wann sollte November ihren ersten Vorschlag zurückziehen? |
-| [17 Gegenproben](forschung/index.html) | Vier freie Plätze, vier Menschen. Warum kann trotzdem jemand den letzten Bus verpassen? |
-| [Das Angebot](horizont/README.md) | Was passiert mit deiner Zusage, wenn ich die Frage ändere? |
+| [Aufmerksamkeit](https://alexanderr1991.github.io/November/aufmerksamkeit/) | Am Tor steht ein BMW. Im Hof sieht Lea vier Ringe. Wann sollte November ihren ersten Vorschlag zurückziehen? |
+| [17 Gegenproben](https://alexanderr1991.github.io/November/forschung/) | Vier freie Plätze, vier Menschen. Warum kann trotzdem jemand den letzten Bus verpassen? |
+| [Das Angebot](https://alexanderr1991.github.io/November/angebot/) | Was passiert mit deiner Zusage, wenn ich die Frage ändere? |
 | [Fünf Prüfrollen](KREIS.md) | Welche 25 Fragen findet die Suche nach gemeinsamen Werten in anderen Themen nie? |
 
-Über **Mehr entdecken** findest du unten den Download **Quellcode als ZIP**. Alle Dateien für den Nachbau liegen in diesem Paket. Die Quelle der Website ist der Zweig `gh-pages` dieses Repositories.
+Am Ende der Seite findest du den Download **Quellcode als ZIP**. Alle Dateien für den Nachbau liegen in diesem Paket. Die Quelle der Website ist der Zweig `gh-pages` dieses Repositories.
 
-**Zum Bauen** brauchst du Node.js 24. Mit `node seiten.mjs` entstehen die vier interaktiven Seiten und das Feuerwehrkonzept in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Die Hauptansicht läuft auch offline als **November.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
+**Zum Bauen** brauchst du Node.js 24. Mit `node seiten.mjs` entstehen die fünf interaktiven Seiten, das Positionspapier und die Entscheidungsvorlage in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Das Ethiklabor läuft offline als **November.html**. Die Animation funktioniert eigenständig mit der gebauten Datei **dist/einsatz/index.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
 
 ## The Frozen Moment
 
 „Hier am Ostufer würden wir …“ Der Funk bricht ab. Die letzte Fähre fährt vor Beginn der Anhörung. Sechs Haushalte sagen Ja, einer Nein. Fünf Stimmen fehlen. Würdest du den einzigen freien Abend im Saal absagen?
 
-Öffne **Experiment starten**. Bei 0, 400 und 800 Millisekunden lässt sich jeweils ein anderer Teil der Geschichte prüfen. Nach jeder Antwort tauschen Vera und November in vier Beiträgen ihre Argumente aus. Du kannst dein Urteil ändern, beiden widersprechen und dein Protokoll privat sichern. **Widersprüche** bringt dich zu den drei offenen Fällen zurück.
+Wähle unter dem Gespräch **The Frozen Moment**. Bei 0, 400 und 800 Millisekunden lässt sich jeweils ein anderer Teil der Geschichte prüfen. Nach jeder Antwort tauschen Vera und November in vier Beiträgen ihre Argumente aus. Du kannst dein Urteil ändern, beiden widersprechen und dein Protokoll privat sichern. **Widersprüche** bringt dich zu den drei offenen Fällen zurück.
 
 Im dritten Fall **Der Haken** kannst du den Blick auf die letzte Spur verengen. Fünf Haken stammen aus einem einzigen Umschlag. Füge versuchsweise ein Gesprächsprotokoll hinzu. Was passiert mit dem Beleg, wenn du die Zeit zurückdrehst?
 
@@ -101,6 +123,6 @@ Der Browser lädt keine Schriften, Modelle oder Inhalte aus dem Netz. Die Sprach
 
 Das kleine [Suchmodell](modell.js) lernt aus den Themen des Katalogs, wenn du zum ersten Mal eine Frage suchst. In der internen Prüfung entsprach der erste Treffer in 68 von 480 deutschen Fällen dem zurückgehaltenen Thema. Auf Englisch waren es 97. Eine [Auswertung](MODELL.md) zeigt auch die Verschlechterungen gegenüber der Wortsuche. Die Modelle für die Prüfzeiten lernen separat aus fiktiven Häufigkeiten. Sie können weder Menschen beurteilen noch beliebige Aufgaben für sie entscheiden.
 
-In der Offline-Ausgabe bleiben Eingaben bis auf lokal gemerkte Fragen-IDs in der geöffneten Ansicht. Exportierte Texte verwaltest du selbst. Die Offline-Ausgabe betreibt keine Hintergrundrecherche. Externe Forschungsdurchgänge liefern getrennte, private Entwürfe. Ihre Ergebnisse gelangen erst nach Prüfung und Freigabe in den Bestand.
+In der Offline-Ausgabe bleiben Eingaben bis auf lokal gemerkte Fragen-IDs in der geöffneten Ansicht. Exportierte Texte verwaltest du selbst. Die Offline-Ausgabe betreibt keine Hintergrundrecherche. Das Repository ist öffentlich, einschließlich seiner Zweige und der Historie. Halte neue private Entwürfe außerhalb von GitHub. Der private [Forschungslauf](KREIS.md) ist hier inaktiv.
 
 **Ausgabe vom 20. Dezember 2026.** Die Texte sind mit KI-Unterstützung entstanden. Auswahl und Wertbezeichnungen sind redaktionelle Entscheidungen. Für [Die Wache](wache/LICENSE) gilt MIT. [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) behalten ihre Schriftlizenzen. Für die übrigen Bestandteile wird mit der Offenlegung keine zusätzliche Lizenz erteilt.

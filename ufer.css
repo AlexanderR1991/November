@@ -1,0 +1,79 @@
+/* Der Dialog bleibt auf der ersten Seite. Die Zeitspur gehört zur Anhörung. */
+body:not(.intro) #ufer,.intro .actions{display:none}
+.intro .copy{min-width:0;scroll-margin-top:24px}
+.intro h1.vision{font-size:clamp(4.5rem,min(9.2vw,13.7svh),10rem);line-height:.96;letter-spacing:-.08em;margin:.27em 0 .27em -.054em}
+.intro h1.vision em{font:500 1.12em/.87 Titel,Georgia,serif;letter-spacing:-.052em;margin:.03em 0 0 .01em}
+.intro h1.aussage{font:400 clamp(2.35rem,min(4.15vw,6.6svh),5rem)/1.07 Titel,Georgia,serif;letter-spacing:-.033em;max-width:23ch;margin:.66em 0 .46em -.025em;text-wrap:pretty}
+.intro h1.amTisch{font:500 clamp(2rem,min(3.43vw,5.1svh),4.4rem)/1.08 Text,Arial,sans-serif;letter-spacing:-.052em;margin:.59em 0 .64em -.04em;max-width:22ch}
+.intro #hi{font-size:clamp(1.02rem,1.35vw,1.34rem);max-width:42ch;line-height:1.55;text-wrap:pretty}
+#ufer{max-width:54ch}
+.uferWahl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:clamp(23px,4.4svh,48px)}
+.uferOrt,.uferWeiter{min-height:54px;padding:12px 24px;color:var(--ink);font-weight:500;letter-spacing:-.022em;border:1px solid #52575d;border-radius:3px;gap:16px}
+.uferOrt{min-width:clamp(140px,11vw,194px)}
+.uferOrt:before,.uferWeiter:after{content:'';height:14px;width:20px;display:inline-block;background:currentColor;clip-path:polygon(0 44%,85% 44%,57% 7%,67% 0,100% 50%,67% 100%,57% 93%,85% 56%,0 56%)}
+.uferOrt.west:before{transform:rotate(180deg);color:var(--ice)}
+.uferOrt.ost:before{order:1;color:var(--bronze)}
+.uferOrt:hover,.uferOrt:focus-visible{background:#1b1e22;border-color:#c5c6c7}
+.uferWeiter{color:#101214;background:var(--ink);border-color:transparent}
+.uferWeiter:hover{color:#101214;background:var(--bronze)}
+.uferZurueck{padding:0 6px;font-size:.94rem;color:#c5cacf}
+.uferZurueck:hover{text-decoration:underline;text-underline-offset:5px}
+.beitrag{font-size:clamp(1rem,1.17vw,1.28rem);line-height:1.5;color:#d4d7da;max-width:51ch;margin:1.2em 0;text-wrap:pretty}
+.beitrag b,.deinZug{display:block;color:var(--ice);text-transform:uppercase;letter-spacing:.105em;font:500 .78rem/1.45 var(--mono);margin:0 0 .37rem}
+.beitrag.nova b{color:var(--bronze)}
+.beitrag.mensch{font:400 clamp(1.7rem,2.14vw,2.7rem)/1.14 Titel,serif;letter-spacing:-.015em;margin:.85em 0;color:var(--ink)}
+.beitrag.mensch b,.deinZug{color:var(--ink)}
+.deinZug{margin-top:1.6rem}
+.deinZug+.uferWahl{gap:0;flex-direction:column;align-items:flex-start}
+.beitrag+.uferWahl,.deinZug+.uferWahl{margin-top:.65rem}
+.einwand{border-top:1px solid #3a3f44;width:100%;text-align:left;justify-content:space-between;font-size:clamp(.97rem,1.17vw,1.25rem);min-height:47px;line-height:1.4;padding:.55rem .1em;letter-spacing:-.017em}
+.einwand:after{content:'→';color:var(--bronze);font:1.2em var(--mono)}
+.einwand:hover{color:var(--bronze)}
+.einwand+.uferZurueck{padding:0;font-size:.875rem}
+.zeitLabor{display:flex;align-items:center;gap:clamp(22px,3vw,52px);width:100%;border-block:1px solid var(--line);padding:10px 0 13px;margin:0 0 4px}
+.intro #spool{flex:1;min-width:0;gap:clamp(12px,1.5vw,25px);border:none;margin:0;padding:0}
+.intro #freeze{color:#f3f5f7;background:none;font:500 clamp(.89rem,1.12vw,1.17rem) Text,Arial,sans-serif;gap:12px;padding:0;min-height:44px}
+.intro #freeze svg{color:var(--signal);display:block;width:17px}
+.intro #freeze:hover{background:none;color:var(--bronze)}
+.intro #dissens{color:#c2c8ce;font-size:.91rem}
+.intro #caption{bottom:1.5%}
+body:has(noscript article) .shell{display:none}
+noscript article{padding:10svh var(--side);max-width:52rem;margin:auto}
+noscript p{margin:1em 0;font-size:1.13rem;line-height:1.6}
+@media(min-width:761px) and (max-width:1050px){
+  .uferOrt,.uferWeiter{min-width:0;padding-inline:18px}
+  .intro #spool .ziffern span:nth-child(even){display:none}
+  .intro #spool button{min-width:34px;width:34px}
+  .intro main{grid-template-columns:50% 50%}
+}
+@media(max-width:760px){
+  .intro h1.vision{font-size:clamp(3.3rem,min(17vw,8.5svh),5rem);margin:.29em 0 .34em -.04em}
+  .intro h1.vision em{font-size:1.19em}
+  .intro h1.aussage{font-size:clamp(2rem,8vw,3rem)}
+  .intro h1.amTisch{font-size:clamp(1.83rem,6.6vw,2.7rem);margin-bottom:.55em}
+  .intro #hi{max-width:48ch;font-size:1rem;line-height:1.47}
+  .intro figure{width:min(72vw,32svh,312px)}
+  .intro main:has(.amTisch) figure{width:min(55vw,19svh,180px)}
+  .intro main:has(.amTisch) .copy{margin-top:16px}
+  .intro .meta{gap:10px}
+  .uferWahl{gap:10px;margin-top:20px}
+  .uferOrt,.uferWeiter{font-size:.94rem;padding:10px 15px;min-height:47px;min-width:0;gap:10px}
+  .uferOrt{min-width:min(39vw,154px)}
+  .uferOrt:before,.uferWeiter:after{width:17px;height:13px}
+  .uferZurueck{font-size:.86rem}
+  .beitrag{margin:.94rem 0;font-size:.98rem}
+  .deinZug{margin-top:1.15rem}
+  .zeitLabor{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:4px 0 14px}
+  .intro #spool{grid-column:1/-1;grid-row:2;gap:10px}
+  .intro #freeze{justify-self:start;gap:8px}
+  .intro #dissens{justify-self:end;font-size:.85rem}
+  .intro #dissens svg{display:none}
+}
+@media(max-width:370px){
+  .intro .meta{font-size:.7rem;letter-spacing:.045em}
+  .intro #freeze,.intro #dissens{font-size:.79rem}
+  .uferWahl{gap:8px}
+  .uferOrt,.uferWeiter{font-size:.88rem;padding-inline:12px}
+  .intro h1.vision{font-size:2.86rem}
+  .intro figure{width:min(62vw,28svh)}
+}

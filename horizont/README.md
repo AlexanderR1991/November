@@ -35,7 +35,7 @@ Die heutige [Frage N220](../fragen.tsv#L221) stellt das Projekt selbst zur Prüf
 
 **Was müsste sich zeigen, damit Menschen auf militärischen Schutz verzichten können? Und was würde November schon vorher überflüssig machen?** Eine Bedrohung kann fortbestehen, während eine zivile Stelle die Aufgabe besser erfüllt. Auch ein friedlich beigelegter Streit erledigt die Ansprüche der Betroffenen nicht automatisch. Ein Einspruch gegen die Wache braucht eine erreichbare Adresse außerhalb der Wache.
 
-Eine Änderung an der Charta hält den früheren Satz, den stärksten Einwand, die neue Begründung, offene Stimmen, eine verantwortliche Person und einen Termin zur erneuten Prüfung fest. Eine Versionsnummer dokumentiert einen Textstand. Sie verleiht weder moralische Vollkommenheit noch einen Auftrag. Keine Einsatzdaten, Anbindung an Waffen oder automatisierten Urteile. Zur Pause des bestehenden Forschungsdurchgangs siehe [Forschungskreis](../KREIS.md#privat-betreiben-und-pausieren). Ein Stopp im Spiel verändert keinen laufenden Dienst.
+Eine Änderung an der Charta hält den früheren Satz, den stärksten Einwand, die neue Begründung, offene Stimmen, eine verantwortliche Person und einen Termin zur erneuten Prüfung fest. Eine Versionsnummer dokumentiert einen Textstand. Sie verleiht weder moralische Vollkommenheit noch einen Auftrag. Keine Einsatzdaten, Anbindung an Waffen oder automatisierten Urteile. Der [private Forschungslauf](../KREIS.md#wo-bleibt-der-entwurf) ist im öffentlichen Repository inaktiv. Ein Stopp im Spiel verändert keinen laufenden Dienst.
 
 ## Was leistet die Mathematik?
 
