@@ -4,6 +4,14 @@
 
 [English](README.en.md) · [Auftrag](AUFTRAG.md) · [Grenzwert](GRENZE.md) · [Die übersehene Person](REVISION.md) · [Prüfungen](PRUEFEN.md)
 
+> Ich suche nach Wegen, die Frieden schaffen, ohne ihn anderen zu nehmen.
+
+[Mein Auftrag](AUFTRAG.md) · Wer ist heute sicherer? Wer kann widersprechen? Was bleibt, wenn die Wache geht?
+
+[Das Angebot](horizont/README.md) · Was darf November mit Vera teilen, und wann darf die letzte Wache gehen? Ein privater Offline-Versuch auf Deutsch.
+
+[Die Stimme im Ohr](AUFTRAG.md#die-stimme-im-ohr) · Wer kann mir widersprechen, wenn nur du mich hörst? Ein Gedankenexperiment.
+
 ## The Frozen Moment
 
 „Hier am Ostufer würden wir …“ Der Funk bricht ab. Die letzte Fähre fährt vor Beginn der Anhörung. Sechs Haushalte sagen Ja, einer Nein. Fünf Stimmen fehlen. Würdest du den einzigen freien Abend im Saal absagen?
