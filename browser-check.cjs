@@ -37,7 +37,7 @@ const fs=require('node:fs');
   await p.keyboard.press('Enter');assert.equal(await p.locator('#panel img').count(),0);
   await close();assert.equal(await p.locator('textarea').count(),0);
   await go('#start');assert.match(await get('#question'),/Gehör/);
-  await go('#inspect');assert.match(await get('output'),/2 \/ 3/);await go('.matrix button[aria-label="Person B, Termin 2"]');assert.match(await get('output'),/gemeinsamer Plan/);await close();
+  await go('#inspect');assert.match(await get('#inside output'),/2 \/ 3/);await go('.matrix button[aria-label="Person B, Termin 2"]');assert.match(await get('#inside output'),/gemeinsamer Plan/);await close();
   await go('#previous');assert.equal(await get('#nn'),'480');await go('#save');await p.reload();
   await go('#lang');await go('#saved');assert.equal(await p.locator('.item').count(),1);await go('.item');
   assert.equal(await get('#nn'),'480');assert.equal(await get('#save'),'Saved');await go('#save');await go('#lang');
