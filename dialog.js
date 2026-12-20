@@ -68,6 +68,8 @@ const Tisch = (() => {
     },
     {
       id: 'N007',
+      // Fünf Markierungen, dieselbe Quelle. Erst bei 400 ms prüfen.
+      verweise: Array(5).fill('umschlag'),
       stimmen: {ja: 5, nein: 4, unbekannt: 3},
       de: {
         titel: 'Der Haken',

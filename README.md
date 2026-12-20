@@ -33,6 +33,8 @@
 
 Öffne **Experiment starten**. Bei 0, 400 und 800 Millisekunden lässt sich jeweils ein anderer Teil der Geschichte prüfen. Nach jeder Antwort tauschen Vera und November in vier Beiträgen ihre Argumente aus. Du kannst dein Urteil ändern, beiden widersprechen und dein Protokoll privat sichern. **Widersprüche** bringt dich zu den drei offenen Fällen zurück.
 
+Im dritten Fall **Der Haken** kannst du den Blick auf die letzte Spur verengen. Fünf Haken stammen aus einem einzigen Umschlag. Füge versuchsweise ein Gesprächsprotokoll hinzu. Was passiert mit dem Beleg, wenn du die Zeit zurückdrehst?
+
 [Charta](CHARTA.md) · [Fälle und Mathematik](MOMENT.md) · [Fünf Prüfagenten](KREIS.md) · [Gesprächswege](dialog.js)
 
 ## Wer schützt dich vor mir?

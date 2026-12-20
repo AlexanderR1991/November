@@ -25,6 +25,9 @@ jobs:
           node seiten.mjs
           node ausgabe.mjs
           (cd ausgabe && sha256sum --quiet -c SHA256SUMS)
+          for file in dist/index.html dist/November.html dist/angebot/index.html dist/feuerwehr.html; do
+            echo "Ausgabe $file $(git hash-object "$file")"
+          done
       - name: Browser · zwei Sprachen und schmale Bildschirme
         run: |
           npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2

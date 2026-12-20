@@ -24,6 +24,8 @@ With Node.js 24 run `node seiten.mjs`, then serve `dist/` locally with `python -
 
 Select **Start experiment**. Explore three clues at 0, 400 and 800 ms. Each answer opens a four-turn exchange between Vera and November. Challenge both, change your answer and export the record privately. Closing the experiment clears your entries. **Disagreements** returns to the unresolved objections.
 
+In the third hearing, focus on the last clue. Five ticks trace back to a single envelope. Add a record of one conversation, then rewind the clock to test which evidence remains.
+
 [Founding charter](CHARTA.md) · [Cases and maths](MOMENT.md) · [Five review agents](KREIS.md) · [Bilingual dialogue](dialog.js)
 
 ## Who protects you from me?

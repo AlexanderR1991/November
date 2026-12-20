@@ -130,9 +130,10 @@ dialog:has(.fm) #inside{padding-top:0}
 #inside .fm .fmBeleg{background:#16191d;padding:15px 19px;margin:0 0 20px;max-width:none;line-height:1.55;color:#e3e7e9;border-left:2px solid var(--signal)}
 #inside .fm h3{margin-block:16px;max-width:37ch;text-wrap:pretty;font-size:clamp(1.4rem,2.3vw,1.85rem);scroll-margin-top:85px}
 .fmChoice{gap:10px}
-.fmChoice button,.fmWeiter button:not(.link){border:1px solid #44484e;flex:1;min-height:48px;line-height:1.25;padding:10px 12px}
-.fmChoice button[aria-pressed=true],.fmWeiter .fmHaupt{color:var(--shade);background:#eeeeec}
-.fmChoice button:hover,.fmWeiter button:not(.link):hover{background:#ff926e;color:var(--shade)}
+.fmBlick{display:flex;gap:10px}
+.fmChoice button,.fmBlick button,.fmWeiter button:not(.link){border:1px solid #44484e;flex:1;min-height:48px;line-height:1.25;padding:10px 12px}
+.fmChoice button[aria-pressed=true],.fmBlick button[aria-pressed=true],.fmWeiter .fmHaupt{color:var(--shade);background:#eeeeec}
+.fmChoice button:hover,.fmBlick button:hover,.fmWeiter button:not(.link):hover{background:#ff926e;color:var(--shade)}
 #inside .fm .fmTitel{margin-top:30px}
 .fmRoute{margin-bottom:16px;flex-wrap:wrap}
 .fmRoute span{color:var(--bronze)}
@@ -191,3 +192,16 @@ dialog:has(.fm) #inside{padding-top:0}
  dialog:has(.spiel) .top h2{font-size:clamp(1.125rem,5.75vw,1.4rem)}
  .spielKopf .tag,.spielSzene>div,.spielWahl button{min-width:0;overflow-wrap:anywhere}
 }
+
+.fmProbe{border-block:1px solid var(--line);margin-bottom:20px}
+.fmProbe summary{padding:12px 0;color:var(--bronze);cursor:pointer}
+.fmProbe ol{padding:0;list-style:none}
+.fmProbe li{margin-block:10px}
+.fmProbe li b{font:.86rem var(--mono);color:var(--bronze);margin-right:1em}
+.fmProbe button.link{display:block;min-height:44px;text-align:left;white-space:normal;line-height:1.45}
+.fmProbe button.link[hidden]{display:none}
+#inside .fmProbe .fmAnnahme{color:var(--bronze)}
+.fmWerte{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
+.fmWerte div{border-top:1px solid var(--line);padding:10px 0;color:#cbced2;font-size:.875rem}
+.fmWerte b{display:block;font:1.6rem var(--mono);color:var(--ink)}
+@media(max-width:480px){.fmBlick,.fmWerte{display:grid;grid-template-columns:1fr}.fmWerte b{display:inline-block;width:2em;font-size:1rem}}

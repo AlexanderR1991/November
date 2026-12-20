@@ -38,6 +38,20 @@ const fs=require('node:fs');
         for(let i=1;i<=2;i++){
           await enter('.fmHaupt');
           await q('.fmStops button').nth(i).press('Enter');
+          if(i===2){
+            await enter('.fmProbe summary');
+            await q('.fmWerte').waitFor();
+            assert.deepEqual(await q('.fmWerte b').allTextContents(),['5','1','0']);
+            await enter('.fmBlick button');
+            assert.equal(await q('.fmProbe li').count(),1);
+            await enter('.fmProbe button.link');
+            assert.deepEqual(await q('.fmWerte b').allTextContents(),['5','2','1']);
+            await q('.fmTime').press('Home');
+            assert.deepEqual(await q('.fmWerte b').allTextContents(),['5','?','?']);
+            await q('.fmTime').press('End');
+            await passt(id+' focus');
+            await enter('.fmProbe summary');
+          }
           await q('.fmChoice button').nth(i).press('Enter');
           await passt(id+' '+i);
         }
