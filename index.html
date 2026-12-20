@@ -5110,10 +5110,9 @@ function wege(){
     }
   });
   info.id='daten';
-  if(location.hostname==='alexanderr1991.github.io'){
-    const project=location.pathname.split('/')[1];
-    if(/^November[\w-]*$/i.test(project))local(t('Quellcode auf GitHub','Source on GitHub'),'https://github.com/AlexanderR1991/'+project);
-  }
+  const source=local(t('Quellcode als ZIP','Download source ZIP'),'./November-Quellcode.zip');
+  source.id='quellcode';
+  source.download='November-Quellcode.zip';
   const hoch=link(bar,t('Zum Anfang','Back to top'),()=>{$('home').focus();window.scrollTo(0,0)});
   hoch.id='anfang';
 }
