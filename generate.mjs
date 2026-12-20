@@ -24,7 +24,7 @@ const themes=new Map(de.map((r,i)=>[r[1],en[i][1]]));
 assert.equal(themes.size,new Set(themes.values()).size);
 de.forEach((r,i)=>assert.equal(themes.get(r[1]),en[i][1],r[0]));
 const inline=data=>JSON.stringify(data).replaceAll('<','\\u003c');
-const parts={WACHSTIL:'wache/wache.css',WACHFALL:'wache/faelle.js',WACHKERN:'wache/kern.js',WACHE:'wache/wache.js',STIL:'stil.css',KURVEN:'geometrie.js',WIRBEL:'wirbel.js',DIALOG:'dialog.js',FLUSS:'fluss.js',MOMENT:'moment.js',MOMENTSTIL:'moment.css',MODELL:'modell.js',LABOR:'labor.js',QUELLEN:'quellen.js',BUCH:'forschungsbuch.js',GRENZE:'grenze.js',REVISION:'revision.js',AUFTRAG:'auftrag.js',STIMME:'stimme.js',WERKSTATT:'werkstatt.js',FAELLE:'faelle.js',SZENE:'szene.js',MOTTE:'motte.js',GEZEIT:'gezeit.js',HALO:'halo.js',DRAMA:'dramaturgie.js',FILM:'film.js',DILEMMATA:'dilemmata.js',SPIELLOGIK:'spiel-logik.js',SPIEL:'spiel.js',APP:'app.js'};
+const parts={WACHSTIL:'wache/wache.css',WACHFALL:'wache/faelle.js',WACHKERN:'wache/kern.js',WACHE:'wache/wache.js',STIL:'stil.css',KURVEN:'geometrie.js',WIRBEL:'wirbel.js',DIALOG:'dialog.js',FLUSS:'fluss.js',MOMENT:'moment.js',MOMENTSTIL:'moment.css',MODELL:'modell.js',LABOR:'labor.js',QUELLEN:'quellen.js',BUCH:'forschungsbuch.js',GRENZE:'grenze.js',REVISION:'revision.js',AUFTRAG:'auftrag.js',STIMME:'stimme.js',WERKSTATT:'werkstatt.js',FAELLE:'faelle.js',SZENE:'szene.js',MOTTE:'motte.js',GEZEIT:'gezeit.js',HALO:'halo.js',DRAMA:'dramaturgie.js',FILM:'film.js',DILEMMATA:'dilemmata.js',SPIELLOGIK:'spiel-logik.js',SPIEL:'spiel.js',UFER:'ufer.js',UFERSTIL:'ufer.css',APP:'app.js'};
 const tables={FRAGEN:{de,en},TERMINMUSTER:zaehle(),BEOBACHTUNGEN:JSON.parse(text('nein.json'))};
 const pages=process.argv[2]==='--pages';
 if(pages){
@@ -32,6 +32,17 @@ if(pages){
  parts.WEGCODE='wege.js';
 }
 const output=text('layout.html')
+ .replace('<!--VORSCHAU-->',pages?`<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="November">
+<meta property="og:title" content="November · Ist das Frieden?">
+<meta property="og:description" content="Zwei Ufer. 90 Tage ohne Beschwerden. Lies beide Stimmen und widersprich November.">
+<meta property="og:url" content="https://alexanderr1991.github.io/November/">
+<meta property="og:image" content="https://alexanderr1991.github.io/November/teilen.png">
+<meta property="og:image:alt" content="November · Ist das Frieden? 90 Tage. Keine Beschwerden. Ein Wirbel aus weißen und orangefarbenen Linien.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">`:'')
  .replace('<!--MEHR-->',pages?'<a id="mehr" href="#wege">Mehr entdecken</a>':'')
  .replace('<!--WEGE-->',pages?'<section id="wege" tabindex="-1"></section>':'')
  .replace(/\/\*(WEBSTIL|WEGCODE)\*\//g,tag=>pages?tag:'')

@@ -14,7 +14,7 @@ function sprache(){
  const write=(id,value)=>$(id).querySelector('span').textContent=value;
  document.documentElement.lang=lang;
  document.querySelector('nav').setAttribute('aria-label',t('Sammlung','Collection'));
- document.title='November · The Frozen Moment';
+ document.title=t('November · Ist das Frieden?','November · Is this peace?');
  $('qLabel').textContent=t('Fragen','Questions');$('anzahl').textContent=n;
  $('testLabel').textContent=t('Gegenproben','Experiments');$('caseCount').textContent=kurztitel.length;
  $('wLabel').textContent=t('Werkstatt','Workshop');
@@ -27,7 +27,7 @@ function sprache(){
  label('pos',t('Position in der Sammlung','Position in the collection'));label('close',t('Schließen','Close'));
  write('game',t('Dilemmaspiel','Dilemma game'));
  write('wache',t('Die Wache','The Watch'));
- write('freeze',t('Experiment starten','Start experiment'));
+ write('freeze','The Frozen Moment');
  write('dissens',t('Widersprüche','Disagreements'));
  write('grund',t('Charta','Charter'));
  label('zeitspur',t('Zeitpunkt im Experiment','Time in the experiment'));
@@ -36,19 +36,16 @@ function sprache(){
  write('start',t('Fragen erkunden','Explore questions'));write('ask',t('Eigene Frage stellen','Ask a question'));
  write('about',t('Die elfte Stimme','The eleventh voice'));
  write('next',t('Nächste Frage','Next question'));play();
- if(startseite)home();else zeige(idx);
+ if(startseite)home(false);else zeige(idx);
  if($('wege')){
    $('mehr').textContent=t('Mehr entdecken','Explore more');
    wege();
  }
 }
-function home(){
+function home(neu=true){
  startseite=true;document.body.classList.add('intro');
  $('welcome').hidden=$('hi').hidden=false;$('paging').hidden=true;
- $('code').textContent=t('Ethiklabor','Ethics lab');$('topic').textContent=t('800 Millisekunden','800 milliseconds');
- $('question').textContent='The Frozen ';element('em',$('question'),'Moment');
- $('question').className='vision';
- $('hi').textContent=t('Nach der Flut sollen zwölf Haushalte über den Ort der Anhörung abstimmen. Sieben antworten. Der Funk bricht ab. Darfst du den Ort jetzt festlegen?','After the flood, twelve households vote on where to hold a hearing on rebuilding. Seven replies come through. The radio goes silent. Can you choose the venue now?');
+ ufer.anzeigen(neu);
  $('values').hidden=true;
  $('grund').before($('inspect'));
  $('inspect').querySelector('span').textContent=t('Auftrag','Mission');
@@ -86,8 +83,16 @@ function wacheOeffnen(){
 }
 $('wache').onclick=wacheOeffnen;
 $('game').onclick=()=>spielStart();
-$('home').onclick=home;$('start').onclick=()=>go(idx);
-$('lang').onclick=()=>{lang=lang==='de'?'en':'de';sprache()};
+$('home').onclick=()=>{home();window.scrollTo(0,0)};$('start').onclick=()=>go(idx);
+$('lang').onclick=()=>{
+ lang=lang==='de'?'en':'de';
+ if($('wege')&&['http:','https:'].includes(location.protocol)){
+   const url=new URL(location.href);
+   if(lang==='en')url.searchParams.set('lang',lang);else url.searchParams.delete('lang');
+   history.replaceState(null,'',url);
+ }
+ sprache();
+};
 $('film').onclick=()=>kino();
 $('work').onclick=()=>werkstatt();$('ask').onclick=()=>eingabe();$('about').onclick=()=>elfteStimme();
 let gespeicherte=new Set(),dauerhaft=true;
@@ -252,7 +257,7 @@ function groesse(){
 }
 function zeichnen(){
  ctx.globalCompositeOperation='source-over';ctx.fillStyle='#0b0c0e';ctx.fillRect(0,0,640,640);
- if(startseite){lichteRing(ctx,zeit,+$('zeitspur').value);return}
+ if(startseite){lichteRing(ctx,zeit,+$('zeitspur').value,ufer.seite());return}
  ctx.lineWidth=.6;ctx.strokeStyle='#313438';ctx.beginPath();ctx.arc(320,320,290,0,Math.PI*2);ctx.stroke();
  for(let j=0;j<180;j++){
   const a=j*Math.PI/90,c=Math.cos(a),s=Math.sin(a),l=j%15===0?9:j%5===0?5:2;
@@ -271,9 +276,10 @@ function zeichnen(){
  },canvas.width>680);
  ctx.globalAlpha=1;
 }
-let then=0;
+let then=0,imBlick=true;
+if('IntersectionObserver' in window)new IntersectionObserver(([sicht])=>{imBlick=sicht.isIntersecting}).observe(canvas);
 function frame(now){
- if(!still&&!document.hidden&&!panel.open&&now-then>41){
+ if(!still&&!document.hidden&&!panel.open&&imBlick&&now-then>41){
   zeit+=Math.min(.1,(now-then)/1000);then=now;zeichnen();
  }
  requestAnimationFrame(frame);

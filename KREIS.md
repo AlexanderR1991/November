@@ -49,10 +49,10 @@ node pruefen.mjs
 
 Der Vergleich nennt die geänderten Rollenberichte und beide Prüfsummen. Eine weggefallene Wortverbindung bleibt als Befund sichtbar. Fehlen die Fragen oder wechselt der Dialogpfad, stoppt der Vergleich. Die Prüfsumme erfasst die im Lauf aufgeführten Eingabedateien, keine Signatur der Urheberschaft. Keine Änderung der Ausgabe beweist eine Verbesserung. Die Bewertung, die Übernahme in den Bestand und eine mögliche Freigabe bleiben getrennte menschliche Entscheidungen. Der Lauf setzt immer `freigabe: false`.
 
-## Privat betreiben und pausieren
+## Wo bleibt der Entwurf?
 
-Der [Workflow](.github/workflows/kreis.yml) startet nach Änderungen an seiner eigenen Workflow-Datei, täglich um 05:17 UTC und manuell auf `main` im privaten Originalrepo. Er braucht aktive GitHub Actions. Nach erfolgreicher Prüfung legt er nur die Lesefassung und das JSON als gemeinsames Artefakt für sieben Tage ab. Zugriffsberechtigte des privaten Repos können es lesen. Für längere Vergleiche die Ausgangsdatei separat privat aufbewahren. Es gibt keine automatische Veröffentlichung, keinen Commit und keinen Zugriff auf die private Spielstatistik.
+Im öffentlichen Repository überspringt GitHub Actions den Auftrag für private Entwürfe. Der [Workflow](.github/workflows/kreis.yml) verlangt ausdrücklich ein privates Repository. Diese Bedingung gilt auch bei einem manuellen Start. Der tägliche Wechsel der Fragen folgt dem Datum, das du beim lokalen Aufruf verwendest.
 
-Die Repository-Variable `NOVEMBER_PAUSED` mit dem Wert `true` überspringt neue Aufträge. Einen laufenden Auftrag in Actions abbrechen. Zum Fortsetzen die Variable entfernen oder auf `false` setzen. Lokale Läufe lassen sich mit Strg+C beenden.
+Lass Entwürfe und Vergleichsdateien in einem privaten Ordner außerhalb des Projekts. Ein eigener Zweig schützt sie hier ebenso wenig wie ein kurzzeitig gespeichertes Actions-Artefakt. Mit Strg+C kannst du einen lokalen Lauf beenden. Welche Befunde veröffentlicht werden, entscheidet ein Mensch nach der [Prüfung](PRUEFEN.md).
 
 [Prüfungen](PRUEFEN.md) · [Forschungsbuch](FORSCHUNG.md) · [Zurück](README.md)

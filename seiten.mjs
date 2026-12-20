@@ -12,7 +12,7 @@ run('papier.mjs');
 run('generate.mjs');
 run('generate.mjs','--pages',output);
 run('horizont/bauen.mjs',join(output,'angebot/index.html'));
-for(const path of ['.nojekyll','November.html','fragen.tsv','fragen.en.tsv','schrift/inter.txt',
+for(const path of ['.nojekyll','teilen.png','November.html','fragen.tsv','fragen.en.tsv','schrift/inter.txt',
   'schrift/cormorant-garamond.txt','wache/LICENSE','aufmerksamkeit/index.html','forschung/index.html']){
   copyFileSync(path,join(output,path));
 }

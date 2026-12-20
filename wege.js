@@ -17,8 +17,12 @@ function wege(){
   };
   const accent='#ffa07c',ice='#bdd7ef';
   const heading=element('div',root,'','wegTitel');
-  element('p',heading,t('Weitere Experimente','More experiments'),'kennung');
-  element('h2',heading,t('Wer kann mir widersprechen?','Who can challenge me?'));
+  element('p',heading,t('Novembers Auftrag','November’s mission'),'kennung');
+  element('h2',heading,t('Ich suche nach Wegen, die Frieden schaffen, ohne ihn anderen zu nehmen.','I look for ways to build peace without taking it away from others.'));
+  element('p',heading,t('Vera fragt, woher wir etwas wissen. November fragt, wer die Folgen trägt. Beide Stimmen sind geschrieben. Du kannst beiden widersprechen.','Vera asks how we know. November asks who bears the consequences. Both voices are scripted. You can challenge them both.'));
+  const einblick=element('div',heading,'','einblick');
+  link(einblick,t('Wer schützt dich vor mir?','Who protects you from me?'),charta);
+  link(einblick,t('Wann darf ich gehen?','When can I leave?'),grenze);
   const opts=[
     ['aufmerksamkeit',t('Aufmerksamkeit','Attention'),t('Im Funk heißt es BMW. Im Hof sieht Lea vier Ringe. Reden beide vom selben Wagen?', 'The radio says BMW. Lea sees four rings in the yard. Is it the same car?'),
       [['M1 30H22L28 21L36 51L44 8L52 39L58 30H126',ice],['M1 38H62L67 27L71 40L80 13L88 49L96 33L103 38H126',accent]]],
@@ -60,6 +64,25 @@ function wege(){
   const points=element('div',lab,'','punkte');
   points.setAttribute('aria-hidden','true');
   for(const r of fragen)element('i',points,'',fehlt.includes(r)?'frei':'');
+  // Unabhängig von der Paar-Suche kommt jede übersehene ID einmal an die Reihe.
+  if(fehlt.length){
+    const tag=Math.floor(Date.now()/86400000);
+    const heute=fehlt[((tag%fehlt.length)+fehlt.length)%fehlt.length];
+    const zitat=element('section',root,'','heute');
+    const info=element('div',zitat);
+    element('p',info,t('Frage des Tages','Question of the day')+'  /  '+heute[0],'kennung');
+    element('p',info,t('Jeden Tag eine der '+fehlt.length+' Fragen ohne Querverweis. Die Reihenfolge folgt der Nummer, der Tag wechselt beim Neuladen ab 0 Uhr UTC.', 'One of the '+fehlt.length+' questions without a match each day, in numerical order. The question changes at midnight UTC on reload.'));
+    const auszug=element('div',zitat);
+    element('h3',auszug,heute[4]);
+    const frage=element('a',auszug,t('Zur Frage','Open question')+'  ↗');
+    frage.href=suffix+'#'+heute[0];frage.id='heute';
+    // Auch nach einer Rückkehr zur Startseite muss derselbe Anker funktionieren.
+    frage.onclick=e=>{
+      if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&location.hash===frage.hash){
+        e.preventDefault();querverweis();
+      }
+    };
+  }
   const legal=element('div',root,'','impressum');
   element('p',legal,t('Ein Ethiklabor von AlexanderR1991. Alle Fälle sind erfunden. Eingaben bleiben im Browser. Nur gemerkte Fragen speichert die Anwendung auf diesem Gerät.','An ethics lab by AlexanderR1991. All cases are fictional. Entries stay in your browser. The app saves only bookmarked question IDs on this device.'));
   const bar=element('div',legal);
@@ -80,6 +103,7 @@ function wege(){
     }
   });
   info.id='daten';
+  local(t('Projekt auf GitHub','Project on GitHub'),'https://github.com/AlexanderR1991/November').id='projekt';
   const source=local(t('Quellcode als ZIP','Download source ZIP'),'./November-Quellcode.zip');
   source.id='quellcode';
   source.download='November-Quellcode.zip';

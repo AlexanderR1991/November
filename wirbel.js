@@ -8,7 +8,7 @@ function faden(u, v, t) {
   const x=r*cos(a), y=.79*r*sin(a)+h;
   return [320+x*.866+y*.5,320-x*.5+y*.866];
 }
-function lichteRing(ctx,time,ms){
+function lichteRing(ctx,time,ms,stimme){
   const phase=time*.145+ms*.0014-.41;
   ctx.save();
   ctx.globalCompositeOperation='lighter';
@@ -39,6 +39,26 @@ function lichteRing(ctx,time,ms){
     const z=5+50*random()**3, size=i%19===0?1.4:.75;
     ctx.globalAlpha=.16+random()*.62;
     ctx.fillRect(x+z*(random()-.5),y+z*(random()-.5),size,size);
+  }
+  // Die Leseseite bestimmt, wo das warme Licht auf den Faden trifft.
+  const west=stimme==='west', ost=stimme==='ost';
+  const lichtX=west?124:ost?514:385;
+  const lichtY=west?370:ost?259:468;
+  const waerme=ctx.createRadialGradient(lichtX,lichtY,0,lichtX,lichtY,west||ost?265:205);
+  waerme.addColorStop(0,'#ff693b');
+  waerme.addColorStop(.52,'#ea491b97');
+  waerme.addColorStop(1,'#ff521700');
+  ctx.strokeStyle=waerme;
+  for(let i=0;i<21;i++){
+    const v=(i-10)*.065, s=phase+.07*Math.sin(i*2.399)+.05*Math.cos(23*v);
+    ctx.globalAlpha=i%5===0?.97:.50;
+    ctx.lineWidth=i%5===0?1.18:.64;
+    ctx.beginPath();
+    for(let j=0;j<seg;j++){
+      const [x,y]=faden(j*Math.PI*2/seg,v,s);
+      if(!j)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.closePath();ctx.stroke();
   }
   ctx.restore();
 }

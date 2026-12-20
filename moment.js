@@ -105,7 +105,7 @@ function charta() {
   element('p',inside,t('Vera fragt nach dem Beleg. November fragt, wer die Folgen trägt. Beide Stimmen sind vorab geschrieben. Deine Wahl führt zu einem von drei Gesprächen je Fall.','Vera asks for evidence. November asks who bears the consequences. Both voices are scripted. Your choice selects one of three conversations per case.'),'outcome');
   const d=element('details',inside);
   element('summary',d,t('Wie Vera hier zu Wort kommt','How Vera is represented here'));
-  element('p',d,t('Die Dialoge beruhen auf fünf Texten. Der private Forschungskreis prüft jeden Tag ein anderes Fragenpaar. Ein neuer Stand braucht eine menschliche Prüfung.','Five texts inform the dialogue. The private research loop examines a different pair of questions each day. A new version needs human review.'));
+  element('p',d,t('Die Dialoge beruhen auf fünf Texten. Der lokale Forschungskreis wählt für jedes Datum ein Fragenpaar. Der private GitHub-Lauf ist hier inaktiv. Menschen prüfen neue Fassungen.','Five texts inform the dialogue. The local research loop selects a pair of questions by date. The private GitHub job is inactive in this public project. People review new versions.'));
   element('pre',d,Tisch.quelle.repo+'\n'+Tisch.quelle.sha+'\n\n'+Tisch.quelle.pfade.join('\n'),'fmSources');
   const row=element('div',inside,'','jump');
   link(row,t('Experiment starten','Start experiment'),()=>momentOeffnen(0,0));

@@ -1,6 +1,8 @@
 # November auf GitHub Pages
 
-Die Website arbeitet statisch. Spiele, der Dialog zwischen Vera und November und die Suche laufen im Browser. Der Build braucht weder einen API-Schlüssel noch eine Datenbank. Die separate Servervariante wird nicht aktiviert. Die Veröffentlichung umfasst den überprüften Quellstand. Spielrunden, Originalentwürfe und die frühere Git-Historie gehören nicht zur Ausgabe.
+Auf der [Website](https://alexanderr1991.github.io/November/) laufen Spiele, der Dialog zwischen Vera und November und die Suche im Browser. Der Build braucht weder einen API-Schlüssel noch eine Datenbank. Die separate Servervariante bleibt ausgeschaltet.
+
+Das [Repository](https://github.com/AlexanderR1991/November) ist öffentlich. Jeder kann seine Zweige und deren Git-Historie einsehen. Die Dateiauswahl für die Website und das Quellpaket schränkt diesen Zugriff nicht ein. Private Entwürfe und Spielprotokolle gehören weder in Commits noch in Protokolle oder Artefakte von GitHub Actions.
 
 ## Bauen und prüfen
 
@@ -12,13 +14,13 @@ node seiten.mjs
 node ausgabe.mjs
 ```
 
-Der letzte Befehl erzeugt ausschließlich in einem **neuen** Ordner `ausgabe/November` eine vollständige Kopie nach [Dateiliste](freigabe.json). Bereits vorhandene Ordner werden nicht überschrieben. Die Prüfsummen liegen in `ausgabe/SHA256SUMS`. Die Tests für den Browser stehen in [PRUEFEN.md](PRUEFEN.md). Der Workflow bietet die gebaute Fassung nach grünen Prüfungen als ZIP an.
+Der letzte Befehl erzeugt in einem **neuen** Ordner `ausgabe/November` eine Kopie der Quellen und der gebauten Seiten nach [Dateiliste](freigabe.json). Bereits vorhandene Ordner werden nicht überschrieben. Die Prüfsummen liegen in `ausgabe/SHA256SUMS`. Nach bestandenen [Browserprüfungen](PRUEFEN.md) stellt der Prüfworkflow den Ordner `ausgabe/` als Artefakt bereit.
 
 ## Veröffentlichen
 
-Die Website verwendet im bestehenden Repository `November` den Zweig `gh-pages` mit dem Ordner `/ (root)`. In den [Pages-Einstellungen](https://github.com/AlexanderR1991/November/settings/pages) ist dafür **Deploy from a branch** vorgesehen. Nur die geprüften Dateien aus `dist/` gehören auf diesen Zweig. Das Veröffentlichen erfolgt nach menschlicher Freigabe.
+GitHub Pages liefert die Website aus dem Stammverzeichnis des Zweigs `gh-pages` aus. Nach menschlicher Freigabe übernimm ausschließlich den geprüften Inhalt von `dist/` samt `.nojekyll` in diesen Zweig. Prüfe nach dem Deployment die Startseite, die Unterseiten und den Quellcode-Download unter `/November/`.
 
-Der Link **Quellcode als ZIP** liefert die in `freigabe.json` unter `quellen` aufgeführten Dateien einschließlich Bauanleitung, Tests und Lizenzen. Die ZIP-Datei lässt sich unabhängig vom Repository herunterladen. Sie enthält weder Zweige noch die Git-Historie. Der private Forschungskreis bleibt im ursprünglichen Repository. Der Prüfworkflow vergleicht jeden entpackten Dateiinhalt mit der geprüften Quelle.
+Der Link **[Quellcode als ZIP](https://alexanderr1991.github.io/November/November-Quellcode.zip)** liefert die in `freigabe.json` unter `quellen` aufgeführten Dateien einschließlich Bauanleitung, Tests und Lizenzen. Das Quellpaket enthält weder Zweige noch die Git-Historie. Der Prüfworkflow vergleicht jeden entpackten Dateiinhalt mit der geprüften Quelle.
 
 ## Die Wache getrennt weitergeben
 

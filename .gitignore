@@ -5,3 +5,14 @@
 /dist/
 /ausgabe/
 /November-Das-Angebot.html
+
+# Lokale Entwürfe und Daten der optionalen Servervariante
+/entwuerfe/
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*

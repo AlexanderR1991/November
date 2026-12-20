@@ -26,3 +26,13 @@ body:not(.intro) #wege,body:not(.intro) #mehr{display:none}
 @media(max-width:1150px){.intro #welcome #start{display:none}}
 @media(max-width:760px){.wegeListe,.luecken{grid-template-columns:1fr;gap:0}.wegeListe a{padding:1.5rem 0 2rem}.wegeListe svg{margin-bottom:1rem}.punkte{margin-top:2rem}#mehr{font-size:.88rem}.intro #welcome #inspect{display:none}}
 @media(max-width:400px){.intro #welcome{gap:0 .6rem}.intro #welcome #grund{display:none}}
+
+#wege .wegTitel h2{max-width:29ch;line-height:1.13}
+#wege .wegTitel p:not(.kennung){max-width:63ch;margin-top:1.6rem;font-size:clamp(1rem,1.3vw,1.27rem)}
+.einblick{display:flex;flex-wrap:wrap;column-gap:1.65rem;margin-top:.85rem}
+.einblick button,.heute a{font:500 1rem Text,Arial,sans-serif;color:var(--bronze)}
+.einblick button:hover{text-decoration:underline;text-underline-offset:5px}
+.heute{padding:clamp(3rem,6vw,6rem) 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.8fr;align-items:start;gap:8vw}
+#wege .heute h3{max-width:38ch;line-height:1.24;text-wrap:pretty;letter-spacing:-.03em}
+.heute a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;margin-top:1rem}
+@media(max-width:760px){.heute{grid-template-columns:1fr;gap:1.7rem}}

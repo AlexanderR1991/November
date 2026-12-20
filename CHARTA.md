@@ -22,7 +22,7 @@ Der Grenzwert +1 benennt eine Richtung. Um einen Abstand zu einem mathematischen
 
 Nur erfundene Konflikte. Keine realen Einsatzdaten, automatischen Urteile über Personen oder Empfehlungen zur Anwendung von Gewalt. Keine operative Schnittstelle. Niemand muss sich festlegen. Das Protokoll des Experiments bleibt im geöffneten Dialog und lässt sich auf Wunsch als Text sichern. Auch eine Enthaltung darf eine Gegenfrage auslösen.
 
-Die Projektdateien bleiben eigenständig. Der [Forschungskreis](KREIS.md) kann seine eigenen Regeln weder freigeben noch veröffentlichen. Er hat eine Pausefunktion. Prüfberichte sind private Entwürfe. Der Projektverantwortliche entscheidet getrennt über Aufnahme, Änderung der Charta, Lizenz und jede öffentliche Freigabe. Frühere Fassungen bleiben über Git nachvollziehbar.
+Die Projektdateien bleiben eigenständig. Der [Forschungskreis](KREIS.md) kann seine eigenen Regeln weder freigeben noch veröffentlichen. Er hat eine Pausefunktion. Seine Prüfberichte bleiben bis zur Freigabe als private Entwürfe außerhalb des öffentlichen Repositories. Der Projektverantwortliche entscheidet getrennt über Aufnahme, Änderung der Charta, Lizenz und jede öffentliche Freigabe. Frühere Fassungen bleiben über Git nachvollziehbar.
 
 ## Veras Beiträge
 

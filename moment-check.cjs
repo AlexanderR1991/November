@@ -11,7 +11,7 @@ const fs=require('node:fs');
     const q=s=>p.locator(s), enter=async s=>q(s).first().press('Enter');
     p.on('pageerror',err=>errors.push(err.message));
     p.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())});
-    const passt=async(stufe)=>assert.deepEqual(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open],.fm,.fmDeck,.fmChoice,.fmZug,.fmKey,.fmBars,.fmWeiter')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>[e.className,e.scrollWidth,e.clientWidth])),[],stufe);
+    const passt=async(stufe)=>assert.deepEqual(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open],#ufer,.uferWahl,.copy,#question,.zeitLabor,.fm,.fmDeck,.fmChoice,.fmZug,.fmKey,.fmBars,.fmWeiter')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>[e.className,e.scrollWidth,e.clientWidth])),[],stufe);
     for(const [width,height] of [[320,568],[390,844],[768,640],[1024,768],[1440,900]]){
       await p.setViewportSize({width,height});
       for(const lang of ['de','en']){
@@ -21,6 +21,47 @@ const fs=require('node:fs');
         const id=width+' '+lang;
         await passt(id);
         assert.equal(await q('#portrait').count(),0);
+        const ziel=x=>'#ufer [data-ziel="'+x+'"]';
+        const lesen=async x=>{
+          await enter(ziel(x));await passt(id+' '+x);
+          assert.equal(await p.evaluate(()=>document.activeElement.id),'question');
+        };
+        assert.equal(await q('#question').textContent(),lang==='de'?'Ist das Frieden?':'Is this peace?');
+        const west=lang==='de'?/Bruder/:/brother/;
+        const ost=lang==='de'?/Tür/:/door/;
+        for(const [erste,zweite] of [['west','ost'],['ost','west']]){
+          await lesen(erste);
+          assert.match(await q('#question').textContent(),erste==='west'?west:ost);
+          await lesen(zweite);
+          assert.match(await q('#question').textContent(),zweite==='west'?west:ost);
+          await lesen('dialog');
+          assert.deepEqual(await q('#ufer .beitrag b').allTextContents(),['Vera','November']);
+          assert.equal(await q('#ufer .einwand').count(),3);
+          const ausgaenge=new Set();
+          for(const art of ['macht','zeit','offen']){
+            await lesen(art);
+            assert.equal(await q('#ufer .beitrag').count(),3);
+            ausgaenge.add(await q('#ufer .mensch span').textContent());
+            if(art==='macht'&&erste==='west'){
+              const botschaft=await q('#question').textContent();
+              await enter('#lang');
+              assert.notEqual(await q('#question').textContent(),botschaft);
+              assert.equal(await q('#ufer').getAttribute('data-szene'),'macht');
+              await enter('#lang');
+              assert.equal(await q('#question').textContent(),botschaft);
+              await enter(ziel('wache'));
+              assert.equal(await q('#inside .wache').count(),1);
+              await p.keyboard.press('Escape');
+              assert.equal(await q('#ufer').getAttribute('data-szene'),'macht');
+            }
+            if(art!=='offen')await lesen('zurueck');
+          }
+          assert.equal(ausgaenge.size,3);
+          await lesen('neu');
+          assert.equal(await q('#ufer .beitrag').count(),0);
+          assert.equal(await q('#ufer .uferOrt').count(),2);
+          assert.equal(await p.evaluate(()=>localStorage.length),0);
+        }
         await q('#zeitspur').press('End');
         assert.equal(await q('#clock').innerText(),'800');
         await enter('#freeze');await passt(id+' start');
@@ -71,6 +112,6 @@ const fs=require('node:fs');
     }
     await require('./horizont/browser.cjs')(p);
     assert.deepEqual(errors,[]);
-    console.log('The Frozen Moment · 5 Breiten, Tastatur, beide Sprachen, Rückblick, Export, Widersprüche, Charta, kein Netz');
+    console.log('Zwei Ufer und The Frozen Moment · 5 Breiten, Tastatur, beide Sprachen, Rückblick, Export, Widersprüche, Charta, kein Netz');
   }finally{await b.close()}
 })()
