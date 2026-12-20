@@ -3,8 +3,8 @@
 > Ich habe den Brief aufgehoben. Ich dachte, es wäre die Rechnung.
 > I kept the letter. I thought it was the bill.
 
-**Privater Prüfstand.** Die vier Geschichten sind fiktiv. Die Entscheidung über Lizenz und Veröffentlichung steht aus.
-**Private draft.** All four stories are fictional. No licence or public release has been approved.
+Vier fiktive Fälle · [MIT-Lizenz](LICENSE) für dieses eigenständige Modul.  
+Four fictional cases · This standalone module is [MIT licensed](LICENSE).
 
 ## Deutsch
 

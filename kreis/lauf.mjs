@@ -58,6 +58,8 @@ export function lesbar(bericht){
     '01   PHILOSOPHIE     '+p.paar,block('de'),block('en'),gespraech(p.gespraech),p.offen,
     '02   MATHEMATIK',
     m.gesamt+' Paare über Themengrenzen. Davon '+m.beide+' in beiden Sprachen, '+m.nurDE+' nur auf Deutsch und '+m.nurEN+' nur auf Englisch.',
+    m.ohnePaar.length+' Fragen ohne themenübergreifendes Wertepaar in beiden Sprachen.',
+    m.ohnePaar.join(' · ') || 'Jede Frage hat mindestens einen Verweis.',
     m.grenze,
     '03   ETHIK     The Frozen Moment · '+e.id+' · '+e.wahl,e.lage,...e.spuren,e.frage,gespraech(e.gespraech),
     'Einwand aus der Anhörung   '+e.widerspruch,

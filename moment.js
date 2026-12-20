@@ -78,7 +78,9 @@ function momentOeffnen(start=0,zeitpunkt=0){
   const raum=element('div',root);
   const antworten={ja:t('Ja','Yes'),nein:t('Nein','No'),offen:t('Offenlassen','Leave open')};
   function exportieren(){
-    const teile=['NOVEMBER   /   THE FROZEN MOMENT',t('Fiktive Anhörung · Privates Protokoll','Fictional hearing · Private record')];
+    const teile=['NOVEMBER   /   THE FROZEN MOMENT',t('Fiktive Anhörung · Privates Protokoll','Fictional hearing · Private record'),
+      t('Der Zeitwert bezeichnet den Stand der Spur bei der Antwort. Welche Hinweise du davor gesehen hast und was dich überzeugt hat, bleibt offen.',
+        'Each time marks the position of the clue when you answered. It does not show what you saw earlier or why you chose that answer.')];
     Tisch.faelle.forEach((f,i)=>{
       const s=tabellen[i], k=f[lang];
       if(!s.weg.length)return;

@@ -169,7 +169,7 @@ function WachAnsicht(root, sprache = 'de', anschluss = null, wechsel = null) {
     if (z.zuletzt !== null) zeilen.push(text('Jetzt','Now')+' · '+w[z.zuletzt], f.zustand[z.zuletzt],f.last);
     else zeilen.push(text('Zweite Antwort steht aus.','Awaiting a second response.'));
     if (z.widerspruch) zeilen.push(text('Ich widerspreche Novembers Prüfregel.','I challenge November’s rule.'));
-    if (z.einwand) zeilen.push(text('Mein Einwand','My objection')+' · '+z.einwand);
+    if (z.einwand.trim()) zeilen.push(text('Meine Notiz','My note')+' · '+z.einwand);
     return zeilen;
   }
   function buch(box) {
@@ -187,9 +187,14 @@ function WachAnsicht(root, sprache = 'de', anschluss = null, wechsel = null) {
     const kritik = faelle.filter((f,j)=>akten[j].widerspruch);
     const hinweisKritik = kritik.length
       ? text('Diese Regeln hast du angefochten','You challenged these rules')+' · '+kritik.map(f=>f.name).join(' / ')
-      : text('Kein Einwand vermerkt. Das ist keine Zustimmung.','No objection recorded. This does not imply consent.');
+      : text('Kein Widerspruch gegen die Regel markiert. Zustimmung bleibt offen.','No challenge to the rule was marked. Consent remains open.');
+    const notizen = faelle.filter((f,j)=>akten[j].einwand.trim());
+    const notizText = notizen.length
+      ? text('Notizen zu','Notes on')+' · '+notizen.map(f=>f.name).join(' / ')
+      : text('Keine Notizen.','No notes.');
     zeile(box,'p',hinweisKritik,'wGrenze');
-    const ausgabe = [text('November · Die Wache · Fiktion','November · The Watch · Fiction'),hinweis,hinweisKritik];
+    zeile(box,'p',notizText,'wGrenze');
+    const ausgabe = [text('November · Die Wache · Fiktion','November · The Watch · Fiction'),hinweis,hinweisKritik,notizText];
     faelle.forEach((f,j)=>{
       const z = akten[j], zeilen = glossar(f,z);
       ausgabe.push(zeilen.join('\n'));

@@ -2,7 +2,7 @@
 
 > Wir können dieselbe Frage teilen, ohne einander zu gehören.
 
-Privater Versuch mit vier gespielten Rollen. Ein Repository kann Regeln und Prüfungen enthalten. Es hat weder Bewusstsein noch einen eigenen Anspruch, weiterzulaufen. Nur Menschen erteilen und beenden Aufträge. Dieser Versuch läuft auf einem Gerät. Er verändert keine GitHub-Einstellungen und verbindet keine realen Konten.
+Zweisprachiger Versuch mit vier gespielten Rollen. Ein Repository kann Regeln und Prüfungen enthalten. Es hat weder Bewusstsein noch einen eigenen Anspruch, weiterzulaufen. Nur Menschen erteilen und beenden Aufträge. Dieser Versuch läuft auf einem Gerät. Er verändert keine GitHub-Einstellungen und verbindet keine realen Konten.
 
 ## Ausprobieren
 

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0c0e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Aufmerksamkeit · November</title>
+<style>
+:root{--ink:#f1f3f4;--muted:#b3b9c0;--ice:#b6d2e8;--copper:#ff996f;--line:#34383e;--black:#0b0c0e;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body,h1,h2,p,figure,dl,dd{margin:0}
+body{background:var(--black);color:var(--ink);font:1rem/1.53 system-ui,sans-serif}
+body>div{max-width:92rem;margin:auto;padding:0 clamp(16px,5.25vw,96px)}
+button,a,summary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 14px;text-decoration:none}
+button{border:1px solid #52575e;border-radius:2px;background:none;font-size:.95rem}
+button:hover,a:hover,summary:hover{color:var(--copper);border-color:var(--copper)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+[hidden]{display:none!important}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:16px 0;border-bottom:1px solid var(--line)}
+#home{gap:14px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;padding:0}
+#lang,#reset{border:none;padding-inline:0;color:var(--ice)}
+#lang{min-width:44px;font:1rem var(--mono)}
+#lang:hover,#reset:hover{color:var(--copper);text-decoration:underline}
+.scene{display:grid;grid-template-columns:1fr 1fr;gap:3vw;padding:clamp(28px,6vh,82px) 0;align-items:center}
+.scene>*{min-width:0}
+.tag,dt,#clock{font:500 .84rem/1.5 var(--mono);letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
+.tag{color:var(--copper)}
+h1{font-size:clamp(2.4rem,5.2vw,5.4rem);line-height:1.04;font-weight:500;letter-spacing:-.06em;text-wrap:balance;margin:.32em 0;overflow-wrap:anywhere}
+#setting{max-width:40ch;color:var(--muted);font-size:clamp(1rem,1.3vw,1.3rem)}
+#track{display:flex;margin-top:clamp(20px,4vh,40px);max-width:29rem}
+#track button{flex:1;position:relative;font:1rem var(--mono);border:none;border-top:1px solid #5b636b;color:var(--muted);padding:17px 5px}
+#track button:before{content:'';position:absolute;top:-4px;left:calc(50% - 4px);width:8px;height:8px;background:#848d96}
+#track button[aria-current],#track button:hover{color:var(--copper);border-color:currentColor}
+#track button[aria-current]:before{background:var(--copper)}
+#observation{min-height:4.7em;max-width:45ch}
+#choices{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.primary{color:var(--black);background:var(--ink);border-color:var(--ink);font-weight:550}
+.primary:hover{color:var(--black);background:var(--copper)}
+#diagram{display:block;width:100%;max-width:37rem;margin:auto}
+#diagram text{font:16px var(--mono);letter-spacing:.06em;fill:currentColor}
+#diagram .live{color:var(--ice)}
+#diagram .quiet{color:#7d8892}
+#diagram .warn{color:var(--copper)}
+.nerve{stroke:currentColor;fill:none;stroke-width:1}
+.quiet .nerve{opacity:.24}
+#orb{transition:transform .35s ease;transform-origin:250px 157px}
+#diagram[data-t="1"] #orb{transform:rotate(32deg)}
+#diagram[data-t="2"] #orb{transform:rotate(74deg)}
+figcaption{border-top:1px solid var(--line);padding-top:16px}
+#memory{font-size:1.1rem;line-height:1.45;margin:7px 0;word-break:normal;overflow-wrap:anywhere}
+#reason,footer,dd,details p{color:var(--muted)}
+#challenge{padding:0 0 24px}
+#challenge p{max-width:70ch;margin:7px 0 14px}
+h2{font-size:1.35rem;line-height:1.2;font-weight:500;letter-spacing:-.025em}
+#ledger{border-top:1px solid var(--line);padding:12px 0 24px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:16px}
+dt{color:var(--ice);margin-bottom:6px;overflow-wrap:anywhere}
+details,footer{border-top:1px solid var(--line);padding:14px 0}
+summary{padding:10px 0}
+details p{max-width:72ch;margin:6px 0 1em}
+footer{font-size:.875rem;gap:8px;padding:20px 0 32px}
+@media(max-width:820px){
+ .scene{grid-template-columns:1fr;gap:18px;padding:25px 0}
+ #setting,#observation,#track{max-width:none}
+ #observation{min-height:0}
+ #diagram{max-width:25rem}
+ dl{grid-template-columns:1fr;gap:16px}
+ header{padding:9px 0}
+ #choices{margin-top:14px}
+ #choices button{flex:auto}
+ #diagram text{font-size:19px}
+ #home{font-size:.9rem;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){#orb{transition:none}}
+</style>
+</head>
+<body>
+<div>
+<header>
+ <a id="home" href="../"><svg width="35" height="32" viewBox="0 0 37 32" fill="none" aria-hidden="true"><path d="M2 30V2l26 28V2M6 30V2l26 28V2M10 30V2l25 27V2" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>November</a>
+ <button id="lang" lang="en">EN</button>
+</header>
+<main>
+ <section class="scene" aria-labelledby="headline">
+  <div>
+   <div class="tag" id="tag">Aufmerksamkeit</div>
+   <h1 id="headline">Zwei Meldungen. Ein Wagen?</h1>
+   <p id="setting"></p>
+   <div role="group" id="track">
+    <button id="t0">0 ms</button><button id="t1">400 ms</button><button id="t2">800 ms</button>
+   </div>
+   <p id="observation" aria-live="polite" tabindex="-1"></p>
+   <div id="choices">
+    <button class="primary" id="next"></button>
+    <button class="primary" id="check"></button>
+    <button class="primary" id="accept"></button>
+    <button id="leave"></button>
+    <button id="object"></button>
+    <button id="undo"></button>
+   </div>
+   <noscript>Diese Übung benötigt JavaScript. / This exercise requires JavaScript.</noscript>
+  </div>
+  <figure>
+   <svg id="diagram" viewBox="0 0 500 320" role="img" aria-labelledby="title description">
+    <title id="title"></title><desc id="description"></desc>
+    <defs>
+     <radialGradient id="wash"><stop stop-color="#487b95" stop-opacity=".2"/><stop offset="1" stop-color="#548fac" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="250" cy="157" r="152" fill="url(#wash)"/>
+    <g fill="none" stroke="#3b424c">
+     <circle cx="250" cy="157" r="122" stroke-dasharray="1 5"/>
+     <path d="M10 111H490M10 203H490M250 6V307" stroke-dasharray="3 7"/>
+     <path d="M250 23v19m0 230v19M116 157h20m228 0h20"/>
+    </g>
+    <g id="a"><g id="linesA" class="nerve"></g>
+      <path d="M16 111h6l4-8 4 17 4-28 4 37 4-27 4 13 4-6 4 2h12" class="nerve" style="stroke-width:2"/>
+      <text x="12" y="77" id="sourceA"></text>
+    </g>
+    <g id="b"><g id="linesB" class="nerve"></g>
+      <path d="M16 203Q40 174 64 203Q40 232 16 203ZM47 203a7 7 0 1 1-14 0a7 7 0 1 1 14 0" class="nerve" style="stroke-width:2"/>
+      <text x="12" y="245" id="sourceB"></text>
+    </g>
+    <g id="out">
+     <g id="linesOut" class="nerve"></g>
+     <path d="M442 139h-9v36h9m38-36h9v36h-9" class="nerve" style="stroke-width:2"/>
+     <text x="461" y="163" text-anchor="middle" id="result"></text>
+     <text x="489" y="204" text-anchor="end" id="focus"></text>
+    </g>
+    <g id="core">
+     <g id="orb" class="nerve"></g>
+     <circle cx="250" cy="157" r="13" fill="#0b0c0e" stroke="currentColor"/>
+     <circle cx="250" cy="157" r="5" fill="currentColor"/>
+    </g>
+   </svg>
+   <figcaption>
+    <div class="row"><div id="memoryLabel" class="tag"></div><span id="clock"></span></div>
+    <div aria-live="polite" aria-atomic="true"><p id="memory"></p><p id="reason"></p></div>
+   </figcaption>
+  </figure>
+ </section>
+ <section id="challenge" hidden>
+  <h2 id="challengeTitle"></h2>
+  <p id="challengeCopy"></p>
+  <button id="withdraw"></button>
+ </section>
+ <section id="ledger">
+  <div class="row"><h2 id="ledgerTitle"></h2><button id="reset"></button></div>
+  <dl>
+   <div><dt id="d0"></dt><dd id="history0"></dd></div>
+   <div><dt id="d1"></dt><dd id="history1"></dd></div>
+   <div><dt id="d2"></dt><dd id="history2"></dd></div>
+  </dl>
+ </section>
+ <details>
+  <summary id="model"></summary><p id="explain"></p><p id="limits"></p>
+ </details>
+</main>
+<footer><span id="scope"></span><span id="privacy"></span></footer>
+</div>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+let en=new URLSearchParams(location.search).get('lang')==='en';
+const tr=(de,english)=>en?english:de;
+const put=(id,value)=>{byId(id).textContent=value};
+let t=0, choice='', withdrawn=false;
+
+function draw(){
+ const add=(to,tag,attrs)=>{
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
+  byId(to).append(el);
+ };
+ for(let i=-9;i<=9;i++){
+  const opacity=.65-.05*Math.abs(i);
+  for(const [id,y,s] of [['A',111,1],['B',203,-1]]){
+   add('lines'+id,'path',{d:'M66 '+y+' C145 '+(y+i*4)+' 151 '+(157+6*i*s)+' 242 157',opacity});
+  }
+  add('linesOut','path',{d:'M258 157 C330 '+(157-5*i)+' 388 '+(157+3*i)+' 433 157',opacity});
+ }
+ for(let i=0;i<42;i++){
+  const theta=i*Math.PI/21;
+  add('orb','ellipse',{cx:250,cy:157,rx:72+25*Math.cos(3*theta),ry:27+6*Math.cos(5*theta),transform:'rotate('+(i*180/21)+' 250 157)',opacity:.28+.14*Math.sin(2*theta)});
+ }
+}
+
+function state(){
+ if(t===0)return 'report';
+ if(t===1)return 'conflict';
+ if(withdrawn)return 'revoked';
+ return choice||'pending';
+}
+
+function render(){
+ const phase=state(), id=byId;
+ document.documentElement.lang=en?'en':'de';
+ document.title=tr('Aufmerksamkeit','Attention')+' · November';
+ id('home').setAttribute('href',en?'../?lang=en':'../');
+ id('home').setAttribute('aria-label',tr('Zurück zu November','Back to November'));
+ id('lang').lang=en?'de':'en';
+ put('lang',en?'DE':'EN');
+ id('lang').setAttribute('aria-label',en?'Auf Deutsch lesen':'Read in English');
+ put('tag',tr('Aufmerksamkeit','Attention'));
+ put('headline',tr('Zwei Meldungen. Ein Wagen?','Two reports. One car?'));
+ put('setting',tr('Bei einer fiktiven Feuerwehrübung bespricht das Team den Wagen im Hof. Wann darf November eine Angabe übernehmen?','In a fictional fire brigade exercise, the team is discussing the car in the yard. When may November adopt a claim?'));
+ id('track').setAttribute('aria-label',tr('Zeitspur der Erzählung','Story timeline'));
+ for(let i=0;i<3;i++){
+  if(i===t)id('t'+i).setAttribute('aria-current','step');
+  else id('t'+i).removeAttribute('aria-current');
+ }
+ put('clock',t*400+' ms');
+ put('observation',[
+  tr('„Das ist ein BMW“, heißt es über Funk. Die Aufnahme beginnt mitten im Satz. Von welchem Wagen war die Rede?', '“It’s a BMW,” says a voice on the radio. The recording starts mid-sentence. Which car were they talking about?'),
+  tr('„Hier im Hof sehe ich vier Ringe“, sagt Lea. Das könnte für Audi sprechen. Soll November die Zuordnung mit dem Übungsbogen vergleichen?', '“I can see four rings here in the yard,” says Lea. That might suggest an Audi. Should November compare the reports with the exercise sheet?'),
+  withdrawn?tr('Die Übungsleitung zieht den Bogen zurück. Er könnte zu einer anderen Gruppe gehören. Leas Beobachtung bleibt im Protokoll.', 'The facilitator withdraws the sheet. It may belong to another group. Lea’s observation stays on record.'):
+  phase==='objected'?tr('Du hast der Zuordnung widersprochen. Die beiden Meldungen bleiben getrennt. Was müsste Lea wissen, um selbst widersprechen zu können?', 'You challenged the link. The reports remain separate. What would Lea need to know to challenge it herself?'):
+  phase==='open'?tr('Du lässt die Marke offen. Wem könnte die erste, noch unbestätigte Meldung im Gedächtnis bleiben?', 'You leave the make open. Who might still remember the first, unconfirmed report?'):
+  phase==='accepted'?tr('Du übernimmst „Audi“ für den Hof unter Vorbehalt. Auf dem Bogen steht auch ein BMW am Tor. Worauf sich der Funkspruch bezog, wissen wir weiterhin nicht.', 'You tentatively accept “Audi” for the yard. The sheet also lists a BMW at the gate. We still don’t know which car the radio message referred to.'):
+  phase==='pending'?tr('Der Übungsbogen liegt bereit. Soll November die beiden Meldungen damit vergleichen?', 'The exercise sheet is available. Should November compare the two reports with it?'):
+  tr('Auf dem Übungsbogen steht „Tor – BMW, Hof – Audi“. Der fehlende Satzanfang im Funk bleibt unbekannt. Darf „Audi“ als vorläufige Angabe für den Hof ins Protokoll?', 'The exercise sheet says “Gate – BMW, yard – Audi.” The start of the radio message is still missing. May “Audi” be entered as a tentative label for the yard?')
+ ][t]);
+ put('next',tr('Beobachtung lesen','Read the observation'));
+ put('check',tr('Hinweise vergleichen','Compare the reports'));
+ put('accept',tr('Audi vorläufig übernehmen','Use Audi provisionally'));
+ put('leave',tr('Offenlassen','Leave open'));
+ put('object',tr('Zuordnung bestreiten','Challenge the link'));
+ put('undo',tr('Zustimmung zurücknehmen','Revoke approval'));
+ const buttons={
+  report:['next'], conflict:['check','leave','object'],pending:['check','leave','object'],
+  checked:['accept','leave','object'],accepted:['undo','object'],
+  open:['check','object'],objected:['check','leave'],revoked:[]
+ }[phase];
+ for(const button of id('choices').children)button.hidden=!buttons.includes(button.id);
+ id('choices').hidden=!buttons.length;
+ const [memory,reason]={
+  report:[tr('BMW · Nur im Funk erwähnt','BMW · Radio report only'),tr('Vermutung · BMW im Hof. Der Ort fehlt in der Aufnahme.', 'Hypothesis · BMW in the yard. The recording lacks a location.')],
+  conflict:[tr('Zuordnung angehalten','Link suspended'),tr('Die frühe Vermutung „BMW im Hof“ ist zurückgezogen. Vier Ringe allein belegen die Marke ebenfalls nicht.', 'The early guess of a BMW in the yard is withdrawn. Four rings alone cannot confirm the make either.')],
+  pending:[tr('Vergleich noch offen','Comparison pending'),tr('Die Zeitspur allein gibt keine Zustimmung.', 'Advancing the timeline does not imply consent.')],
+  checked:[tr('Vorschlag für den Hof · Audi','Proposal for the yard · Audi'),tr('Beide Aussagen könnten stimmen, wenn sie sich auf verschiedene Wagen beziehen. Du entscheidest, ob der Vorschlag ins Protokoll kommt.', 'Both accounts could be true if they refer to different cars. You decide whether to record the proposal.')],
+  accepted:[tr('Hof · Audi unter Vorbehalt','Yard · Audi, provisional'),tr('Du hast einen Entwurf bestätigt. Der Bogen bleibt als Quelle sichtbar. Deine Zustimmung ist kein weiterer Beleg.', 'You approved a draft. The sheet remains visible as its source. Your approval adds no new evidence.')],
+  open:[tr('Marke offen','Make unknown'),tr('Eine ausgesetzte Prüfung sagt nichts darüber aus, welcher Bericht stimmt.', 'Pausing the check tells us nothing about which report is true.')],
+  objected:[tr('Widerspruch festgehalten','Objection recorded'),tr('Du bestreitest, dass die Zuordnung trägt. Beide Stimmen bleiben hörbar. Es gibt keinen Eintrag zur Marke.', 'You dispute the proposed link. Both voices remain on record. No make is assigned.')],
+  revoked:[tr('Zuordnung zurückgezogen','Link withdrawn'),tr('Mit dem Bogen entfällt die Grundlage für den Vorschlag. Selbst ein früheres Ja gilt jetzt nicht mehr.', 'Without the sheet the proposal loses its basis. Even a previous approval no longer applies.')]
+ }[phase];
+ put('memoryLabel',tr('Arbeitsgedächtnis','Working memory'));
+ put('memory',memory);
+ put('reason',reason);
+ id('memory').dataset.state=phase;
+ const conflict=['conflict','revoked','objected'].includes(phase);
+ id('diagram').dataset.t=t;
+ id('a').setAttribute('class',t===0?'live':'quiet');
+ id('b').setAttribute('class',t===0?'quiet':'live');
+ id('core').setAttribute('class',conflict?'warn':'live');
+ id('out').setAttribute('class',phase==='accepted'?'live':'warn');
+ put('sourceA',tr('FUNK','RADIO'));
+ put('sourceB',tr('BLICK','SIGHT'));
+ put('focus',tr('FOKUS','FOCUS'));
+ put('result',phase==='accepted'?'Audi':phase==='objected'?'!':'?');
+ put('title',tr('Zwei Spuren im Arbeitsgedächtnis','Two signals in working memory'));
+ put('description',memory+'. '+reason);
+ id('challenge').hidden=!(t===2&&['accepted','revoked','checked'].includes(phase));
+ put('challengeTitle',tr('Was bleibt, wenn die Quelle wegfällt?', 'What remains if the source disappears?'));
+ put('challengeCopy',withdrawn?tr('Wenn der Bogen wieder vorliegt, braucht jeder Vorschlag ein neues Ja. Wer sollte von der Korrektur erfahren?', 'If the sheet returns, any proposal needs fresh consent. Who should hear about the correction?'):tr('Angenommen, die Übungsleitung nimmt den Bogen zurück. Wer würde eine frühere Angabe weiter für wahr halten?', 'Suppose the facilitator withdraws the sheet. Who might still rely on an earlier claim?'));
+ put('withdraw',withdrawn?tr('Bogen wieder vorlegen','Restore sheet'):tr('Bogen zurückziehen','Withdraw sheet'));
+ put('ledgerTitle',tr('Was wir wissen','What we know'));
+ put('reset',tr('Neu beginnen','Start over'));
+ put('d0',tr('Funk · 0 ms','Radio · 0 ms'));
+ put('history0',tr('Eine Stimme nennt BMW. Welchen Wagen sie meint, bleibt offen.', 'A voice mentions BMW. Which car it refers to remains unclear.'));
+ put('d1',tr('Beobachtung · 400 ms','Observation · 400 ms'));
+ put('history1',t>0?tr('Lea beschreibt vier Ringe im Hof. „Audi“ ist unsere Deutung.', 'Lea describes four rings in the yard. “Audi” is our interpretation.'):tr('Noch nicht gehört.', 'Not yet heard.'));
+ put('d2',tr('Übungsbogen · 800 ms','Exercise sheet · 800 ms'));
+ put('history2',t<2?tr('Noch nicht vorgelegt.', 'Not yet available.'):withdrawn?tr('Quelle widerrufen. Kein Eintrag zur Marke.', 'Source revoked. No make recorded.'):phase==='accepted'?tr('Der Bogen nennt Audi für den Hof. Vorläufig übernommen.', 'The sheet lists Audi for the yard. Provisionally accepted.'):phase==='checked'?tr('Der Bogen nennt Audi für den Hof. Keine Zustimmung.', 'The sheet lists Audi for the yard. No approval.'):phase==='objected'?tr('Widerspruch. Keine Übernahme.', 'Objection. No entry made.'):tr('Kein Eintrag zur Marke.', 'No make recorded.'));
+ put('model',tr('Wie funktioniert die synthetische Neurologie?', 'How does the synthetic neurology work?'));
+ put('explain',tr('Zwei Textquellen speisen einen gemeinsamen Fokus. Eine neue Beobachtung bringt die erste Vermutung ins Wanken. Das Modell trennt beide Stimmen, prüft auf Wunsch einen dritten Beleg und merkt sich die Entscheidung bis zum Widerruf. Beim Zurückspringen siehst du den früheren Wissensstand. Eine neue Wahl ersetzt die spätere Entscheidung.', 'Two text sources feed a shared focus. A new observation challenges the first guess. The model separates the voices, checks a third source on request and keeps the decision until it is withdrawn. Rewind to revisit earlier knowledge. A new choice replaces the later decision.'));
+ put('limits',tr('Die Linien zeigen, welche Spur gerade im Vordergrund steht. Die Zeitmarken erzählen die Geschichte in drei Bildern. Sie messen weder Reaktionszeit noch Gewissheit. Alle Antworten folgen festen Regeln. Es gibt keine Kamera, keine Fahrzeugerkennung und keine Verbindung zu Einsatzsystemen.', 'The lines show which signal has attention. The timestamps tell the story in three frames. They measure neither reaction time nor certainty. All responses follow fixed rules. There is no camera, vehicle recognition or link to emergency systems.'));
+ put('scope',tr('Fiktive Übung · Keine Einsatzberatung', 'Fictional exercise · No operational guidance'));
+ put('privacy',tr('Deine Auswahl bleibt im offenen Tab.', 'Your choices stay in this tab.'));
+}
+
+function go(time,answer,focus=true){
+ t=time;
+ if(answer!==undefined){choice=answer;withdrawn=false}
+ render();
+ if(focus)byId('observation').focus();
+}
+for(let i=0;i<3;i++)byId('t'+i).onclick=()=>go(i,undefined,false);
+byId('next').onclick=()=>go(1);
+byId('check').onclick=()=>go(2,'checked');
+byId('leave').onclick=()=>go(2,'open');
+byId('object').onclick=()=>go(2,'objected');
+byId('accept').onclick=()=>go(2,'accepted');
+byId('undo').onclick=()=>go(2,'checked');
+byId('withdraw').onclick=()=>{
+ withdrawn=!withdrawn;
+ choice='checked';
+ render();
+ byId('observation').focus();
+};
+byId('reset').onclick=()=>go(0,'');
+byId('lang').onclick=()=>{en=!en;render()};
+draw();
+render();
+</script>
+</body>
+</html>

@@ -13,6 +13,9 @@ test('Ein Tageslauf ergibt wiederholbar einen privaten Entwurf mit offenem Einwa
   assert.equal(erster.freigabe,false);
   assert.equal(erster.Integritaet.dialoge,daten.faelle.length*6);
   assert.match(erster.stand,/^[0-9a-f]{64}$/);
+  assert.equal(erster.Mathematik.ohnePaar.length,25);
+  assert.equal(new Set(erster.Mathematik.ohnePaar).size,25);
+  assert.ok(erster.Mathematik.ohnePaar.every(id=>lesbar(erster).includes(id)));
   assert.ok(erster.Philosophie.offen && erster.Ethik.offen && erster.Design.offen);
   assert.notEqual(erster.Philosophie.paar,lauf(daten,'2026-12-21').Philosophie.paar);
   assert.match(lesbar(erster),/Menschliche Prüfung ausstehend/);

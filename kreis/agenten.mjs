@@ -106,7 +106,9 @@ export function mathematik({de,en},fall){
   }
   const [d,e] = netz;
   const beide = [...d.keys()].filter(id=>e.has(id)).length;
-  return {beide,nurDE:d.size-beide,nurEN:e.size-beide,gesamt:d.size+e.size-beide,
+  const verknuepft = new Set([...d.keys(),...e.keys()].flatMap(p=>p.split('/')));
+  const ohnePaar = de.map(([id])=>id).filter(id=>!verknuepft.has(id)).sort();
+  return {ohnePaar,beide,nurDE:d.size-beide,nurEN:e.size-beide,gesamt:d.size+e.size-beide,
     grenze:'Ein gemeinsames Wort ist ein Suchhinweis. Gleiche Bedeutung oder Zustimmung folgt daraus nicht.'};
 }
 
