@@ -185,3 +185,9 @@ dialog:has(.fm) #inside{padding-top:0}
  .intro #motion{right:calc(50% - 41.5vw)}
 }
 @media(max-width:370px) and (max-height:640px){.intro figure{width:29svh}.intro .copy{margin-top:5px}}
+.top h2{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:405px){
+ .top{gap:10px}
+ dialog:has(.spiel) .top h2{font-size:clamp(1.125rem,5.75vw,1.4rem)}
+ .spielKopf .tag,.spielSzene>div,.spielWahl button{min-width:0;overflow-wrap:anywhere}
+}
