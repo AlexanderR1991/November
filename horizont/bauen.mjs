@@ -8,5 +8,5 @@ if (process.argv[2] === '--json') {
   const seite = text('vorlage.html')
     .replace('/*ZELLEN*/', () => text('zellen.mjs'))
     .replace('/*MODELL*/', () => text('modell.mjs'));
-  writeFileSync('November-Das-Angebot.html',seite);
+  writeFileSync(process.argv[2]||'November-Das-Angebot.html',seite);
 }

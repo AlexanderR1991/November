@@ -19,7 +19,9 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - name: Modell, Gegenproben und Seitenbau
-        run: node pruefen.mjs
+        run: |
+          node pruefen.mjs
+          node seiten.mjs
       - name: Browser · zwei Sprachen und schmale Bildschirme
         run: |
           npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
@@ -29,3 +31,4 @@ jobs:
           node moment-check.cjs
           node browser-check.cjs
           node wache-check.cjs
+          node seiten-check.cjs

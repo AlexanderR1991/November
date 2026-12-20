@@ -581,6 +581,8 @@ for (const [id,group,title,...parts] of cases){
   }
   const link=node('a',more,t('Direktlink zu ','Link to ')+id);
   link.href='#'+id;
+  const question=node('a',more,t('Katalogfrage lesen','Read catalogue question'));
+  question.href='../'+t('','?lang=en')+'#'+id;
 }
 function updateHash() {
   byId('language').href=t('?lang=en','?lang=de')+location.hash;

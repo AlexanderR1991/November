@@ -1,0 +1,85 @@
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const {readFileSync}=require('node:fs');
+const {createServer}=require('node:http');
+const {once}=require('node:events');
+const {join}=require('node:path');
+const prefix='/November-Public/';
+const server=createServer((req,res)=>{
+  const path=new URL(req.url,'http://localhost').pathname;
+  if(path==='/favicon.ico')return res.writeHead(204).end();
+  if(!path.startsWith(prefix))return res.writeHead(404).end();
+  const part=path.slice(prefix.length)+(path.endsWith('/')?'index.html':'');
+  if(!/^[a-zA-Z0-9._/-]+$/.test(part)||part.includes('..'))return res.writeHead(400).end();
+  try{
+    const body=readFileSync(join(__dirname,'dist',part));
+    res.writeHead(200,{'Content-Type':part.endsWith('.html')?'text/html; charset=utf-8':'text/plain; charset=utf-8'}).end(body);
+  }catch{res.writeHead(404).end()}
+});
+(async()=>{
+ const b=await chromium.launch(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{});
+ try{
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  const root='http://127.0.0.1:'+server.address().port+prefix;
+  const p=await b.newPage({reducedMotion:'reduce'}), errors=[];
+  p.setDefaultTimeout(5000);
+  p.on('pageerror',err=>errors.push(err.message));
+  p.on('request',req=>{
+    if(!req.url().startsWith(root)||req.method()!=='GET'||req.url().includes('/api/'))errors.push(req.url());
+  });
+  p.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])});
+  const q=selector=>p.locator(selector), enter=s=>q(s).first().press('Enter');
+  const fit=async name=>{
+    await p.evaluate(()=>document.fonts.ready);
+    const bad=await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open],#wege,.wegeListe')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>[e.id,e.scrollWidth,e.clientWidth]));
+    assert.deepEqual(bad,[],name);
+    assert.deepEqual(errors,[]);
+  };
+  const nav=async s=>Promise.all([p.waitForEvent('load'),enter(s)]);
+  for(const width of [320,390,768,1280]){
+   await p.setViewportSize({width,height:width<360?568:850});
+   for(const lang of ['de','en']){
+    console.log('Pages',width,lang);
+    const suffix=lang==='en'?'?lang=en':'';
+    const home=async()=>{assert.equal(await q('html').getAttribute('lang'),lang);assert.equal(await q('.punkte i').count(),480);assert.equal(await q('.punkte .frei').count(),25);await fit('home')};
+    await p.goto(root+suffix);await home();
+    await enter('#mehr');await enter('#luecken');assert.equal(await q('#inside .item').count(),25);
+    await enter('#inside .item');assert.match(await q('#code').innerText(),/007/);
+    await enter('#home');await enter('#daten');await fit('privacy');await p.keyboard.press('Escape');
+    await enter('#film');await enter('.filmNav .screening');await fit('cinema');
+    assert.equal(await q('#filmSeek').getAttribute('max'),'58');
+    await q('#filmSeek').press('End');assert.equal(await q('#filmSeek').inputValue(),'58');
+    await enter('#filmBeginning');assert.equal(await q('#filmSeek').inputValue(),'0');
+    const before=await q('#filmAudio').getAttribute('aria-pressed');await enter('#filmAudio');
+    assert.notEqual(await q('#filmAudio').getAttribute('aria-pressed'),before);
+    await enter('#filmPlay');await enter('#filmPlay');await enter('#filmBack');await p.keyboard.press('Escape');
+    await nav('#weg-aufmerksamkeit');await fit('attention');
+    assert.equal(await q('html').getAttribute('lang'),lang);
+    for(const [selector,expected] of [['#next','conflict'],['#check','checked'],['#accept','accepted'],['#withdraw','revoked'],['#withdraw','checked'],['#object','objected'],['#reset','report']]){
+      await enter(selector);
+      assert.equal(await q('#memory').getAttribute('data-state'),expected);
+      await fit(expected);
+    }
+    await nav('#home');await home();
+    await nav('#weg-angebot');await fit('offer');
+    assert.equal(await q('html').getAttribute('lang'),lang);
+    if(lang==='en'){
+     for(const name of ['November · Invite','November · Accept','Council · Invite','Council · Accept'])await p.getByRole('button',{name,exact:true}).press('Enter');
+     assert.match(await q('#urteil').innerText(),/None/);
+     await q('input[value=konto]').press('Space');
+     assert.match(await q('#count').innerText(),/^3 of 3/);
+     await fit('paths');
+    }
+    await nav('#home');await home();await nav('#weg-forschung');await fit('research');
+    assert.equal(await q('html').getAttribute('lang'),lang);
+    assert.equal(await q('details.probe').count(),17);
+    for(const [s,n] of [['#lift-open',4],['#lift-closed',3]]){await enter(s);assert.equal(await q('#score').textContent(),n+' / 4')}
+    await enter('#N435 summary');await fit('N435');
+    await nav('#N435 .more a:last-child');
+    assert.match(await q('#code').innerText(),/435/);await fit('question');
+   }
+  }
+  assert.deepEqual(errors,[]);
+  console.log('Pages · DE/EN, 4 Breiten, Unterpfad, Rückwege, 25 Verweise, 17 Befunde, Film und Widerruf geprüft.');
+ }finally{server.close();await b.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});
