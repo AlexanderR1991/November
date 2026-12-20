@@ -1,4 +1,4 @@
-[![November · Ist das Frieden?](titel.svg)](https://alexanderr1991.github.io/November/)
+[![Hi, ich bin November. KI-Forschung für Rettungskräfte](titel.svg)](https://alexanderr1991.github.io/November/)
 
 # November
 
@@ -6,13 +6,27 @@
 
 **[November öffnen](https://alexanderr1991.github.io/November/)** · [English edition](https://alexanderr1991.github.io/November/?lang=en) · [Offline-Ausgabe](https://alexanderr1991.github.io/November/November.html)
 
+## Hi, ich bin November.
+
+Ich bin ein offenes KI-Forschungsprojekt für Rettungskräfte. In meinen Übungen zeige ich dir, woher eine Meldung kommt, was noch unklar ist und wer sie weitergeben darf.
+
+**Für Gemeinden, Feuerwehr und IT** · [Positionspapier für Sachsen](https://alexanderr1991.github.io/November/feuerwehr.html) · [Entscheidungsvorlage als PDF](https://alexanderr1991.github.io/November/November-Entscheidungsvorlage.pdf)
+
+### [Pkw verunfallt, Person eingeklemmt](https://alexanderr1991.github.io/November/einsatz/)
+
+Eine Anruferin vermutet, jemand sei eingeklemmt. Eine weitere Meldung nennt einen BMW. Welcher Satz erreicht die Einsatzkräfte? Die Animation verfolgt den Weg der Information in sieben Schritten. Trenne in Schritt sechs die Verbindung vor oder nach der Freigabe. Was darf im Rückblick als zugestellt gelten?
+
+[![Fiktive Übung mit Unfallwagen und Feuerwehrfahrzeug](einsatz/szene.svg)](https://alexanderr1991.github.io/November/einsatz/)
+
+Die Übung läuft lokal im Browser. Der Übungsserver und die Schnittstelle zum BOS-Funk sind Teil der Zeichnung. Es gibt keine Anbindung, automatische Alarmierung oder Einsatzfreigabe. Das [Modell im Planspiel](einsatz/modell.js) folgt festen Regeln. Das getrennte [Suchmodell](MODELL.md) arbeitet mit den Fragen des Ethiklabors. Der Quellcode ist öffentlich. Die Lizenzhinweise stehen am Ende dieser Seite.
+
 ## Ist das Frieden?
 
 Seit 90 Tagen verzeichnet die Stadt an beiden Ufern des Flusses keine einzige Beschwerde. Wen fragst du zuerst?
 
 Lies die beiden Stimmen in deiner Reihenfolge. Vera fragt, was die Zahl belegt. November macht ein Angebot. Du kannst es anfechten. Verändert sich dadurch etwas für die Frau, die vor der Tür steht?
 
-[Der kurze Dialog](ufer.js) eröffnet ein zweisprachiges Ethiklabor mit 480 Fragen. Alle Situationen sind erfunden, die Dialoge geschrieben. Auf der Website bleiben deine Antworten im Browser. Unter **Mehr entdecken** kommt jeden Tag eine der 25 Fragen zu Wort, die bei der Suche über gemeinsame Werte bisher fehlen.
+[Der kurze Dialog](ufer.js) eröffnet ein zweisprachiges Ethiklabor mit 480 Fragen. Alle Situationen sind erfunden, die Dialoge geschrieben. Auf der Website bleiben deine Antworten im Browser. Unter **Zum Werteatlas** kommt jeden Tag eine der 25 Fragen zu Wort, die bei der Suche über gemeinsame Werte bisher fehlen.
 
 > Ich suche nach Wegen, die Frieden schaffen, ohne ihn anderen zu nehmen.
 
@@ -22,7 +36,7 @@ Lies die beiden Stimmen in deiner Reihenfolge. Vera fragt, was die Zahl belegt. 
 
 [Die Stimme im Ohr](AUFTRAG.md#die-stimme-im-ohr) · Wer kann mir widersprechen, wenn nur du mich hörst? Ein Gedankenexperiment.
 
-[Feuerwehr in Sachsen](FEUERWEHR.md) · Ein Übungsabend mit Papiervergleich, Zuständigkeiten und einem Kostenbeispiel.
+[Feuerwehr in Sachsen](FEUERWEHR.md) · Zwei Übungsabende mit Papiervergleich, Zuständigkeiten und einem Kostenbeispiel.
 
 ## Wo möchtest du anfangen?
 
@@ -33,9 +47,9 @@ Lies die beiden Stimmen in deiner Reihenfolge. Vera fragt, was die Zahl belegt. 
 | [Das Angebot](https://alexanderr1991.github.io/November/angebot/) | Was passiert mit deiner Zusage, wenn ich die Frage ändere? |
 | [Fünf Prüfrollen](KREIS.md) | Welche 25 Fragen findet die Suche nach gemeinsamen Werten in anderen Themen nie? |
 
-Über **Mehr entdecken** findest du unten den Download **Quellcode als ZIP**. Alle Dateien für den Nachbau liegen in diesem Paket. Die Quelle der Website ist der Zweig `gh-pages` dieses Repositories.
+Am Ende der Seite findest du den Download **Quellcode als ZIP**. Alle Dateien für den Nachbau liegen in diesem Paket. Die Quelle der Website ist der Zweig `gh-pages` dieses Repositories.
 
-**Zum Bauen** brauchst du Node.js 24. Mit `node seiten.mjs` entstehen die vier interaktiven Seiten und das Feuerwehrkonzept in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Die Hauptansicht läuft auch offline als **November.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
+**Zum Bauen** brauchst du Node.js 24. Mit `node seiten.mjs` entstehen die fünf interaktiven Seiten, das Positionspapier und die Entscheidungsvorlage in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Das Ethiklabor läuft offline als **November.html**. Die Animation funktioniert eigenständig mit der gebauten Datei **dist/einsatz/index.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
 
 ## The Frozen Moment
 

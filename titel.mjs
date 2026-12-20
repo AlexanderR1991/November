@@ -33,9 +33,9 @@ ${weiss}</g>
 function motiv(teilen){
   const [breite,hoehe]=teilen?[1200,630]:[1280,396];
   const schrift=teilen?`<style>@font-face{font-family:Inter;src:url(data:font/woff;base64,${readFileSync(datei('schrift/inter.woff')).toString('base64')}) format('woff');font-weight:400 700}</style>`:'';
-  const frage=teilen?'<text x="64" y="291">Ist das</text><text x="64" y="408">Frieden?</text>':'<text x="63" y="232">Ist das Frieden?</text>';
+  const titel=teilen?'<text x="65" y="291">Hi, ich bin</text><text x="65" y="400">November.</text>':'<text x="66" y="221">Hi, ich bin November.</text>';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${breite}" height="${hoehe}" viewBox="0 0 ${breite} ${hoehe}" role="img" aria-labelledby="n">
-<title id="n">November · Ist das Frieden?</title>
+<title id="n">Hi, ich bin November. · KI-Forschung für Rettungskräfte</title>
 <defs>
 ${schrift}
 <linearGradient id="licht" gradientUnits="userSpaceOnUse" x1="147" y1="96" x2="527" y2="510">
@@ -47,14 +47,14 @@ ${schrift}
 <filter id="schein"><feGaussianBlur stdDeviation="3.5"/></filter>
 </defs>
 <rect width="100%" height="100%" fill="#0b0c0e"/>
-<g fill="#f1f3f4" font-family="${teilen?'Inter,':''}Arial,sans-serif">
+<g fill="#f1f3f4" font-family="${teilen?'Inter,':''}Arial,Liberation Sans,sans-serif">
 <g transform="${teilen?'translate(70 76) scale(1.3)':'translate(70 54)'}">
 <path d="M2 30V2l26 28V2M6 30V2l26 28V2M10 30V2l25 27V2" stroke="#f1f3f4" stroke-width="1.25" fill="none"/>
 <text x="56" y="24" font-size="21" font-weight="600" letter-spacing="5">NOVEMBER</text>
 </g>
-<g font-size="${teilen?121:96}" font-weight="500" letter-spacing="${teilen?'-0.06em':'-0.045em'}">${frage}</g>
-<g transform="${teilen?'translate(74 538) scale(1.28)':'translate(73 321)'}">
-<rect y="-13" width="11" height="11" fill="#ff683b"/><text x="30" font-size="19" letter-spacing="1.8" fill="#ccd1d5">90 TAGE. KEINE BESCHWERDEN.</text>
+<g font-size="${teilen?101:72}" font-weight="500" letter-spacing="${teilen?'-0.06em':'-0.045em'}">${titel}</g>
+<g transform="${teilen?'translate(74 532) scale(1.02)':'translate(73 321)'}">
+<rect y="-13" width="11" height="11" fill="#ff683b"/><text x="30" font-size="19" letter-spacing="1.8" fill="#ccd1d5">KI-FORSCHUNG FÜR RETTUNGSKRÄFTE</text>
 </g></g>
 <g transform="${teilen?'translate(460 -33) scale(1.13)':'translate(701 -46) scale(.79)'}">
 ${teilen?wirbel(164,196):wirbel(84,108)}</g>
@@ -76,7 +76,7 @@ if(process.argv.includes('--social')){
       await page.setContent('<!doctype html><body style="margin:0">'+motiv(true)+'</body>');
       await page.evaluate(async()=>{
         await document.fonts.ready;
-        if(!document.fonts.check('500 121px Inter'))throw Error('Inter konnte nicht geladen werden.');
+        if(!document.fonts.check('500 101px Inter'))throw Error('Inter konnte nicht geladen werden.');
       });
       await page.screenshot({path:bild});
     }finally{await browser.close()}

@@ -53,3 +53,9 @@ Mit Node.js 24 baut `node pruefen.mjs` auch die Offline-Ausgabe. Die Prüfung um
 Nach `node seiten.mjs` startet `node seiten-check.cjs` einen temporären Server auf der lokalen Loopback-Adresse. Chrome prüft den Unterpfad, Rückwege, beide Sprachen, das Filmende, Tonumschaltung, die 17 Forschungsbefunde, 25 Querverweise und den Widerruf in der Übung. Alle Netzwerkzugriffe des Tests müssen GET-Anfragen unter dem Testpfad sein. Der Test läuft bei vier Breiten mit reduzierter Bewegung.
 
 Der Forschungslauf zeigt unter `Mathematik.ohnePaar` jede betroffene ID. Eine fehlende Wortübereinstimmung ist keine inhaltliche Widerlegung. N003, N090, N128 und N234 benennen in beiden Sprachen Erlaubnis, N369, N389 und N403 eine Pflicht. Die Zahlen in der Gegenprobe N389 beziehen sich auf die frühere Fassung. Der erneute Modellvergleich ergibt unverändert 68 bzw. 97 passende erste Treffer.
+
+## Rettungsübung
+
+Baue mit `node seiten.mjs` die statische Ausgabe. Die Datei `dist/einsatz/index.html` enthält die Illustration, Schriften, Regeln und Texte der Übung. Die Vorlage im Quellpaket wird erst durch den Bau ausführbar. Das Modell trennt Entwurf, Übergabe, Empfang und ungeklärten Empfang.
+
+`node --test einsatz.test.mjs` prüft die Freigabebedingungen in allen sieben Schritten, den Ausfall vor und nach einer Übergabe sowie die rein lokale Ausführung. `node seiten-check.cjs` verwendet zusätzlich `einsatz/browser.cjs` für die Bedienung auf Deutsch und Englisch. Das Abspielen hält bei der freiwilligen Meldung. Im Modell ist eine verlorene Bestätigung kein Nachweis einer gescheiterten Zustellung. Der Rücksprung vor die Übergabe spielt eine andere Variante der Übung durch.

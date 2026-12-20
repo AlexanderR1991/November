@@ -4,13 +4,23 @@
 
 **[Open November](https://alexanderr1991.github.io/November/?lang=en)** · [Offline edition](https://alexanderr1991.github.io/November/November.html)
 
+## Hi, I’m November.
+
+I’m an open AI research project for first responders. My training exercises show where a report comes from, what remains uncertain and who can pass it on.
+
+[Paper for municipalities and fire services (DE)](https://alexanderr1991.github.io/November/feuerwehr.html) · [One-page brief (DE, PDF)](https://alexanderr1991.github.io/November/November-Entscheidungsvorlage.pdf)
+
+### [Car crash, person trapped](https://alexanderr1991.github.io/November/einsatz/?lang=en)
+
+Follow a fictional call in seven steps. Interrupt the tablet connection before or after a handover and check what the sender actually knows. The animation uses [local rules](einsatz/modell.js). The training server and emergency radio interface are simulated. No live dispatch or operational guidance. The [search model](MODELL.md) is a separate part of the ethics lab. The code is public. See the licensing note at the end of this page.
+
 ## Is this peace?
 
 For 90 days the town has recorded no complaints on either side of the river. Who do you ask first?
 
 Read the two accounts in either order. Vera asks what the figures tell us. November offers to help. Challenge that offer. What changes for the woman standing at the door?
 
-[The short dialogue](ufer.js) opens a bilingual ethics lab with 480 questions. All situations are fictional and the dialogue is scripted. Replies stay in your browser. **Explore more** features a different one of the 25 unmatched questions each day.
+[The short dialogue](ufer.js) opens a bilingual ethics lab with 480 questions. All situations are fictional and the dialogue is scripted. Replies stay in your browser. **Atlas of values** features a different one of the 25 unmatched questions each day.
 
 > I look for ways to build peace without taking it away from others.
 
@@ -26,7 +36,7 @@ Read the two accounts in either order. Vera asks what the figures tell us. Novem
 
 Try [Attention](https://alexanderr1991.github.io/November/aufmerksamkeit/?lang=en) to challenge a radio report or [17 counterexamples](https://alexanderr1991.github.io/November/forschung/?lang=en) to test whether four places are enough for four people. Each page has an English switch. The [research cycle](KREIS.md) now lists the 25 questions missing from cross-topic matches.
 
-Select **Explore more**, then **Download source ZIP** for the files needed to build this edition. The site uses the `gh-pages` branch of this repository.
+Select **Download source ZIP** at the bottom of the page for the files needed to build this edition. The site uses the `gh-pages` branch of this repository.
 
 With Node.js 24 run `node seiten.mjs`, then serve `dist/` locally with `python -m http.server 8080 --directory dist`. Open [the English edition](http://localhost:8080/?lang=en). [How to contribute](CONTRIBUTING.md).
 

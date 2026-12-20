@@ -14,7 +14,7 @@ function sprache(){
  const write=(id,value)=>$(id).querySelector('span').textContent=value;
  document.documentElement.lang=lang;
  document.querySelector('nav').setAttribute('aria-label',t('Sammlung','Collection'));
- document.title=t('November · Ist das Frieden?','November · Is this peace?');
+ document.title=$('wege')?t('November · KI-Forschung für Rettungskräfte','November · AI research for first responders'):t('November · Ist das Frieden?','November · Is this peace?');
  $('qLabel').textContent=t('Fragen','Questions');$('anzahl').textContent=n;
  $('testLabel').textContent=t('Gegenproben','Experiments');$('caseCount').textContent=kurztitel.length;
  $('wLabel').textContent=t('Werkstatt','Workshop');
@@ -45,7 +45,7 @@ function sprache(){
 function home(neu=true){
  startseite=true;document.body.classList.add('intro');
  $('welcome').hidden=$('hi').hidden=false;$('paging').hidden=true;
- ufer.anzeigen(neu);
+ if($('wege'))einstieg(neu);else ufer.anzeigen(neu);
  $('values').hidden=true;
  $('grund').before($('inspect'));
  $('inspect').querySelector('span').textContent=t('Auftrag','Mission');

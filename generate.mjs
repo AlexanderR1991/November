@@ -32,14 +32,17 @@ if(pages){
  parts.WEGCODE='wege.js';
 }
 const output=text('layout.html')
+ .replace('<title>November · Ist das Frieden?</title>',pages?'<title>November · KI-Forschung für Rettungskräfte</title>':'<title>November · Ist das Frieden?</title>')
+ .replace('Zwei Ufer. 90 Tage ohne Beschwerden. Ist das Frieden? Lies beide Stimmen und widersprich November im interaktiven Ethiklabor.',pages?'Ein offenes KI-Forschungsprojekt für Rettungskräfte. Erkunde den Weg einer Meldung vom Notruf bis zur Rückmeldung an die Leitstelle.':'Zwei Ufer, zwei Stimmen und eine Frage. Ist das Frieden?')
+ .replace('<!--RETTUNG-->',()=>pages?'<template id="unfall">'+text('einsatz/szene.svg')+'</template>':'')
  .replace('<!--VORSCHAU-->',pages?`<meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="November">
-<meta property="og:title" content="November · Ist das Frieden?">
-<meta property="og:description" content="Zwei Ufer. 90 Tage ohne Beschwerden. Lies beide Stimmen und widersprich November.">
+<meta property="og:title" content="November · KI-Forschung für Rettungskräfte">
+<meta property="og:description" content="Pkw verunfallt, Person eingeklemmt. Ein animiertes Gedankenspiel für Feuerwehr, Leitstelle und Gemeinde.">
 <meta property="og:url" content="https://alexanderr1991.github.io/November/">
 <meta property="og:image" content="https://alexanderr1991.github.io/November/teilen.png">
-<meta property="og:image:alt" content="November · Ist das Frieden? 90 Tage. Keine Beschwerden. Ein Wirbel aus weißen und orangefarbenen Linien.">
+<meta property="og:image:alt" content="Hi, ich bin November. KI-Forschung für Rettungskräfte. Ein Wirbel aus weißen und orangefarbenen Linien.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">`:'')

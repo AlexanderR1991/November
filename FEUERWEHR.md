@@ -1,74 +1,107 @@
-# November bei der Freiwilligen Feuerwehr
+# Wer erfährt von der Korrektur?
 
-**Konzept für einen Übungsabend in Sachsen · 20. Dezember 2026**
+**November · Positionspapier für Gemeinden und Freiwillige Feuerwehren in Sachsen · 20. Dezember 2026**
 
-[Übung „Aufmerksamkeit“ öffnen](aufmerksamkeit/index.html) · [Zurück zum Projekt](README.md)
+**Entscheidungsvorschlag.** Die Gemeinde ermöglicht an einem Standort zwei Übungsabende von je 45 Minuten. Die Feuerwehr vergleicht eine lokale Bildschirmübung mit Papier. Leitfrage ist, ob eine Gruppe eine überholte Angabe erkennt und auch die Menschen erreicht, die noch mit der ersten Fassung arbeiten. Für Vorbereitung, Durchführung und Auswertung sind beispielhaft **1.854 €** einschließlich Reserve angesetzt. Der Vorschlag umfasst ausschließlich die Übung mit erfundenen Daten.
 
-> „Es war doch ein BMW.“ – „Hier im Hof sehe ich vier Ringe.“  
-> Was, wenn beide recht haben und über zwei verschiedene Autos sprechen?
+[Übung „Aufmerksamkeit“ öffnen](aufmerksamkeit/index.html) · [Simulation ansehen](https://alexanderr1991.github.io/November/einsatz/) · [Zum Projekt](README.md)
 
-Die Übung untersucht, ob eine Gruppe eine falsche Zuordnung bemerkt, berichtigt und wieder zurücknehmen kann. Einen Hinweis darf jede Person ablehnen. Die Übung bleibt auch ohne November vollständig spielbar.
+## Eine Meldung geht weiter
 
-**Umgesetzt** ist eine zweisprachige, regelbasierte Szene mit erfundenen Aussagen. Die angezeigten 800 Millisekunden gliedern die Geschichte. Sie messen keine Systemleistung. Das Programm verarbeitet weder Kamerabilder noch Funksprüche. Es wählt keine Rettungskarte, verteilt keine Aufgaben und gibt keine Einsatzanweisung.
+> „Pkw verunfallt, Person eingeklemmt.“
+
+In diesem erfundenen Beispiel liest eine Gruppe die Meldung. Auf einem zweiten Zettel steht „BMW“. Jemand fasst beides zu „Person im BMW eingeklemmt“ zusammen. Die nächste Gruppe bekommt nur diesen Satz. Jetzt stellt sich heraus, dass zwei Autos am Ort stehen. Wer kann noch erkennen, woher die Marke stammt?
+
+**Die ursprüngliche Meldung enthält keine Marke.** Eine Korrektur am ersten Zettel ändert die Kopie der zweiten Gruppe nicht. Genau an dieser Stelle soll die Übung zeigen, ob die Beteiligten eine Annahme wiederfinden und zurücknehmen können. Die Simulation illustriert das Problem an einer erfundenen Szene. Sie bildet keinen verbindlichen Einsatzablauf ab.
+
+## Was November heute kann
+
+- **Verfügbar.** In „Aufmerksamkeit“ lassen sich zwei vorbereitete Aussagen mit einem Übungsbogen vergleichen. Die Gruppe kann eine Zuordnung vorläufig übernehmen, offenlassen oder bestreiten. Zieht die Moderation den Beleg zurück, entfällt der darauf gestützte Eintrag im geöffneten Tab.
+- **Zu erproben.** Ob die Korrektur eine zweite Gruppe erreicht, spielt die Moderation mit Papierkopien durch. November kennt die Empfänger nicht und benachrichtigt niemanden. Die Wirkung der Anzeige ist offen.
+- **Vision.** Eine spätere Übungsfassung könnte an jeder Kopie zeigen, welche Quelle sie stützt und wann diese zurückgezogen wurde. Erst eine weitere Gegenprobe könnte zeigen, ob solche Hinweise helfen oder ablenken.
+
+November ist kein Einsatzsystem der Behörden und Organisationen mit Sicherheitsaufgaben (BOS). Es empfängt weder Funk noch Kamerabilder, wählt keine Rettungskarte aus und gibt keine Einsatzanweisungen.
+
+---
 
 ## Ein Abend, zwei Durchgänge
 
-Die Übungsleitung legt zwei erfundene Fälle und je einen zurückziehbaren Beleg bereit. Niemand bringt Material aus einem Einsatz mit. Als Ersatz für die Bildschirmansicht genügen die drei Textzeilen aus der Tabelle auf Papier.
+Die Übungsleitung stellt einen Rechner mit der lokalen Übungsdatei, Papier, Stifte und eine einfache Skizze bereit. Alle Fälle sind erfunden. Die Gruppe kann den gesamten Abend auch auf Papier durchführen.
 
-| Zeitmarke | Was die Gruppe erfährt | Was sie prüfen kann |
+### Fall A · Zwei Meldungen, ein Wagen?
+
+Die drei Zeilen werden nacheinander sichtbar. Für die Papierfassung genügen drei einzelne Zettel. Die Zeitmarken gliedern die Erzählung. Sie messen weder Leistung noch Reaktionszeit.
+
+| Zeitmarke | Information für die Gruppe | Offene Frage |
 | --- | --- | --- |
-| 0 ms | Die Meldung nennt BMW. Der Satzanfang fehlt. | Woher stammt die Annahme, der Wagen stehe im Hof? |
-| 400 ms | Lea beschreibt vier Ringe im Hof. | Was hat sie gesehen, was haben wir daraus geschlossen? |
-| 800 ms | Auf Wunsch erscheint ein Übungsbogen mit BMW am Tor und Audi im Hof. | Was würde die Gruppe vorläufig übernehmen? Was bleibt offen? |
+| 0 ms | „Das ist ein BMW.“ Der Satzanfang fehlt. | Woher stammt die Annahme, der Wagen stehe im Hof? |
+| 400 ms | Lea sieht im Hof vier Ringe. | Was hat Lea gesehen, was haben wir daraus geschlossen? |
+| 800 ms | Auf Wunsch erscheint der Übungsbogen. Am Tor steht ein BMW, im Hof ein Audi. | Welchen Wagen die erste Stimme meinte, bleibt offen. Was darf ins Protokoll? |
 
-1. **Fünf Minuten zur Einführung.** Die Moderation bietet Papier und Bildschirm an. Wer aussetzt, braucht keinen Grund zu nennen. Anstelle einer Abstimmung über die richtige Marke nennt die Gruppe die Quelle jeder Aussage.
-2. **Zehn Minuten für Fall A.** Eine Hälfte beginnt mit Papier, die andere mit der Bildschirmfassung. Beide erhalten die gleichen Informationen. Die Gruppe darf prüfen, die Frage offenlassen oder widersprechen.
-3. **Zehn Minuten für Fall B.** Die Gruppen wechseln das Medium. Als zweite, von der Übungsleitung vorzubereitende Variante nennt eine Nachricht die blaue Tür. Auf der Skizze sind zwei blaue Türen verzeichnet. Welche ist gemeint? Ein später zurückgezogener Zettel ordnet die Nachricht einer der Türen zu. Nur Fall A ist in der aktuellen Software enthalten. Für B dient eine lokal angezeigte Textfolie als Bildschirmvergleich.
-4. **Zehn Minuten für den Widerruf.** Der Bogen gehört zu einer anderen Runde. Wer hat die frühere Zuordnung gehört? Wer erfährt von der Korrektur? In Fall A die Quelle zurückziehen und erneut vorlegen. Ein früheres Ja darf den Eintrag nicht wiederherstellen.
-5. **Zehn Minuten für die Nachbesprechung.** Woran hat die Gruppe den fehlenden Bezug erkannt? Hat eine Anzeige jemanden vom Widerspruch abgehalten? Welche Rückfrage könnte beim nächsten Mal entfallen?
+### Ablauf für beide Abende
 
-**Stärkster Einwand.** Schon die Hervorhebung von „Audi“ kann aus einer Vermutung eine scheinbare Gewissheit machen. Papier könnte denselben Irrtum mit weniger Ablenkung auflösen. Deshalb zählt zuerst, ob eine unbelegte Zuordnung stehen bleibt. Erst danach zählen Zeit und zusätzliche Rückfragen. Zwei Gruppen und unterschiedliche Fälle liefern Hinweise für die Gestaltung. Sie erlauben keine Aussage über die Sicherheit eines realen Einsatzes.
+1. **5 Minuten · Einstieg.** Zwei Gruppen bilden. Jede darf aussetzen, einen Hinweis ablehnen oder eine Frage offenlassen. Die Moderation erklärt, wie eine vorläufige Zuordnung gekennzeichnet wird.
+2. **10 Minuten · Fall A.** Eine Gruppe beginnt mit Papier, die andere am Bildschirm. Beide erhalten dieselben Aussagen. Jede Gruppe gibt der anderen eine Papierkopie ihrer vorläufigen Zusammenfassung. Die Quelle bleibt auf dem Original.
+3. **10 Minuten · Fall B.** Die Gruppen wechseln das Medium. Eine Nachricht nennt „die blaue Tür“. Auf der Skizze sind zwei blaue Türen. Ein zusätzlicher Zettel nennt die linke. Auch hier tauschen die Gruppen eine Kopie aus. Für Fall B bereitet die Moderation Papier und eine lokale Textfolie vor. Die interaktive Übung enthält nur Fall A.
+4. **10 Minuten · Widerruf.** Der Bogen und der Zettel könnten aus einer anderen Runde stammen. Die Moderation zieht beide zurück. Welche Aussage bleibt auf der Kopie stehen? In Fall A den Bogen erneut vorlegen. Ein früheres Ja darf die Zuordnung nicht wiederherstellen.
+5. **10 Minuten · Nachbesprechung.** Beide Gruppen vergleichen Original und Kopie. Wo ging ein Vorbehalt verloren? Hat die Anzeige geholfen oder jemanden vom Widerspruch abgehalten?
 
-### Prüfbogen für die Moderation
+Am zweiten Abend wechseln die Gruppen die Startmedien. Wer das Beispiel bereits kennt, kann sich an die Auflösung erinnern. Ein schnellerer zweiter Durchgang allein belegt deshalb keinen Vorteil der Software.
 
-Pro Variante reicht eine gemeinsame Strichliste auf Papier. Keine Namen, Zitate, Personalnummern, Schichten oder Einzelzeiten. Nur Gruppenwerte besprechen. Bei kleinen Gruppen kann schon ein besonderer Einwand jemanden erkennbar machen. Dann auf Aufzeichnungen verzichten. Den Bogen am Ende des Abends vernichten.
+---
+
+## Prüfbogen für die Moderation
+
+**Ein Blatt pro Fall und Abend.** Auf jeder Kopie dieses Bogens eine Variante markieren. Die Spalten bezeichnen das Medium der Gruppe, die die Zusammenfassung verfasst hat. Die Moderation prüft nach dem Widerruf auch die ausgetauschten Kopien.
+
+**Termin** ☐ Erster Abend   ☐ Zweiter Abend   ·   **Beispiel** ☐ Wagen   ☐ Tür
 
 | Beobachtung | Papier | Bildschirm |
 | --- | --- | --- |
 | Gruppen mit einer endgültigen Zuordnung vor Vorlage des Belegs / alle Gruppen |  |  |
-| Gruppen mit überholter Zuordnung nach Widerruf / alle Gruppen |  |  |
+| Gruppen mit überholter Zuordnung im Original nach Widerruf / alle Gruppen |  |  |
+| Empfänger mit überholter Angabe auf der Kopie nach der Korrekturrunde / alle Empfänger |  |  |
 | Gruppen, die ohne Begründung aussetzen konnten / alle Gruppen |  |  |
 | Rückfragen der gesamten Gruppe |  |  |
-| Zusätzliche Moderationszeit, auf volle Minuten gerundet |  |  |
+| Zusätzliche Moderationszeit in vollen Minuten |  |  |
 
-**Abbruchkriterien.** Die Moderation beendet den digitalen Teil, falls reale Daten auftauchen, eine Zurücknahme wirkungslos bleibt oder ein Nein die weitere Teilnahme verhindert. Sie bespricht den Fehler mit dem Projektteam anhand einer erfundenen Nachstellung. Auch ein fehlerfreier Durchlauf rechtfertigt höchstens eine weitere Übung.
+Für Anteile Zähler und Nenner eintragen, etwa „1 von 1“. Fehlende Beobachtungen als „offen“ kennzeichnen. Die Zeilen zu Original und Kopie getrennt besprechen. Hat niemand eine Zuordnung übernommen, lässt sich an diesem Fall keine erfolgreiche Weitergabe einer Korrektur belegen.
 
-## Technik und Verantwortlichkeiten
+### Wann die Moderation abbricht
 
-Für den ersten Abend reicht ein bestehender Rechner. Die IT stellt die geprüfte Datei `aufmerksamkeit/index.html` lokal bereit. Die Übungsleitung öffnet sie bei getrennter Netzverbindung. Meldung, Beobachtung und Bogen liegen als Text im Dokument. Die Auswahl verändert nur den Zustand im geöffneten Tab. Nach dem Durchgang neu beginnen und den Tab schließen. Die Webseite im öffentlichen Internet dient der Demonstration. Wer sie aufruft, verbindet sich mit dem Webhost.
+Bei echten Einsatzdaten, einem wirkungslosen Widerruf im Programm oder einem Nachteil durch ein Nein endet der digitale Teil. Bei Bedarf folgt eine erfundene Nachstellung auf Papier. Reale Daten bleiben aus jeder Nachstellung und Fehlermeldung heraus.
 
-| Bereich | Vorschlag für die Übung | Entscheidung und Grenze |
+### Was nach dem Abend bleibt
+
+Keine Namen, Zitate, Personalnummern, Schichten oder Einzelzeiten erfassen. Bei möglicher Erkennbarkeit einer Person auf Aufzeichnungen verzichten. Die Moderation bespricht nur Gruppenwerte und vernichtet am Ende des Abends Bögen und Kopien. Für die zweite Runde genügt eine gemeinsam formulierte Änderung der Übung ohne Personenbezug.
+
+**Stärkster Einwand.** Schon die hervorgehobene Marke kann wie eine Bestätigung wirken. Ein Papierzettel könnte denselben Irrtum mit weniger Ablenkung auflösen. Deshalb zählt zuerst, welche unbelegten Angaben übrig bleiben. Danach folgen Rückfragen und Zeitaufwand.
+
+---
+
+## Wer trägt die Verantwortung?
+
+Die Gemeinde entscheidet über Rahmen und Aufwand. In Sachsen sind die Gemeinden örtliche Brandschutzbehörden. Zu ihren Aufgaben gehört die Aus- und Fortbildung der Angehörigen öffentlicher Feuerwehren. Die Grundlage steht im [SächsBRKG, § 4 Abs. 2 und § 6 Abs. 1 Satz 1 Nr. 3](https://www.revosax.sachsen.de/vorschrift/4911-SaechsBRKG). Das Papier ist ein Projektvorschlag. Eine behördliche Freigabe wird damit nicht ausgesprochen.
+
+| Verantwortung | Im Pilotversuch | Grenze |
 | --- | --- | --- |
-| Fachliche Leitung | Die Gemeinde benennt eine Übungsleitung, legt das Lernziel fest und stellt die Papierfassung bereit. | In Sachsen zählt die Aus- und Fortbildung der Angehörigen öffentlicher Feuerwehren zu den Aufgaben der örtlichen Brandschutzbehörde. Siehe [SächsBRKG, §§ 4 und 6](https://www.revosax.sachsen.de/vorschrift/4911-SaechsBRKG). |
-| Betrieb | Die örtliche IT dokumentiert den geprüften Versionsstand und hält die vorige Fassung bereit. | Die Übungsdatei braucht weder Datenbank noch KI-Server. Bei einem Fehler genügt der Wechsel auf Papier. |
-| Optionales Intranet | Für mehrere Geräte könnte die kommunale IT eine statische Kopie über einen bestehenden Webserver ausliefern. Nur lesender Abruf der Übung, keine Rückgabe von Antworten. | Vorab Zugriffsrechte, Protokollierung, Aufbewahrung, Updates und Rückkehr zur vorherigen Version festlegen. Diese Verteilung ist ein Vorschlag. |
-| Digitalfunk BOS und Leitstelle | Sämtliche Funktexte sind erfunden. Es gibt keinen Import, kein Mikrofon, keine Netzverbindung zur Leitstelle und keinen Rückkanal. | Für Fragen zum Digitalfunk ist die [Autorisierte Stelle Digitalfunk Sachsen](https://www.polizei.sachsen.de/de/34458.htm) ein fachlicher Ansprechpartner. Zu einer Leitstellenschnittstelle wäre deren Betreiber einzubeziehen. Kompatibilität und Zulassung sind ungeprüft. |
-| Dokumente und spätere Schnittstellen | Ein zukünftiger Test könnte mit zwei fiktiven Dokumenten arbeiten. Jedes trägt Fallkennung, Bezugsort, Version, Quelle und Gültigkeitsstatus. | Bei unklarem Bezug bleibt die Auswahl offen. Ein Widerruf entzieht auch abgeleiteten Hinweisen die Grundlage. Eine reale Fahrzeugdatenbank oder Rettungskarte gehört in ein eigenes, fachlich geprüftes Vorhaben. |
+| Gemeinde und Feuerwehr | Die Gemeinde benennt eine Übungsleitung. Diese legt Lernziel, Papierfassung und Abbruchkriterien fest. | Die Moderation bewertet die Übung. Eine individuelle Leistungsbewertung ist ausgeschlossen. |
+| Örtliche IT | Die IT prüft die Fassung von `aufmerksamkeit/index.html` und stellt sie lokal bereit. Die Gruppe öffnet sie bei getrennter Netzverbindung und schließt danach den Tab. | Die Auswahl bleibt im Tab. Die öffentliche Website dient der Voransicht. Ihr Aufruf verbindet das Gerät mit dem Webhost. |
+| Datenschutz und Informationssicherheit | Vor dem Abend den Ablauf und die Löschung der Papierbögen klären. Bei Identifizierbarkeit auf Aufzeichnungen verzichten. | Kein Import von Einsatzdaten, kein Mikrofon, keine Aufzeichnung der Teilnehmenden. |
+| Digitalfunk BOS und Leitstelle | Alle Aussagen sind geschriebene Übungstexte. Es gibt keine Verbindung zu Funk oder Leitstelle. | Fachfragen zum Funk betreut die [Autorisierte Stelle Digitalfunk Sachsen](https://www.polizei.sachsen.de/de/34458.htm). Für eine etwaige Schnittstelle wäre auch der jeweilige Betreiber einzubeziehen. |
 
-Ein möglicher späterer Dialog lautet „Zu diesem Hinweis ist eine andere Quelle aufgetaucht. Möchtest du sie sehen?“ Die Person kann ablehnen, die Quelle lesen oder den Hinweis bestreiten. Die ursprüngliche Meldung bleibt als solche erkennbar. Ein digitales Ja bestätigt lediglich die vorläufige Übernahme. Es kann einen fehlenden Beleg nicht ersetzen.
+### Vor einer möglichen Erweiterung
 
-## Was vor einem Ausbau in Sachsen zu klären wäre
+- **Verteilung.** Eine Intranetkopie wäre ein eigener Schritt. Die IT klärt Rechte, Protokolle, Aufbewahrung, Versionswechsel und Rückkehr zur vorherigen Fassung. Der lokale Versuch braucht weder Datenbank noch KI-Server.
+- **Personenbezug.** Für kommunale Stellen sind im jeweiligen Anwendungsbereich das [SächsDSDG, § 2](https://www.revosax.sachsen.de/vorschrift/17647-Saechsisches-Datenschutzdurchfuehrungsgesetz) und die [DSGVO](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=de) zu prüfen. Zweck, Rechtsgrundlage, Datenumfang, Zugriff und Löschung vorab klären. Art. 5, 6, 25 und 32 betreffen Grundsätze, Zulässigkeit und Schutz. Bei Gesundheitsdaten ist Art. 9 zu beachten. Bei voraussichtlich hohem Risiko für Betroffene ist vorab eine Datenschutz-Folgenabschätzung nach Art. 35 erforderlich.
+- **Externe Anbieter.** Bei Bedarf Auftragsverarbeitung, Unterauftragnehmer, Fernwartung, Sicherungskopien und Drittlandzugriffe nach Art. 28 und Kapitel V DSGVO prüfen.
+- **Neuer Zweck.** Die [EU-KI-Verordnung, Anhang III Nr. 5 Buchst. d](https://ai-act-service-desk.ec.europa.eu/de/ai-act/annex-3) nennt unter anderem KI zur Einstufung von Notrufen und zur Priorisierung von Rettungsdiensten. Eine solche Anwendung läge außerhalb der Übung. Ihre Einstufung nach Art. 6 und die geltenden Fristen wären gesondert zu prüfen.
 
-Die folgenden Fragen dienen der Projektplanung. Weder der Freistaat noch eine BOS-Stelle hat diesen Versuch geprüft oder freigegeben.
+---
 
-- **Zweck und Zuständigkeit.** Für kommunale Stellen in Sachsen sind neben dem einschlägigen Fachrecht die [DSGVO](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=de) und im jeweiligen Anwendungsbereich das [SächsDSDG, § 2](https://www.revosax.sachsen.de/vorschrift/17647-Saechsisches-Datenschutzdurchfuehrungsgesetz) zu berücksichtigen. Die zuständige Stelle dokumentiert für jede geplante Verarbeitung Zweck, erforderliche Daten, Rechtsgrundlage, Empfänger und Löschung. Eine freiwillige Bedienentscheidung erteilt keine pauschale Erlaubnis zur Verarbeitung fremder Daten.
-- **Datenschutz von Beginn an.** Schon Verbindungsprotokolle eines Intranets können Personenbezug haben. Bei personenbezogenen Daten sind unter anderem Art. 5, 6, 25 und 32 DSGVO zu prüfen. Für Gesundheitsdaten kommt Art. 9 hinzu. Vor jeder Erweiterung Datenschutzbeauftragte und Informationssicherheit einbinden. Bei voraussichtlich hohem Risiko ist vorab eine Datenschutz-Folgenabschätzung nach Art. 35 erforderlich.
-- **Europäischer Betrieb.** Bevorzugt kommunal betreiben. Bei einem externen Anbieter Verantwortlichkeiten, Auftragsverarbeitung, Unterauftragnehmer, Fernwartung, Sicherungskopien und mögliche Übermittlungen in Drittländer untersuchen. Art. 28 und Kapitel V DSGVO sind je nach Konstellation einschlägig. Ein europäischer Serverstandort beantwortet die Frage nach Zugriffen aus anderen Ländern allein nicht.
-- **Neue Zweckbestimmung.** Anhang III Nr. 5 Buchst. d der [EU-KI-Verordnung](https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=de) nennt unter anderem KI zur Einstufung von Notrufen und zur Entsendung oder Priorisierung von Rettungsdiensten einschließlich der Feuerwehr. Vor einem solchen Zweckwechsel wären die Einstufung nach Art. 6, das jeweils geltende Recht und die Anwendungsfristen gesondert zu prüfen. Die Übung hat keine dieser Funktionen.
+## Was kostet der Versuch?
 
-## Was kostet ein Pilot?
-
-Rechenbeispiel für einen Standort und zwei Termine mit vorhandenem Raum, Rechner und Bildschirm. Alle Stundensätze sind frei gewählte interne Planwerte. Die Tabelle schätzt Aufwand, keine Marktpreise oder Förderansprüche.
+**Ein Standort, zwei Abende.** Raum, Bildschirm und Rechner sind bereits vorhanden. Die Ansätze dienen der internen Planung. Sie sind frei gewählt und begründen weder ein Angebot noch einen Förderanspruch.
 
 | Aufgabe | Annahme | Betrag |
 | --- | ---: | ---: |
@@ -81,6 +114,14 @@ Rechenbeispiel für einen Standort und zwei Termine mit vorhandenem Raum, Rechne
 | Reserve für Überarbeitung | 20 % | 309 € |
 | **Planwert einschließlich Reserve** | | **1.854 €** |
 
-Der lokale Versuch setzt für zusätzliche Servermiete und Modellaufrufe jeweils 0 € an. Für eine optionale Intranetkopie ergäben beispielhaft 4 h Einrichtung und 1 h Pflege pro Monat bei 75 €/h weitere 1.200 € im ersten Jahr. Bei zwölf Teilnehmenden an beiden 45-Minuten-Terminen entstehen zusätzlich 18 Personenstunden. Sie sind im Planwert ebenso wenig enthalten wie Beschaffungen, externe Prüfungen, Fahrtkosten, Support im Schichtbetrieb oder eine Anbindung an Fachsysteme.
+Bei zwölf Teilnehmenden an beiden Terminen kommen **18 Personenstunden** hinzu. Sie sind ebenso wenig im Planwert enthalten wie Beschaffungen, externe Prüfungen, Fahrtkosten, Support im Schichtbetrieb oder eine Anbindung an Fachsysteme.
 
-**Die Entscheidung nach dem zweiten Abend** lautet, ob die Bildschirmfassung eine übersehene Annahme sichtbar gemacht hat, die auf Papier bestehen blieb. Falls der einzige Unterschied zusätzliche Arbeit ist, bleibt die Papierfassung die bessere Wahl.
+Der lokale Versuch setzt für zusätzliche Servermiete und Modellaufrufe jeweils 0 € an. Eine optionale Intranetkopie würde bei 4 Stunden Einrichtung und 1 Stunde Pflege pro Monat zu 75 €/h im ersten Jahr weitere 1.200 € kosten.
+
+### Entscheidung nach dem zweiten Abend
+
+1. **Papier beibehalten**, wenn die Anzeige nur zusätzliche Arbeit verursacht oder unbelegte Angaben begünstigt.
+2. **Übung überarbeiten**, wenn die Korrektur im Original ankommt, aber auf der Kopie ausbleibt. Im nächsten Versuch nur eine Bedingung ändern, etwa die Quellenangabe auf der Kopie.
+3. **Einen weiteren Übungsversuch erwägen**, wenn die Anzeige eine übersehene Annahme sichtbar gemacht hat, die auf Papier bestehen blieb. Den Einwand gegen diese Beobachtung ausdrücklich festhalten.
+
+Zwei kleine Gruppen und unterschiedliche Fälle liefern Hinweise zur Gestaltung. Sie erlauben keine Aussage über die Sicherheit oder den Zeitgewinn in echten Einsätzen. Über jede Erweiterung entscheidet die Gemeinde gesondert.
