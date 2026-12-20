@@ -25,6 +25,10 @@ Die [Simulation](zellen.mjs) akzeptiert nur einen festgelegten Nachrichtentext f
 
 Für eine wirkliche Zusammenarbeit müssten die Beteiligten je Zelle selbst über Art, Zweck, Empfänger, Dauer, Löschung und Rückzug entscheiden. Der Versuch authentifiziert niemanden. Er teilt weder Konten noch Schreibrechte, Speicher, Zugangsdaten oder Eingaben mit anderen Projekten. Ein praktisch wirksamer Widerruf über Sitzungsgrenzen und die Herkunft einer echten Nachricht sind offen. Keine Kontaktaufnahme oder automatische Anbindung.
 
+## Zwei Aussagen, eine neue Folgerung
+
+In einem eigenen kleinen Beispiel kann Jo nur telefonieren. November kennt diesen Umstand. Die Politikrolle kennt die Annahmewege des Amts, Portal und App. Erst die Schnittmenge beider Listen erlaubt den Satz „Kein genannter Weg passt“. Bei nur einer Liste ist das Ergebnis unbekannt. Die Frage eines Gastes nach Papier ist noch kein Beleg. Beim Austritt fällt die gemeinsame Folgerung in der Anzeige weg. Das löscht kein bereits erlangtes Wissen. Der Fall und die Mengenoperation sind programmiert, kein autonomes Entdecken.
+
 ## Der letzte Auftrag
 
 Die heutige [Frage N220](../fragen.tsv#L221) stellt das Projekt selbst zur Prüfung. Wir sehen neunzig Tage ohne Einspruch. Am Westufer geht es den Familien besser. Am Ostufer können die Familien das Amt gar nicht erreichen. Beide Protokolle enthalten dieselbe Null.

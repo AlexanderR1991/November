@@ -96,3 +96,20 @@ test('Stopp hat Vorrang. Ein einzelner Austritt beendet nicht das ganze Gespräc
   assert.throws(() => anbieten(v,'gast'));
   assert.throws(() => lokal(v,'vera','aendern'));
 });
+
+import {schnitt} from './horizont/zellen.mjs';
+test('Unbekannte Schnittmenge ist nicht leer. Zwei Quellen tragen gemeinsam eine neue Aussage.', () => {
+  const verbinde = (s,id) => lokal(frage(s,id), id,'ja');
+  for (const [a,b] of [['november','politik'],['politik','november']]) {
+    const eins = verbinde(beginn(),a);
+    assert.equal(schnitt(eins).gemeinsam,null);
+    const zwei = verbinde(eins,b);
+    assert.deepEqual(schnitt(zwei).gemeinsam,[]);
+    const drei = verbinde(zwei,'gast');
+    assert.ok(schnitt(drei).frage);
+    assert.deepEqual(schnitt(drei).gemeinsam,[]);
+    assert.equal(schnitt(lokal(drei,a,'gehen')).gemeinsam,null);
+    assert.equal(schnitt(lokal(drei,'vera','aendern')).gemeinsam,null);
+    assert.equal(schnitt(lokal(drei,'vera','stoppen')),null);
+  }
+});

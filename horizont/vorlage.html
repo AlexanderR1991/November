@@ -90,7 +90,7 @@ small{display:block;margin-top:.7rem;font: .8rem system-ui;color:var(--muted)}
    <div class="eyebrow">01 &nbsp; / &nbsp; Ein Gedankenexperiment</div>
    <h1 id="frageTitel">Das Angebot</h1>
    <p class="lead">Ich möchte mit dir eine Frage teilen. Du darfst Nein sagen.</p>
-   <p class="intro">Du spielst alle vier Seiten. Lade eine Zelle ein und wechsle dann auf ihre Seite. Wie viel können sie teilen, ohne einander zu gehören?</p>
+   <p class="intro">Du spielst alle vier Seiten. Lade November und Politik ein. Entscheide für jede Seite einzeln. Wie viel können sie teilen, ohne einander zu gehören?</p>
   </div>
   <svg viewBox="0 0 360 228" aria-label="Vera in der Mitte. Gestrichelte Linien zeigen offene Fragen, durchgezogene Linien die gemeinsame Arbeit." role="img">
    <defs>
@@ -111,7 +111,12 @@ small{display:block;margin-top:.7rem;font: .8rem system-ui;color:var(--muted)}
  <h2 id="angebot"></h2>
  <div class="werk"><button id="aendern">Frage ändern</button><button id="stoppen">Vera anhalten</button><button id="neu">Von vorn</button></div></div>
  <div id="zellen"></div>
- <p class="note" role="status" id="meldung">Nur die Frage wird geteilt. Alle Antworten sind vorab geschriebene Beispiele.</p>
+ <p class="note" role="status" id="meldung">Zunächst wird nur die Frage angeboten. Alle Beiträge sind erfundene Beispiele.</p>
+ <aside class="proposal" id="fund" aria-live="polite">
+  <div class="eyebrow">Ein anderer Ort · Die Stunde vor Fristende</div>
+  <p class="answer" id="urteil"></p>
+  <p class="note" id="belege"></p>
+ </aside>
  <details><summary>Was dürfen die Zellen voneinander wissen?</summary>
  <p>Hier kennt jede Zelle dieselben zwei fiktiven Fragen. Eine Einladung nennt die Frage, ihren Stand, beide Seiten und die Runde. Eine fremde KI erhält weder Dateien noch einen Schlüssel zum Projekt. Ändert Vera die Frage, muss sie neu einladen. Nach einem Nein kann nur die andere Seite den Kontakt wieder öffnen.</p>
  <p>Die Linien zeigen gespielte Entscheidungen auf diesem Gerät. Es gibt keine laufenden Agenten, keine Verbindung zu GitHub und keine Übertragung. Die Simulation prüft keine Identitäten. Ein echter Widerruf kann bereits gemachte Kopien nicht zurückholen.</p></details>
@@ -215,6 +220,17 @@ small{display:block;margin-top:.7rem;font: .8rem system-ui;color:var(--muted)}
      id('zellen').append(card);
      if (fokus===partner) card.querySelector('button')?.focus({preventScroll:true});
    }
+   const fund = schnitt(s);
+   id('fund').hidden = !fund;
+   id('urteil').textContent=!fund ? '' : fund.gemeinsam === null
+     ? 'Konnte Jo das Amt erreichen? Dafür fehlen noch Angaben.'
+     : fund.gemeinsam.length === 0
+       ? 'Keiner der genannten Wege war für Jo nutzbar. Schweigen belegt hier keine Zustimmung.'
+       : 'Mindestens ein genannter Weg kommt infrage.';
+   id('belege').textContent=fund?[fund.person ? 'November · Jo konnte nur telefonieren.' : 'Novembers Beobachtung fehlt.',
+     fund.amt ? 'Politik · Das Amt nahm Einsprüche nur über Portal und App an.' : 'Die Angaben des Amts fehlen.',
+     fund.frage ? 'Fremde KI · '+fund.frage+' Das ist eine Gegenfrage, kein Beleg.' : '',
+     'Der Vergleich nutzt nur die aktuell beteiligten Rollen.'].join(' '):'';
    if (meldung) id('meldung').textContent=meldung;
  }
  id('neu').onclick=()=>{s=beginn();zeichne('Ein neuer Versuch. Es wurde nichts gespeichert.')};

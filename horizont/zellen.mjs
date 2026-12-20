@@ -54,3 +54,14 @@ export function lokal(s, id, handlung) {
   else throw new Error('Handlung nicht möglich');
   return neu;
 }
+
+// Ein fiktiver Aushang und eine einzelne Beobachtung. Was folgt aus beidem?
+export function schnitt(s) {
+  const aktiv = id => s.zellen[id].zustand === 'verbunden';
+  if (s.zellen.vera.zustand === 'aus') return null;
+  const person = aktiv('november') ? ['telefon'] : null;
+  const amt = aktiv('politik') ? ['portal','app'] : null;
+  const frage = aktiv('gast') ? 'Gab es außerdem eine Annahme auf Papier?' : null;
+  return {person, amt, frage,
+    gemeinsam: person && amt ? person.filter(x => amt.includes(x)) : null};
+}

@@ -21,6 +21,11 @@ module.exports = async function pruefeAngebot(p) {
       await druck('November · Annehmen');
       await druck('Politik · Einladen');
       await druck('Politik · Nein');
+      assert.match(await p.innerText('#urteil'),/fehlen/);
+      await druck('Politik · Wieder öffnen');
+      await druck('Politik · Einladen');
+      await druck('Politik · Annehmen');
+      assert.match(await p.innerText('#urteil'),/Keiner/);
       await druck('Fremde KI · Einladen');
       await druck('Fremde KI · Annehmen');
       await druck('Fremde KI · Austreten');
@@ -28,7 +33,8 @@ module.exports = async function pruefeAngebot(p) {
       await passt();
       await druck('Frage ändern');
       assert.equal(await p.locator('#zellen button').allTextContents().then(x=>x.join('/')),
-        'Einladen/Wieder öffnen/Wieder öffnen');
+        'Einladen/Einladen/Wieder öffnen');
+      assert.match(await p.innerText('#urteil'),/fehlen/);
       await druck('Vera anhalten');
       assert.equal(await p.locator('#zellen button').count(), 0);
       await druck('Von vorn');
