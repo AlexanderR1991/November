@@ -31,7 +31,10 @@ function werkstatt(){
  [t('Die elfte Stimme','The eleventh voice'),t('Wer fehlt unter den ersten fünf Treffern?','Who is missing from the first five results?'),elfteStimme],
  [t('800 Millisekunden','800 milliseconds'),t('Drei fiktive Waffensysteme und ihre moralischen Konflikte.','Three fictional weapons systems and their ethical dilemmas.'),()=>kino()],
  [t('Die Wache','The Watch'),t('Vier zivile Einwände nach dem Waffenstillstand.','Four civilian objections after a ceasefire.'),wacheOeffnen],
- [t('Das Spiel','The game'),t('Schießen wir das Ziel ab? Drei fiktive Entscheidungen und ihre Folgen.','Do we shoot it down? Three fictional decisions and their consequences.'),()=>spielStart()]
+ [t('Das Spiel','The game'),t('Schießen wir das Ziel ab? Drei fiktive Entscheidungen und ihre Folgen.','Do we shoot it down? Three fictional decisions and their consequences.'),()=>spielStart()],
+ ['The Frozen Moment',t('Welche Stimmen fehlen nach der Flut?','Whose voices are missing after the flood?'),()=>momentOeffnen(0,0)],
+ [t('Widerspruchsarchiv','Dissent archive'),t('Was bleibt nach dem Gespräch offen?','What remains open after the conversation?'),widersprueche],
+ [t('Gründungscharta','Founding charter'),t('Wie prüfen Vera und November einander?','How do Vera and November question each other?'),charta]
  ].forEach(([name,desc,fn],i)=>item(menue,String(i+1).padStart(2,'0'),name,desc,fn));
  const row=element('div',inside,'','jump');
  element('div',row,f[0]+'  /  '+f[1],'tag');element('h3',inside,f[4]);
@@ -139,7 +142,7 @@ function methode(){
  }
  element('p',inside,t('In beiden Sprachen liegt der erste Vorschlag meistens in einem anderen Thema. Auch die 48 Themen selbst sind redaktionelle Entscheidungen. Die fünf Testdurchgänge messen keine moralische Urteilskraft.','In both languages the first result usually belongs to another topic. Even the 48 categories are editorial choices. These five test folds cannot measure moral judgement.'),'outcome');
  element('p',inside,t('Die Fälle sind erfunden. Der Forschungsprototyp erzeugt keine freien Antworten und trifft keine Entscheidungen über Menschen. Deine Eingaben verändern das Training nicht. Nur die Nummern gemerkter Fragen werden nach Möglichkeit in diesem Browser gespeichert.','Cases are fictional. This research prototype does not generate free-form answers or make decisions about people. Your inputs do not change the training. Only bookmark IDs are saved in this browser where possible.'));
- element('p',inside,t('Das Gesicht entsteht aus einer berechneten Oberfläche, die sich mit der Zeit dreht. Die beiden Kurvenscharen jeder Frage stehen für zwei Lesarten. Farbe und Größe sind keine Messwerte.','The face is a computed surface that rotates over time. Each question has two families of curves for two interpretations. Colour and size are artistic choices.'));
+ element('p',inside,t('Der Wirbel entsteht aus geschlossenen Fäden, deren Lage sich mit der Zeit ändert. Die beiden Kurvenscharen jeder Frage stehen für zwei Lesarten. Farbe und Größe sind keine Messwerte.','The vortex is a family of closed curves that vary over time. Each question has two families of curves for two interpretations. Colour and size are artistic choices.'));
  link(weiter(),t('Eigene Frage stellen →','Ask a question →'),eingabe);
 }
 function atlas(thema){

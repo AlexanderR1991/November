@@ -4,7 +4,7 @@ let lang='de', fragen=bestand.de, startseite=true, extras=[], kurztitel=[], such
 const t=(de,en)=>lang==='en'?en:de;
 const n=fragen.length,fmt=i=>String(i).padStart(3,'0');
 let idx=0,zeit=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const gesicht=maske();
+
 const normal=s=>s.toLocaleLowerCase(lang).replaceAll('ß','ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const pruefNr=id=>['N001','N002','N003',...extras.map(o=>o.id)].indexOf(id)+1;
 function sprache(){
@@ -14,7 +14,7 @@ function sprache(){
  const write=(id,value)=>$(id).querySelector('span').textContent=value;
  document.documentElement.lang=lang;
  document.querySelector('nav').setAttribute('aria-label',t('Sammlung','Collection'));
- document.title='November · '+t('Militär und Gewissen','Military service and conscience');
+ document.title='November · The Frozen Moment';
  $('qLabel').textContent=t('Fragen','Questions');$('anzahl').textContent=n;
  $('testLabel').textContent=t('Gegenproben','Experiments');$('caseCount').textContent=kurztitel.length;
  $('wLabel').textContent=t('Werkstatt','Workshop');
@@ -26,9 +26,13 @@ function sprache(){
  label('previous',t('Vorige Frage','Previous question'));label('random',t('Zufällige andere Frage','Another random question'));
  label('pos',t('Position in der Sammlung','Position in the collection'));label('close',t('Schließen','Close'));
  write('game',t('Dilemmaspiel','Dilemma game'));
- write('wache',t('Die Wache betreten','Enter the Watch'));
- label('ask',t('Eigene Frage stellen','Ask a question'));label('ansicht',t('Zwischen Porträt und Linienansicht wechseln','Switch between portrait and line view'));
- $('portrait').alt=t('November hält eine weiße Blüte. Unter dem goldenen Visier steht eine Träne.','November holds a white flower. A tear glints beneath the gold visor.');
+ write('wache',t('Die Wache','The Watch'));
+ write('freeze',t('Experiment starten','Start experiment'));
+ write('dissens',t('Widersprüche','Disagreements'));
+ write('grund',t('Charta','Charter'));
+ label('zeitspur',t('Zeitpunkt im Experiment','Time in the experiment'));
+ label('resetTime',t('Zurück auf null','Return to zero')); label('ende',t('Zum Ende','Go to end'));
+ label('ask',t('Eigene Frage stellen','Ask a question'));
  write('start',t('Fragen erkunden','Explore questions'));write('ask',t('Eigene Frage stellen','Ask a question'));
  write('about',t('Die elfte Stimme','The eleventh voice'));
  write('next',t('Nächste Frage','Next question'));play();
@@ -37,24 +41,29 @@ function sprache(){
 function home(){
  startseite=true;document.body.classList.add('intro');
  $('welcome').hidden=$('hi').hidden=false;$('paging').hidden=true;
- $('code').textContent=t('Militär','Military');$('topic').textContent=t('Gewissen','Conscience');
- $('question').textContent=t('Wer schützt dich','Who protects you');element('em',$('question'),t('vor mir?','from me?'));
+ $('code').textContent=t('Ethiklabor','Ethics lab');$('topic').textContent=t('800 Millisekunden','800 milliseconds');
+ $('question').textContent='The Frozen ';element('em',$('question'),'Moment');
  $('question').className='vision';
- $('hi').textContent=t('Ich bin November. Du hast mir aufgetragen, dich zu schützen. Was geschieht, wenn du mir widersprichst?','I am November. You asked me to protect you. What happens when you challenge me?');
+ $('hi').textContent=t('Nach der Flut sollen zwölf Haushalte über den Ort der Anhörung abstimmen. Sieben antworten. Dann bricht der Funk ab.','After the flood, twelve households vote on where to hold a hearing on rebuilding. Seven replies come through. Then the radio falls silent.');
  $('values').hidden=true;
- $('inspect').querySelector('span').textContent=t('Mein Auftrag','My mission');
- $('form').setAttribute('aria-label',t('Ein Gesicht aus bewegten mathematischen Linien.','A face drawn with moving mathematical curves.'));
- merkliste();bildwahl();zeichnen();
+ $('grund').before($('inspect'));
+ $('inspect').querySelector('span').textContent=t('Auftrag','Mission');
+ $('form').setAttribute('aria-label',t('Helle Fäden bilden einen Wirbel. Die Zeitspur verändert seine Form.','Bright threads form a vortex. The timeline changes its shape.'));
+ merkliste();zeichnen();
 }
-let draht=false;
-function bildwahl(){
- document.body.classList.toggle('draht',draht);
- $('ansicht').querySelector('span').textContent=draht?t('Porträt','Portrait'):t('Linienansicht','Line view');
- $('motion').hidden=startseite&&!draht;
- $('form').setAttribute('aria-hidden',String(startseite&&!draht));
- $('portrait').hidden=!startseite||draht;
+function zeitSetzen(wert){
+ $('zeitspur').value=wert;
+ $('zeitspur').style.setProperty('--at',wert/8+'%');
+ $('zeitspur').setAttribute('aria-valuetext',wert+' ms');
+ $('clock').textContent=fmt(wert);
+ zeichnen();
 }
-$('ansicht').onclick=()=>{draht=!draht;bildwahl();groesse()};
+$('zeitspur').oninput=e=>{still=true;play();zeitSetzen(+e.target.value)};
+$('resetTime').onclick=()=>zeitSetzen(0);
+$('ende').onclick=()=>zeitSetzen(800);
+$('freeze').onclick=()=>momentOeffnen(0,+$('zeitspur').value);
+$('dissens').onclick=()=>widersprueche();
+$('grund').onclick=()=>charta();
 function wacheOeffnen(){
  oeffne(t('Die Wache','The Watch'));
  const antwort=element('div',inside,'','wache');
@@ -104,7 +113,8 @@ $('save').onclick=()=>{
  merkliste();
 };
 function zeige(i){
- startseite=false;document.body.classList.remove('intro');bildwahl();$('hi').hidden=$('welcome').hidden=true;$('paging').hidden=$('values').hidden=false;
+ document.querySelector('.actions').append($('inspect'));
+ startseite=false;document.body.classList.remove('intro');$('hi').hidden=$('welcome').hidden=true;$('paging').hidden=$('values').hidden=false;
  $('form').setAttribute('aria-label',t('Zwei Kurvenflächen veranschaulichen die Spannung der Werte.','Two surfaces of curves illustrate the tension between values.'));
  idx=(i+n)%n;
  const [id,thema,a,b,text]=fragen[idx];
@@ -225,7 +235,7 @@ $('inspect').onclick=()=>{
  const i=pruefNr(fragen[idx][0]);if(i)return proben(i);vertiefen(idx);
 };
 document.addEventListener('keydown',e=>{
- if(panel.open||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='INPUT')return;
+ if(e.defaultPrevented||panel.open||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='INPUT')return;
  if(e.key==='ArrowRight')go(startseite?idx:idx+1);
  if(e.key==='ArrowLeft')go(startseite?n-1:idx-1);
  if(e.key==='/'){e.preventDefault();liste()}
@@ -238,6 +248,7 @@ function groesse(){
 }
 function zeichnen(){
  ctx.globalCompositeOperation='source-over';ctx.fillStyle='#0b0c0e';ctx.fillRect(0,0,640,640);
+ if(startseite){lichteRing(ctx,zeit,+$('zeitspur').value);return}
  ctx.lineWidth=.6;ctx.strokeStyle='#313438';ctx.beginPath();ctx.arc(320,320,290,0,Math.PI*2);ctx.stroke();
  for(let j=0;j<180;j++){
   const a=j*Math.PI/90,c=Math.cos(a),s=Math.sin(a),l=j%15===0?9:j%5===0?5:2;
@@ -248,7 +259,7 @@ function zeichnen(){
   c.forEach((col,j)=>g.addColorStop(j/3,col));return g;
  });
  ctx.globalCompositeOperation='lighter';
- if(startseite){gesicht(ctx,zeit);return}
+
  skulptur(zeit,idx,(points,col,width,alpha)=>{
   ctx.beginPath();ctx.lineWidth=width;ctx.strokeStyle=pigments[col];ctx.globalAlpha=alpha;
   for(let i=0;i<points.length;i++){const p=points[i];if(i===0)ctx.moveTo(...p);else ctx.lineTo(...p)}
@@ -258,7 +269,7 @@ function zeichnen(){
 }
 let then=0;
 function frame(now){
- if((!startseite||draht)&&!still&&!document.hidden&&!panel.open&&now-then>41){
+ if(!still&&!document.hidden&&!panel.open&&now-then>41){
   zeit+=Math.min(.1,(now-then)/1000);then=now;zeichnen();
  }
  requestAnimationFrame(frame);
@@ -271,11 +282,11 @@ function play(){
 $('motion').onclick=()=>{still=!still;play()};
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches){still=true;play()}});
 new ResizeObserver(groesse).observe(canvas);
-groesse();sprache();requestAnimationFrame(frame);
+groesse();sprache();zeitSetzen(400);requestAnimationFrame(frame);
 // Kleine Displays lassen der Grafik den Platz, der nach dem Text bleibt.
 function anpassen(){
  const breite=window.innerWidth;
- if(breite>760)return;
+ if(breite>760||startseite)return;
  const hoehe=sel=>document.querySelector(sel).getBoundingClientRect().height;
  const main=getComputedStyle(document.querySelector('main'));
  const frei=document.documentElement.clientHeight-hoehe('header')-hoehe('footer')-hoehe('.copy')-parseFloat(main.paddingTop)-parseFloat(main.paddingBottom);

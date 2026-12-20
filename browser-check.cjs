@@ -12,7 +12,7 @@ const fs=require('node:fs');
   const ev=f=>p.evaluate(f), go=async s=>p.locator(s).first().click(),close=async()=>{await p.keyboard.press('Escape');await p.waitForFunction(()=>!panel.open&&!inside.firstChild)};
   const get=async s=>p.locator(s).first().innerText();
   await p.goto('file://'+process.cwd()+'/November.html');await ev(()=>document.fonts.ready);
-  assert(await ev(()=>still)); await go('#ansicht');await go('#motion');await p.waitForTimeout(300);assert(await ev(()=>zeit>0));await go('#motion');
+  assert(await ev(()=>still)); assert.equal(await p.locator('#portrait,#ansicht').count(),0);await go('#motion');await p.waitForTimeout(300);assert(await ev(()=>zeit>0));await go('#motion');
   await go('#game');assert.match(await get('.spiel h3'),/Schießen wir das Ziel ab/);
   assert.equal(await get('.spielPause'),'Bewegen');
   await p.locator('.spielWahl button').last().press('Enter');assert.match(await get('.spiel h3'),/Lehrerin/);
