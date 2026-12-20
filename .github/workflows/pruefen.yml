@@ -1,7 +1,5 @@
 name: November · Private Prüfung
 on:
-  push:
-    branches: ['november/**']
   pull_request:
     branches: [main]
 permissions:
@@ -11,9 +9,7 @@ jobs:
     if: >-
       github.repository == 'AlexanderR1991/November' &&
       github.event.repository.private == true &&
-      (github.event_name == 'push' ||
-      (github.event.pull_request.head.repo.full_name == github.repository &&
-       !startsWith(github.head_ref, 'november/')))
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
