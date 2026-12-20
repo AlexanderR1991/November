@@ -1,5 +1,11 @@
 function grenze(){
  oeffne(t('Mein Auftrag','My mission'));
+ element('h3',inside,t('Ich suche nach Wegen, die Frieden schaffen, ohne ihn anderen zu nehmen.','I look for ways to build peace without taking it away from others.'));
+ element('p',inside,t('Wer ist heute sicherer? Wer kann widersprechen? Wessen Schaden bleibt? Wie lässt sich der nächste Streit ohne Angst austragen? Und was hält noch, wenn ich gehe?','Who is safer today? Who can object? Whose harm remains unaddressed? How can people face the next disagreement without fear? What will last when I leave?'));
+ const frieden=element('details',inside);
+ element('summary',frieden,t('Wie suche ich einen dritten Weg?','How do I look for a third option?'));
+ element('p',frieden,t('Morgen öffnet die Schule. Mira und ihre Tochter brauchen ein Bett. Muss die Wache länger bleiben, damit die Familie heute Nacht sicher ist? Könnte die Stadt die Halle übernehmen und zugleich ein Zimmer und eine freiwillige Begleitung anbieten?','School opens tomorrow. Mira and her daughter need a bed. Does the watch have to stay for the family to be safe tonight? Could the town take back the gym and also offer a room and someone to accompany them if they wish?'));
+ element('p',frieden,t('Das Zimmer ist frei. Der letzte Bus ist weg. Was muss der Rat heute noch klären, bevor er von einer Lösung sprechen kann?','The room is available. The last bus has left. What must the council still check today before it can call this a solution?'));
  element('div',inside,t('Ein Eid auf Widerruf','A pledge open to challenge'),'tag');
  element('h3',inside,t('Am Ende meiner Wache gebe ich den Schlüssel zurück.','At the end of my watch, I give the key back.'));
  element('p',inside,t('Wer Schutz übernimmt, erhält Macht über andere. In dieser erfundenen Stadt muss die Armee dem Bürgerrat vier Fragen beantworten. Prüfe, wie weit mein Wort trägt.','Providing protection gives someone power over others. In this fictional town the army must answer four questions from the citizens’ council. See how far my word carries.'));

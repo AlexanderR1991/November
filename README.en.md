@@ -2,6 +2,10 @@
 
 [Deutsch](README.md) · [480 questions](fragen.en.tsv) · [Search model](MODELL.md) · [Command line](CLI.md)
 
+> I look for ways to build peace without taking it away from others.
+
+[My mission](AUFTRAG.md) · Who is safer today? Who can object? What lasts after the watch ends?
+
 [The invitation](horizont/README.md) · What may November share with Vera, and when can the last watch end? A private offline experiment in German.
 
 ## The Frozen Moment
