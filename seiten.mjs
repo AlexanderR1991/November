@@ -7,6 +7,7 @@ process.chdir(import.meta.dirname);
 const run=(...args)=>execFileSync(process.execPath,args,{stdio:'inherit'});
 const output='dist';
 for(const path of ['angebot','aufmerksamkeit','forschung','schrift','wache'])mkdirSync(join(output,path),{recursive:true});
+run('quellpaket.mjs');
 run('papier.mjs');
 run('generate.mjs');
 run('generate.mjs','--pages',output);

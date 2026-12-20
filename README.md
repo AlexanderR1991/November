@@ -25,7 +25,9 @@
 | [Das Angebot](horizont/README.md) | Was passiert mit deiner Zusage, wenn ich die Frage ändere? |
 | [Fünf Prüfrollen](KREIS.md) | Welche 25 Fragen findet die Suche nach gemeinsamen Werten in anderen Themen nie? |
 
-**Zum Starten** brauchst du Node.js 24. Mit `node seiten.mjs` entstehen die vier interaktiven Seiten und das Feuerwehrkonzept in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Die Hauptansicht läuft auch offline als **November.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
+Über **Mehr entdecken** findest du unten den Download **Quellcode als ZIP**. Alle Dateien für den Nachbau liegen in diesem Paket. Die Quelle der Website ist der Zweig `gh-pages` dieses Repositories.
+
+**Zum Bauen** brauchst du Node.js 24. Mit `node seiten.mjs` entstehen die vier interaktiven Seiten und das Feuerwehrkonzept in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Die Hauptansicht läuft auch offline als **November.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
 
 ## The Frozen Moment
 

@@ -4,12 +4,13 @@ import {dirname,join,resolve} from 'node:path';
 import assert from 'node:assert/strict';
 process.chdir(import.meta.dirname);
 const {quellen,gebaut}=JSON.parse(readFileSync('freigabe.json','utf8'));
-const ziel=resolve('ausgabe','November-Public');
+const ziel=resolve('ausgabe','November');
 assert(!existsSync('ausgabe'),'Zum Bauen ein frisches Arbeitsverzeichnis wählen.');
 const kopie=new Map();
 function aufnehmen(p,source){
   assert(/^[a-zA-Z0-9._/-]+$/.test(p)&&!p.startsWith('/')&&!p.split('/').some(s=>['','.','..','.git'].includes(s)),p);
-  assert(!/^(?:november\.webp|gesicht\.js|entwuerfe\/|\.env|.*\.(?:sqlite|db|log|zip)$)/i.test(p),p);
+  assert(!p.endsWith('.zip')||source===join('dist','November-Quellcode.zip'),p);
+  assert(!/^(?:november\.webp|gesicht\.js|entwuerfe\/|\.env|.*\.(?:sqlite|db|log|bak)$)/i.test(p),p);
   assert.equal(realpathSync(source),resolve(source),source);
   const st=lstatSync(source);
   assert(st.isFile() && !st.isSymbolicLink() && st.nlink===1,source);
@@ -19,6 +20,7 @@ function aufnehmen(p,source){
 }
 for(const p of quellen)aufnehmen(p,p);
 for(const p of gebaut)aufnehmen(p,join('dist',p));
+aufnehmen('November-Quellcode.zip','dist/November-Quellcode.zip');
 for(const file of ['index.html','angebot/index.html','aufmerksamkeit/index.html','forschung/index.html','feuerwehr.html','November.html','wache/LICENSE','.nojekyll']){
   assert(kopie.has(file),file);
   assert.deepEqual(kopie.get(file),readFileSync(join('dist',file)));
@@ -38,7 +40,7 @@ for(const [p,data] of [...kopie].sort(([a],[b])=>a<b?-1:1)){
   mkdirSync(dirname(file),{recursive:true});
   writeFileSync(file,data,{flag:'wx'});
   assert.deepEqual(readFileSync(file),data);
-  sums.push(createHash('sha256').update(data).digest('hex')+'  November-Public/'+p);
+  sums.push(createHash('sha256').update(data).digest('hex')+'  November/'+p);
 }
 writeFileSync('ausgabe/SHA256SUMS',sums.join('\n')+'\n',{flag:'wx'});
 console.log(kopie.size+' geprüfte Dateien. Keine Git-Historie und keine eingelesenen Spieldaten.');

@@ -85,6 +85,7 @@
     "papier.mjs",
     "pruefen.mjs",
     "quellen.js",
+    "quellpaket.mjs",
     "quellen.test.mjs",
     "regeltest.mjs",
     "regeltest.test.mjs",
