@@ -1,4 +1,4 @@
-name: November · Private Prüfung
+name: November · Modell, Browser und Seiten
 on:
   pull_request:
     branches: [main]
@@ -7,8 +7,6 @@ permissions:
 jobs:
   offline:
     if: >-
-      github.repository == 'AlexanderR1991/November' &&
-      github.event.repository.private == true &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -20,7 +18,8 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - run: node pruefen.mjs
+      - name: Modell, Gegenproben und Seitenbau
+        run: node pruefen.mjs
       - name: Browser · zwei Sprachen und schmale Bildschirme
         run: |
           npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
