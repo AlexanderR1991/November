@@ -51,7 +51,7 @@ Der Vergleich nennt die geänderten Rollenberichte und beide Prüfsummen. Eine w
 
 ## Privat betreiben und pausieren
 
-Der [Workflow](.github/workflows/kreis.yml) ist für täglich 05:17 UTC und manuellen Start auf `main` im privaten Originalrepo eingerichtet. Er braucht aktive GitHub Actions. Nach erfolgreicher Prüfung legt er nur die Lesefassung und das JSON als gemeinsames Artefakt für sieben Tage ab. Zugriffsberechtigte des privaten Repos können es lesen. Für längere Vergleiche die Ausgangsdatei separat privat aufbewahren. Es gibt keine automatische Veröffentlichung, keinen Commit und keinen Zugriff auf die private Spielstatistik.
+Der [Workflow](.github/workflows/kreis.yml) startet nach Änderungen an seiner eigenen Workflow-Datei, täglich um 05:17 UTC und manuell auf `main` im privaten Originalrepo. Er braucht aktive GitHub Actions. Nach erfolgreicher Prüfung legt er nur die Lesefassung und das JSON als gemeinsames Artefakt für sieben Tage ab. Zugriffsberechtigte des privaten Repos können es lesen. Für längere Vergleiche die Ausgangsdatei separat privat aufbewahren. Es gibt keine automatische Veröffentlichung, keinen Commit und keinen Zugriff auf die private Spielstatistik.
 
 Die Repository-Variable `NOVEMBER_PAUSED` mit dem Wert `true` überspringt neue Aufträge. Einen laufenden Auftrag in Actions abbrechen. Zum Fortsetzen die Variable entfernen oder auf `false` setzen. Lokale Läufe lassen sich mit Strg+C beenden.
 

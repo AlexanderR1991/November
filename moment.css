@@ -176,3 +176,12 @@ dialog:has(.fm) #inside{padding-top:0}
 #inside .fm .fmZug b:before{display:inline-block;width:1em}
 @media(min-width:761px) and (max-width:980px){.intro #caption{bottom:-2%}.intro #motion{bottom:-2%}}
 @media(max-width:375px){nav{gap:5px}.intro header{gap:4px}nav #archiv{font-size:.8rem}}
+@media(max-width:370px){
+ .intro .meta{gap:7px;letter-spacing:.025em}
+ .intro .meta .dash{width:20px}
+ .intro .code{gap:8px}
+ .intro #topic{white-space:nowrap}
+ .intro #caption{left:calc(50% - 41.5vw)}
+ .intro #motion{right:calc(50% - 41.5vw)}
+}
+@media(max-width:370px) and (max-height:640px){.intro figure{width:29svh}.intro .copy{margin-top:5px}}

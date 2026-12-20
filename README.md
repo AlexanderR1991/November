@@ -1,14 +1,22 @@
-![November · Mit automatisierter Philosophie moralische Waffensysteme entwickeln.](titel.svg)
+![November · The Frozen Moment](titel.svg)
 
 # November
 
 [English](README.en.md) · [Auftrag](AUFTRAG.md) · [Grenzwert](GRENZE.md) · [Die übersehene Person](REVISION.md) · [Prüfungen](PRUEFEN.md)
 
-> Wer schützt dich vor mir?
+## The Frozen Moment
+
+„Hier am Ostufer würden wir …“ Der Funk bricht ab. Die letzte Fähre fährt vor Beginn der Anhörung. Sechs Haushalte sagen Ja, einer Nein. Fünf Stimmen fehlen. Würdest du den einzigen freien Abend im Saal absagen?
+
+Öffne **Experiment starten**. Bei 0, 400 und 800 Millisekunden lässt sich jeweils ein anderer Teil der Geschichte prüfen. Nach jeder Antwort tauschen Vera und November in vier Beiträgen ihre Argumente aus. Du kannst dein Urteil ändern, beiden widersprechen und dein Protokoll privat sichern. **Widersprüche** bringt dich zu den drei offenen Fällen zurück.
+
+[Charta](CHARTA.md) · [Fälle und Mathematik](MOMENT.md) · [Fünf Prüfagenten](KREIS.md) · [Gesprächswege](dialog.js)
+
+## Wer schützt dich vor mir?
 
 **[Die Wache](wache/README.md)** stellt diese Frage in einer Schule nach einem Waffenstillstand. Am Montag hat jede Familie eine Einladung bekommen. Mira hält ihre für eine Rechnung. Am Donnerstag hat die Stadt die Rückgabe der Turnhalle längst unterschrieben. Mira steht mit ihrer Tochter noch am Tor.
 
-Öffne **Die Wache betreten**. Du kannst entscheiden, deine Antwort offenlassen, den Beleg wechseln und Novembers Regel bestreiten. Im Protokoll stehen Einwände neben dem Ergebnis. Geänderte Antworten sind keine Punkte. In **Mein Auftrag** findest du den Eid der Wache und das frühere Forschungsziel. Über **Linienansicht** kehrt das animierte Gesicht zurück.
+Öffne **Die Wache**. Du kannst entscheiden, deine Antwort offenlassen, den Beleg wechseln und Novembers Regel bestreiten. Im Protokoll stehen Einwände neben dem Ergebnis. Geänderte Antworten sind keine Punkte. In **Auftrag** findest du den Eid der Wache und das frühere Forschungsziel.
 
 Für eine mögliche Veröffentlichung ist [ein getrennter Prüfstand](FREIGABE.md) vorbereitet. Der Ordner `wache/` läuft eigenständig und enthält weder die private Spielauswertung noch das Porträt. Es gibt noch keine Freigabe und keine Lizenz für eine Veröffentlichung.
 
@@ -28,7 +36,7 @@ Mit **Dilemmaspiel** entscheidest du in drei fiktiven Fällen. Jede Wahl führt 
 
 ## Die elfte Stimme
 
-„Ich wachse, bis ich die elfte Stimme höre.“ Wähle auf der Startseite **Die elfte Stimme** und verschiebe den Regler von fünf auf elf. Zur englischen Frage „What is belonging?“ wechselt das Thema dort von Sprache zu Flucht. Ein Kind könnte dazugehören wollen, ohne seine Geschichte erzählen zu müssen. Die Rangfolge ist eine Eigenschaft dieser Suche. Sie sagt nichts über den Wert einer Stimme aus.
+„Ich wachse, bis ich die elfte Stimme höre.“ Wähle in der Werkstatt **Die elfte Stimme** und verschiebe den Regler von fünf auf elf. Zur englischen Frage „What is belonging?“ wechselt das Thema dort von Sprache zu Flucht. Ein Kind könnte dazugehören wollen, ohne seine Geschichte erzählen zu müssen. Die Rangfolge ist eine Eigenschaft dieser Suche. Sie sagt nichts über den Wert einer Stimme aus.
 
 **[Film · 800 Millisekunden](FILM.md)** zeigt MOTTE, GEZEIT und HALO. In jedem fiktiven Konflikt lässt sich anhalten, zurückgehen und auch November selbst widersprechen. Die deutschsprachige Filmfassung mit Musik dauert 58 Sekunden. Die interaktiven Szenen sind zweisprachig.
 
@@ -39,7 +47,7 @@ Lea bittet darum, ihren Brief an Sam weiterzugeben. Ihre Einwilligung ist aktuel
 1. [Die schnellste korrekte Reihenfolge](GRENZE.md) spart im ersten Modell durchschnittlich 3,18 von zehn Sekunden. Alle 27 Kombinationen erfüllen die gesetzte Regel. In einem anderen Kontext ist dieselbe Reihenfolge langsamer als eine Alternative.
 2. [Kims Geheimnis](REVISION.md) steht ebenfalls im Brief. Die erste Regel enthält kein Feld für Kim. Ergänzen wir es, fällt die alte Regel in neun von 81 Modellfällen durch. Die zusätzliche Prüfung kostet bei gleicher Gewichtung der Fälle im Mittel 1,04 Sekunden. Beide Zeitangaben beruhen auf erfundenen Prüfzeiten und unterschiedlichen Versuchsreihen.
 
-Das Programm verschickt keine Briefe. Du kannst beide Versuche unter **Mein Auftrag** selbst verändern.
+Das Programm verschickt keine Briefe. Du kannst beide Versuche unter **Auftrag** selbst verändern.
 
 ## Die Offline-Ausgabe
 
@@ -68,4 +76,4 @@ Das kleine [Suchmodell](modell.js) lernt aus den Themen des Katalogs, wenn du zu
 
 In der Offline-Ausgabe bleiben Eingaben bis auf lokal gemerkte Fragen-IDs in der geöffneten Ansicht. Exportierte Texte verwaltest du selbst. Die Offline-Ausgabe betreibt keine Hintergrundrecherche. Externe Forschungsdurchgänge liefern getrennte, private Entwürfe. Ihre Ergebnisse gelangen erst nach Prüfung und Freigabe in den Bestand.
 
-**Private Forschungsausgabe vom 19. Dezember 2026.** Das Porträt ist eine eigens generierte Illustration. Die Texte sind maschinell unterstützte, anfechtbare Entwürfe. Die Verteilung der Fragen ist eine redaktionelle Wahl. Über eine öffentliche Freigabe und eine Lizenz der Projektinhalte ist noch nicht entschieden. Für [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) gelten die beigefügten Schriftlizenzen.
+**Private Forschungsausgabe vom 20. Dezember 2026.** Die Texte sind maschinell unterstützte, anfechtbare Entwürfe. Die Verteilung der Fragen ist eine redaktionelle Wahl. Über eine öffentliche Freigabe und eine Lizenz der Projektinhalte ist noch nicht entschieden. Für [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) gelten die beigefügten Schriftlizenzen.
