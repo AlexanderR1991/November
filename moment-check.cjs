@@ -1,0 +1,61 @@
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const {pathToFileURL}=require('node:url');
+const fs=require('node:fs');
+(async()=>{
+  const b=await chromium.launch(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM} : {});
+  const errors=[];
+  try{
+    const p=await b.newPage({reducedMotion:'reduce'});
+    p.setDefaultTimeout(4500);
+    const q=s=>p.locator(s), enter=async s=>q(s).first().press('Enter');
+    p.on('pageerror',err=>errors.push(err.message));
+    p.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())});
+    const passt=async(stufe)=>assert.deepEqual(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open],.fm,.fmDeck,.fmChoice,.fmZug,.fmKey,.fmBars,.fmWeiter')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>[e.className,e.scrollWidth,e.clientWidth])),[],stufe);
+    for(const [width,height] of [[320,568],[390,844],[768,640],[1024,768],[1440,900]]){
+      await p.setViewportSize({width,height});
+      for(const lang of ['de','en']){
+        await p.goto(pathToFileURL(__dirname+'/November.html').href);
+        await p.evaluate(()=>document.fonts.ready);
+        if(lang==='en')await enter('#lang');
+        const id=width+' '+lang;
+        await passt(id);
+        assert.equal(await q('#portrait').count(),0);
+        await q('#zeitspur').press('End');
+        assert.equal(await q('#clock').innerText(),'800');
+        await enter('#freeze');await passt(id+' start');
+        assert.equal(await q('.fmTime').inputValue(),'800');
+        await q('.fmTime').press('Home');
+        await enter('.fmChoice button');
+        assert.equal(await q('.fmZug').count(),4);
+        await q('.fm textarea').fill('Test <img> '+id);
+        await enter('.fmWeiter button');
+        await q('.fmChoice button').nth(1).press('Space');
+        assert.equal(await q('.fmRoute span').count(),2);
+        assert.equal(await q('.fm textarea').inputValue(),'Test <img> '+id);
+        await enter('.fmMath summary');await passt(id+' math');
+        assert.equal(await q('.fmBars i').count(),6);
+        for(let i=1;i<=2;i++){
+          await enter('.fmHaupt');
+          await q('.fmStops button').nth(i).press('Enter');
+          await q('.fmChoice button').nth(i).press('Enter');
+          await passt(id+' '+i);
+        }
+        await enter('.fmHaupt');await passt(id+' review');
+        assert.equal(await q('.fm .item').count(),3);
+        assert.equal(await q('.fm img').count(),0);
+        const dl=p.waitForEvent('download');await enter('.fm .jump button');
+        const txt=fs.readFileSync(await (await dl).path(),'utf8');
+        assert(txt.includes('Test <img> '+id)&&txt.includes('N007')&&txt.includes('800 ms'));
+        await p.keyboard.press('Escape');
+        await enter('#dissens');await enter('dialog .item');
+        assert.equal(await q('.fm textarea').count(),0);
+        await p.keyboard.press('Escape');
+        await enter('#grund');await enter('dialog summary');await passt(id+' charter');
+        await p.keyboard.press('Escape');
+      }
+    }
+    assert.deepEqual(errors,[]);
+    console.log('The Frozen Moment · 5 Breiten, Tastatur, beide Sprachen, Rückblick, Export, Widersprüche, Charta, kein Netz');
+  }finally{await b.close()}
+})()

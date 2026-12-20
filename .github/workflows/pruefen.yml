@@ -1,0 +1,32 @@
+name: November · Private Prüfung
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  offline:
+    if: >-
+      github.repository == 'AlexanderR1991/November' &&
+      github.event.repository.private == true &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: node pruefen.mjs
+      - name: Browser · zwei Sprachen und schmale Bildschirme
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          export CHROMIUM="$(command -v google-chrome)"
+          test -x "$CHROMIUM"
+          node moment-check.cjs
+          node browser-check.cjs
+          node wache-check.cjs

@@ -1,0 +1,48 @@
+name: November · Privater Forschungskreis
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/kreis.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: november-kreis
+  cancel-in-progress: false
+
+jobs:
+  entwurf:
+    if: >-
+      github.repository == 'AlexanderR1991/November' &&
+      github.event.repository.private == true &&
+      github.ref == 'refs/heads/main' &&
+      vars.NOVEMBER_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Bestand, Gegenproben und Offline-Bau prüfen
+        run: node pruefen.mjs
+      - name: Einen Entwurf aus den fiktiven Fällen ableiten
+        run: |
+          tag="$(date -u +%F)"
+          node kreis/lauf.mjs --tag "$tag" > "$RUNNER_TEMP/November.txt"
+          node kreis/lauf.mjs --tag "$tag" --json > "$RUNNER_TEMP/November.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: November-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/November.txt
+            ${{ runner.temp }}/November.json
+          retention-days: 7
+          if-no-files-found: error

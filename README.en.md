@@ -2,11 +2,19 @@
 
 [Deutsch](README.md) · [480 questions](fragen.en.tsv) · [Search model](MODELL.md) · [Command line](CLI.md)
 
-> Who protects you from me?
+## The Frozen Moment
+
+“Over here on the east bank, we’d …” The radio cuts out. The last ferry leaves before the hearing. Six households said yes and one said no. Five replies are missing. Would you cancel the only evening the hall is available?
+
+Select **Start experiment**. Explore three clues at 0, 400 and 800 ms. Each answer opens a four-turn exchange between Vera and November. Challenge both, change your answer and export the record privately. Closing the experiment clears your entries. **Disagreements** returns to the unresolved objections.
+
+[Founding charter](CHARTA.md) · [Cases and maths](MOMENT.md) · [Five review agents](KREIS.md) · [Bilingual dialogue](dialog.js)
+
+## Who protects you from me?
 
 **[The Watch](wache/README.md)** takes place at a school after a ceasefire. On Monday each family receives an invitation. Mira thinks hers is a bill. By Thursday the town has signed the handover. Mira and her daughter are still at the gate.
 
-Choose **Enter the Watch**. Try a different assumption and challenge the rule even if you stand by your answer. The record distinguishes objections, missing evidence and deliberately open answers. **My mission** includes the pledge and the earlier research aim. **Line view** brings back the animated portrait.
+Choose **The Watch**. Try a different assumption and challenge the rule even if you stand by your answer. The record distinguishes objections, missing evidence and deliberately open answers. **Mission** includes the pledge and the earlier research aim.
 
 The [standalone package](FREIGABE.md) is a private draft. It excludes the original game data and artwork. No public release or licence has been approved.
 
@@ -20,7 +28,7 @@ The [standalone package](FREIGABE.md) is a private draft. It excludes the origin
 
 ## The eleventh voice
 
-Select **The eleventh voice** on the home page and move the slider from five to eleven. The question “What is belonging?” first brings up language, then displacement. A child may want to belong without discussing why they fled.
+Select **The eleventh voice** in the workshop and move the slider from five to eleven. The question “What is belonging?” first brings up language, then displacement. A child may want to belong without discussing why they fled.
 
 Open **Film** for three fictional ethical dilemmas about future weapons systems. Each scene is an illustration of 800 milliseconds of story time. Choose a chapter, adjust the speed, read the transcript or challenge November’s interpretation. The interactive version is bilingual. The separate 58-second film has German text and an original score.
 
@@ -47,4 +55,4 @@ Open **November.html** and select EN. To build the file from source, run `node g
 
 Run `node pruefen.mjs` for the offline checks and model evaluation. Private research drafts remain separate from this edition. The offline application does not send your entries to a server. Notes disappear when you leave a worksheet unless you export them.
 
-Private research edition, 19 December 2026. The fictional cases are AI-assisted drafts. The collection cannot represent humanity. Release and licensing of the project content remain undecided. The two bundled fonts retain their respective licences.
+Private research edition, 20 December 2026. The fictional cases are AI-assisted drafts. The collection cannot represent humanity. Release and licensing of the project content remain undecided. The two bundled fonts retain their respective licences.

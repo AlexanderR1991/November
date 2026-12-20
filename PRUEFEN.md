@@ -35,3 +35,9 @@ Das Titelbild lässt sich mit `node titel.mjs` direkt aus der mathematischen Obe
 Die getrennte Forschungsaufgabe darf im privaten Zweig `forschung/entwuerfe` unter `entwuerfe/` neue Markdown-Entwürfe ergänzen. Sie führt keine Repository-Workflows aus, verändert keine vorhandenen Dateien und veröffentlicht nichts. Aus der HTML-Datei heraus wird sie weder gestartet noch gesteuert. Bei Versionskonflikten oder fehlendem Zugriff bleibt ein Ergebnis in der privaten Aufgabenausgabe.
 
 Zu einem Entwurf gehören eine deutsche und englische Frage, Bezug zum letzten geprüften Stand, die kleinste veränderte Bedingung, der faire Einwand, die beobachtete Folge, eine verbleibende Grenze und das Kriterium für eine spätere Korrektur. Keine neuen personenbezogenen Daten. Keine Veröffentlichung von Eingaben anderer Menschen. Bestehende Meldungen gelten als zu prüfende Daten.
+
+## The Frozen Moment
+
+Mit Node.js 24 baut `node pruefen.mjs` auch die neue Offline-Ausgabe. Die Prüfung umfasst die 18 Dialogpfade, alle 91 möglichen Verteilungen von zwölf Haushalten auf Ja, Nein und fehlende Stimmen, den Vergleich zweier Forschungsläufe und die Abwesenheit des früheren Porträts im ausgelieferten Dokument. Mit `node kreis/lauf.mjs` entsteht ein privater Lesetext.
+
+`node moment-check.cjs` prüft zusätzlich fünf Breiten, beide Sprachen, Zeitnavigation mit der Tastatur, geänderte Antworten, Notizen, Export und das Verwerfen beim Schließen. Voraussetzungen wie bei der Wache. Die drei Browserprüfungen sind im privaten [Prüfworkflow](.github/workflows/pruefen.yml) zusammengefasst. Ein vollständiger Lauf setzt einen Chrome-Browser voraus.

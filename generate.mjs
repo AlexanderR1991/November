@@ -24,11 +24,10 @@ const themes=new Map(de.map((r,i)=>[r[1],en[i][1]]));
 assert.equal(themes.size,new Set(themes.values()).size);
 de.forEach((r,i)=>assert.equal(themes.get(r[1]),en[i][1],r[0]));
 const inline=data=>JSON.stringify(data).replaceAll('<','\\u003c');
-const parts={WACHSTIL:'wache/wache.css',WACHFALL:'wache/faelle.js',WACHKERN:'wache/kern.js',WACHE:'wache/wache.js',STIL:'stil.css',KURVEN:'geometrie.js',GESICHT:'gesicht.js',MODELL:'modell.js',LABOR:'labor.js',QUELLEN:'quellen.js',BUCH:'forschungsbuch.js',GRENZE:'grenze.js',REVISION:'revision.js',AUFTRAG:'auftrag.js',STIMME:'stimme.js',WERKSTATT:'werkstatt.js',FAELLE:'faelle.js',SZENE:'szene.js',MOTTE:'motte.js',GEZEIT:'gezeit.js',HALO:'halo.js',DRAMA:'dramaturgie.js',FILM:'film.js',DILEMMATA:'dilemmata.js',SPIELLOGIK:'spiel-logik.js',SPIEL:'spiel.js',APP:'app.js'};
+const parts={WACHSTIL:'wache/wache.css',WACHFALL:'wache/faelle.js',WACHKERN:'wache/kern.js',WACHE:'wache/wache.js',STIL:'stil.css',KURVEN:'geometrie.js',WIRBEL:'wirbel.js',DIALOG:'dialog.js',FLUSS:'fluss.js',MOMENT:'moment.js',MOMENTSTIL:'moment.css',MODELL:'modell.js',LABOR:'labor.js',QUELLEN:'quellen.js',BUCH:'forschungsbuch.js',GRENZE:'grenze.js',REVISION:'revision.js',AUFTRAG:'auftrag.js',STIMME:'stimme.js',WERKSTATT:'werkstatt.js',FAELLE:'faelle.js',SZENE:'szene.js',MOTTE:'motte.js',GEZEIT:'gezeit.js',HALO:'halo.js',DRAMA:'dramaturgie.js',FILM:'film.js',DILEMMATA:'dilemmata.js',SPIELLOGIK:'spiel-logik.js',SPIEL:'spiel.js',APP:'app.js'};
 const tables={FRAGEN:{de,en},TERMINMUSTER:zaehle(),BEOBACHTUNGEN:JSON.parse(text('nein.json'))};
 const output=text('layout.html')
  .replace(/\/\*([A-Z]+)\*\//g,(_,name)=>parts[name]?text(parts[name]):inline(tables[name]))
- .replace('@portrait@',()=> 'data:image/webp;base64,'+read('november.webp').toString('base64'))
  .replaceAll(/@font:(inter|cormorant-garamond)@/g,(_,name)=>'data:font/woff;base64,'+read('schrift/'+name+'.woff').toString('base64'))
  .replace('<!--SCHRIFTEN-->',()=>'<script type="text/plain" id="lizenzen">'+['inter','cormorant-garamond'].map(s=>text('schrift/'+s+'.txt')).join('\n')+'</script>');
 function zaehle() {

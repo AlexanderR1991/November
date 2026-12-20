@@ -25,8 +25,8 @@ const {pathToFileURL}=require('node:url');
         await p.goto(pathToFileURL(datei).href);
         if(!solo){
           await p.evaluate(()=>document.fonts.ready);
-          assert.equal(await q('#portrait').evaluate(e=>e.naturalWidth>0),true);
-          assert.equal(await q('#motion').isVisible(),false);
+          assert.equal(await q('#portrait').count(),0);
+          assert.equal(await q('#motion').isVisible(),true);
           await taste('#wache');
         }
         for(const sprache of ['de','en']){
