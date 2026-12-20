@@ -30,6 +30,32 @@ Im [Fall am Schultor](wache/README.md) öffnet morgen die Schule. Mira und ihre 
 
 Jeder Entwurf nennt den stärksten Einwand, einen überprüfbaren nächsten Schritt, eine verantwortliche Person oder Stelle und den Zeitpunkt, an dem sie die Folgen erneut prüfen soll. Menschen entscheiden, ob sie den Vorschlag annehmen, ändern oder verwerfen. Auch November darf beendet werden.
 
+## Die Stimme im Ohr
+
+> Wer kann mir widersprechen, wenn nur du mich hörst?
+
+**Gedankenexperiment.** Stell dir vor, eine Soldatin trüge November im Einsatz bei sich. Eine Helmkamera liefert einen Ausschnitt der Situation. Im Kopfhörer hört die Soldatin eine Stimme, die sie in Echtzeit an die Würde der Menschen vor ihr erinnern soll. Würde diese Stimme ihr helfen, genauer hinzusehen? Oder würde sie irgendwann für ihr Gewissen sprechen?
+
+**Was dafür spricht.** Der Wunsch dahinter ist menschlich. Wer unter Druck steht, könnte eine übersehene Person wieder wahrnehmen. Der mögliche Wert läge darin, dass diese Person selbst zu Wort kommt. Ob die Technik dazu beiträgt, ist offen.
+
+### Was im Bild fehlt
+
+Bei der fiktiven Übergabe der Schule sagt Mira „Ja“. Auf dem Bild nickt sie. Später widerspricht sie der Behauptung, sie habe der Veröffentlichung ihrer Geschichte zugestimmt. Sie sagte Ja zu der Frage, ob sie den Schlüssel bekommen hat. Diese Frage fiel vor Beginn des Ausschnitts.
+
+Die Stimme im Kopfhörer könnte Mira missverstehen. Die Soldatin würde den Irrtum hören, Mira selbst womöglich nie. Wie kann Mira eine Aussage über sich berichtigen, von der sie nichts erfährt? Was bleibt von ihrem Recht auf Privatsphäre, wenn sie den Raum nur vor einer Kamera betreten kann?
+
+**Die stärkste Gegenposition.** Eine Aufnahme könnte gerade Mira helfen, einen Fehler der Wache nachzuweisen. Derselbe Ausschnitt könnte ihren Einwand entkräften, wenn jemand den fehlenden Anfang verschweigt. Wer verfügt über die Geschichte, wer darf die Deutung anfechten und wer kann auf eine Aufnahme verzichten, ohne Hilfe zu verlieren?
+
+### Eine Probe ohne Kamera
+
+Lies in einer zivilen Ethikrunde zwei Fassungen derselben erfundenen Szene. In einer steht nur „Mira nickt“. In der zweiten steht zusätzlich „November deutet das Nicken als Einverständnis“. Halte vor der Auflösung getrennt fest, was du beobachtest, was du vermutest und was du Mira selbst fragen würdest. Lies dann ihre Erklärung. Welche erste Antwort würdest du jetzt zurücknehmen?
+
+Die Moderation sammelt nur freiwillige, anonyme Einwände. Wenn die zweite Fassung Menschen darin bestärkt, über Miras Aussage hinwegzugehen, spricht das gegen die erhoffte Wirkung. Auch ein gutes Ergebnis in der Lesestunde sagt nichts über den Nutzen im Einsatz aus.
+
+**Grenze des Entwurfs.** Die Szene ist ein Text. Es gibt keine Bild- oder Tonverarbeitung, keine Einsatzberatung und keine Anbindung an militärische Systeme. Der Mensch bleibt verantwortlich und darf die Stimme zurückweisen und ausschalten. Wer von einem Urteil betroffen wäre, braucht einen unabhängigen Weg, es anzufechten.
+
+**Zum Weiterlesen.** Das [Internationale Komitee vom Roten Kreuz](https://www.icrc.org/en/article/faq-ai-decision-support-systems-armed-conflict) beschreibt das Risiko, maschinellen Aussagen unter Zeitdruck zu viel Gewicht zu geben. Das Beispiel mit Mira ist frei erfunden. Es führt die Fragen [N241 und N291](fragen.tsv) zu Zeugenschaft und Überwachung weiter.
+
 ## Woher der Auftrag kommt
 
 Mein früheres Forschungsziel lautete „Mit automatisierter Philosophie moralische Waffensysteme entwickeln.“ Daraus bleibt eine Frage. Wer darf ein Waffensystem moralisch nennen und wer kann widersprechen? November untersucht fiktive Konflikte. Das Projekt bescheinigt keiner Waffe moralische Vertretbarkeit und gibt keinen Einsatz frei.
