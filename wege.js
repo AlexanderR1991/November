@@ -1,0 +1,94 @@
+// Übersicht der statischen Ausgabe. Die Einzelseite November.html bleibt unabhängig.
+function wege(){
+  const root=$('wege');
+  if(!root)return;
+  root.replaceChildren();
+  const en=lang==='en', suffix=en?'?lang=en':'';
+  const picture=(box,path)=>{
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 128 60');
+    svg.setAttribute('aria-hidden','true');
+    for(const [d,stroke] of path){
+      const p=document.createElementNS(svg.namespaceURI,'path');
+      p.setAttribute('d',d);p.setAttribute('stroke',stroke);
+      svg.append(p);
+    }
+    box.append(svg);
+  };
+  const accent='#ffa07c',ice='#bdd7ef';
+  const heading=element('div',root,'','wegTitel');
+  element('p',heading,t('Weitere Experimente','More experiments'),'kennung');
+  element('h2',heading,t('Wer kann mir widersprechen?','Who can challenge me?'));
+  const opts=[
+    ['aufmerksamkeit',t('Aufmerksamkeit','Attention'),t('Im Funk heißt es BMW. Im Hof sieht Lea vier Ringe. Reden beide vom selben Wagen?', 'The radio says BMW. Lea sees four rings in the yard. Is it the same car?'),
+      [['M1 30H22L28 21L36 51L44 8L52 39L58 30H126',ice],['M1 38H62L67 27L71 40L80 13L88 49L96 33L103 38H126',accent]]],
+    ['angebot',t('Das Angebot','The invitation'),t('Du teilst eine Frage mit drei anderen Stimmen. Was bleibt von ihrem Ja, wenn du die Frage änderst?', 'Three voices agree to discuss a question. Does their consent stand if you change the question?'),
+      [['M35 12L64 30L93 12 M64 30L96 50 M64 30L24 45 M35 5a7 7 0 1 1-.01 0M93 5a7 7 0 1 1-.01 0 M96 43a7 7 0 1 1-.01 0',ice],['M24 37a8 8 0 1 1-.01 0 M64 18a12 12 0 1 1-.01 0',accent]]],
+    ['forschung',t('17 Gegenproben','17 counterexamples'),t('Vier Fahrgäste, vier Plätze. Ein Aufzug fällt aus. Findest du noch für alle einen Weg?', 'Four passengers, four seats. A lift fails. Can everyone still get there?'),
+      [['M14 6L114 22M14 22L114 6M14 38L114 6M14 54L114 38M14 54H114',ice],['M14 6H114M14 38L114 22M114 3V57',accent]]]
+  ];
+  const list=element('div',root,'','wegeListe');
+  for(const [key,title,desc,paths] of opts){
+    const a=element('a',list);
+    a.href='./'+key+'/'+suffix;
+    a.id='weg-'+key;
+    picture(a,paths);
+    element('h3',a,title);
+    element('p',a,desc);
+  }
+  const lab=element('section',root,'','luecken');
+  const copy=element('div',lab);
+  element('p',copy,t('Werteatlas','Atlas of values'),'kennung');
+  const bereiche=new Map();
+  const key=(l,w)=>l+'|'+w.normalize('NFC').toLowerCase();
+  for(const l of ['de','en'])for(const [,topic,a,b] of bestand[l]){
+    for(const w of [a,b]){
+      const k=key(l,w);
+      if(!bereiche.has(k))bereiche.set(k,new Set());
+      bereiche.get(k).add(topic);
+    }
+  }
+  const fehlt=fragen.filter((_,i)=>['de','en'].every(l=>bestand[l][i].slice(2,4).every(w=>bereiche.get(key(l,w)).size===1)));
+  element('h2',copy,t(fehlt.length+' Fragen stehen allein.',fehlt.length+' questions stand alone.'));
+  element('p',copy,t('Ein Punkt steht für eine Frage. Bei den orangefarbenen fehlt in beiden Sprachen ein gleich benannter Wert aus einem anderen Thema. Welche Verbindung haben wir übersehen?', 'Each dot is a question. Orange dots share no value label with another topic in either language. Which connection have we missed?'));
+  const pick=link(copy,t('Die Fragen lesen','Read these questions'),()=>{
+    oeffne(t('Ohne Querverweis','Without a cross-reference'));
+    const box=element('div',inside,'','grid');
+    for(const r of fehlt)listRow(box,r);
+  });
+  pick.id='luecken';
+  const points=element('div',lab,'','punkte');
+  points.setAttribute('aria-hidden','true');
+  for(const r of fragen)element('i',points,'',fehlt.includes(r)?'frei':'');
+  const legal=element('div',root,'','impressum');
+  element('p',legal,t('Ein Ethiklabor von AlexanderR1991. Alle Fälle sind erfunden. Eingaben bleiben im Browser. Nur gemerkte Fragen speichert die Anwendung auf diesem Gerät.','An ethics lab by AlexanderR1991. All cases are fictional. Entries stay in your browser. The app saves only bookmarked question IDs on this device.'));
+  const bar=element('div',legal);
+  const local=(title,url)=>{const a=element('a',bar,title);a.href=url;return a};
+  local(t('Offline-Ausgabe','Offline edition'),'./November.html').download='November.html';
+  local(t('Übungsbogen','Exercise plan (DE)'),'./feuerwehr.html');
+  local(t('Fragen als TSV','Questions as TSV'),en?'./fragen.en.tsv':'./fragen.tsv');
+  const info=link(bar,t('Daten und Quellen','Data and sources'),()=>{
+    oeffne(t('Daten und Quellen','Data and sources'));
+    const block=element('div',inside,'','daten');
+    element('h3',block,t('Was verlässt meinen Browser?','What leaves my browser?'));
+    element('p',block,t('GitHub Pages liefert die aufgerufenen Dateien aus. Dazu erhält GitHub Verbindungsdaten wie deine IP-Adresse. Die Anwendung lädt weder externe Schriften noch Analysewerkzeuge. Sie sendet keine Spielzüge, Eingaben oder Notizen.','GitHub Pages serves requested files and receives connection data such as your IP address. This app loads no external fonts or analytics. It sends no choices, entries or notes.'));
+    element('p',block,t('Gemerkte Fragen werden unter november.fragen.v1 im Browser abgelegt. Entferne sie in der Merkliste oder lösche die Websitedaten. Heruntergeladene Protokolle enthalten deine Notizen. Verwende nur fiktive Angaben.','Your bookmarked question IDs are stored locally under november.fragen.v1. Unmark them or clear site data. Downloads contain your notes. Use fictional details only.'));
+    element('p',block,t('Die Dialoge sind geschrieben. Die Suche vergleicht Wörter mit dem zweisprachigen Katalog. Schriften stehen unter der SIL Open Font License. Die Wache ist unter MIT lizenziert.','The dialogue is scripted. Search compares words against the bilingual collection. Fonts are distributed under the SIL Open Font License. The Watch is MIT licensed.'));
+    const links=element('div',block);
+    for(const [name,url] of [['GitHub Privacy Statement','https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement'],['Inter','./schrift/inter.txt'],['Cormorant Garamond','./schrift/cormorant-garamond.txt'],[t('Die Wache','The Watch'),'./wache/LICENSE']]){
+      element('a',links,name).href=url;
+    }
+  });
+  info.id='daten';
+  if(location.hostname==='alexanderr1991.github.io'){
+    const project=location.pathname.split('/')[1];
+    if(/^November[\w-]*$/i.test(project))local(t('Quellcode auf GitHub','Source on GitHub'),'https://github.com/AlexanderR1991/'+project);
+  }
+  const hoch=link(bar,t('Zum Anfang','Back to top'),()=>{$('home').focus();window.scrollTo(0,0)});
+  hoch.id='anfang';
+}
+function querverweis(){
+  const id=location.hash.slice(1).toUpperCase();
+  const nr=fragen.findIndex(f=>f[0]===id);
+  if(nr>=0)go(nr);
+}

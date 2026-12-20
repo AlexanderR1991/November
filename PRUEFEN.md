@@ -18,7 +18,7 @@ Das Titelbild lässt sich mit `node titel.mjs` direkt aus der mathematischen Obe
 
 ## Die Wache
 
-`node pruefen.mjs` prüft zusätzlich die neun Kombinationen aus Akte und Zusatzfrage, alle 216 Wege durch die zweisprachigen Einzelfälle, die getrennte Erfassung eines Widerspruchs sowie den [Paketbau](FREIGABE.md). Die Tests zum bisherigen Dilemmaspiel simulieren auch einen abgebrochenen Löschversuch. Nach diesem darf die Runde nur erneut zum Löschen angeboten werden.
+`node pruefen.mjs` prüft zusätzlich alle neun Kombinationen aus Akte und Zusatzfrage, alle 216 Wege durch die zweisprachigen Einzelfälle, die getrennte Erfassung eines Widerspruchs sowie den [Paketbau](FREIGABE.md). Die Tests zum bisherigen Dilemmaspiel simulieren auch einen abgebrochenen Löschversuch. Nach diesem darf die Runde nur erneut zum Löschen angeboten werden.
 
 `node wache-check.cjs` prüft die eigenständige und die eingebettete Fassung mit denselben Tastatureingaben. Nach dem Paketbau lässt sich auch der entpackte Ordner als Argument übergeben. Voraussetzung wie bei `browser-check.cjs`. Bei fünf Breiten von 320 bis 1366 Pixeln werden das Wechseln von Sprachen und Belegen, Fokus, privater Textdownload, Rückkehr aus dem Archiv und Neubeginn kontrolliert. Beide Offline-Fassungen dürfen keine HTTP-Anfrage senden.
 
@@ -40,4 +40,10 @@ Zu einem Entwurf gehören eine deutsche und englische Frage, Bezug zum letzten g
 
 Mit Node.js 24 baut `node pruefen.mjs` auch die neue Offline-Ausgabe. Die Prüfung umfasst die 18 Dialogpfade, alle 91 möglichen Verteilungen von zwölf Haushalten auf Ja, Nein und fehlende Stimmen, den Vergleich zweier Forschungsläufe und die Abwesenheit des früheren Porträts im ausgelieferten Dokument. Mit `node kreis/lauf.mjs` entsteht ein privater Lesetext.
 
-`node moment-check.cjs` prüft zusätzlich fünf Breiten, beide Sprachen, Zeitnavigation mit der Tastatur, geänderte Antworten, Notizen, Export und das Verwerfen beim Schließen. Voraussetzungen wie bei der Wache. Die drei Browserprüfungen sind im privaten [Prüfworkflow](.github/workflows/pruefen.yml) zusammengefasst. Ein vollständiger Lauf setzt einen Chrome-Browser voraus.
+`node moment-check.cjs` prüft zusätzlich fünf Breiten, beide Sprachen, Zeitnavigation mit der Tastatur, geänderte Antworten, Notizen, Export und das Verwerfen beim Schließen. Voraussetzungen wie bei der Wache. Die drei Browserprüfungen sind im [Prüfworkflow](.github/workflows/pruefen.yml) zusammengefasst. Ein vollständiger Lauf setzt einen Chrome-Browser voraus.
+
+## GitHub Pages
+
+Nach `node seiten.mjs` startet `node seiten-check.cjs` einen temporären Server auf der lokalen Loopback-Adresse. Chrome prüft den Unterpfad, Rückwege, beide Sprachen, das Filmende, Tonumschaltung, die 17 Forschungsbefunde, 25 Querverweise und den Widerruf in der Übung. Alle Netzwerkzugriffe des Tests müssen GET-Anfragen unter dem Testpfad sein. Der Test läuft bei vier Breiten mit reduzierter Bewegung.
+
+Der Forschungslauf zeigt unter `Mathematik.ohnePaar` jede betroffene ID. Eine fehlende Wortübereinstimmung ist keine inhaltliche Widerlegung. N003, N090, N128 und N234 benennen in beiden Sprachen Erlaubnis, N369, N389 und N403 eine Pflicht. Die Zahlen in der Gegenprobe N389 beziehen sich auf die frühere Fassung. Der erneute Modellvergleich ergibt unverändert 68 bzw. 97 passende erste Treffer.

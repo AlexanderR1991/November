@@ -19,7 +19,7 @@ function umgebung(t) {
   copyFileSync(new URL('./paket.mjs', import.meta.url), join(projekt, 'paket.mjs'));
   writeFileSync(join(projekt, 'privat.db'), 'vertraulich');
   mkdirSync(join(projekt, '.git'));
-  const namen = ['index.html', 'faelle.js', 'wache.css', 'kern.js', 'wache.js', 'kern.test.mjs', 'README.md'];
+  const namen = ['LICENSE', 'index.html', 'faelle.js', 'wache.css', 'kern.js', 'wache.js', 'kern.test.mjs', 'README.md'];
   for (const name of namen) writeFileSync(join(quelle, name), name + ' · Probe\n');
   const lauf = (...args) => spawnSync(process.execPath, [join(projekt, 'paket.mjs'), ...args],
     {cwd: ordner, encoding: 'utf8'});
@@ -31,7 +31,7 @@ function umgebung(t) {
   return {projekt, quelle, ziel, namen, ja, nein};
 }
 
-test('Zwei getrennte Ausgaben enthalten dieselben sieben Quellen und exakte Prüfsummen', t => {
+test('Zwei getrennte Ausgaben enthalten dieselben acht Dateien und exakte Prüfsummen', t => {
   const {quelle, ziel, namen, ja} = umgebung(t);
   const liste = namen.sort().map(name => {
     const bytes = readFileSync(join(quelle, name));

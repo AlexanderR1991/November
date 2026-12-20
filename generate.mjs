@@ -26,7 +26,15 @@ de.forEach((r,i)=>assert.equal(themes.get(r[1]),en[i][1],r[0]));
 const inline=data=>JSON.stringify(data).replaceAll('<','\\u003c');
 const parts={WACHSTIL:'wache/wache.css',WACHFALL:'wache/faelle.js',WACHKERN:'wache/kern.js',WACHE:'wache/wache.js',STIL:'stil.css',KURVEN:'geometrie.js',WIRBEL:'wirbel.js',DIALOG:'dialog.js',FLUSS:'fluss.js',MOMENT:'moment.js',MOMENTSTIL:'moment.css',MODELL:'modell.js',LABOR:'labor.js',QUELLEN:'quellen.js',BUCH:'forschungsbuch.js',GRENZE:'grenze.js',REVISION:'revision.js',AUFTRAG:'auftrag.js',STIMME:'stimme.js',WERKSTATT:'werkstatt.js',FAELLE:'faelle.js',SZENE:'szene.js',MOTTE:'motte.js',GEZEIT:'gezeit.js',HALO:'halo.js',DRAMA:'dramaturgie.js',FILM:'film.js',DILEMMATA:'dilemmata.js',SPIELLOGIK:'spiel-logik.js',SPIEL:'spiel.js',APP:'app.js'};
 const tables={FRAGEN:{de,en},TERMINMUSTER:zaehle(),BEOBACHTUNGEN:JSON.parse(text('nein.json'))};
+const pages=process.argv[2]==='--pages';
+if(pages){
+ parts.WEBSTIL='wege.css';
+ parts.WEGCODE='wege.js';
+}
 const output=text('layout.html')
+ .replace('<!--MEHR-->',pages?'<a id="mehr" href="#wege">Mehr entdecken</a>':'')
+ .replace('<!--WEGE-->',pages?'<section id="wege" tabindex="-1"></section>':'')
+ .replace(/\/\*(WEBSTIL|WEGCODE)\*\//g,tag=>pages?tag:'')
  .replace(/\/\*([A-Z]+)\*\//g,(_,name)=>parts[name]?text(parts[name]):inline(tables[name]))
  .replaceAll(/@font:(inter|cormorant-garamond)@/g,(_,name)=>'data:font/woff;base64,'+read('schrift/'+name+'.woff').toString('base64'))
  .replace('<!--SCHRIFTEN-->',()=>'<script type="text/plain" id="lizenzen">'+['inter','cormorant-garamond'].map(s=>text('schrift/'+s+'.txt')).join('\n')+'</script>');
@@ -43,11 +51,14 @@ function zaehle() {
  }
  return {einzeln,alle,offen,alleOffen};
 }
-write('November.html',output);
+if(pages){
+ assert(process.argv[3],'Zielverzeichnis fehlt');
+ write(process.argv[3]+'/index.html',output);
+}else write('November.html',output);
 if(process.argv[2]==='--site'){
  const dir=process.argv[3];
  assert(dir&&dir.startsWith('/')&&dir.endsWith('/dist'),'Absolutes dist-Verzeichnis angeben');
  const site=output.replace('<html lang="de">','<html lang="de" data-film data-spiel>').replace("font-src data:;", "media-src 'self'; connect-src 'self'; font-src data:;");
  write(dir+'/index.html',site);
 }
-console.log(de.length+' Fragen in '+themes.size+' Themen in DE und EN. November.html ist fertig.');
+console.log(de.length+' Fragen in '+themes.size+' Themen in DE und EN. '+(pages?'Startseite':'November.html')+' ist fertig.');

@@ -4,7 +4,7 @@ import {dirname, join, relative, resolve, sep} from 'node:path';
 
 const projekt = realpathSync(import.meta.dirname);
 const quelle = join(projekt, 'wache');
-const dateien = ['README.md', 'faelle.js', 'index.html', 'kern.js', 'kern.test.mjs', 'wache.css', 'wache.js'];
+const dateien = ['LICENSE', 'README.md', 'faelle.js', 'index.html', 'kern.js', 'kern.test.mjs', 'wache.css', 'wache.js'];
 const liste = 'SHA256SUMS';
 
 function grundpfad(pfad) {
@@ -66,7 +66,7 @@ function main(args) {
     }
   }
   pruefe(ziel);
-  console.log('Privater Entwurf geprüft. ' + dateien.length + ' Dateien und ' + liste + ' stimmen mit der Quelle überein.');
+  console.log('Wache-Paket geprüft. ' + dateien.length + ' Dateien und ' + liste + ' stimmen mit der Quelle überein.');
 }
 
 try {

@@ -1,24 +1,33 @@
-# Die Wache für eine mögliche Veröffentlichung vorbereiten
+# November auf GitHub Pages
 
-**Stand 19. Dezember 2026 · Privater Entwurf.** Für eine Veröffentlichung fehlt die Freigabe. Die MIT-Lizenz ist ein Vorschlag allein für das eigenständige Modul [wache/](wache/README.md). Dieser Entwurf enthält keine Lizenzfreigabe. Das Hauptprojekt, seine Historie, die Website und alle Spielantworten bleiben privat.
+Die Website arbeitet statisch. Spiele, der Dialog zwischen Vera und November und die Suche laufen im Browser. Der Build braucht weder einen API-Schlüssel noch eine Datenbank. Die separate Servervariante wird nicht aktiviert. Die Veröffentlichung umfasst den überprüften Quellstand. Spielrunden, Originalentwürfe und die frühere Git-Historie gehören nicht zur Ausgabe.
 
-## Zwei voneinander unabhängige Prüfungen
+## Bauen und prüfen
 
-In einer geprüften Arbeitskopie mit Node.js 24 ausführen. Die Zielordner müssen neu sein und außerhalb des Projekts in einem privaten, vorhandenen Verzeichnis liegen. Der Befehl lädt nichts hoch.
+Mit Node.js 24 in einem sauberen Arbeitsverzeichnis ausführen.
 
 ```sh
-node --test paket.test.mjs wache/kern.test.mjs
+node pruefen.mjs
+node seiten.mjs
+node ausgabe.mjs
+```
+
+Der letzte Befehl erzeugt ausschließlich in einem **neuen** Ordner `ausgabe/November-Public` eine vollständige Kopie nach [Dateiliste](freigabe.json). Bereits vorhandene Ordner werden nicht überschrieben. Die Prüfsummen liegen in `ausgabe/SHA256SUMS`. Die Tests für den Browser stehen in [PRUEFEN.md](PRUEFEN.md). Der Workflow bietet die gebaute Fassung nach grünen Prüfungen als ZIP an.
+
+## Veröffentlichen
+
+Der Ordner `November-Public` enthält den Quelltext und die fertige `index.html`. Er kann in ein getrenntes Repository mit neuer Historie übernommen werden. In GitHub unter **Settings → Pages** die Quelle **Deploy from a branch**, **main** und **/ (root)** auswählen. Der Zweig aktualisiert die Website mit jeder Übernahme. Prüfe deshalb Änderungen vor dem Merge. Nach einem neuen Bau die zuvor geprüften Dateien aus `dist/` vollständig aktualisieren.
+
+Für eine reine Webkopie ohne den Quellbaum genügt der Inhalt von `dist/`. Der Prüfworkflow hat Leserechte. Der private Forschungskreis bleibt ausschließlich im Ursprungsprojekt aktiv. Veröffentlichungen enthalten keine Ergebnisse zukünftiger Forschungsaufträge.
+
+## Die Wache getrennt weitergeben
+
+[Die Wache](wache/README.md) enthält vier fiktive Fälle. Der Paketbau kopiert die acht freigegebenen Dateien einschließlich [MIT-Lizenz](wache/LICENSE) und ergänzt eine Prüfliste. Wähle einen neuen Ordner außerhalb des Projekts.
+
+```sh
 node paket.mjs ../wache-a
 node paket.mjs --check ../wache-a
 node --test ../wache-a/kern.test.mjs
 ```
 
-Eine zweite Person kann aus einer sauberen Kopie desselben Commits die Ausgabe `../wache-b` erzeugen und mit `--check` prüfen. Beide Dateien `SHA256SUMS` müssen bytegleich sein. Jede Liste nennt dieselben sieben Dateien in fester Reihenfolge und enthält weder Uhrzeit noch lokale Pfade. Öffne in jeder Ausgabe `index.html` bei getrennter Netzverbindung. Spiele beide Sprachfassungen mit der Tastatur und auf einem schmalen Bildschirm durch.
-
-## Vor jeder Weitergabe
-
-- [ ] Commit und Prüfergebnisse festhalten. In [paket.mjs](paket.mjs) die sieben Namen gegenlesen. Bei Änderungen an Bestand oder Zieldateien die Prüfung mit einem neuen Ordner wiederholen.
-- [ ] Inhalt aller sieben Dateien lesen. Auch eine erlaubte Datei könnte echte Namen, Antworten, Zugangsdaten, private Links oder eingebettete Fremdinhalte enthalten. Prüfsummen allein erkennen das nicht.
-- [ ] Urheberschaft und Rechte für Texte, Übersetzungen und Code klären. Nur fiktive Fälle übernehmen. Bilder, Schriften, Server, Datenbanken, Entwürfe und Git-Verlauf des Hauptprojekts bleiben außerhalb der Ausgabe.
-- [ ] Für die konkrete Fassung, die Lizenz und den Veröffentlichungsort eine gesonderte Entscheidung des Projektverantwortlichen einholen. Erst danach Lizenztext und Hinweise ergänzen, die Dateiliste und ihre Tests anpassen und die Prüfung wiederholen.
-- [ ] Für eine spätere Freigabe ausschließlich das geprüfte Paket in einen getrennten, leeren Bestand übernehmen. Das private Repository bleibt privat.
+Alle anderen Bestandteile behalten ihre bisherigen Rechte. Die Schriftdateien stehen unter den beigefügten SIL-Lizenzen. Eine eigene Lizenz für die übrigen Texte und Module ist durch die Veröffentlichung nicht erteilt.

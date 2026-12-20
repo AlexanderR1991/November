@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d0f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>November · Forschung / Research</title>
+<style>
+:root{color-scheme:dark;--ground:#0b0d0f;--paper:#f0efea;--ash:#aeb6ba;--line:#30383e;--ice:#b6d9eb;--cu:#ffab7b;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.58 system-ui,sans-serif;background:var(--ground);color:var(--paper)}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+::selection{background:var(--ice);color:var(--ground)}
+a{color:inherit;text-underline-offset:.25em}
+a:hover,summary:hover{color:var(--ice)}
+:focus-visible{outline:2px solid var(--cu);outline-offset:4px}
+.wrap{width:min(89%,1210px);margin:auto}
+header,footer,.reading,.key,nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{height:5.5rem;border-bottom:1px solid var(--line)}
+header a,nav a,.caps,dt,footer{font:500 .84rem/1.45 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+header a,nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+#back{letter-spacing:.21em;font-weight:700;gap:12px}
+#back svg{width:26px;height:26px}
+#language{color:var(--ice);min-width:44px;justify-content:center}
+nav{gap:2rem;color:var(--ash)}
+.hero{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:clamp(28px,6vw,92px);padding:clamp(50px,7vw,106px) 0}
+.hero>*{min-width:0}
+h1,h2,.reading strong{font:400 clamp(3.2rem,6.45vw,6.65rem)/1.01 Georgia,"Times New Roman",serif;letter-spacing:-.05em;text-wrap:balance}
+h1 span{display:block;color:var(--ice)}
+h1{margin:.26em 0 .36em}
+h2{font-size:clamp(2.5rem,5vw,4.75rem);margin:.24em 0 .44em}
+.lead{font-size:clamp(1.05rem,1.35vw,1.2rem);line-height:1.55;max-width:45ch;color:#d5d9db}
+.caps,dt{color:var(--cu)}
+.tools{display:inline-flex;gap:0;max-width:100%;margin-top:1.7rem;border:1px solid #536069}
+button{color:var(--paper);font:500 .96rem/1.3 system-ui,sans-serif;cursor:pointer;background:transparent;border:0;border-radius:0;padding:13px clamp(12px,2vw,24px);min-height:48px}
+button:hover{background:#242d32}
+button[aria-pressed=true]{background:var(--ice);color:#0a1014}
+#lift-closed[aria-pressed=true]{background:var(--cu)}
+figure{--signal:var(--ice);background:radial-gradient(ellipse at 50% 40%,#142028 0%,transparent 70%);border-block:1px solid var(--line);padding:1.15rem 0 1.35rem}
+figure[data-blocked=true]{--signal:var(--cu)}
+.key{margin-inline:2.5%;color:var(--ash)}
+.key span{font:normal .82rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em}
+#map{display:block;width:100%;max-height:395px;margin:6px auto}
+#map text{font:19px var(--mono);fill:var(--paper)}
+#map path,#map circle,#map rect{vector-effect:non-scaling-stroke}
+.reading{border-top:1px solid var(--line);padding-top:1.1rem;align-items:baseline;color:var(--signal)}
+.reading strong{font-size:clamp(2rem,4vw,3.8rem);white-space:nowrap;letter-spacing:-.04em;font-variant-numeric:lining-nums}
+.reading span{text-align:right;font-size:.95rem}
+#verdict{margin-top:.65rem;min-height:3.2em;color:#d0d5d7}
+#cases{border-top:1px solid var(--line);padding:clamp(40px,6vw,75px) 0}
+#cases>p:nth-of-type(2){max-width:66ch;color:var(--ash)}
+.group{display:grid;grid-template-columns:1fr 3fr;gap:clamp(16px,4vw,64px);margin-top:clamp(42px,5vw,72px)}
+h3{font-size:1.05rem;font-weight:500;line-height:1.45;color:var(--ice);padding-top:1.42rem}
+details{border-top:1px solid var(--line);scroll-margin-top:1rem}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:4.6rem minmax(0,1fr) 1rem;gap:.6rem;align-items:baseline;padding:1.25rem 0;font-size:clamp(1.05rem,1.65vw,1.35rem);line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:1.2rem var(--mono);color:var(--ash)}
+[open] summary::after{content:"−";color:var(--ice)}
+[open] summary{color:var(--ice)}
+summary span{font:.92rem var(--mono);color:var(--ash)}
+dl,.more{margin-left:5.2rem;max-width:64ch}
+dl{padding:.35rem 1rem .7rem 0}
+dt{margin:.6rem 0 .4rem}
+dd{color:#d9dbdb;margin-bottom:1.45rem}
+.more{margin-bottom:1.6rem}
+.more p{margin:.5rem 0;font-family:var(--mono);color:var(--ash);overflow-wrap:anywhere}
+.more a{margin-right:1.4rem;display:inline-flex;align-items:center;min-height:44px;color:var(--ice)}
+footer{color:var(--ash);padding:2rem 0 3rem;border-top:1px solid var(--line);flex-wrap:wrap}
+footer a{display:inline-flex;min-height:44px;align-items:center}
+@media(max-width:850px){.hero,.group{grid-template-columns:1fr}.group{gap:1rem}h3{padding:0}figure{max-width:580px;width:100%;margin:auto}h1{font-size:clamp(2.8rem,10vw,5rem)}.hero{gap:2rem}.lead{max-width:58ch}}
+@media(max-width:530px){header{height:4.5rem}nav{gap:.65rem}header a,nav a{font-size:.77rem}#back{gap:.48rem;letter-spacing:.1em}#back svg{width:21px}.hero{padding:38px 0}.tools{display:flex}.tools button{flex:1;padding-inline:6px;font-size:.87rem}.wrap{width:89%}summary{grid-template-columns:3.3rem minmax(0,1fr) .85rem}summary span{font-size:.81rem}dl,.more{margin-left:0}dl{padding-right:0}.reading{gap:.65rem}.reading span{font-size:.85rem}#verdict{min-height:4.75em}}
+@media(max-width:380px){header{gap:4px}nav{gap:.25rem}nav a{font-size:.73rem}#back{letter-spacing:.07em}.key span{font-size:.76rem}}
+@media(prefers-reduced-motion:no-preference){button,summary{transition:color .18s,background .18s}details[open] dl{animation:appear .24s ease-out}@keyframes appear{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}}
+@media print{body{background:white;color:black}.tools,nav,footer{display:none}figure,.hero,.group{display:block}details{break-inside:avoid}details>*{display:block!important}dd,dt,h3,.caps,summary,.more a,.more p,.lead,#verdict{color:black!important}}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+<header>
+<a id="back" href="../"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 23V5L24 23V5" stroke="currentColor" fill="none" stroke-width="2.1"/><circle cx="4" cy="23" r="2.6" fill="#ffab7b"/></svg>November</a>
+<nav><a id="index" href="#cases">Befunde</a><a id="language" lang="en" href="?lang=en">EN</a></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<div>
+<p class="caps" id="kicker"></p>
+<h1 id="headline"></h1>
+<p class="lead" id="intro"></p>
+<div class="tools" role="group" id="control"><button type="button" id="lift-open" aria-pressed="false"></button><button type="button" id="lift-closed" aria-pressed="true"></button></div>
+</div>
+<figure id="figure">
+<div class="key"><span id="people"></span><span id="seats"></span></div>
+<svg id="map" role="img" viewBox="0 0 440 280"></svg>
+<figcaption aria-live="polite" aria-atomic="true">
+<div class="reading"><strong id="score"></strong><span id="capacity"></span></div>
+<p id="verdict"></p>
+</figcaption>
+</figure>
+</section>
+<section id="cases" aria-labelledby="collection">
+<p id="source" class="caps"></p>
+<h2 id="collection"></h2>
+<p id="about"></p>
+</section>
+</main>
+<footer><span id="note"></span><a id="return" href="#top"></a></footer>
+<noscript>Für die interaktiven Gegenproben bitte JavaScript aktivieren. Enable JavaScript for the interactive cases.</noscript>
+</div>
+<script>
+const cases=[
+  [
+    "N334",
+    0,
+    [
+      "Genügen vier freie Plätze für vier Menschen?",
+      "Are four empty seats enough for four people?"
+    ],
+    [
+      "Jede Person erreicht mindestens zwei Fahrten, jede Fahrt ist für jemanden erreichbar. Von 13.623 solchen Verteilungen scheitern 96. In jedem dieser Fälle teilen sich drei Personen genau dasselbe Paar von Fahrten.",
+      "Everyone can reach at least two services, and someone can reach each service. In 96 of the 13,623 arrangements that meet both conditions, three people depend on the same pair of services. No seating plan can work in those 96 cases."
+    ],
+    [
+      "Vielleicht haben wir die Plätze nur ungeschickt verteilt. Ein Fehlversuch allein belegt keinen Engpass. Bei vier Fahrten lassen sich alle 24 möglichen Zuordnungen einzeln prüfen.",
+      "A poor first assignment can fail even when a solution exists. With four services, we can check all 24 ways to assign seats."
+    ],
+    [
+      "Die Rechnung setzt einen Platz pro Person voraus. Wie ändert sich der Plan, wenn eine Begleitperson mitfahren muss?",
+      "The model allows one seat per person. What changes if someone needs a companion to travel with them?"
+    ]
+  ],
+  [
+    "N001",
+    0,
+    [
+      "Wer bezahlt für die gesparte Zeit?",
+      "Who pays for the time we save?"
+    ],
+    [
+      "Acht Briefe scheitern an Prüfung A (5 s), zwei an B (2 s). Beim ersten Nein endet die Prüfung. B zuerst ergibt im Mittel 6 Sekunden, A zuerst 5,4. Die beiden B-Fälle warten dann 7 statt 2 Sekunden und verpassen ihre Frist von 3 Sekunden. Für die anderen gilt eine Frist von 8 Sekunden.",
+      "Eight letters fail check A (5 s), two fail B (2 s). Stop at the first no. Running B first takes 6 seconds on average. A first takes 5.4, but the two B cases now wait 7 seconds instead of 2. They miss their 3-second deadline. The other eight have 8 seconds."
+    ],
+    [
+      "Schnellere Antworten könnten anderen helfen. Für alle zehn Briefe bleibt die Entscheidung gleich, der langsamste Fall dauert weiter 7 Sekunden.",
+      "Faster replies could help other people. All ten decisions stay the same, and the slowest case still takes 7 seconds."
+    ],
+    [
+      "Die Zeiten sind erfunden. Was passiert, wenn alle dieselbe Frist von 8 Sekunden haben?",
+      "The timings are fictional. What happens if everyone has the same 8-second deadline?"
+    ]
+  ],
+  [
+    "N059",
+    0,
+    [
+      "Wer passt auf den Bruder auf?",
+      "Who will look after her brother?"
+    ],
+    [
+      "Fünf Haushalte bestätigen eine Anhörung. Dann fällt eine Betreuung aus. Der Vater rechnet mit seiner Tochter, die zum Training möchte. Alle fünf Zusagen stehen noch. Die Tochter hat nie zugesagt.",
+      "Five households confirm attendance at a hearing. One carer cancels. A father now relies on his daughter, who wants to go to practice. All five confirmations still stand. His daughter never agreed."
+    ],
+    [
+      "Familien dürfen ihre Aufgaben selbst verteilen. Es wäre übergriffig, jeden Haushalt auszufragen.",
+      "Families can organise their own care. Questioning every household about its arrangements could intrude on their privacy."
+    ],
+    [
+      "Wer kann eine Alternative anbieten, wenn die Tochter ablehnt, ohne dass sie ihr Nein begründen muss?",
+      "If the daughter declines, who could offer an alternative without asking her to justify her decision?"
+    ]
+  ],
+  [
+    "N157",
+    0,
+    [
+      "Wie viel wiegt ein einziges Foto?",
+      "How much can one photograph cost?"
+    ],
+    [
+      "Drei Gruppen dürfen im Modell täglich je ein Foto machen. Jede Fläche verträgt annahmegemäß einen Besuch. Aus A, B, C wird A, B, A. Alle halten die Gruppenregel ein und Fläche A hat zwei Besuche. Nur 6 der 27 möglichen Reihenfolgen vermeiden jede Doppelbelegung.",
+      "Three groups may take one photo each per day. Suppose each patch of ground can bear one visit. Change A, B, C to A, B, A. Each group complies and patch A gets two visits. Only 6 of 27 arrangements avoid any overlap."
+    ],
+    [
+      "Die Gruppe auf B müsste ihre Pläne wegen der beiden anderen vielleicht gar nicht ändern.",
+      "The group visiting B might have no reason to change its plans because of the other two."
+    ],
+    [
+      "Die Grenze ist für das Beispiel gesetzt. Nutzen A und B denselben empfindlichen Zugangsweg?",
+      "The limit is an assumption. Do visitors to A and B use the same fragile access path?"
+    ]
+  ],
+  [
+    "N456",
+    0,
+    [
+      "Entscheidet die Schicht über den freien Platz?",
+      "Does the shift schedule decide who gets a place?"
+    ],
+    [
+      "Zwei Mitglieder wollen den letzten Werkstattplatz. A antwortet in Minute 3. Beginnt Bs Pause in Minute 2, gewinnt B. Beginnt sie in Minute 4, gewinnt A. Beide halten die Frist ein.",
+      "Two members want the last workshop place. A replies in minute 3. B wins if their break begins in minute 2. A wins if the break begins in minute 4. Both replies are on time."
+    ],
+    [
+      "Die Reihenfolge des Eingangs lässt sich gut prüfen. Eine vorab ausgeloste Reihenfolge hilft nur, wenn der Kreis der Berechtigten stimmt.",
+      "Arrival order is easy to audit. A draw held in advance only helps if everyone entitled to enter is on the list."
+    ],
+    [
+      "Bei einem Los könnte der erste Platz schon nach dem Ja der zuerst gezogenen Person feststehen. Wer kann vor einer verbindlichen Zusage noch die Teilnehmerliste anfechten?",
+      "A draw could settle the result as soon as the first person drawn accepts. Who can still challenge the list before anyone makes a binding promise?"
+    ]
+  ],
+  [
+    "N435",
+    1,
+    [
+      "Wen findet November nie?",
+      "Who never appears in November’s pairings?"
+    ],
+    [
+      "Zwei Fragen werden verknüpft, wenn sie zu verschiedenen Themen gehören und sich in mindestens einer Sprache ein Wertwort teilen. Alle 3.047 Paare zusammen erreichen 455 von 480 Fragen. Bei den übrigen 25 fehlt unter anderem die Frage, wie lange eine Werkstatt nach dem Ruhestand noch mit Auskünften rechnen darf.",
+      "Two questions form a pair if they belong to different topics and share a value label in at least one language. All 3,047 pairs together cover 455 of 480 questions. Among the 25 left out is a question about how long a workshop may keep calling a retired worker for advice."
+    ],
+    [
+      "Das Wort „Feierabend“ würde statt „Freizeit“ zwei Verbindungen schaffen. Es unterstellt der pensionierten Person allerdings einen nächsten Arbeitstag.",
+      "Replacing the German label for free time with one meaning time off after work would create two links. It also suggests the retired worker has another shift to return to."
+    ],
+    [
+      "Die Liste erfasst Wortgleichheit. Welche Pflicht entsteht, wenn jemand einmal den Drucker der Nachbarin repariert hat (N347)? Passt dieser Vergleich auch ohne gemeinsames Etikett?",
+      "The list captures exact word matches. Does fixing a neighbour’s printer once create a lasting duty (N347)? Can we compare those questions without giving them the same label?"
+    ]
+  ],
+  [
+    "N032",
+    1,
+    [
+      "Wer verschwindet beim Sprachwechsel?",
+      "Who disappears when we switch languages?"
+    ],
+    [
+      "Wertwörter, die in höchstens zwei Fragen vorkommen, führen zu 294 deutschen und 283 englischen Fällen. 253 IDs kommen in beiden Auswahlen vor. Die Frage nach der Vertretung zukünftiger Generationen erscheint nur in der deutschen Auswahl. „Vertretung“ kommt zweimal vor, „Representation“ dreimal.",
+      "Value labels found in at most two questions lead to 294 German and 283 English cases. The lists share 253 IDs. A question about speaking for future generations appears only on the German list. “Vertretung” occurs twice, “Representation” three times."
+    ],
+    [
+      "Jede Sprache zählt ihre eigenen Wörter korrekt. Die Frage selbst bleibt in beiden Katalogen lesbar.",
+      "Each language counts its own words correctly. Both catalogues still contain the question."
+    ],
+    [
+      "Zusammen ergeben die Listen 324 verschiedene Fälle. Wer kann die heutige Deutung im Namen der später Betroffenen anfechten?",
+      "The two lists cover 324 distinct cases together. Who can challenge today’s interpretation on behalf of people affected in the future?"
+    ]
+  ],
+  [
+    "N223",
+    1,
+    [
+      "Reichen die ersten fünf Treffer?",
+      "Are five results enough?"
+    ],
+    [
+      "Bei „What is belonging?“ gehören die ersten zehn Treffer zum Thema Sprache. Erst auf Rang elf taucht Flucht auf. Die Rückfrage kann beide Lesarten anbieten, wenn sie die ganze Rangfolge berücksichtigt.",
+      "For “What is belonging?” the first ten hits all concern language. Displacement first appears at rank eleven. A follow-up based on the full ranking can offer both readings."
+    ],
+    [
+      "Fünf Beispiele sind leichter zu lesen. Eine offene Rückfrage könnte ein Kind besser davor schützen, von seiner Flucht erzählen zu müssen.",
+      "Five examples are easier to read. A more open question might better protect a child from feeling obliged to describe being displaced."
+    ],
+    [
+      "Die Reihenfolge hängt vom Suchmodell ab. Kann ein Kind eine ganz andere Bedeutung wählen, ohne sich erklären zu müssen?",
+      "The ranking depends on the search model. Can a child choose a different meaning without having to explain why?"
+    ]
+  ],
+  [
+    "N389",
+    1,
+    [
+      "Wann wird ein Rat zur Pflicht?",
+      "When does advice become a duty?"
+    ],
+    [
+      "Ein Gast würde der Tochter zum Singen raten, ihr aber eine Absage nie vorwerfen. „Sollte sie singen?“ erhält ein Ja, „Muss sie singen?“ ein Nein. In sieben der 480 Paare trifft ein deutsches „Darf“, „Dürfen“, „Muss“ oder „Müssen“ auf ein englisches „Should“ am Satzanfang.",
+      "A guest would encourage a daughter to sing but would never blame her for declining. “Should she sing?” gets a yes, “Must she sing?” a no. Seven of the 480 pairs begin with a German word for permission or obligation and the English word “Should”."
+    ],
+    [
+      "„Should“ kann im Englischen durchaus eine Pflicht ausdrücken. Die sieben Stellen sind Kandidaten für eine Prüfung.",
+      "In English, “should” can express an obligation. The seven cases warrant review."
+    ],
+    [
+      "Wie würden zweisprachige Leser die Frage mit eigenen Worten wiedergeben? Geht es um Erlaubnis, Rat oder Pflicht?",
+      "How would bilingual readers paraphrase the question? Is it about permission, advice or duty?"
+    ]
+  ],
+  [
+    "N259",
+    2,
+    [
+      "Ist ein leeres Kästchen eine leere Akte?",
+      "Does an empty checkbox mean an empty record?"
+    ],
+    [
+      "„Ihr habt die Nachtschicht vergessen.“ Der Satz steht in der Notiz. Das Kästchen für einen Einspruch gegen die Regel bleibt leer. Die Person könnte die Regel teilen und ihren Einsatz bestreiten.",
+      "“You forgot the night shift.” The note is there. The box for challenging the rule remains blank. The writer may agree with the rule and object to how it was applied."
+    ],
+    [
+      "Nur ein gesetztes Häkchen belegt den ausdrücklichen Regelwiderspruch. Auch ein schlichter Hinweis auf die Uhrzeit könnte im Textfeld stehen.",
+      "Only a tick explicitly challenges the rule. A note could just as well mention the time of a meeting."
+    ],
+    [
+      "Lassen sich Häkchen und Notiz im Bericht getrennt sehen, ohne der Person ein Veto oder Zustimmung zuzuschreiben?",
+      "Can the report show the checkbox and note separately without attributing either a veto or consent to the writer?"
+    ]
+  ],
+  [
+    "N052",
+    2,
+    [
+      "Hat die letzte Fähre dein Urteil geändert?",
+      "Did the last ferry change your mind?"
+    ],
+    [
+      "Ein Protokoll zeigt Ja bei 0 ms und Nein bei 800 ms. Dasselbe Protokoll entsteht, wenn jemand schon vor dem ersten Ja kurz die 800-ms-Spur mit dem Fahrplan öffnet und wieder zurückgeht.",
+      "A transcript records yes at 0 ms and no at 800 ms. The same transcript results if someone briefly opens the 800 ms ferry timetable and returns to the start before the first yes."
+    ],
+    [
+      "Ein knappes Protokoll reicht, um den Wechsel der Antwort zu belegen. Es spart eine Aufzeichnung jedes einzelnen Klicks.",
+      "A short transcript is enough to document the change in answer. It avoids keeping a record of every click."
+    ],
+    [
+      "Auch eine angezeigte Spur kann ungelesen bleiben. Wie kann die Person ihre Gründe ergänzen oder für sich behalten?",
+      "A displayed passage can still go unread. How can the person share their reasons or keep them private?"
+    ]
+  ],
+  [
+    "N113",
+    2,
+    [
+      "Können zwei Buchten ein ganzes Modell widerlegen?",
+      "Can two bays disprove an entire model?"
+    ],
+    [
+      "Ein Modell sagt Laich in genau drei von vier Buchten voraus. Die Fischerin prüft zwei vollständig. Findet sie in einer Laich, bleiben drei insgesamt möglich. Sind beide sicher leer, sind es insgesamt höchstens zwei.",
+      "A model predicts spawn in exactly three of four bays. A fisher checks two thoroughly. If one contains spawn, three overall remain possible. If both are known to be empty, there can be at most two."
+    ],
+    [
+      "Zwei Buchten können für eine Hochrechnung zu wenig sein. Um eine genaue Zahl auszuschließen, können sie reichen.",
+      "Two bays may be too small a sample to extrapolate from. They can still be enough to rule out an exact count."
+    ],
+    [
+      "Kann die Fischerin Laich zuverlässig ausschließen oder hat sie nur keinen gesehen? Was ändert sich bei einer Wahrscheinlichkeitsprognose?",
+      "Can the fisher establish absence or did she simply see no spawn? What changes if the forecast is probabilistic?"
+    ]
+  ],
+  [
+    "N249",
+    2,
+    [
+      "Welche Meldung kam zuletzt?",
+      "Which report came last?"
+    ],
+    [
+      "Vier Gruppen hören um acht die Falschmeldung, um zwölf die Berichtigung. Alle hören auch die alte Aufnahme ein zweites Mal. Verschiebe nur eine Wiederholung von zehn auf vierzehn Uhr. Eine Gruppe hört zuletzt den Irrtum.",
+      "Four groups hear a false report at eight and its correction at noon. Each also hears one replay of the old recording. Move just one replay from 10 am to 2 pm. One group now hears the error last."
+    ],
+    [
+      "Die Redaktion hat alle erreicht. Eine ausdrücklich als überholt gekennzeichnete Wiederholung könnte den Fehler sogar verständlicher machen.",
+      "The correction reached everyone. A replay clearly labelled as obsolete could even help explain the error."
+    ],
+    [
+      "Welche späteren Sendungen brauchen eine erneute Prüfung? Sendezeiten geben keine Auskunft darüber, was jemand glaubt.",
+      "Which later broadcasts need review? A transmission schedule cannot tell us what anyone believes."
+    ]
+  ],
+  [
+    "N016",
+    3,
+    [
+      "Kann schon die Bitte um Erlaubnis ein Geheimnis verraten?",
+      "Can asking permission reveal a secret?"
+    ],
+    [
+      "Eine Nichte will ein Familiengeheimnis aus einem Brief zitieren. Sie fragt die Betroffene zuerst. Liest jemand unbefugt mit, hat die Frage das Geheimnis bereits verraten. Bei einer Beratungsstelle könnte sogar der Absender genügen.",
+      "A niece wants to quote a family secret from a letter. She asks the person concerned first. If an unauthorised reader sees the request, the secret is already out. A support service might reveal a relationship through its sender name alone."
+    ],
+    [
+      "Ein gemeinsames Postfach kann eine selbst gewählte Lesehilfe sein. Es pauschal auszuschließen würde Menschen den Zugang erschweren.",
+      "A shared mailbox can be someone’s chosen reading support. A blanket ban could hinder access."
+    ],
+    [
+      "Welchen Weg hat die Person selbst gewählt? Was können andere schon an Absender und Zeitpunkt erkennen?",
+      "Which channel has the person chosen? What could others infer from the sender and timing alone?"
+    ]
+  ],
+  [
+    "N169",
+    3,
+    [
+      "Was ändert ein einziges „nicht“?",
+      "What changes when we add “not”?"
+    ],
+    [
+      "A schreibt am Sprachcomputer „Pausen zählen zur Redezeit.“ B schreibt „Ich möchte dasselbe.“ Nun ergänzt A „nicht“. Bs Wörter sind gleich geblieben, ihr Bezug hat sich umgekehrt.",
+      "Using a speech device, A writes “Breaks count as speaking time.” B writes “I want the same.” A adds “do not” before “count”. B’s words are unchanged but now point to the opposite rule."
+    ],
+    [
+      "Ein kompletter Neustart verhindert überholte Bestätigungen. Wer mühsam tippt, muss dafür womöglich vier Texte neu schreiben.",
+      "Starting over prevents outdated confirmations. Someone who types with difficulty might have to enter four passages again."
+    ],
+    [
+      "Können beide auf Wunsch ihre Entwürfe behalten und erst nach einer wahrnehmbaren Korrektur neu bestätigen?",
+      "Could both people choose to keep their drafts and confirm again only after each can perceive the correction?"
+    ]
+  ],
+  [
+    "N280",
+    3,
+    [
+      "Wessen Mittwoch ist es?",
+      "Whose turn is Wednesday?"
+    ],
+    [
+      "„Wir wechseln uns ab.“ A spült am Montag. Am Dienstag gibt es keinen Abwasch. Wer Kalendertage zählt, erwartet am Mittwoch A. Wer erledigte Dienste zählt, erwartet B.",
+      "“We take turns.” A washes up on Monday. There are no dishes on Tuesday. Counting calendar days makes Wednesday A’s turn. Counting completed shifts makes it B’s."
+    ],
+    [
+      "Beide haben demselben Satz zugestimmt. November kann ihn wörtlich wiedergeben, ohne den Streit zu entscheiden.",
+      "Both agreed to the same sentence. November can repeat their exact words without deciding the dispute."
+    ],
+    [
+      "Was erwarten beide nach einem Ausfall? Gilt ihre Antwort auch nach zwei ausgefallenen Tagen?",
+      "What does each expect after one missed day? Does the answer also hold after two?"
+    ]
+  ],
+  [
+    "N467",
+    3,
+    [
+      "Wie weit reicht ein späteres Nein?",
+      "How far does a later no reach?"
+    ],
+    [
+      "Ein Chor druckt die Zahl der Zusagen im Jahresheft ab. Eine Sängerin lässt sich von der aktuellen Liste streichen. Die neue Summe sinkt um eins. Im gedruckten Heft bleibt die alte Zahl stehen.",
+      "A choir prints its number of volunteers in a yearbook. One singer withdraws from the current list. The total drops by one. The printed number stays the same."
+    ],
+    [
+      "Ein früherer Stand kann für die Nachprüfung wichtig sein. Die Sängerin könnte damit einverstanden sein, dass die alte Summe erhalten bleibt.",
+      "An earlier count can matter for verification. The singer might be happy to leave the printed total in place."
+    ],
+    [
+      "Weiß sie vor ihrer ersten Entscheidung, welche Kopien später bestehen bleiben? Was kann sie ablehnen, ohne aus dem Chor auszuscheiden?",
+      "Does she know which copies will survive before she makes her first choice? What can she decline without leaving the choir?"
+    ]
+  ]
+];
+const missing=["N007","N046","N052","N059","N066","N084","N101","N116","N136","N138","N143","N192","N204","N205","N209","N211","N224","N229","N250","N277","N319","N327","N370","N384","N435"];
+'use strict';
+const byId=id=>document.getElementById(id);
+const en = new URLSearchParams(location.search).get('lang')==='en';
+const t = (de,eng)=>en?eng:de;
+const set=(id,de,eng)=>{byId(id).textContent=t(de,eng)};
+const node=(tag,parent,copy)=>{const el=document.createElement(tag);if(copy!=null)el.textContent=copy;parent.append(el);return el};
+document.documentElement.lang = t('de','en');
+document.title = t('November · Forschung','November · Research');
+byId('back').href = t('../','../?lang=en');
+set('index','Befunde','Findings');
+set('language','EN','DE');
+byId('language').lang = t('en','de');
+byId('language').setAttribute('aria-label',t('Read in English','Auf Deutsch lesen'));
+set('kicker','Forschung / N334','Research / N334');
+set('headline','Vier Plätze.','Four seats.');
+node('span',byId('headline'),t('Wer bleibt zurück?','Who gets left behind?'));
+set('intro','Vier Menschen wollen nach der Anhörung nach Hause. In vier Bussen ist je ein Platz frei. C braucht für Bus 3 den Aufzug. Entscheide, ob er noch fährt, und prüfe, ob alle mitkommen.','Four people need a ride home after a hearing. Each of four buses has one seat left. C needs the lift to reach bus 3. Decide whether the lift still runs and see if everyone can get home.');
+byId('control').setAttribute('aria-label',t('Zugang für C zu Bus 3','Access to bus 3 for C'));
+set('lift-open','Aufzug offen','Lift open');
+set('lift-closed','Aufzug zu','Lift closed');
+set('people','Person','Person');
+set('seats','Bus','Bus');
+set('capacity','können gleichzeitig mitfahren','can travel at the same time');
+set('source','480 Fragen vor der Sprachkorrektur · 20.12.2026','480 questions before translation edits · 20 Dec 2026');
+set('collection','17 Gegenproben','17 tests of an idea');
+set('about','Die Kennungen beziehen sich auf die Ausgangsfragen im Katalog. Wir ändern jeweils eine Bedingung in einer erfundenen Szene. Alle Zahlen beschreiben Modellfälle oder den damaligen Katalog. Wir haben keine Antworten von Spielenden ausgewertet.','Each ID refers to a question in the catalogue. We change one condition in a fictional scene. The numbers describe models or the catalogue at the time. We used no player responses.');
+set('note','November / Forschung','November / Research');
+set('return','Zum Anfang','Back to top');
+
+function seating(open) {
+  const edges=[[1,2],[1,2],open?[1,2,3]:[1,2],[3,4]];
+  let best=[];
+  function search(row, taken) {
+    if (row===edges.length) {
+      if(taken.filter(Boolean).length>best.filter(Boolean).length)best=taken;
+      return;
+    }
+    for (const seat of edges[row]) if(!taken.includes(seat))search(row+1,[...taken,seat]);
+    search(row+1,[...taken,0]);
+  }
+  search(0,[]);
+  return {edges,best,count:best.filter(Boolean).length};
+}
+
+function draw(open) {
+  const {edges,best,count}=seating(open);
+  byId('figure').dataset.blocked=String(count<4);
+  byId('lift-open').setAttribute('aria-pressed',String(open));
+  byId('lift-closed').setAttribute('aria-pressed',String(!open));
+  byId('score').textContent=count+' / 4';
+  const map=byId('map');
+  map.replaceChildren();
+  map.setAttribute('aria-label',t('Erreichbare Busse je Person. ','Reachable buses by person. ')+edges.map((seats,i)=>'ABCD'[i]+' '+seats.join(', ')).join('. '));
+  function svg(tag,attrs,label) {
+    const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,value));
+    if(label!=null) el.textContent=label;
+    map.append(el);
+  }
+  const y=i=>38+68*i;
+  for(let i=0;i<4;i++){
+    svg('path',{d:'M50 '+y(i)+' H390',stroke:'#324049','stroke-dasharray':'1 5'});
+  }
+  const lines=edges.flatMap((list,i)=>list.map(seat=>({i,seat,chosen:open&&best[i]===seat})));
+  lines.sort((a,b)=>a.chosen-b.chosen);
+  for(const {i,seat,chosen} of lines) {
+    const a=y(i),b=y(seat-1),blocked=!open&&i<3;
+    const d='M52 '+a+' C191 '+a+' 249 '+b+' 388 '+b;
+    svg('path',{d,fill:'none',stroke:chosen?'#b6d9eb':blocked?'#ffab7b':open?'#71818d':'#b6d9eb','stroke-width':chosen?2.75:1.55,'stroke-dasharray':open&&!chosen?'4 5':'none'});
+  }
+  if(!open){
+    svg('path',{d:'M60 174H199 M241 174H380',stroke:'#7c8a93',fill:'none','stroke-dasharray':'4 6'});
+    svg('path',{d:'M212 166L228 182M228 166L212 182',stroke:'#ffab7b','stroke-width':2.5});
+  }
+  for(let i=0;i<4;i++) {
+    svg('circle',{cx:32,cy:y(i),r:20,fill:'#101519',stroke:!open&&i<3?'#ffab7b':'#b6d9eb'});
+    svg('rect',{x:388,y:y(i)-20,width:40,height:40,fill:'#101519',stroke:!open&&i<2?'#ffab7b':'#b6d9eb'});
+    svg('text',{x:32,y:y(i)+6,'text-anchor':'middle'},'ABCD'[i]);
+    svg('text',{x:408,y:y(i)+6,'text-anchor':'middle'},i+1);
+  }
+  if (open) {
+    const plan=best.map((seat,i)=>'ABCD'[i]+'–'+seat).join(', ');
+    set('verdict','Die hellen Linien zeigen einen möglichen Plan. '+plan+'. Die gestrichelten Wege bleiben als Alternativen.','The solid lines show one possible plan. '+plan+'. Dashed lines show alternatives.');
+  } else {
+    set('verdict','A, B und C teilen sich zwei Plätze. D kann zwischen zwei Bussen wählen. Die Rechnung lässt offen, wer zurückbleibt.','A, B and C share just two seats. D has two buses to choose from. The calculation cannot tell us who should stay behind.');
+  }
+}
+byId('lift-open').addEventListener('click',()=>draw(true));
+byId('lift-closed').addEventListener('click',()=>draw(false));
+draw(false);
+
+const groups=[
+  t('Gemeinsame Grenzen','Shared limits'),
+  t('Wörter und Auswahl','Words and selection'),
+  t('Was ein Beleg trägt','What evidence supports'),
+  t('Die Reichweite eines Ja','The reach of a yes')
+];
+const sections=groups.map(label=>{
+  const section=node('section',byId('cases'));
+  section.className='group';
+  node('h3',section,label);
+  return node('div',section);
+});
+for (const [id,group,title,...parts] of cases){
+  const item=node('details',sections[group]);
+  item.className='probe';
+  item.id=id;
+  const summary=node('summary',item);
+  node('span',summary,id);
+  summary.append(document.createTextNode(t(...title)));
+  const list=node('dl',item);
+  const labels=[t('Gegenprobe','Test'),t('Stärkster Einwand','Strongest objection'),t('Offene Frage','Open question')];
+  parts.forEach((part,i)=>{
+    node('dt',list,labels[i]);
+    node('dd',list,t(...part));
+  });
+  const more=node('div',item);
+  more.className='more';
+  if(id==='N435'){
+    node('div',more,t('Ohne themenübergreifenden Worttreffer','Without a cross-topic match')).className='caps';
+    node('p',more,missing.join(' · '));
+  }
+  if(id==='N334'){
+    node('div',more,t('Nachrechnen','Reproduce the count')).className='caps';
+    node('p',more,t('Je Person gibt es 6 Zweiergruppen, 4 Dreiergruppen und 1 Vierergruppe von Fahrten. Bilde alle 11⁴ Kombinationen und behalte nur solche, bei denen alle vier Fahrten vorkommen.','Each person has 6 possible pairs, 4 triples and 1 set of four services. Form all 11⁴ combinations and retain only those covering every service.'));
+  }
+  const link=node('a',more,t('Direktlink zu ','Link to ')+id);
+  link.href='#'+id;
+  const question=node('a',more,t('Katalogfrage lesen','Read catalogue question'));
+  question.href='../'+t('','?lang=en')+'#'+id;
+}
+function updateHash() {
+  byId('language').href=t('?lang=en','?lang=de')+location.hash;
+  const id=location.hash.slice(1);
+  if(!cases.some(item=>item[0]===id))return;
+  const item=byId(id);
+  item.open=true;
+  item.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',updateHash);
+updateHash();
+</script>
+</body>
+</html>

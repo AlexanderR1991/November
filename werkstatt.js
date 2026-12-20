@@ -16,6 +16,12 @@ function feld(parent,title,hint=''){
 }
 function werkstatt(){
  oeffne(t('Werkstatt','Workshop'));
+ if($('wege')){
+   const mehr=element('div',inside,'','jump');
+   link(mehr,t('Aufmerksamkeit · Das Angebot · Forschung','Attention · The invitation · Research'),()=>{
+     panel.close();home();$('wege').focus();$('wege').scrollIntoView();
+   });
+ }
  const f=fragen[idx];
  element('div',inside,t('Untersuchen','Investigate'),'tag');
  const menue=element('div',inside,'','grid');

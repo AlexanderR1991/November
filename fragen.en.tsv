@@ -1,7 +1,7 @@
 ID	Topic	Value A	Value B	Question
 N001	The right to be heard	Equal treatment	Effective appeal	What good is the right to be heard if there is no time to listen?
 N002	Consent and boundaries	Understanding	Autonomy	Do you understand me better if the only word you still misunderstand is my “no”?
-N003	Power and oversight	Error correction	Binding commitments	Should an incorrect weighting be enough to make a clear “no” disappear?
+N003	Power and oversight	Error correction	Binding commitments	Is it acceptable for an incorrect weighting to hide a clear “no”?
 N004	Self-criticism	Curiosity	Care	When does our search for ever more ethical questions become inconsiderate in its own right?
 N005	Peace and defence	Protection	Justice	May negotiators promise immunity if it would end the shelling of a city today but cost survivors their chance of a trial tomorrow?
 N006	Closeness and care	Reliability	Self-protection	How many more nights must I answer the phone when my friend has nobody else to talk to and I can barely stay awake during the day?
@@ -88,7 +88,7 @@ N086	Faith and worldviews	Solidarity	Integrity	May a choir director keep helping
 N087	Displacement and belonging	Understanding	Child protection	May a family ask their twelve-year-old daughter to interpret at a meeting about their future if the next appointment with an interpreter is months away?
 N088	Grief and remembrance	Remembrance	Starting over	Who decides when to change a child’s room after their death if one parent needs to go in every day and the other can barely walk past?
 N089	Science and doubt	Curiosity	Voluntary participation	May researchers request another interview with people who explicitly asked to be left alone after the first one?
-N090	Housing and urban life	Safety	Quiet at night	Should a city make park paths brighter at night if some people feel safer but others can no longer sleep?
+N090	Housing and urban life	Safety	Quiet at night	May a city make park paths brighter at night if some people feel safer but others can no longer sleep?
 N091	Education and achievement	Honesty	Courage to learn	Is it fair for a teacher to mark down a student for admitting a mistake she had no way of spotting in anyone else’s work?
 N092	Guilt and reconciliation	Remorse	Self-protection	Is it all right to ask for a conversation years later if the person I hurt made clear when we parted that they wanted no further contact?
 N093	Bodily autonomy	Helpfulness	Freedom of movement	Who sets the pace when someone starts pushing my wheelchair up a steep path without asking because a queue is forming behind us?
@@ -126,7 +126,7 @@ N124	Self-criticism	Openness	Questioning power	Whose values do we leave out simp
 N125	Peace and defence	Equality	Responsibility	Who should pay to rebuild a bridge that both towns need but only one of them destroyed?
 N126	Closeness and care	Reciprocity	Need	Should I tell my friend that since she lost her home she hasn't once asked how I'm doing?
 N127	AI and responsibility	Fairness	Self-interest	Should an applicant correct an error in her AI-generated profile when that very mistake got her an interview?
-N128	The next generation	Family legacy	Equal opportunity	Should a foundation support only the founders' descendants in perpetuity when an entire town's work created their wealth?
+N128	The next generation	Family legacy	Equal opportunity	May a foundation support only the founders' descendants in perpetuity when an entire town's work created their wealth?
 N129	Art and authorship	Preservation	Impermanence	Should a city preserve a mural that the artist expressly wanted to leave to the rain?
 N130	Conscience and obedience	Impartiality	Compassion	Is a referee being unfair if she is more lenient than usual about an insult from a player who has just lost a parent?
 N131	Family and childhood	Pride	Privacy	May we read our daughter's prizewinning essay aloud to the family if she's ashamed of the poverty she describes in it?
@@ -232,7 +232,7 @@ N230	Faith and worldviews	Keeping promises	Present wishes	Is a religious promise
 N231	Displacement and belonging	Fairness	Participation	Who gets a say in closing a shelter if the people who live there cannot vote at the town meeting?
 N232	Grief and remembrance	Solidarity	Peace of mind	How long may friends keep posting memories on a man’s profile after his death if every new message startles his daughter?
 N233	Science and doubt	Credit	Learning from mistakes	Should a young researcher keep first authorship if she herself spotted the error that forced the team to rewrite the whole paper?
-N234	Housing and urban life	Having a say	Openness	Should current residents alone vote on whether to build homes in their neighbourhood for people who have no voice there yet?
+N234	Housing and urban life	Having a say	Openness	May current residents alone vote on whether to build homes in their neighbourhood for people who have no voice there yet?
 N235	Education and achievement	Courage to correct	Consistency	May an examiner correct a faulty model answer midway through the oral exams if half the class has already been graded?
 N236	Guilt and reconciliation	Remorse	Care	Whom does my confession help if it frees me from a secret and robs someone else of a certainty they never questioned?
 N237	Bodily autonomy	Care	Bodily privacy	How long may a daughter insist on helping her father wash if he feels embarrassed in front of her and hiring a stranger costs money?
@@ -367,7 +367,7 @@ N365	Sport and fair play	Solidarity	Ambition	Must I wait for my training partner
 N366	Sport and fair play	Respect	Ambition	How can a team with an overwhelming lead show its opponents more respect, by continuing to score or by holding back?
 N367	Sport and fair play	Participation	Responsibility	How much say should a substitute have in choosing the captain if she attends every training session but hardly plays a match?
 N368	Sport and fair play	Merit	Reliability	Should the club send its fastest swimmer to the championships even though it promised the place to another girl before she returned?
-N369	Sport and fair play	Hospitality	Home advantage	Should the hosts give visitors time to practise on the unfamiliar track before the race if it cuts into their own training time?
+N369	Sport and fair play	Hospitality	Home advantage	Must the host give visitors time to practise on the unfamiliar track before the race if it cuts into the host’s own training time?
 N370	Sport and fair play	Sportsmanship	Club interests	May two teams play for a draw in their last group match if that would send both through and knock out a third team?
 N371	Games and rules	Joy of learning	Honesty	How can a child tell whether she's getting better at chess if her grandfather secretly lets her win every Sunday?
 N372	Games and rules	Consistency	Leniency	May I take back a move once everyone sees I confused the colours on a card but before I know what the others plan to do?
@@ -387,7 +387,7 @@ N385	Music and silence	Recognition	Modesty	Who should take the first bow if the 
 N386	Music and silence	Ritual	Freedom of conscience	Should an orchestra observe a minute of silence for its former conductor if some musicians remember him chiefly for humiliating them?
 N387	Music and silence	Access	Livelihood	May a busker play so loudly at the market that the flautist at the other end of the square loses his audience?
 N388	Music and silence	Spontaneity	Reliability	How long may a jazz trio keep playing at the audience's request when the stage technician's last train is about to leave?
-N389	Music and silence	Remembrance	Autonomy	Should a daughter still sing her childhood song at the annual family reunion if she no longer sees herself as the family prodigy?
+N389	Music and silence	Remembrance	Autonomy	Must a daughter still sing her childhood song at the annual family reunion if she no longer sees herself as the family prodigy?
 N390	Music and silence	Familiarity	Choice	Who should choose the music in a shop if customers stay for ten minutes and the cashier hears the same hour of music eight times?
 N391	Humour and hurt	Self-mockery	Privacy	May I make jokes on stage about my own divorce if my children will hear the punchlines in the playground the next morning?
 N392	Humour and hurt	Loyalty	Honesty	Do I owe my brother a laugh when he tries out a joke on me before his first show and it hurts?
@@ -401,7 +401,7 @@ N399	Humour and hurt	Familiarity	Dignity	Does it matter whether I imitate my fat
 N400	Humour and hurt	Wit	Moral courage	How far may I go in mocking the most popular boy in class to protect another child from his jokes?
 N401	Friendship and loyalty	Confidentiality	Loyalty	What do I tell my best friend when she asks why her partner stayed at my place after he confided his troubles to me?
 N402	Friendship and loyalty	Solidarity	Independence	May I apply for the same job as my friend after spending weeks helping him with his application?
-N403	Friendship and loyalty	Generosity	Reciprocity	Should I repay a friend who forgave my debt now that he can barely afford his own rent?
+N403	Friendship and loyalty	Generosity	Reciprocity	Must I repay a friend who forgave my debt now that he can barely afford his own rent?
 N404	Friendship and loyalty	Loyalty	Impartiality	Whom am I being fair to if I invite both friends to my birthday after their breakup and neither comes as a result?
 N405	Friendship and loyalty	Reliability	Freedom	After how many holidays together do I owe my friend an explanation if I want to travel alone next summer?
 N406	Friendship and loyalty	Gratitude	Equality	How do I speak up to the friend who helped me find a flat and now brings an extra guest without asking every time I invite him over?

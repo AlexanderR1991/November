@@ -75,7 +75,7 @@ function spielStart(){
   });
   const fuss=element('div',box,'','spielFuss');
   if(schritt)link(fuss,navZurueck,zurueck);
-  element('small',fuss,online?t('Fiktion · Erst am Ende kannst du deine Antworten teilen.','Fiction · You can share your answers at the end.'):t('Fiktion · Offline. Deine Antworten bleiben hier.','Fiction · Offline. Your answers stay here.'));
+  element('small',fuss,online?t('Fiktion · Erst am Ende kannst du deine Antworten teilen.','Fiction · You can share your answers at the end.'):t('Fiktion · Deine Antworten bleiben auf diesem Gerät.','Fiction · Your answers stay on this device.'));
   if(!schritt&&online)link(fuss,ausTitel,auswertung);
   fokus(h);
  }
@@ -150,7 +150,7 @@ function spielStart(){
     link(reihe,loeschenOffen?t('Löschen erneut versuchen','Retry deletion'):t('Runde löschen','Delete round'),()=>sende('delete'));
     if(teilenOffen)link(reihe,t('Erneut teilen','Retry sharing'),()=>sende('save'));
    }else{
-    element('small',aktion,t('Für die private Auswertung speichert November deine sechs Antworten ohne Namen oder Kontokennung. Mit einem Löschcode kannst du sie wieder entfernen. Bei wenigen Runden können Antworten erkennbar sein.','November stores your six answers for private analysis without your name or account ID. You can remove them with a deletion code. With few rounds, answers may be identifiable.'));
+    element('small',aktion,t('November speichert sechs Antworten ohne Namen oder Kontokennung. Wer Zugang zur Auswertung hat, kann Summen herunterladen und bei wenigen Runden einzelne Antworten erkennen. Dein Löschcode entfernt die Runde aus künftigen Auswertungen. Bereits exportierte Summen bleiben unverändert.','November stores six answers without a name or account ID. Anyone with access to results can download totals. Small samples may reveal individual answers. Your deletion code removes the round from future results. Previously exported totals will not change.'));
     const row=element('div',aktion,'','row');
     const label=element('label',row),check=element('input',label);check.type='checkbox';check.checked=zugestimmt;
     element('span',label,t('Ich möchte diese Runde beitragen.','I want to contribute this round.'));

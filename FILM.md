@@ -12,7 +12,13 @@ Jede Szene umfasst vier Abschnitte von je 200 fiktiven Millisekunden. Mit dem Re
 
 ## Film mit Musik
 
-Die getrennte deutsche Filmfassung mit Vorspann und Schluss dauert 58 Sekunden. Sie verwendet dieselben Figuren und Texte. Die Musik entsteht aus synthetischen Klängen. Ein lokaler Export ist optional und benötigt Playwright, Chromium, FFmpeg sowie Python mit NumPy und SciPy. Für den normalen Betrieb der interaktiven Ausgabe sind diese Pakete entbehrlich.
+Wähle **Film** und dann **Film mit Ton · 58 s**. Auf GitHub Pages und in der Offline-Datei zeichnet der Browser die drei Szenen samt Vor- und Abspann. Die Texte folgen der gewählten Sprache. Die Bildunterschrift macht den Film auch auf einem schmalen Display lesbar. Die Partitur besteht aus lokal erzeugten Klängen. Ohne Web Audio bleibt die Bildfolge bedienbar.
+
+Mit dem Zeitregler hältst du den Film an einer beliebigen Stelle an. Bei reduzierter Bewegung startet er erst mit **Abspielen**. Ein Wechsel zu einem anderen Tab pausiert die Wiedergabe. **Zur interaktiven Ansicht** führt zu deiner Ausgangsszene und den Einwänden.
+
+## Optionaler MP4-Export
+
+Der Export verwendet dieselbe Zeichenroutine in deutscher Sprache. Die aufwendigere Tonspur für die MP4-Datei wird separat erzeugt. Nur für diesen Export brauchst du Playwright, Chromium, FFmpeg sowie Python mit NumPy und SciPy.
 
 ```sh
 node generate.mjs
@@ -21,4 +27,4 @@ python klang.py ton.wav
 ffmpeg -n -i bild.mp4 -i ton.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart November-800ms.mp4
 ```
 
-Der Browserpfad lässt sich über CHROMIUM setzen. Die bereitgestellte Filmfassung entstand vor der letzten kleinen Anpassung der Spannweite im interaktiven Bildausschnitt. In der Website-Fassung liegt das Video neben der Startdatei. Die einzelne Offline-HTML enthält die interaktiven Szenen ohne separaten Videoplayer.
+Der Browserpfad lässt sich über `CHROMIUM` setzen. Nur die gesonderte Serverfassung mit dem Attribut `data-film` lädt die MP4-Datei neben der Startdatei.

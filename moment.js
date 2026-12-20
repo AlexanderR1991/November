@@ -9,7 +9,78 @@ function spielraum({ja,nein,unbekannt}) {
   }
   return {min:ja,max:ja+unbekannt,muster,anzahl:2**unbekannt};
 }
-if(typeof module!=='undefined')module.exports={spielraum};
+// Nur N007. Zeitdruck verengt die Auswahl der Spuren, nie die Belegprüfung.
+function hakenProbe(f,ms,eng=false,zusatz=false){
+  if(f.id!=='N007'||!Number.isInteger(ms)||ms<0||ms>800)
+    throw new RangeError('N007 und eine Zeit zwischen 0 und 800 ms erwartet');
+  const j=Math.floor(ms/400), geprueft=j>0;
+  const quellen=new Set(f.verweise);
+  const protokolle=geprueft&&zusatz ? ['gespraech-1'] : [];
+  for(const id of protokolle)quellen.add(id);
+  return {
+    spuren:eng?[j]:Array.from({length:j+1},(_,i)=>i),
+    haken:f.verweise.length,
+    quellen:geprueft?quellen.size:null,
+    belegt:geprueft?protokolle.length:null,
+    frist:j===2
+  };
+}
+if(typeof module!=='undefined')module.exports={spielraum,hakenProbe};
+
+function hakenAnsicht(parent,f,k){
+  const box=element('details',parent,'','fmProbe');
+  const titel=element('summary',box,t('Was übersehe ich unter Zeitdruck?','What am I missing under pressure?'));
+  element('p',box,t('Fünf Haken. Erwartest du fünf Gespräche?','Five ticks. Would you expect five conversations?'));
+  const schalter=element('div',box,'','fmBlick');
+  const eng=element('button',schalter,t('Nur die letzte Spur','Latest clue only'));
+  const weit=element('button',schalter,t('Alle bisherigen Spuren','All clues so far'));
+  const blick=element('div',box);
+  blick.setAttribute('aria-live','polite');
+  element('p',box,k.einwand,'outcome');
+  const probe=element('button',box,'','link');
+  const ende=element('button',box,t('Probe beenden','End check'),'link');
+  let ms=0,fokus=false,zusatz=false;
+  function zeichnen(){
+    const r=hakenProbe(f,ms,fokus,zusatz);
+    eng.setAttribute('aria-pressed',String(fokus));
+    weit.setAttribute('aria-pressed',String(!fokus));
+    probe.hidden=r.quellen===null;
+    probe.textContent=zusatz?t('Annahme zurücknehmen','Undo assumption'):t('Annahme testen · Ein Gespräch ist dokumentiert','Try an assumption · One interview is documented');
+    blick.replaceChildren();
+    const liste=element('ol',blick);
+    for(const i of r.spuren){
+      const zeile=element('li',liste);
+      element('b',zeile,fmt(i*400)+' ms');
+      zeile.append(k.spuren[i]);
+    }
+    const werte=element('div',blick,'','fmWerte');
+    for(const [zahl,name] of [[r.haken,t('Haken','Ticks')],[r.quellen,t('Quellen','Sources')],[r.belegt,t('Belegte Gespräche','Verified interviews')]]){
+      const feld=element('div',werte);
+      element('b',feld,zahl??'?');element('span',feld,name);
+    }
+    if(r.quellen===null){
+      element('p',blick,t('Die Verweise sind noch ungeprüft. Gehe auf 400 ms.','The references are still unchecked. Move to 400 ms.'));
+      return;
+    }
+    if(zusatz)element('p',blick,t('Gedankenexperiment · Ein separates Protokoll belegt ein Gespräch. Vier bleiben offen.','What if · A separate record confirms one interview. Four remain unverified.'),'fmAnnahme');
+    else element('p',blick,t('Alle fünf Haken führen zu einem Satz über Adressen. Wer tatsächlich gehört wurde, bleibt offen.','All five ticks trace back to one sentence about addresses. Who was heard remains unknown.'));
+    if(r.frist)element('p',blick,t('Die Rampe wird dringend gebraucht. Was ändert der Termin an den Belegen?','The ramp is urgently needed. What does the deadline change about the evidence?'));
+  }
+  eng.onclick=()=>{fokus=true;zeichnen()};
+  weit.onclick=()=>{fokus=false;zeichnen()};
+  probe.onclick=()=>{zusatz=!zusatz;zeichnen()};
+  ende.onclick=()=>{box.open=false;titel.focus()};
+  box.ontoggle=()=>{
+    fokus=false;zusatz=false;
+    if(box.open)zeichnen();else blick.replaceChildren();
+  };
+  return wert=>{
+    const neu=Math.floor(wert/400)!==Math.floor(ms/400);
+    ms=wert;
+    if(ms<400)zusatz=false;
+    if(box.open&&neu)zeichnen();
+  };
+}
 
 function charta() {
   oeffne(t('Gründungscharta','Founding charter'));
@@ -78,7 +149,9 @@ function momentOeffnen(start=0,zeitpunkt=0){
   const raum=element('div',root);
   const antworten={ja:t('Ja','Yes'),nein:t('Nein','No'),offen:t('Offenlassen','Leave open')};
   function exportieren(){
-    const teile=['NOVEMBER   /   THE FROZEN MOMENT',t('Fiktive Anhörung · Privates Protokoll','Fictional hearing · Private record')];
+    const teile=['NOVEMBER   /   THE FROZEN MOMENT',t('Fiktive Anhörung · Privates Protokoll','Fictional hearing · Private record'),
+      t('Der Zeitwert bezeichnet den Stand der Spur bei der Antwort. Welche Hinweise du davor gesehen hast und was dich überzeugt hat, bleibt offen.',
+        'Each time marks the position of the clue when you answered. It does not show what you saw earlier or why you chose that answer.')];
     Tisch.faelle.forEach((f,i)=>{
       const s=tabellen[i], k=f[lang];
       if(!s.weg.length)return;
@@ -115,6 +188,7 @@ function momentOeffnen(start=0,zeitpunkt=0){
       const b=element('button',abschnitte,fmt(wert)+' ms');
       b.onclick=()=>wechsel(wert);return b;
     });
+    const pruefeHaken=f.id==='N007'?hakenAnsicht(raum,f,k):null;
     const frage=element('h3',raum,k.frage);
     frage.tabIndex=-1;
     const auswahl=element('div',raum,'','fmChoice');
@@ -142,6 +216,7 @@ function momentOeffnen(start=0,zeitpunkt=0){
       const j=Math.floor(ms/400);
       marken.forEach((b,index)=>b.setAttribute('aria-pressed',String(j===index)));
       if(beleg.textContent!==k.spuren[j])beleg.textContent=k.spuren[j];
+      pruefeHaken?.(ms);
       zeichneKarte();
     }
     slider.oninput=()=>wechsel(+slider.value);

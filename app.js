@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 const panel=$('panel'), inside=$('inside');
-let lang='de', fragen=bestand.de, startseite=true, extras=[], kurztitel=[], suchbar=[];
+let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'de', fragen=bestand[lang], startseite=true, extras=[], kurztitel=[], suchbar=[];
 const t=(de,en)=>lang==='en'?en:de;
 const n=fragen.length,fmt=i=>String(i).padStart(3,'0');
 let idx=0,zeit=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,6 +37,10 @@ function sprache(){
  write('about',t('Die elfte Stimme','The eleventh voice'));
  write('next',t('Nächste Frage','Next question'));play();
  if(startseite)home();else zeige(idx);
+ if($('wege')){
+   $('mehr').textContent=t('Mehr entdecken','Explore more');
+   wege();
+ }
 }
 function home(){
  startseite=true;document.body.classList.add('intro');
@@ -44,7 +48,7 @@ function home(){
  $('code').textContent=t('Ethiklabor','Ethics lab');$('topic').textContent=t('800 Millisekunden','800 milliseconds');
  $('question').textContent='The Frozen ';element('em',$('question'),'Moment');
  $('question').className='vision';
- $('hi').textContent=t('Nach der Flut sollen zwölf Haushalte über den Ort der Anhörung abstimmen. Sieben antworten. Dann bricht der Funk ab.','After the flood, twelve households vote on where to hold a hearing on rebuilding. Seven replies come through. Then the radio falls silent.');
+ $('hi').textContent=t('Nach der Flut sollen zwölf Haushalte über den Ort der Anhörung abstimmen. Sieben antworten. Der Funk bricht ab. Darfst du den Ort jetzt festlegen?','After the flood, twelve households vote on where to hold a hearing on rebuilding. Seven replies come through. The radio goes silent. Can you choose the venue now?');
  $('values').hidden=true;
  $('grund').before($('inspect'));
  $('inspect').querySelector('span').textContent=t('Auftrag','Mission');
@@ -295,4 +299,8 @@ function anpassen(){
 const layoutBeobachter=new ResizeObserver(anpassen);
 for(const s of ['.copy','footer','header'])layoutBeobachter.observe(document.querySelector(s));
 window.addEventListener('resize',anpassen);
+if($('wege')){
+  window.addEventListener('hashchange',querverweis);
+  querverweis();
+}
 anpassen();

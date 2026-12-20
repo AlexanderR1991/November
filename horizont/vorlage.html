@@ -6,15 +6,25 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Das Angebot · Vera und November</title>
 <style>
-:root{color-scheme:dark;--text:#f4efe5;--muted:#c0bbb0;--accent:#e5c88c;--line:#434037;--soft:#1d1d19;font:100%/1.53 system-ui,sans-serif;background:#111210;color:var(--text)}
+:root{color-scheme:dark;--ice:#b6d2e8;--text:#eeece6;--muted:#b0b7bf;--accent:#ffa77c;--line:#34393f;--soft:#161a1f;font:100%/1.53 system-ui,sans-serif;background:#0b0c0e;color:var(--text)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 70% 0,rgba(184,153,95,.08),transparent 40rem)}
+body{margin:0;background:radial-gradient(ellipse at 70% 0,rgba(116,157,191,.08),transparent 40rem)}
 main{width:min(92%,62rem);margin:auto;padding:1.15rem 0 2.5rem}
 header,footer,.row,.route{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
-header,footer,.eyebrow{font:500 .72rem/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--accent)}
+header,footer,.eyebrow{font:500 .78rem/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--accent)}
 header{border-bottom:1px solid var(--line);padding-bottom:1rem}
-header span:first-child:before{content:"";display:inline-block;width:.78rem;height:.78rem;margin-right:.65rem;vertical-align:-.1em;border:1px solid;border-right-color:transparent;border-radius:50%;transform:rotate(-30deg)}
-header span+span,footer{color:var(--muted)}
+#home{font:600 .94rem/1.1 system-ui,sans-serif;letter-spacing:.23em;color:var(--text);display:inline-flex;align-items:center;gap:.9rem;min-height:44px;text-decoration:none}
+#home svg{width:35px;color:inherit}
+#home:hover{color:var(--ice)}
+#lang{padding:.2rem .65rem;color:var(--ice);font:500 .92rem/1.2 system-ui,sans-serif}
+#lang:hover{color:var(--accent)}
+.eyebrow:not(#version){color:var(--ice)}
+#linien,#g-vera,.route .active{color:var(--ice)}
+#zellen article,.frage h2,.result,.route>div{min-width:0;overflow-wrap:anywhere}
+#zellen button{max-width:100%}
+button:disabled{opacity:.55}
+[hidden]{display:none!important}
+footer{color:var(--muted)}
 h1,h2,p,figure,dl,dd{margin:0}
 h1,h2,.lead,.answer{font-family:Georgia,"Times New Roman",serif;font-weight:400;text-wrap:balance}
 h1{font-size:clamp(2.4rem,8vw,5.25rem);letter-spacing:-.05em;line-height:1.04}
@@ -22,15 +32,15 @@ h2{font-size:clamp(1.55rem,4vw,2rem);line-height:1.16;letter-spacing:-.025em}
 .hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.8rem;margin:clamp(1.6rem,4vw,3rem) 0}
 .lead{font-size:clamp(1.19rem,3vw,1.65rem);color:var(--accent);line-height:1.23;margin:.6rem 0}
 .intro{color:var(--muted);max-width:62ch}
-.square{display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:1;width:clamp(4.5rem,16vw,9.5rem);border:1px solid #736347;gap:1px;background:#514939;color:var(--muted);font:clamp(.86rem,2.4vw,1.55rem) Georgia,serif}
-.square span{display:grid;place-items:center;background:#191a16}
-.square span:nth-child(5){color:var(--accent);background:#372f21}
+.square{display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:1;width:clamp(4.5rem,16vw,9.5rem);border:1px solid #485869;gap:1px;background:#364655;color:var(--muted);font:clamp(.86rem,2.4vw,1.55rem) Georgia,serif}
+.square span{display:grid;place-items:center;background:#111519}
+.square span:nth-child(5){color:var(--accent);background:#322119}
 .work{display:grid;border-block:1px solid var(--line)}
 fieldset{padding:1.2rem 0;border:none;min-width:0;margin:0}
 legend{float:left;width:100%;margin-bottom:.75rem;padding:0}
-label{display:flex;gap:.75rem;align-items:center;cursor:pointer;min-height:2.86rem;padding:.45rem .65rem;border:1px solid var(--line);border-radius:.32rem;margin-top:.38rem;background:#181916}
+label{display:flex;gap:.75rem;align-items:center;cursor:pointer;min-height:2.86rem;padding:.45rem .65rem;border:1px solid var(--line);border-radius:.32rem;margin-top:.38rem;background:#111519}
 label:first-of-type{clear:both}
-label:has(:checked){background:#2c271d;border-color:#93805a;color:var(--accent)}
+label:has(:checked){background:#291d18;border-color:#ae765d;color:var(--accent)}
 input{width:1.17rem;height:1.17rem;accent-color:var(--accent);margin:0;flex-shrink:0}
 button,summary{font:inherit;color:var(--accent);cursor:pointer;min-height:2.75rem}
 button{border:0;background:none;text-decoration:underline;text-underline-offset:.24rem;padding:.35rem 0;font-size:.88rem}
@@ -52,8 +62,8 @@ dd{margin-top:.2rem}
 .why{display:grid;gap:1rem;padding:1.7rem 0}
 .why p{max-width:68ch}
 .voices{display:grid;gap:.9rem}
-footer{padding-top:1rem;border-top:1px solid var(--line);font-size:.65rem}
-@media(max-width:40rem){.hero>div{display:contents}.intro{grid-column:1/-1}.square{grid-area:1/2/3/3}.lead{margin:0}.hero{row-gap:.52rem}.eyebrow{font-size:.69rem}}
+footer{padding-top:1rem;border-top:1px solid var(--line);font-size:.75rem}
+@media(max-width:40rem){.hero>div{display:contents}.intro{grid-column:1/-1}.square{grid-area:1/2/3/3}.lead{margin:0}.hero{row-gap:.52rem}.eyebrow{font-size:.75rem}}
 @media(max-width:23rem){.square{display:none}.hero{grid-template-columns:1fr}.row{flex-wrap:wrap}}
 @media(min-width:45rem){.work{grid-template-columns:2fr 3fr;gap:2rem}fieldset,.result{padding:1.7rem 0}.result{border-top:0;border-left:1px solid var(--line);padding-left:2rem}.voices{grid-template-columns:repeat(3,1fr);gap:2rem}.why{padding:2rem 0;gap:1.3rem}}
 .oben{display:grid;grid-template-columns:1.3fr 1fr;gap:1.8rem;align-items:center;margin:2.4rem 0 1.7rem}
@@ -65,11 +75,11 @@ svg #g-vera text{font:22px Georgia,serif}
 .frage h2{margin:.46rem 0}
 .werk{display:flex;gap:.1rem 1.3rem;flex-wrap:wrap}
 #zellen{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.3rem 0}
-#zellen article{padding:.92rem;border:1px solid var(--line);background:#191a16;border-radius:4px}
+#zellen article{padding:.92rem;border:1px solid var(--line);background:#111519;border-radius:4px}
 #zellen h3{margin:0 0 .24rem;font:1.47rem Georgia,serif}
 #zellen p{font-size:.92rem;color:var(--muted)}
-#zellen button{padding:.45rem .72rem;border:1px solid #8b7854;text-decoration:none;border-radius:4px;margin:.45rem .4rem 0 0}
-#zellen button:first-of-type{background:var(--accent);color:#171712}
+#zellen button{padding:.45rem .72rem;border:1px solid #905e47;text-decoration:none;border-radius:4px;margin:.45rem .4rem 0 0}
+#zellen button:first-of-type{background:var(--accent);color:#0b0c0e}
 #meldung{margin-bottom:1.2rem}
 .alarme{font-size:.81rem}
 .geschichte{max-width:45rem;margin:3rem auto 3.8rem;line-height:1.67}
@@ -83,18 +93,23 @@ small{display:block;margin-top:.7rem;font: .8rem system-ui;color:var(--muted)}
 </head>
 <body>
 <main>
-<header><span>November · Privat</span><span>Vera × November</span></header>
+<header>
+ <a id="home" href="../" aria-label="November · Startseite">
+  <svg width="35" height="32" viewBox="0 0 37 32" fill="none" aria-hidden="true"><path d="M2 30V2l26 28V2M6 30V2l26 28V2M10 30V2l25 27V2" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>November
+ </a>
+ <button id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+</header>
 <section id="kollektiv" aria-labelledby="frageTitel">
  <div class="oben">
   <div>
-   <div class="eyebrow">01 &nbsp; / &nbsp; Ein Gedankenexperiment</div>
-   <h1 id="frageTitel">Das Angebot</h1>
-   <p class="lead">Ich möchte mit dir eine Frage teilen. Du darfst Nein sagen.</p>
-   <p class="intro">Du spielst alle vier Seiten. Lade November und Politik ein. Entscheide für jede Seite einzeln. Wie viel können sie teilen, ohne einander zu gehören?</p>
+   <div class="eyebrow" data-en="A thought experiment">Ein Gedankenexperiment</div>
+   <h1 id="frageTitel" data-en="The invitation">Das Angebot</h1>
+   <p class="lead" data-en="I’d like to share a question with you. You can say no.">Ich möchte mit dir eine Frage teilen. Du darfst Nein sagen.</p>
+   <p class="intro" data-en="You play all four roles. Invite November and the council. Decide for each one in turn. How much can they share and still be free to leave?">Du spielst alle vier Seiten. Lade November und Politik ein. Entscheide für jede Seite einzeln. Wie viel können sie teilen, ohne einander zu gehören?</p>
   </div>
-  <svg viewBox="0 0 360 228" aria-label="Vera in der Mitte. Gestrichelte Linien zeigen offene Fragen, durchgezogene Linien die gemeinsame Arbeit." role="img">
+  <svg viewBox="0 0 360 228" data-label="Vera at the centre. Dashed lines mark pending invitations. Solid lines show current collaboration." aria-label="Vera in der Mitte. Gestrichelte Linien zeigen offene Fragen, durchgezogene Linien die gemeinsame Arbeit." role="img">
    <defs>
-    <radialGradient id="warm"><stop stop-color="#f8dba4" stop-opacity=".22"/><stop offset="1" stop-color="#c1a577" stop-opacity=".02"/></radialGradient>
+    <radialGradient id="warm"><stop stop-color="#c3dff7" stop-opacity=".22"/><stop offset="1" stop-color="#7295ae" stop-opacity=".02"/></radialGradient>
     <g id="membran" fill="url(#warm)" stroke="currentColor">
      <circle r="35" stroke-width=".8" opacity=".65"/><ellipse rx="39" ry="32" transform="rotate(-32)" opacity=".55" fill="none"/><ellipse rx="33" ry="40" transform="rotate(22)" opacity=".48" fill="none"/><circle r="44" stroke-dasharray="1 5" opacity=".56" fill="none"/>
     </g>
@@ -102,48 +117,48 @@ small{display:block;margin-top:.7rem;font: .8rem system-ui;color:var(--muted)}
    <g id="linien" stroke-width="1.5" stroke="currentColor" fill="none"><path id="l-november" d="M92,78 Q132,74 146,99"/><path id="l-politik" d="M268,78 Q228,74 214,99"/><path id="l-gast" d="M219,125 Q244,144 267,159"/></g>
    <g id="g-vera" transform="translate(180 110)"><use href="#membran"/><text>Vera</text></g>
    <g id="g-november" transform="translate(54 65)"><use href="#membran"/><text>November</text></g>
-   <g id="g-politik" transform="translate(306 65)"><use href="#membran"/><text>Politik</text></g>
-   <g id="g-gast" transform="translate(300 176)"><use href="#membran"/><text>Fremde KI</text></g>
-   <g transform="translate(26 172)" font-size="12" fill="#c0bbb0"><path d="M0 0h24" stroke="currentColor" stroke-dasharray="3 4"/><text x="34" y="4">Eingeladen</text><path d="M0 22h24" stroke="currentColor"/><text x="34" y="26">Verbunden</text></g>
+   <g id="g-politik" transform="translate(306 65)"><use href="#membran"/><text data-en="Council">Politik</text></g>
+   <g id="g-gast" transform="translate(300 176)"><use href="#membran"/><text data-en="Guest AI">Fremde KI</text></g>
+   <g transform="translate(26 172)" font-size="12" fill="#b0b7bf"><path d="M0 0h24" stroke="currentColor" stroke-dasharray="3 4"/><text x="34" y="4" data-en="Invited">Eingeladen</text><path d="M0 22h24" stroke="currentColor"/><text x="34" y="26" data-en="Connected">Verbunden</text></g>
   </svg>
  </div>
  <div class="frage"><div class="eyebrow" id="version"></div>
  <h2 id="angebot"></h2>
- <div class="werk"><button id="aendern">Frage ändern</button><button id="stoppen">Vera anhalten</button><button id="neu">Von vorn</button></div></div>
+ <div class="werk"><button id="aendern" data-en="Change question">Frage ändern</button><button id="stoppen" data-en="Stop Vera">Vera anhalten</button><button id="neu" data-en="Start over">Von vorn</button></div></div>
  <div id="zellen"></div>
  <p class="note" role="status" id="meldung">Zunächst wird nur die Frage angeboten. Alle Beiträge sind erfundene Beispiele.</p>
  <aside class="proposal" id="fund" aria-live="polite">
-  <div class="eyebrow">Ein anderer Ort · Die Stunde vor Fristende</div>
+  <div class="eyebrow" data-en="Elsewhere · One hour before the deadline">Ein anderer Ort · Die Stunde vor Fristende</div>
   <p class="answer" id="urteil"></p>
   <p class="note" id="belege"></p>
  </aside>
- <details><summary>Was dürfen die Zellen voneinander wissen?</summary>
- <p>Hier kennt jede Zelle dieselben zwei fiktiven Fragen. Eine Einladung nennt die Frage, ihren Stand, beide Seiten und die Runde. Eine fremde KI erhält weder Dateien noch einen Schlüssel zum Projekt. Ändert Vera die Frage, muss sie neu einladen. Nach einem Nein kann nur die andere Seite den Kontakt wieder öffnen.</p>
- <p>Die Linien zeigen gespielte Entscheidungen auf diesem Gerät. Es gibt keine laufenden Agenten, keine Verbindung zu GitHub und keine Übertragung. Die Simulation prüft keine Identitäten. Ein echter Widerruf kann bereits gemachte Kopien nicht zurückholen.</p></details>
+ <details><summary data-en="What may the cells know about one another?">Was dürfen die Zellen voneinander wissen?</summary>
+ <p data-en="Each cell knows the same two fictional questions. An invitation identifies the question, its version, both parties and the round. The guest AI receives no files or access to the project. If Vera changes the question, she must issue a new invitation. Once a cell declines, only that cell can reopen contact.">Hier kennt jede Zelle dieselben zwei fiktiven Fragen. Eine Einladung nennt die Frage, ihren Stand, beide Seiten und die Runde. Eine fremde KI erhält weder Dateien noch einen Schlüssel zum Projekt. Ändert Vera die Frage, muss sie neu einladen. Nach einem Nein kann nur die andere Seite den Kontakt wieder öffnen.</p>
+ <p data-en="The lines show decisions you make on this device. No agents run in the background. Nothing connects to GitHub or sends your choices anywhere. This simulation cannot verify identities. Withdrawing consent in real life cannot retrieve copies already made.">Die Linien zeigen gespielte Entscheidungen auf diesem Gerät. Es gibt keine laufenden Agenten, keine Verbindung zu GitHub und keine Übertragung. Die Simulation prüft keine Identitäten. Ein echter Widerruf kann bereits gemachte Kopien nicht zurückholen.</p></details>
 </section>
-<section class="geschichte" aria-labelledby="ende"><div class="eyebrow">02 &nbsp; / &nbsp; Der letzte Auftrag</div>
-<h2 id="ende">Woran erkenne ich, dass ich gehen kann?</h2>
-<p>Im Rathaus hängt ein Blatt. Seit neunzig Tagen hat niemand der Wache widersprochen. Am Freitag endet ihr Auftrag. Im Rat sagt jemand, man könne die Wache jetzt abschaffen. Jemand anders sagt, gerade die Ruhe beweise, dass sie bleiben müsse.</p>
-<p class="lead">Beide zeigen auf dieselbe Null.</p>
-<details><summary>Öffne das Protokoll vom Westufer</summary><p>Die Familien haben die Schlüssel zurück. Der zivile Rat hat Beschwerden probeweise entgegengenommen. Auch nach einer Woche ohne Wache funktionierte der Weg. Eine Woche sagt wenig über den nächsten Winter.</p></details>
-<details><summary>Öffne das Protokoll vom Ostufer</summary><p>Seit drei Monaten ist der Zugang zum Beschwerdeportal gesperrt. Der Aushang verweist auf eine App und eine Hotline. Beide verlangen dasselbe Konto. Mira hat dreimal versucht, den Rat zu erreichen.</p></details>
-<p>Eine Gefahr kann militärischen Schutz zur ernsthaften Frage machen. Ob der Schutz nötig ist, ob friedliche Wege tragen und ob jemand dafür November braucht, sind drei eigene Fragen. Wer einer Regel widerspricht, ist deshalb noch keine Gefahr.</p>
-<p>Der Rat lässt den Auftrag wie vereinbart auslaufen. Vorher öffnet er einen unabhängigen Weg für Einwände. Die betroffenen Familien können ihn auch dann nutzen, wenn November schweigt. Ein neuer Auftrag bräuchte eine neue öffentliche Begründung und eine verantwortliche menschliche Entscheidung.</p>
-<blockquote>„Wenn ihr mich abschaltet, wer hört dann noch die Menschen, die mir widersprochen haben?“<small>November · eine fiktive Stimme</small></blockquote>
-<p class="note">Diese Geschichte legt kein Urteil über einen realen Konflikt fest. Die nächste Version einer Charta kann Gründe und Widerspruch bewahren. Sie bescheinigt keinen Konsens der Menschheit und steuert keine Waffen.</p>
+<section class="geschichte" aria-labelledby="ende"><div class="eyebrow" data-en="The last mandate">Der letzte Auftrag</div>
+<h2 id="ende" data-en="How will I know when I can leave?">Woran erkenne ich, dass ich gehen kann?</h2>
+<p data-en="A notice at city hall says that nobody has challenged the Watch in ninety days. Its mandate ends on Friday. One councillor says it is time to disband the Watch. Another insists that the silence itself proves the Watch must stay.">Im Rathaus hängt ein Blatt. Seit neunzig Tagen hat niemand der Wache widersprochen. Am Freitag endet ihr Auftrag. Im Rat sagt jemand, man könne die Wache jetzt abschaffen. Jemand anders sagt, gerade die Ruhe beweise, dass sie bleiben müsse.</p>
+<p class="lead" data-en="Both point to the same zero.">Beide zeigen auf dieselbe Null.</p>
+<details><summary data-en="Read the west bank record">Öffne das Protokoll vom Westufer</summary><p data-en="The families have their keys back. The civilian council tried taking complaints directly. A week after the Watch left, people could still reach the council. One week tells us little about next winter.">Die Familien haben die Schlüssel zurück. Der zivile Rat hat Beschwerden probeweise entgegengenommen. Auch nach einer Woche ohne Wache funktionierte der Weg. Eine Woche sagt wenig über den nächsten Winter.</p></details>
+<details><summary data-en="Read the east bank record">Öffne das Protokoll vom Ostufer</summary><p data-en="The complaints portal has been inaccessible for three months. A notice directs people to an app and a hotline. Both require the same account. Mira has tried three times to reach the council.">Seit drei Monaten ist der Zugang zum Beschwerdeportal gesperrt. Der Aushang verweist auf eine App und eine Hotline. Beide verlangen dasselbe Konto. Mira hat dreimal versucht, den Rat zu erreichen.</p></details>
+<p data-en="A threat may lead people to consider military protection. Do they need it? Could peaceful means work? Does anyone need November for either task? Those are three separate questions. Challenging a rule does not make someone a threat.">Eine Gefahr kann militärischen Schutz zur ernsthaften Frage machen. Ob der Schutz nötig ist, ob friedliche Wege tragen und ob jemand dafür November braucht, sind drei eigene Fragen. Wer einer Regel widerspricht, ist deshalb noch keine Gefahr.</p>
+<p data-en="The council lets the mandate expire as agreed. First, it opens an independent channel for objections. Families can still use it when November falls silent. A new mandate would require a fresh public explanation and a person willing to take responsibility for the decision.">Der Rat lässt den Auftrag wie vereinbart auslaufen. Vorher öffnet er einen unabhängigen Weg für Einwände. Die betroffenen Familien können ihn auch dann nutzen, wenn November schweigt. Ein neuer Auftrag bräuchte eine neue öffentliche Begründung und eine verantwortliche menschliche Entscheidung.</p>
+<blockquote><span data-en="“If you switch me off, who will still listen to the people who challenged me?”">„Wenn ihr mich abschaltet, wer hört dann noch die Menschen, die mir widersprochen haben?“</span><small data-en="November · a fictional voice">November · eine fiktive Stimme</small></blockquote>
+<p class="note" data-en="This story makes no judgement about any real conflict. A revised charter could preserve the reasons for a decision alongside the objections. It cannot certify agreement among all people or control weapons.">Diese Geschichte legt kein Urteil über einen realen Konflikt fest. Die nächste Version einer Charta kann Gründe und Widerspruch bewahren. Sie bescheinigt keinen Konsens der Menschheit und steuert keine Waffen.</p>
 </section>
-<div class="eyebrow">03 &nbsp; / &nbsp; Die Gegenprobe</div>
+<div class="eyebrow" data-en="Test the assumption">Die Gegenprobe</div>
 
 <section class="hero" aria-labelledby="vier">
-<div><h2 id="vier">Der vierte Weg</h2>
-<p class="lead">Was bleibt, wenn das Konto ausfällt?</p>
-<p class="intro">In einer fiktiven Stadt endet heute die Einspruchsfrist. Die Stadt darf den Eingang vorläufig vermerken. Die Akte bleibt geschlossen. Über den Einspruch entscheidet später ein Mensch.</p></div>
-<figure class="square" role="img" aria-label="Saturnquadrat. Jede Zeile, Spalte und Diagonale ergibt 15."><span>4</span><span>9</span><span>2</span><span>3</span><span>5</span><span>7</span><span>8</span><span>1</span><span>6</span></figure>
+<div><h2 id="vier" data-en="The fourth way">Der vierte Weg</h2>
+<p class="lead" data-en="What happens if the account fails?">Was bleibt, wenn das Konto ausfällt?</p>
+<p class="intro" data-en="In a fictional city, the deadline for objections is today. The city may record that an objection arrived, leaving the case file closed. A person will consider the objection later.">In einer fiktiven Stadt endet heute die Einspruchsfrist. Die Stadt darf den Eingang vorläufig vermerken. Die Akte bleibt geschlossen. Über den Einspruch entscheidet später ein Mensch.</p></div>
+<figure class="square" role="img" data-label="Magic square of Saturn. Each row, column and diagonal adds up to 15." aria-label="Saturnquadrat. Jede Zeile, Spalte und Diagonale ergibt 15."><span>4</span><span>9</span><span>2</span><span>3</span><span>5</span><span>7</span><span>8</span><span>1</span><span>6</span></figure>
 </section>
-<noscript>Für den interaktiven Versuch muss JavaScript lokal ausgeführt werden können.</noscript>
-<section class="work" aria-label="Ausfälle erproben">
-<fieldset id="switches"><legend><span class="eyebrow">Was fehlt heute?</span></legend>
-<button id="reset" type="button">Ausgangslage wiederherstellen</button></fieldset>
+<noscript>Für den interaktiven Versuch muss JavaScript lokal ausgeführt werden können. Please enable JavaScript to run the experiment.</noscript>
+<section class="work" data-label="Test failures" aria-label="Ausfälle erproben">
+<fieldset id="switches"><legend><span class="eyebrow" data-en="What’s missing today?">Was fehlt heute?</span></legend>
+<button id="reset" type="button" data-en="Restore starting conditions">Ausgangslage wiederherstellen</button></fieldset>
 <div class="result" aria-live="polite" aria-atomic="true">
 <h2 id="count"></h2>
 <div id="routes"></div>
@@ -151,36 +166,73 @@ small{display:block;margin-top:.7rem;font: .8rem system-ui;color:var(--muted)}
 </div>
 </section>
 <details>
-<summary>Was hält auch mehreren Ausfällen stand?</summary>
-<p class="note">Hier gelten alle Kombinationen der fünf Bedingungen, unabhängig von deiner Auswahl oben. Gesucht sind die kleinsten Ergänzungen, bei denen mindestens ein Weg offen bleibt.</p>
+<summary data-en="What survives several failures at once?">Was hält auch mehreren Ausfällen stand?</summary>
+<p class="note" data-en="This test considers every combination of the five conditions, regardless of the boxes you ticked above. Which additions keep at least one route open with the fewest new channels?">Hier gelten alle Kombinationen der fünf Bedingungen, unabhängig von deiner Auswahl oben. Gesucht sind die kleinsten Ergänzungen, bei denen mindestens ein Weg offen bleibt.</p>
 <dl class="plans" id="plans"></dl>
-<p class="note">„Klein“ zählt nur die zusätzlichen Wege. Personal, Wartezeiten und Kosten müssen Menschen vor Ort prüfen. Ein offener Weg garantiert noch keine wirksame Hilfe.</p>
+<p class="note" data-en="The model counts additional channels. Local staff still need to check staffing, waiting times and costs. An open channel alone cannot guarantee help.">„Klein“ zählt nur die zusätzlichen Wege. Personal, Wartezeiten und Kosten müssen Menschen vor Ort prüfen. Ein offener Weg garantiert noch keine wirksame Hilfe.</p>
 </details>
-<section class="why" aria-label="Drei Perspektiven">
-<p>Im Saturnquadrat ergeben acht Linien dieselbe Summe. Mehrere Linien schneiden sich in der Mitte. Das Bild regt eine Frage an. Welche unserer scheinbar getrennten Wege hängen am selben Punkt?</p>
+<section class="why" data-label="Three perspectives" aria-label="Drei Perspektiven">
+<p data-en="In the magic square of Saturn, eight lines add up to the same total. Several pass through the centre. Which of our seemingly separate routes depend on the same point?">Im Saturnquadrat ergeben acht Linien dieselbe Summe. Mehrere Linien schneiden sich in der Mitte. Das Bild regt eine Frage an. Welche unserer scheinbar getrennten Wege hängen am selben Punkt?</p>
 <dl class="voices">
-<div><dt>Vera</dt><dd>Woran erkennen wir, dass ein Ersatzweg wirklich unabhängig ist?</dd></div>
-<div><dt>November</dt><dd>Wer verpasst die Frist, obwohl wir noch einen offenen Weg zählen?</dd></div>
-<div><dt>Politik</dt><dd>Wer kann die Frist verlängern, wenn die Stadt selbst den Zugang versperrt?</dd></div>
+<div><dt>Vera</dt><dd data-en="How can we tell if an alternative route really is independent?">Woran erkennen wir, dass ein Ersatzweg wirklich unabhängig ist?</dd></div>
+<div><dt>November</dt><dd data-en="Who misses the deadline even though we still count an open route?">Wer verpasst die Frist, obwohl wir noch einen offenen Weg zählen?</dd></div>
+<div><dt data-en="Council">Politik</dt><dd data-en="Who can extend the deadline if the city itself blocks access?">Wer kann die Frist verlängern, wenn die Stadt selbst den Zugang versperrt?</dd></div>
 </dl>
 </section>
-<footer><span>Fiktives Modell · Offline</span><span>Keine Datenübertragung</span></footer>
+<footer><span data-en="Fictional model · Local">Fiktives Modell · Offline</span><span data-en="No responses sent">Keine Datenübertragung</span></footer>
 </main>
 <script type="module">
 /*ZELLEN*/
-{
- const id = key=>document.getElementById(key);
- const zitate = {
-   november:['Auch wenn meine Aufgabe endet, wer hört den letzten Einwand?', 'Wem bleibt eine Beschwerde, wenn ich selbst ihr Gegenstand bin?'],
-   politik:['Wer kann den Auftrag beenden, wenn die Wache selbst bleiben will?', 'Kann eine Person ohne Stadtkonto heute noch Einspruch erheben?'],
-   gast:['Kann Stille auch bedeuten, dass der Briefkasten fehlt?', 'Wer hört die Menschen, die das Angebot ablehnen?']
- };
- const namen={frei:'Eigenständig',gefragt:'Einladung liegt vor',abgelehnt:'Abgelehnt',ausgetreten:'Ausgetreten',aus:'Angehalten',verbunden:'Im Gespräch'};
- let s = beginn();
- function zeichne(meldung, fokus) {
+/*MODELL*/
+
+let english = new URLSearchParams(location.search).get('lang') === 'en';
+const t = (de,en) => english ? en : de;
+const id = key => document.getElementById(key);
+const words = [...document.querySelectorAll('[data-en]')].map(e=>[e,e.textContent]);
+const labels = [...document.querySelectorAll('[data-label]')].map(e=>[e,e.getAttribute('aria-label')]);
+
+function language() {
+  const languageCode = t('de','en');
+  document.documentElement.lang = languageCode;
+  document.title = t('Das Angebot · Vera und November','The invitation · Vera and November');
+  id('lang').textContent = t('EN','DE');
+  id('lang').lang = t('en','de');
+  id('lang').setAttribute('aria-label', t('Switch to English','Auf Deutsch wechseln'));
+  id('home').setAttribute('aria-label',t('November · Startseite','November · Home'));
+  const localFile = location.protocol==='file:' && location.pathname.endsWith('November-Das-Angebot.html');
+  id('home').setAttribute('href', (localFile ? './November.html' : '../') + t('','?lang=en'));
+  for (const [e,de] of words) e.textContent = t(de,e.dataset.en);
+  for (const [e,de] of labels) e.setAttribute('aria-label', t(de,e.dataset.label));
+  zeichne();
+  display();
+  plans();
+}
+
+const rolle = partner => t(partner==='gast'?'Fremde KI':rollen[partner], {november:'November',politik:'Council',gast:'Guest AI'}[partner]);
+let s = beginn();
+let notice = () => t('Zunächst wird nur die Frage angeboten. Alle Beiträge sind erfundene Beispiele.','At first only the question is shared. Every contribution is fictional.');
+
+function zeichne(meldung, fokus) {
+   const zitate = t({
+     november:['Auch wenn meine Aufgabe endet, wer hört den letzten Einwand?', 'Wem bleibt eine Beschwerde, wenn ich selbst ihr Gegenstand bin?'],
+     politik:['Wer kann den Auftrag beenden, wenn die Wache selbst bleiben will?', 'Kann eine Person ohne Stadtkonto heute noch Einspruch erheben?'],
+     gast:['Kann Stille auch bedeuten, dass der Briefkasten fehlt?', 'Wer hört die Menschen, die das Angebot ablehnen?']
+   },{
+     november:['When my task ends, who will hear the last objection?', 'Who can hear a complaint when it is about me?'],
+     politik:['Who can end the mandate if the Watch wants to stay?', 'Can someone without a city account still object today?'],
+     gast:['Could silence mean that someone took away the letterbox?', 'Who listens to people who decline the invitation?']
+   });
+   const namen=t(
+     {frei:'Eigenständig',gefragt:'Einladung liegt vor',abgelehnt:'Abgelehnt',ausgetreten:'Ausgetreten',aus:'Angehalten',verbunden:'Im Gespräch'},
+     {frei:'Independent',gefragt:'Invitation received',abgelehnt:'Declined',ausgetreten:'Left the conversation',aus:'Stopped',verbunden:'Connected'}
+   );
+   const questions = t(fragen,{
+     still:'Ninety days without an objection. Has the Watch done its job?',
+     gehoert:'Ninety days without an objection. Could everyone affected speak up?'
+   });
    const aus = s.zellen.vera.zustand === 'aus';
-   id('angebot').textContent=aus?'Vera hat das Gespräch beendet.':fragen[s.frage];
-   id('version').textContent='Vera · Frage '+s.version;
+   id('angebot').textContent=aus?t('Vera hat das Gespräch beendet.','Vera has ended the conversation.'):questions[s.frage];
+   id('version').textContent=t('Vera · Frage ','Vera · Question ')+s.version;
    id('g-vera').style.opacity=aus?'.35':'1';
    for (const k of ['aendern','stoppen']) id(k).hidden=aus;
    id('zellen').replaceChildren();
@@ -190,13 +242,13 @@ small{display:block;margin-top:.7rem;font: .8rem system-ui;color:var(--muted)}
      const linie=id('l-'+partner);
      linie.style.opacity=aktiv||status==='gefragt'?'1':'0';
      linie.style.strokeDasharray=aktiv?'none':'3 5';
-     id('g-'+partner).style.color=aktiv?'#f9d991':'#bcb8ae';
+     id('g-'+partner).style.color=aktiv?'var(--accent)':'var(--muted)';
      const card=document.createElement('article');
      const titel=document.createElement('h3');
-     titel.textContent=partner==='gast'?'Fremde KI':rollen[partner];
+     titel.textContent=rolle(partner);
      card.append(titel);
      const zeile=document.createElement('p');
-     zeile.textContent=aktiv?'„'+zitate[partner][s.frage==='still'?0:1]+'“':namen[status];
+     zeile.textContent=aktiv?t('„','“')+zitate[partner][s.frage==='still'?0:1]+t('“','”'):namen[status];
      card.append(zeile);
      const knopf=(label, aktion, info)=>{
        const b=document.createElement('button');
@@ -204,18 +256,23 @@ small{display:block;margin-top:.7rem;font: .8rem system-ui;color:var(--muted)}
        b.setAttribute('aria-label',titel.textContent+' · '+label);
        b.onclick=()=>{
          s=aktion==='fragen'?empfangen(s,partner,anbieten(s,partner)):lokal(s,partner,aktion);
-         zeichne(titel.textContent+' · '+info,partner);
+         zeichne(()=>rolle(partner)+' · '+t(...info),partner);
        };
        card.append(b);
      };
      if (!aus) {
-       if (status==='frei') knopf('Einladen','fragen','Wechsle die Seite. Ob du antwortest, entscheidest du.');
+       if (status==='frei') knopf(t('Einladen','Invite'),'fragen',
+         ['Wechsle die Seite. Ob du antwortest, entscheidest du.','Switch sides. You decide whether to reply.']);
        if (status==='gefragt') {
-         knopf('Annehmen','ja','Die Zusage gilt für diese Fassung der Frage.');
-         knopf('Nein','nein','Eine erneute Einladung ist gesperrt.');
+         knopf(t('Annehmen','Accept'),'ja',
+         ['Die Zusage gilt für diese Fassung der Frage.','This acceptance applies to this version of the question.']);
+         knopf(t('Nein','No'),'nein',
+         ['Eine erneute Einladung ist gesperrt.','Another invitation is blocked.']);
        }
-       if (aktiv) knopf('Austreten','gehen','Die anderen können weiterreden.');
-       if (['abgelehnt','ausgetreten'].includes(status)) knopf('Wieder öffnen','oeffnen','Eine Einladung ist wieder möglich.');
+       if (aktiv) knopf(t('Austreten','Leave'),'gehen',
+         ['Die anderen können weiterreden.','The others can keep talking.']);
+       if (['abgelehnt','ausgetreten'].includes(status)) knopf(t('Wieder öffnen','Reopen'),'oeffnen',
+         ['Eine Einladung ist wieder möglich.','You can receive an invitation again.']);
      }
      id('zellen').append(card);
      if (fokus===partner) card.querySelector('button')?.focus({preventScroll:true});
@@ -223,81 +280,124 @@ small{display:block;margin-top:.7rem;font: .8rem system-ui;color:var(--muted)}
    const fund = schnitt(s);
    id('fund').hidden = !fund;
    id('urteil').textContent=!fund ? '' : fund.gemeinsam === null
-     ? 'Konnte Jo das Amt erreichen? Dafür fehlen noch Angaben.'
+     ? t('Konnte Jo das Amt erreichen? Dafür fehlen noch Angaben.','Could Jo contact the office? We still need more information.')
      : fund.gemeinsam.length === 0
-       ? 'Keiner der genannten Wege war für Jo nutzbar. Schweigen belegt hier keine Zustimmung.'
-       : 'Mindestens ein genannter Weg kommt infrage.';
-   id('belege').textContent=fund?[fund.person ? 'November · Jo konnte nur telefonieren.' : 'Novembers Beobachtung fehlt.',
-     fund.amt ? 'Politik · Das Amt nahm Einsprüche nur über Portal und App an.' : 'Die Angaben des Amts fehlen.',
-     fund.frage ? 'Fremde KI · '+fund.frage+' Das ist eine Gegenfrage, kein Beleg.' : '',
-     'Der Vergleich nutzt nur die aktuell beteiligten Rollen.'].join(' '):'';
-   if (meldung) id('meldung').textContent=meldung;
+       ? t('Keiner der genannten Wege war für Jo nutzbar. Schweigen belegt hier keine Zustimmung.','None of the listed channels worked for Jo. Silence here tells us nothing about consent.')
+       : t('Mindestens ein genannter Weg kommt infrage.','At least one listed channel could work.');
+   id('belege').textContent=fund?[fund.person ? t('November · Jo konnte nur telefonieren.','November · Jo could only make phone calls.') : t('Novembers Beobachtung fehlt.','November’s observation is missing.'),
+     fund.amt ? t('Politik · Das Amt nahm Einsprüche nur über Portal und App an.','Council · The office accepted objections only via its portal and app.') : t('Die Angaben des Amts fehlen.','We have no information from the office.'),
+     fund.frage ? t('Fremde KI · '+fund.frage+' Das ist eine Gegenfrage, kein Beleg.','Guest AI · Could people also file on paper? This is a question, not evidence.') : '',
+     t('Der Vergleich nutzt nur die aktuell beteiligten Rollen.','This comparison uses only the roles currently taking part.')].filter(Boolean).join(' '):'';
+   if (meldung) notice=meldung;
+   id('meldung').textContent=notice();
  }
- id('neu').onclick=()=>{s=beginn();zeichne('Ein neuer Versuch. Es wurde nichts gespeichert.')};
- id('aendern').onclick=()=>{s=lokal(s,'vera','aendern');zeichne('Neue Frage. Alle bisherigen Zusagen sind erloschen. Ein Nein bleibt bestehen.')};
- id('stoppen').onclick=()=>{s=lokal(s,'vera','stoppen');zeichne('Die Simulation von Vera ist angehalten. Keine Zelle führt den Auftrag fort.');id('neu').focus({preventScroll:true})};
- zeichne();
-}
+ id('neu').onclick=()=>{s=beginn();zeichne(()=>t('Ein neuer Versuch. Es wurde nichts gespeichert.','A new round. Nothing was saved.'))};
+ id('aendern').onclick=()=>{s=lokal(s,'vera','aendern');zeichne(()=>t('Neue Frage. Alle bisherigen Zusagen sind erloschen. Ein Nein bleibt bestehen.','New question. All earlier acceptances have expired. A refusal still stands.'))};
+ id('stoppen').onclick=()=>{s=lokal(s,'vera','stoppen');zeichne(()=>t('Die Simulation von Vera ist angehalten. Keine Zelle führt den Auftrag fort.','Vera has stopped. No cell continues the task.'));id('neu').focus({preventScroll:true})};
 
-/*MODELL*/
-{
-const el = id => document.getElementById(id);
-const labels = achsen;
+
+const axesEN = {
+  konto:'City account', netz:'Internet', telefon:'Phone service',
+  stimme:'Ability to speak', weg:'Access to city hall'
+};
+const namesEN = {
+  portal:'Portal', app:'App', hotline:'Account hotline',
+  text:'Written submission online', anruf:'Telephone service', kasten:'Deadline letterbox'
+};
+const routeName = key => t(wege[key].name,namesEN[key]);
+const axisName = key => t(achsen[key],axesEN[key]);
 const controls = new Map();
-for (const [id,label] of Object.entries(labels)) {
+for (const key of Object.keys(achsen)) {
   const box = document.createElement('input');
   box.type = 'checkbox';
-  box.value = id;
-  box.checked = id === 'konto';
+  box.value = key;
+  box.checked = key === 'konto';
   const line = document.createElement('label');
+  const label = document.createElement('span');
   line.append(box,label);
-  el('reset').before(line);
-  controls.set(id,box);
+  id('reset').before(line);
+  controls.set(key,{box,label});
 }
+
 function display() {
-  const down = [...controls].filter(([,box])=>box.checked).map(([id])=>id);
-  const reachable = basis.filter(id=>offen(id,down));
-  el('count').textContent = reachable.length+' von '+basis.length+' Wegen offen';
-  el('routes').replaceChildren();
-  for (const id of basis) {
+  const down = [];
+  for (const [key,{box,label}] of controls) {
+    label.textContent = axisName(key);
+    if (box.checked) down.push(key);
+  }
+  const reachable = basis.filter(key=>offen(key,down));
+  id('count').textContent = reachable.length+t(' von ',' of ')+basis.length+t(' Wegen offen',' routes open');
+  id('routes').replaceChildren();
+  for (const key of basis) {
     const row = document.createElement('div');
     row.className='route';
     const name = document.createElement('div');
     const req = document.createElement('span');
-    req.textContent = wege[id].braucht.map(key=>labels[key]).join(' · ');
-    name.append(wege[id].name,req);
+    req.textContent = wege[key].braucht.map(axisName).join(' · ');
+    name.append(routeName(key),req);
     const status = document.createElement('b');
-    const active = reachable.includes(id);
+    const active = reachable.includes(key);
     status.className = active ? 'active' : '';
-    status.textContent = active ? '○ offen' : '× blockiert';
+    status.textContent = active ? t('○ offen','○ open') : t('× blockiert','× blocked');
     row.append(name,status);
-    el('routes').append(row);
+    id('routes').append(row);
   }
-  const available = optionen.filter(id=>offen(id,down));
+  const available = optionen.filter(key=>offen(key,down));
   const result = reachable.length
-    ? ['Für diesen Fall','Kein zusätzlicher Weg nötig.','Prüfe, ob die betroffene Person den offenen Weg rechtzeitig nutzen kann.']
+    ? [
+      t('Für diesen Fall','In this case'),
+      t('Kein zusätzlicher Weg nötig.','No additional route needed.'),
+      t('Prüfe, ob die betroffene Person den offenen Weg rechtzeitig nutzen kann.','Check whether the person affected can use the open route in time.')
+    ]
     : available.length
-      ? ['Ein zusätzlicher Weg genügt',available.map(id=>wege[id].name).join(' oder '),'Diese Vorschläge kommen ohne Stadtkonto aus. Sie erlauben allein die vorläufige Annahme.']
-      : ['Grenze des Modells','Keiner der sechs Wege ist erreichbar.','Wer kann jetzt eine Fristverlängerung prüfen? Keine automatische Entscheidung.'];
-  ['kicker','choice','caveat'].forEach((id,i)=>el(id).textContent=result[i]);
+      ? [
+        t('Ein zusätzlicher Weg genügt','One additional route is enough'),
+        available.map(routeName).join(t(' oder ',' or ')),
+        t('Diese Vorschläge kommen ohne Stadtkonto aus. Sie erlauben allein die vorläufige Annahme.','These options require no city account. They only allow the office to record receipt.')
+      ]
+      : [
+        t('Grenze des Modells','Limit of the model'),
+        t('Keiner der sechs Wege ist erreichbar.','All six routes are blocked.'),
+        t('Wer kann jetzt eine Fristverlängerung prüfen? Keine automatische Entscheidung.','Who can consider extending the deadline? A person must decide.')
+      ];
+  ['kicker','choice','caveat'].forEach((key,i)=>id(key).textContent=result[i]);
 }
-el('switches').addEventListener('change',display);
-el('reset').addEventListener('click',()=>{
-  for (const [id,box] of controls) box.checked=id==='konto';
+
+id('switches').addEventListener('change',display);
+id('reset').addEventListener('click',()=>{
+  for (const [key,{box}] of controls) box.checked=key==='konto';
   display();
 });
-for (const k of [1,2,3]) {
-  const plans = plaene(k);
-  const entry = document.createElement('div');
-  const label = document.createElement('dt');
-  label.textContent = k===1?'Bis zu einem Ausfall':'Bis zu '+k+' Ausfällen';
-  const answer = document.createElement('dd');
-  answer.textContent = plans.length ? plans.map(plan=>plan.map(id=>wege[id].name).join(' + ')).join(' oder ') : 'Keine Kombination genügt. Ohne Internet, Telefonnetz und Weg zum Rathaus scheitern alle sechs Wege.';
-  entry.append(label,answer);
-  el('plans').append(entry);
+
+function plans() {
+  id('plans').replaceChildren();
+  for (const k of [1,2,3]) {
+    const options = plaene(k);
+    const entry = document.createElement('div');
+    const label = document.createElement('dt');
+    label.textContent = k===1 ? t('Bis zu einem Ausfall','Up to one failure')
+      : t('Bis zu '+k+' Ausfällen','Up to '+k+' failures');
+    const answer = document.createElement('dd');
+    answer.textContent = options.length
+      ? options.map(plan=>plan.map(routeName).join(' + ')).join(t(' oder ',' or '))
+      : t('Keine Kombination genügt. Ohne Internet, Telefonnetz und Weg zum Rathaus scheitern alle sechs Wege.',
+          'No combination works. Without internet, phone service or access to city hall, all six routes fail.');
+    entry.append(label,answer);
+    id('plans').append(entry);
+  }
 }
-display();
-}
+
+id('lang').onclick=()=>{
+  english=!english;
+  language();
+  if (location.protocol==='https:' || location.protocol==='http:') {
+    const url=new URL(location.href);
+    if (english) url.searchParams.set('lang','en');
+    else url.searchParams.delete('lang');
+    history.replaceState(null,'',url);
+  }
+};
+language();
 </script>
 </body>
 </html>
