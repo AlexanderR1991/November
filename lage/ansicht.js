@@ -274,3 +274,14 @@ el('burst').onclick=()=>{
   el('result').replaceChildren(titel,liste,messung);
 };
 wechsel(0);
+
+const flut=faelle.findIndex(f=>f.id==='NV–249');
+if(flut>=0){
+  const uebung=el('zur-flut');
+  uebung.hidden=false;
+  uebung.onclick=()=>{
+    wechsel(flut);
+    location.hash='lage';
+    schalter[flut].focus({preventScroll:true});
+  };
+}

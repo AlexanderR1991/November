@@ -41,6 +41,17 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await q('#cases button').count(),4);
       assert.equal(await q('nav a:last-child').getAttribute('href'),'./militaer/'+suffix);
       assert.equal(await q('#vision').getAttribute('href'),'./vision/'+suffix);
+      await enter('.intro a[href="#lernen"]');
+      assert.equal(new URL(p.url()).hash,'#lernen');
+      assert.equal(await q('#lernfrage').innerText(),lang==='de'?'Was ich lernen möchte':'What I want to learn');
+      assert.match(await q('#lernen').innerText(),/Hainichen/);
+      assert.equal(await q('#lernen a[href^="https:"]').count(),2);
+      assert.equal(await q('.lernziele h3').count(),4);
+      await enter('#zur-flut');
+      assert.equal(new URL(p.url()).hash,'#lage');
+      assert.equal(await q('#caseID').textContent(),'NV–249');
+      assert(await q('#cases button:focus').count());
+      await q('#cases button').first().press('Enter');
       await enter('.intro .primary');
       assert.equal(new URL(p.url()).hash,'#lage');
       await enter('#expand');assert(await q('#app.expanded').count());
