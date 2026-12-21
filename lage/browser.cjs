@@ -75,6 +75,7 @@ module.exports=async function pruefeLage(p,root){
         await q('#delivery button').last().press('Enter');
         await enter('#next');
         assert(await q('#review').isVisible());
+        assert.equal(await q('#after .outlook').getAttribute('href'),'./vision/'+suffix+'#robotik');
         assert.equal(await q('#log li').count(),17);
         if(width===390&&i===0){
           const [dl]=await Promise.all([p.waitForEvent('download'),enter('#save')]);
@@ -94,16 +95,23 @@ module.exports=async function pruefeLage(p,root){
       assert.match(await q('#result h3').textContent(),/24.*976/);
       await fit(name+' Stapel');
       await Promise.all([p.waitForEvent('load'),enter('#vision')]);
-      assert.equal(await q('article section').count(),8);
+      assert.equal(await q('article section').count(),9);
+      assert.equal(await q('nav a[href="#robotik"]').count(),1);
       assert.equal(await q('html').getAttribute('lang'),lang);
       await fit(name+' Paper');
       await marke();
       if(width===1280){
         const pdf=await p.pdf({preferCSSPageSize:true});
-        assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,8);
+        assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,9);
       }
       await Promise.all([p.waitForEvent('load'),enter('article a[href$="#lage"]:visible')]);
       assert.equal(p.url(),root+suffix+'#lage');
+      await Promise.all([p.waitForEvent('load'),enter('#robotik')]);
+      assert.equal(p.url(),root+'vision/'+suffix+'#robotik');
+      assert(await q('#robotik h2:visible').isVisible());
+      assert.match(await q('#robotik .note:visible').innerText(),lang==='de'?/keine echten Einsatzdaten/:/no real incident data/);
+      await fit(name+' Robotik');
+      await Promise.all([p.waitForEvent('load'),enter('header .home')]);
       await Promise.all([p.waitForEvent('load'),enter('nav a:last-child')]);
       assert.equal(p.url(),root+'militaer/'+suffix);
       await fit(name+' Militär');

@@ -11,7 +11,8 @@ const chapters=[
   ['ansichten','Geräte und Rollen','Devices and roles'],
   ['technik','Technik und Zeit','Design and timing'],
   ['pruefung','Erprobung','Evaluation'],
-  ['finanzierung','Finanzierung','Funding']
+  ['finanzierung','Finanzierung','Funding'],
+  ['robotik','Rettungsrobotik','Rescue robotics']
 ];
 const folio=i=>String(i+1).padStart(2,'0');
 const font=name=>readFileSync('../schrift/'+name+'.woff').toString('base64');
@@ -31,7 +32,7 @@ const sections=chapters.map(([key,label,english],i)=>`
 <section id="${key}" tabindex="-1">
   <div class="folio">
     <strong>${both(label,english)}</strong>
-    <span>${both('21. Dezember 2026','21 December 2026')} &nbsp; / &nbsp; ${folio(i)} — 08</span>
+    <span>${both('21. Dezember 2026','21 December 2026')} &nbsp; / &nbsp; ${folio(i)} — ${folio(chapters.length-1)}</span>
   </div>
   ${i===1?'<p class="design">'+both('Zielbild für die Entwicklung · Kapitel 2 bis 6','Proposed design · Chapters 2 to 6')+'</p>':''}
   <div lang="de">${de[i]}</div>
@@ -49,12 +50,12 @@ writeFileSync('../dist/vision/index.html',`<!doctype html>
 <meta name="theme-color" content="#161b1f">
 ${favicon}
 <title>Ein Einsatz, viele Perspektiven · November</title>
-<meta name="description" content="Visionspapier für zivile Einsatzkräfte, Kommunen und Förderpartner. Vom Notruf über die gemeinsame Lagekarte bis zur Nachbesprechung.">
+<meta name="description" content="Visionspapier für zivile Einsatzkräfte, Kommunen und Förderpartner. Vom Notruf bis zur Nachbesprechung und ein Ausblick auf zivile Rettungsrobotik.">
 <script>
 if(new URLSearchParams(location.search).get('lang')==='en'){
   document.documentElement.lang='en';
   document.title='One incident, many perspectives · November';
-  document.querySelector('meta[name=description]').content='A proposal for civil emergency services, municipalities and funding partners. From the first call to the shared incident map and debrief.';
+  document.querySelector('meta[name=description]').content='A proposal for civil emergency services, municipalities and funding partners. From the emergency call to the debrief, with a look ahead at civilian rescue robotics.';
 }
 </script>
 <style>${css}</style>

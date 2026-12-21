@@ -8,9 +8,11 @@
 
 I keep reports together from the first emergency call to the debrief. See what changed, which sources disagree and who may need an update.
 
-**[Try the incident map](https://alexanderr1991.github.io/November/?lang=en#lage)** · [Eight-chapter vision paper](https://alexanderr1991.github.io/November/vision/?lang=en) · [Pilot project](https://alexanderr1991.github.io/November/?lang=en#pilot)
+**[Try the incident map](https://alexanderr1991.github.io/November/?lang=en#lage)** · [Nine-chapter vision paper](https://alexanderr1991.github.io/November/vision/?lang=en) · [Pilot project](https://alexanderr1991.github.io/November/?lang=en#pilot)
 
 The civilian browser prototype covers a road collision, a building fire, flooding and a missing person search. The commander chooses which updates to offer. Acceptance, refusal and withdrawal apply to a specific recipient and version. The [local model](lage/modell.js) uses fixed rules and fictional reports. A batch test sorts 1,000 records across four incidents. It measures local processing alone. Testing the network, devices and AI is a separate project. There is no live dispatch, radio, camera or device integration.
+
+**[Rescue robotics](https://alexanderr1991.github.io/November/vision/?lang=en#robotik)** · In the coming years, anonymised incident data approved separately for research could inform training and test scenarios for rescue drones and ground robots. The prototype collects no real incident data.
 
 [Military use](https://alexanderr1991.github.io/November/militaer/?lang=en) and the [ethics lab](https://alexanderr1991.github.io/November/labor.html?lang=en) have separate pages. Development focuses on civilian rescue.
 

@@ -67,7 +67,8 @@ h1{font-size:clamp(70px,6.5vw,110px);font-weight:700;letter-spacing:-.048em;marg
 .led{display:inline-block;background:var(--accent);border-radius:50%;width:7px;height:7px;flex:none}
 .paperBand,.more{background:var(--panel);border-block:1px solid var(--line)}
 .paper{gap:25px;padding:37px 0}
-.document{width:58px;height:66px;display:grid;place-items:center;border:1px solid #3c4850;border-radius:5px;background:linear-gradient(135deg,#252f36,#161e23);color:var(--accent)}
+.paper p{font-size:14px;line-height:1.45;margin-top:8px}
+.document{flex:none;width:58px;height:66px;display:grid;place-items:center;border:1px solid #3c4850;border-radius:5px;background:linear-gradient(135deg,#252f36,#161e23);color:var(--accent)}
 .document .i{width:32px;height:32px;stroke-width:1.25}
 .paper small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
 .paper h2{font-size:clamp(23px,2.1vw,32px);letter-spacing:-.03em}
@@ -122,6 +123,8 @@ h2{font-size:clamp(34px,3.35vw,54px)}
 #suggestion,#muted{margin:12px 0;color:#bdcbd3;font-size:14px}
 #delivery,#review{gap:6px;color:#b7c8d3;font-size:12px;flex-wrap:wrap;line-height:1.6}
 #review{white-space:pre-line;font-size:14px;margin-bottom:15px}
+.outlook{display:flex;align-items:center;gap:8px;width:fit-content;margin-top:16px;font-size:13px;color:var(--muted)}
+#robotik{scroll-margin-top:24px}
 #review:first-line{color:white;font-weight:600;line-height:2}
 #delivery>span{width:100%}
 .line{font-size:13px;gap:8px;border:1px solid #44505a;padding:6px 10px;min-height:36px;border-radius:4px}
