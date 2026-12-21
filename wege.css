@@ -36,19 +36,24 @@ body:not(.intro) #wege,body:not(.intro) #mehr{display:none}
 #wege .heute h3{max-width:38ch;line-height:1.24;text-wrap:pretty;letter-spacing:-.03em}
 .heute a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;margin-top:1rem}
 @media(max-width:760px){.heute{grid-template-columns:1fr;gap:1.7rem}}
-/* Öffentliche Ausgabe – Einführung, Entscheidungsvorlage und Übungen. */
+/* Zurück zur zivilen Anwendung, auch bei Direkteinstieg über eine Frage. */
+:root{--pfad:45px}
+.laborPfad{display:flex;align-items:center;justify-content:space-between;max-width:2020px;margin:auto;padding:0 var(--side);border-bottom:1px solid var(--line)}
+.laborPfad a{display:inline-flex;align-items:center;min-height:calc(var(--pfad) - 1px);color:var(--ice);font:500 .84rem Text,Arial,sans-serif;text-decoration:none}
+.laborPfad a:hover{color:var(--bronze);text-decoration:underline;text-underline-offset:5px}
+body:not(.intro) .shell{min-height:calc(100svh - var(--pfad))}
+
 body.intro:has(#wege) .shell{min-height:0;grid-template-rows:auto auto}
 body.intro:has(#wege) main{min-height:min(75svh,890px);padding-block:clamp(20px,4svh,55px)}
 body.intro:has(#wege) #caption{display:none}
 .intro h1.gruss{font:500 clamp(3.55rem,min(7.4vw,11.8svh),9.2rem)/1.01 Text,Arial,sans-serif;letter-spacing:-.076em;margin:.32em 0 .36em -.05em;text-wrap:nowrap}
-.gruss span{display:block}
 .gruss i{font-style:normal;color:var(--signal)}
 .startLinks,.papierLinks{display:flex;align-items:center;flex-wrap:wrap;gap:12px clamp(20px,2.25vw,43px);margin-top:clamp(1.7rem,4svh,3.2rem)}
-.startLinks a,.papierLinks a,.fallLink{display:inline-flex;align-items:center;gap:14px;min-height:48px;color:var(--ink);font:500 1rem Text,Arial,sans-serif;text-decoration:none;letter-spacing:-.022em}
+.startLinks a,.startLinks button,.papierLinks a,.fallLink{display:inline-flex;align-items:center;gap:14px;min-height:48px;color:var(--ink);font:500 1rem Text,Arial,sans-serif;text-decoration:none;letter-spacing:-.022em}
 .startLinks .startKnopf{background:#eff1f2;color:#0b0c0e;padding:15px 23px;border-radius:3px;min-height:55px}
 .startKnopf:before{content:'';border-block:6px solid transparent;border-left:10px solid currentColor}
 .nachUnten:after{content:'↓';color:var(--bronze);font-size:1.28em}
-.startKnopf:hover{background:var(--bronze)}
+.startLinks .startKnopf:hover{background:var(--bronze)}
 .nachUnten:hover{color:var(--bronze)}
 .rahmen{font-size:.82rem;color:#a6adb5;margin-top:1.25rem}
 #wege .behoerden,.rettungsFall{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;border-bottom:1px solid var(--line);padding:clamp(3.6rem,6.6vw,7.3rem) 0}
@@ -62,7 +67,8 @@ body.intro:has(#wege) #caption{display:none}
 #weg-einsatz svg{width:100%;height:auto}
 .fallLink{margin-top:1rem}
 .weiteres{padding:3rem 0 1rem}
-.wegTitel,.zeitBlock{border-top:1px solid var(--line);padding:clamp(3rem,6vw,6.5rem) 0}
+.wegTitel,.zeitBlock{padding:clamp(3rem,6vw,6.5rem) 0}
+.zeitBlock,#wege .behoerden{border-top:1px solid var(--line)}
 #wege .zeitBlock h2{font-size:clamp(2rem,3.4vw,4rem);max-width:28ch}
 #wege .zeitBlock p{max-width:68ch}
 .zeitBlock #welcome{margin-top:2rem;padding:0}
@@ -70,20 +76,24 @@ body.intro:has(#wege) #caption{display:none}
 @media(min-width:761px) and (max-width:1020px){
   .intro h1.gruss{font-size:6.95vw}
   .startLinks{gap:16px}
-  .startLinks a{font-size:.9rem;gap:9px}
+  .startLinks :is(a,button){font-size:.9rem;gap:9px}
   .startLinks .startKnopf{padding-inline:15px}
 }
 @media(max-width:760px){
+  body:not(.intro) figure{width:min(100%,42svh,450px,max(92px,calc(var(--rest,42svh) - var(--pfad))))}
   body.intro:has(#wege) main{min-height:0;padding:1rem 0 2.3rem}
   #wege .behoerden,#wege .rettungsFall{grid-template-columns:1fr;gap:1.65rem;padding:3rem 0}
   .intro h1.gruss{font-size:clamp(2.88rem,min(14.55vw,8svh),4.3rem)}
   .startLinks{gap:13px;margin-top:1.35rem}
-  .startLinks a{font-size:.9rem;gap:9px}
+  .startLinks :is(a,button){font-size:.9rem;gap:9px}
   .startLinks .startKnopf{padding:11px 15px;min-height:48px}
   .rahmen{font-size:.77rem;margin-top:.85rem}
 }
+@media(max-width:760px) and (max-height:650px){
+  .intro main:has(.gruss) figure{width:22svh}
+}
 @media(max-width:370px){
-  .startLinks a{font-size:.81rem;gap:8px}
+  .startLinks :is(a,button){font-size:.81rem;gap:8px}
   .startLinks .startKnopf{padding:11px}
   .startLinks{gap:12px}
 }

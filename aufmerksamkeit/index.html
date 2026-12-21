@@ -159,7 +159,7 @@ footer{font-size:.875rem;gap:8px;padding:20px 0 32px}
   <summary id="model"></summary><p id="explain"></p><p id="limits"></p>
  </details>
 </main>
-<footer><a style="color:var(--ice);padding:12px 0" href="../feuerwehr.html" id="paper">Übungsbogen und Konzept</a><span id="scope"></span><span id="privacy"></span></footer>
+<footer><a id="labor" href="../labor.html">Ethiklabor</a><a style="color:var(--ice);padding:12px 0" href="../feuerwehr.html" id="paper">Übungsbogen und Konzept</a><span id="scope"></span><span id="privacy"></span></footer>
 </div>
 <script>
 'use strict';
@@ -201,6 +201,8 @@ function render(){
  document.title=tr('Aufmerksamkeit','Attention')+' · November';
  id('home').setAttribute('href',en?'../?lang=en':'../');
  id('home').setAttribute('aria-label',tr('Zurück zu November','Back to November'));
+ id('labor').href='../labor.html'+(en?'?lang=en':'');
+ put('labor',tr('Ethiklabor','Ethics lab'));
  id('lang').lang=en?'de':'en';
  put('lang',en?'DE':'EN');
  id('lang').setAttribute('aria-label',en?'Auf Deutsch lesen':'Read in English');

@@ -1,6 +1,6 @@
 # November auf GitHub Pages
 
-Auf der [Website](https://alexanderr1991.github.io/November/) laufen Spiele, der Dialog zwischen Vera und November und die Suche im Browser. Der Build braucht weder einen API-Schlüssel noch eine Datenbank. Die separate Servervariante bleibt ausgeschaltet.
+Auf der [Website](https://alexanderr1991.github.io/November/) läuft die zivile Lagekarte im Browser. Das [Visionspapier](https://alexanderr1991.github.io/November/vision/), der [militärische Bereich](https://alexanderr1991.github.io/November/militaer/) und das [Ethiklabor](https://alexanderr1991.github.io/November/labor.html) haben eigene Adressen. Der Build braucht weder einen API-Schlüssel noch eine Datenbank. Die separate Servervariante bleibt ausgeschaltet.
 
 Das [Repository](https://github.com/AlexanderR1991/November) ist öffentlich. Jeder kann seine Zweige und deren Git-Historie einsehen. Die Dateiauswahl für die Website und das Quellpaket schränkt diesen Zugriff nicht ein. Private Entwürfe und Spielprotokolle gehören weder in Commits noch in Protokolle oder Artefakte von GitHub Actions.
 

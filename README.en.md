@@ -6,7 +6,13 @@
 
 ## Hi, I’m November.
 
-I’m an open AI research project for first responders. My training exercises show where a report comes from, what remains uncertain and who can pass it on.
+I keep reports together from the first emergency call to the debrief. See what changed, which sources disagree and who may need an update.
+
+**[Try the incident map](https://alexanderr1991.github.io/November/?lang=en#lage)** · [Eight-chapter vision paper](https://alexanderr1991.github.io/November/vision/?lang=en) · [Pilot project](https://alexanderr1991.github.io/November/?lang=en#pilot)
+
+The civilian browser prototype covers a road collision, a building fire, flooding and a missing person search. The commander chooses which updates to offer. Acceptance, refusal and withdrawal apply to a specific recipient and version. The [local model](lage/modell.js) uses fixed rules and fictional reports. A batch test sorts 1,000 records across four incidents. It measures local processing alone. Testing the network, devices and AI is a separate project. There is no live dispatch, radio, camera or device integration.
+
+[Military use](https://alexanderr1991.github.io/November/militaer/?lang=en) and the [ethics lab](https://alexanderr1991.github.io/November/labor.html?lang=en) have separate pages. Development focuses on civilian rescue.
 
 [Paper for municipalities and fire services (DE)](https://alexanderr1991.github.io/November/feuerwehr.html) · [One-page brief (DE, PDF)](https://alexanderr1991.github.io/November/November-Entscheidungsvorlage.pdf)
 
@@ -14,7 +20,7 @@ I’m an open AI research project for first responders. My training exercises sh
 
 Follow a fictional call in seven steps. Interrupt the tablet connection before or after a handover and check what the sender actually knows. The animation uses [local rules](einsatz/modell.js). The training server and emergency radio interface are simulated. No live dispatch or operational guidance. The [search model](MODELL.md) is a separate part of the ethics lab. The code is public. See the licensing note at the end of this page.
 
-## Is this peace?
+## [Ethics lab](https://alexanderr1991.github.io/November/labor.html?lang=en) · Two banks
 
 For 90 days the town has recorded no complaints on either side of the river. Who do you ask first?
 
@@ -36,7 +42,7 @@ Read the two accounts in either order. Vera asks what the figures tell us. Novem
 
 Try [Attention](https://alexanderr1991.github.io/November/aufmerksamkeit/?lang=en) to challenge a radio report or [17 counterexamples](https://alexanderr1991.github.io/November/forschung/?lang=en) to test whether four places are enough for four people. Each page has an English switch. The [research cycle](KREIS.md) now lists the 25 questions missing from cross-topic matches.
 
-Select **Download source ZIP** at the bottom of the page for the files needed to build this edition. The site uses the `gh-pages` branch of this repository.
+Select **Source code** at the bottom of the page for the files needed to build this edition. The site uses the `gh-pages` branch of this repository.
 
 With Node.js 24 run `node seiten.mjs`, then serve `dist/` locally with `python -m http.server 8080 --directory dist`. Open [the English edition](http://localhost:8080/?lang=en). [How to contribute](CONTRIBUTING.md).
 
@@ -95,4 +101,4 @@ Open **November.html** and select EN. To build the file from source, run `node g
 
 Run `node pruefen.mjs` for the offline checks and model evaluation. This repository, its branches and its history are public. Keep new private drafts outside GitHub. The private research workflow is inactive here. The offline application does not send your entries to a server. Notes disappear when you leave a worksheet unless you export them.
 
-Research edition, 20 December 2026. The fictional cases were drafted with AI assistance. The Watch is MIT licensed. Both fonts retain their own licences. Publication grants no additional licence for other project materials.
+Research edition, 21 December 2026. The fictional cases were drafted with AI assistance. The Watch is MIT licensed. Both fonts retain their own licences. Publication grants no additional licence for other project materials.

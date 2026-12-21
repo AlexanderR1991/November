@@ -14,13 +14,13 @@ function sprache(){
  const write=(id,value)=>$(id).querySelector('span').textContent=value;
  document.documentElement.lang=lang;
  document.querySelector('nav').setAttribute('aria-label',t('Sammlung','Collection'));
- document.title=$('wege')?t('November · KI-Forschung für Rettungskräfte','November · AI research for first responders'):t('November · Ist das Frieden?','November · Is this peace?');
+ document.title=$('wege')?t('November · Ethiklabor','November · Ethics lab'):t('November · Ist das Frieden?','November · Is this peace?');
  $('qLabel').textContent=t('Fragen','Questions');$('anzahl').textContent=n;
  $('testLabel').textContent=t('Gegenproben','Experiments');$('caseCount').textContent=kurztitel.length;
  $('wLabel').textContent=t('Werkstatt','Workshop');
  $('lang').textContent=t('EN','DE');label('lang',t('Switch to English','Auf Deutsch wechseln'));
  label('film',t('Film · 800 Millisekunden','Film · 800 milliseconds'));
- label('home',t('November · Startseite','November · Home'));
+ label('home',$('wege')?t('November · Zur Übersicht des Ethiklabors','November · Ethics lab overview'):t('November · Startseite','November · Home'));
  label('saved',t('Merkliste öffnen','Open bookmarks'));
  label('work',t('Werkstatt','Workshop'));
  label('previous',t('Vorige Frage','Previous question'));label('random',t('Zufällige andere Frage','Another random question'));

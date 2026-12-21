@@ -41,11 +41,27 @@ const server=createServer((req,res)=>{
    for(const lang of ['de','en']){
     console.log('Pages',width,lang);
     const suffix=lang==='en'?'?lang=en':'';
-    const home=async()=>{assert.equal(await q('html').getAttribute('lang'),lang);assert.equal(await q('.punkte i').count(),480);assert.equal(await q('.punkte .frei').count(),25);await fit('home')};
-    await p.goto(root+suffix);await home();
+    const labor=root+'labor.html'+suffix;
+    const labTitle=lang==='de'?'Ethiklabor':'Ethics lab';
+    const home=async()=>{
+      assert.equal(p.url().split('#')[0],labor);
+      assert.equal(await q('html').getAttribute('lang'),lang);
+      assert.equal(await p.title(),'November · '+labTitle);
+      assert.equal(await q('.punkte i').count(),480);
+      assert.equal(await q('.punkte .frei').count(),25);
+      assert.equal(await q('#zivil').getAttribute('href'),'./'+suffix);
+      assert.equal(await q('#lagebild').getAttribute('href'),'./'+suffix+'#lage');
+      await fit('lab');
+    };
+    const backToLab=async()=>{
+      assert.equal(await q('#home').getAttribute('href'),'../'+suffix);
+      await nav('#labor');await home();
+    };
+    await p.goto(labor);await home();
+    assert.equal(await q('meta[property="og:url"]').getAttribute('content'),'https://alexanderr1991.github.io/November/labor.html');
     assert.equal(await q('meta[property="og:image"]').getAttribute('content'),'https://alexanderr1991.github.io/November/teilen.png');
     assert.equal(await q('#projekt').getAttribute('href'),'https://github.com/AlexanderR1991/November');
-    assert.match(await q('#question').textContent(),/November\./);
+    assert.equal(await q('#question').textContent(),labTitle+'.');
     assert.equal(await q('#rettung').getAttribute('href'),'./einsatz/'+suffix);
     assert.equal(await q('#weg-einsatz #sz-pkw').count(),1);
     assert.equal(await q('#positionspapier').getAttribute('href'),'./feuerwehr.html');
@@ -108,7 +124,7 @@ const server=createServer((req,res)=>{
       assert.equal(await q('article a[href^="https:"]').count()>2,true);
       await nav('nav a:first-child');
     }
-    await nav('#home');await home();
+    await backToLab();
     await nav('#weg-angebot');await fit('offer');
     assert.equal(await q('html').getAttribute('lang'),lang);
     if(lang==='en'){
@@ -118,15 +134,20 @@ const server=createServer((req,res)=>{
      assert.match(await q('#count').innerText(),/^3 of 3/);
      await fit('paths');
     }
-    await nav('#home');await home();await nav('#weg-forschung');await fit('research');
+    await backToLab();await nav('#weg-forschung');await fit('research');
     assert.equal(await q('html').getAttribute('lang'),lang);
     assert.equal(await q('details.probe').count(),17);
     for(const [s,n] of [['#lift-open',4],['#lift-closed',3]]){await enter(s);assert.equal(await q('#score').textContent(),n+' / 4')}
     await enter('#N435 summary');await fit('N435');
+    assert.equal(await q('#back').getAttribute('href'),'../'+suffix);
+    assert.equal(await q('#labor').getAttribute('href'),'../labor.html'+suffix);
     await nav('#N435 .more a:last-child');
+    assert.equal(p.url(),labor+'#N435');
     assert.match(await q('#code').innerText(),/435/);await fit('question');
+    await nav('#zivil');assert.equal(p.url(),root+suffix);
    }
   }
+  await require('./lage/browser.cjs')(p,root);
   await require('./einsatz/browser.cjs')(p,root);
   assert.deepEqual(errors,[]);
   console.log('Pages · DE/EN, 4 Breiten, Unterpfad, Rückwege, 25 Verweise, 17 Befunde, Film und Widerruf geprüft.');

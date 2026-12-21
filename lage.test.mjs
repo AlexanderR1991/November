@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import beispiele from './lage/faelle.js';
+import Lage from './lage/modell.js';
+import {readFileSync} from 'node:fs';
+
+const de=beispiele(a=>a), en=beispiele((a,b)=>b);
+const {start,sicht,status,aendere}=Lage;
+test('Stabile Fall- und Quellenkennungen in beiden Sprachen',()=>{
+  assert.equal(new Set(de.map(f=>f.id)).size,4);
+  const daten=liste=>liste.map(({id,punkt,meldungen})=>[id,punkt,meldungen.map(({text,quelle,...m})=>m)]);
+  assert.deepEqual(daten(de),daten(en));
+  for (const fall of [...de,...en]){
+    assert.equal(fall.rollen.length,3);
+    assert.equal(new Set(fall.hinweise.flat()).size,9);
+    assert(fall.meldungen.every(m=>m.text.length>10));
+    assert.deepEqual(fall.zeiten,[...new Set(fall.zeiten)].sort());
+  }
+});
+test('Vier Übungen trennen Wiederholung, Abweichung und späte Korrektur',()=>{
+  for (const f of [...de,...en]) {
+    const bild=i=>sicht(f,i);
+    assert.deepEqual([0,1,2,3,4,5].map(i=>bild(i).stand),
+      ['gemeldet','gemeldet','gemeldet','offen','korrigiert','korrigiert']);
+    assert.equal(bild(3).journal.filter(m=>m.kopie).length,3);
+    assert.equal(bild(3).aktiv.filter(m=>m.ursprung==='A').length,1);
+    assert.equal(bild(4).letzte.alt,true);
+    assert.equal(bild(4).letzte.kopie,true);
+    assert(!bild(4).aktiv.some(m=>['A','D'].includes(m.ursprung)));
+    const teil={...f,meldungen:f.meldungen.filter(m=>m.ursprung!=='F')};
+    assert.equal(sicht(teil,4).stand,'offen');
+    const fremd={...f,meldungen:[...f.meldungen,{id:'sonst',phase:0,ersetzt:['A']}]};
+    assert.deepEqual(sicht(fremd,0),bild(0));
+  }
+});
+test('Jeder Hinweis hängt an Rolle und Fassung, auch bei Ablehnung und Rücknahme',()=>{
+  for(const f of [...de,...en]){
+    for(const frueh of [0,1,5]){
+      const s=aendere(start(f),'schritt',frueh);
+      assert.equal(aendere(s,'angeboten'),s);
+    }
+    const a=aendere(start(f),'schritt',2);
+    assert.equal(aendere(a,'angenommen'),a);
+    const stumm=aendere(a,'hinweise');
+    assert.equal(aendere(stumm,'angeboten'),stumm);
+    const b=aendere(a,'angeboten');
+    const c=aendere(b,'angenommen');
+    assert.equal(status(c),'angenommen');
+    assert.equal(status(c,1),'lokal');
+    assert.equal(status(aendere(c,'zurueck')),'zurueck');
+    const d=aendere(aendere(aendere(c,'rolle',1),'angeboten'),'abgelehnt');
+    assert.equal(status(d),'abgelehnt');
+    assert.equal(status(d,0),'angenommen');
+    assert.equal(aendere(d,'angeboten'),d);
+    const e=aendere(d,'schritt',3);
+    assert.equal(status(e),'lokal');
+    const g=aendere(aendere(e,'angeboten'),'schritt',4);
+    assert.equal(status(g),'lokal');
+    assert.equal(aendere(g,'angenommen'),g);
+    const h=aendere(aendere(g,'angeboten'),'schritt',5);
+    assert.equal(status(h),'angeboten');
+    assert.equal(aendere(h,'schritt',1).aktionen.length,0);
+  }
+});
+test('1.000 Eingänge, vier getrennte Einsätze und keine Wiederbelebung alter Angaben',()=>{
+  const bilder=Lage.stapel(de);
+  assert.equal(bilder.flatMap(b=>b.journal).length,1000);
+  assert.equal(bilder.flatMap(b=>b.journal).filter(m=>m.kopie).length,976);
+  bilder.forEach((b,i)=>{
+    assert.deepEqual(b.aktiv,sicht(de[i],4).aktiv);
+    assert.equal(b.letzte.alt,true);
+    assert.equal(b.stand,'korrigiert');
+    assert.equal(b.journal.length,250);
+    assert(b.journal.every(m=>m.id===de[i].id));
+  });
+});
+test('Lokale Karte ohne Gerätezugriff, Telemetrie und aktive Netzverbindung',()=>{
+  for(const path of ['lage/ansicht.js','lage/modell.js','lage/faelle.js','lage/stadt.svg']){
+    const code=readFileSync(path,'utf8');
+    assert.doesNotMatch(code,/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|mediaDevices|geolocation|localStorage|sessionStorage|indexedDB)\b/i);
+    assert.doesNotMatch(code,/<script|<foreignObject|href="(?!#)/i);
+  }
+});

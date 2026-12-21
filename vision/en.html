@@ -1,0 +1,109 @@
+<h1>One incident,<br>many perspectives.</h1>
+<p class="lead">A caller thinks there are two people in the car on City Bridge. Firefighters see one. By now, the original report has appeared in the incident log four times.</p>
+<p>November aims to follow an incident from the first emergency call through to the team debrief. All four entries trace back to a single call. When a new observation changes the picture, the system should show <strong>which statement has changed, what supports it and who may still be working from the previous version.</strong></p>
+<figure>
+<figcaption>Example · Three views of the same incident</figcaption>
+<ol class="roles">
+<li><strong>Dispatch</strong>Two occupants suspected. One call, several copies.</li>
+<li><strong>Incident command</strong>One person visible at the car. Occupant count uncertain.</li>
+<li><strong>Ambulance crew</strong>The second person may be outside the car.</li>
+</ol>
+</figure>
+<h3>What works today</h3>
+<p>The <a href="../?lang=en#lage">interactive map</a> plays through fictional incidents in the browser. The <a href="../einsatz/?lang=en">collision exercise</a> distinguishes approval, handoff and receipt. These exercises follow predefined rules. The website processes no real emergency calls and dispatches no responders.</p>
+<h3>What we want to test</h3>
+<p>We want to assess whether AI can extract useful details from multiple sources. People review each suggestion and decide whether to share it and with whom. We are looking for a municipality, emergency crews and technical partners to test this in stages with fictional data.</p>
+<!-- page -->
+<h2>From the first call to handover</h2>
+<p class="lead">A dispatcher handles the conversation. A provisional picture takes shape in parallel. The response can continue even when November is silent.</p>
+<ol class="steps">
+<li><h3>Receive a call</h3>Dispatch opens an incident with a unique ID. A language model could extract location, observations and uncertainty from an authorised excerpt. The reviewer can compare the draft with the caller’s words.</li>
+<li><h3>Link reports</h3>A second caller mentions the same bridge. Dispatch sees both sources and decides whether they belong together. Two collisions in the same place retain separate IDs. A mistaken merge can be undone along with the suggestions it affected.</li>
+<li><h3>Support dispatch and travel</h3>The responsible service alerts responders through its regular channels. It can approve a short supplementary update for crews en route. Approval covers only that version and those recipients.</li>
+<li><h3>Reassess at the scene</h3>A fresh observation, an expiry time or a conflicting report triggers a review. The incident commander sees the change, its time and its source. They can correct, defer or reject a proposed link.</li>
+<li><h3>Hand over and debrief</h3>Unresolved contradictions and missing receipts come first at a change of command. Afterwards, the team reconstructs what was known at each point. Later findings are clearly marked.</li>
+</ol>
+<p class="note"><strong>One incident can span several sectors.</strong> In a flood, one shared overview can connect local responses. Each service retains its own responsibilities and limited access.</p>
+<!-- page -->
+<h2>Tracing a correction</h2>
+<p class="lead">“I can see one person” describes the caller’s view. “There’s only one person” adds a claim.</p>
+<p>For a second test we reverse the order. The person who sees only one occupant calls first. All entries share the same incident ID. Each has its own identifier. November would record observation and arrival times separately, along with location, source, vehicle association and how long the information remains current.</p>
+<figure>
+<figcaption>Second variant · Bridge · Fictional times</figcaption>
+<dl class="records">
+<div><dt>09:12 · A</dt><dd>A caller sees one person in the car. <strong>Version 1</strong> reads “One person visible”. A tablet acknowledges receipt.</dd></div>
+<div><dt>09:13 · B</dt><dd>A witness thinks there was a second person. <strong>Version 2</strong> adds this possibility. Command approves the change. The tablet is now offline.</dd></div>
+<div><dt>09:14 · C</dt><dd>A second channel repeats report B. These two reports have the same source. The possibility remains unconfirmed.</dd></div>
+<div><dt>09:16 · D</dt><dd>The witness meant a different vehicle. B and its duplicate no longer support the claim. <strong>Version 3</strong> records that the total is still unknown.</dd></div>
+</dl>
+</figure>
+<h3>When the tablet reconnects</h3>
+<p>After fresh approval, the server offers the current correction referencing version 1. The obsolete version 2 stays out of the queue. A late receipt for version 1 leaves the status of version 3 unchanged.</p>
+<p>For each recipient, command can see what has been approved, sent and acknowledged by a device. Without a receipt, delivery remains uncertain. Only a response from the crew can establish whether someone understood the change.</p>
+<!-- page -->
+<h2>Four incidents, four decisions</h2>
+<p class="lead">A useful prompt makes it clear which decision depends on an uncertain report. You can play through these four fictional cases on the <a href="../?lang=en#lage">incident map</a>.</p>
+<dl class="cases">
+<div><dt>Road collision <small>Fire and ambulance crews</small></dt><dd>The second person walked from the bus stop to the car. Command can share the corrected occupant count. In the <a href="../einsatz/?lang=en">collision exercise</a> another detail remains open. November does not suggest a rescue sheet on the basis of the make alone.</dd></div>
+<div><dt>Building fire <small>Fire and welfare teams</small></dt><dd>Two doors share the number 8. A resident of an attic flat checks in at the assembly point. The welfare team adds that she lives in the rear building. Command can mark the report about her as resolved. Whether anyone else is inside remains open.</dd></div>
+<div><dt>Flood <small>Water rescue · Technical relief</small></dt><dd>A group reached River Meadow on foot via the footbridge. Water rescue sees water on the road. Command can qualify the broad statement “assembly point accessible” with the actual route used and the time of the observation. Vehicle access remains unconfirmed.</dd></div>
+<div><dt>Missing person <small>Search dogs · Police</small></dt><dd>A photograph from the edge of the woods arrives today but was taken yesterday. The search lead can move the sighting to the timeline and withdraw the current map pin. Crews see why it disappeared. The person’s whereabouts remain unknown.</dd></div>
+</dl>
+<p class="note"><strong>A shared test.</strong> During the debrief, the team compares the first display with the later correction. One particularly valuable case is when a person spotted a mistaken link before the software did.</p>
+<!-- page -->
+<h2>A view for incident command</h2>
+<p class="lead">The map should show at a glance what has changed since handover. A second look reveals the evidence.</p>
+<p>On the incident commander’s tablet, locations, sectors and reports appear in layers. Tapping an item reveals its source, age, conflicting accounts and most recent approval. A timeline reconstructs an earlier view. A clear replay indicator distinguishes that view from the current picture.</p>
+<h3>Match the device to the task</h3>
+<dl class="records">
+<div><dt>Dispatch desk</dt><dd>The dispatcher can compare the original wording with the machine draft and correct mistaken links before sharing information.</dd></div>
+<div><dt>Vehicle</dt><dd>Crews can choose to see just their sector and the most recently confirmed picture. The age and connection status remain visible during an outage.</dd></div>
+<div><dt>Earpiece and glasses</dt><dd>A short sentence or a line of text could convey the approved change. Each channel can be turned off separately. A device receipt cannot speak for the crew.</dd></div>
+<div><dt>Helmet camera</dt><dd>A camera sees only part of the scene. The lab can start with one synthetic frame marked with time and viewing direction. Hidden areas remain unknown. Continuous streaming is outside the proposed test.</dd></div>
+</dl>
+<h3>Declining is simple</h3>
+<p>The organisation sets access rights. Within those limits each person can request fewer prompts, mute them or switch them off entirely. A withdrawn statement loses its current status on connected devices even when prompts are muted. Existing reporting channels and binding instructions remain independent of the optional display.</p>
+<!-- page -->
+<h2>What should fit into 500 milliseconds</h2>
+<p class="lead">A report from a tablet should appear even while speech recognition is processing another report. This calls for separate paths for structured reports and AI analysis.</p>
+<figure>
+<figcaption>Proposed architecture · Isolated training network</figcaption>
+<ol class="steps compact">
+<li><h3>Receive on the test server</h3>A simulator supplies structured reports to the test network. Live dispatch and emergency radio systems remain disconnected. The server checks identifiers, timestamps, permissions and duplicate deliveries. Uncertain associations stay separate for review.</li>
+<li><h3>Compute changes</h3>An event log links reports to the statements they support. Only affected statements need review. A separate AI service can suggest additional drafts with references to sources.</li>
+<li><h3>Update the view</h3>Command sees the change first. For other roles, the server checks human approval, permissions and selected channels. If the server fails, each device marks the last local update as stale.</li>
+</ol>
+</figure>
+<h3>Proposed load test</h3>
+<p>We would feed in 1,000 structured reports over ten seconds. For each, the clock starts at server receipt and ends at the visible update on the review screen in the test network. Clocks must be synchronised. Timing uncertainty and missing updates will be reported separately.</p>
+<p class="note"><strong>Target · p95 below 500 ms.</strong> At least 950 of the 1,000 reports should appear in less than half a second. This is a hypothesis. There are no measured results yet.</p>
+<p>We will also report the median, worst case, losses and errors during concurrent corrections. Speech recognition, human review, delivery to other devices and acknowledgement will each be measured separately. A fast display can still show the wrong information.</p>
+<!-- page -->
+<h2>How to assess the benefit</h2>
+<p class="lead">First count the mistakes that remain. Then measure the extra work and the time the whole team needs.</p>
+<h3>01 · A comparison with paper</h3>
+<p>Two groups alternate between a screen and paper. They give each other copies of the same fictional report. The facilitator then withdraws a piece of evidence. The groups check originals and copies separately. On the second evening the starting order changes. Knowing the outcome creates a learning advantage.</p>
+<h3>02 · A trial with several devices</h3>
+<p>In an isolated test environment, the team repeats identical cases with and without AI suggestions. The facilitator introduces duplicate sources, reverses arrival times and disconnects a tablet. A deliberately flawed summary tests whether the display is given too much weight.</p>
+<dl class="records">
+<div><dt>Quality</dt><dd>Report outdated statements per copy received, unsupported merges and missed corrections, showing both numerator and denominator.</dd></div>
+<div><dt>Workload</dt><dd>Count queries, interruptions and rework by role. Time saved at the dispatch desk may create more work in the field.</dd></div>
+<div><dt>Stop criteria</dt><dd>End the digital trial if real incident data appears, a withdrawal fails, an unauthorised release occurs or anyone is penalised for declining. Investigate before repeating the test.</dd></div>
+</dl>
+<h3>Before any change of purpose</h3>
+<p>The facilitator reviews only group results and destroys exercise forms that evening. Any other use calls for prior review of privacy, access, retention, IT security and operating responsibilities. The EU AI Act lists evaluation of emergency calls and prioritisation of emergency response in <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3">Annex III, point 5(d)</a>. Assess classification under <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6">Article 6</a> for each intended function. This exercise provides no authority for operational use.</p>
+<!-- page -->
+<h2>A first step partners can fund</h2>
+<p class="lead">We are looking for a venue, two small groups and a facilitator to review the exercise with us. A municipality can consider this first step independently of any technical development.</p>
+<h3>Stage A · Two 45-minute evenings</h3>
+<p>The <a href="../feuerwehr.html">proposal for Saxony (German)</a> includes the agenda, observation sheet and a sample budget for the <a href="../aufmerksamkeit/?lang=en">attention exercise</a>. It assumes an existing room and computer. All hourly rates are illustrative planning assumptions.</p>
+<dl class="budget">
+<div><dt>Preparation, IT, data protection, facilitation and evaluation · 24 hours of work</dt><dd>€1,545</dd></div>
+<div><dt>Allowance for revisions · 20%</dt><dd>€309</dd></div>
+<div><dt>Planning total for one site</dt><dd>€1,854</dd></div>
+</dl>
+<p>Twelve participants would contribute a further 18 person-hours in total. The budget excludes equipment purchases, travel, external assessments and operations. This estimate carries no funding commitment.</p>
+<h3>Stage B · A separately funded technical trial</h3>
+<p>A dispatch partner could provide a training workstation. An IT partner could provide an isolated server and test network. We need two tablets for the first device comparison. A later trial could use loaned earpieces, smart glasses and a camera.</p>
+<p>Before starting, we will seek estimates and quotes for development, independent assessment and support. Funding could be tied to a reproducible test setup, a record of errors and timings, and a joint decision on whether to continue. A well-founded decision to stop would also be a useful outcome.</p>
+<p class="note"><a href="../?lang=en#pilot">Join the pilot</a> · <a href="../?lang=en#lage">Open the map</a> · <a href="../November-Entscheidungsvorlage.pdf">Municipal brief (PDF, German)</a></p>

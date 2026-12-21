@@ -1,0 +1,96 @@
+const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+
+module.exports=async function pruefeLage(p,root){
+  const q=s=>p.locator(s);
+  const enter=s=>q(s).first().press('Enter');
+  const fit=async label=>{
+    await p.evaluate(()=>document.fonts.ready);
+    const bad=await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('button:not(.unit),h1,h2,.paper,.side,nav,summary')].filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.id||n.tagName,n.scrollWidth,n.clientWidth]));
+    assert.deepEqual(bad,[],label);
+  };
+  for (const width of [320,390,768,1280]){
+    await p.setViewportSize({width,height:width===320?568:850});
+    for(const lang of ['de','en']){
+      const suffix=lang==='en'?'?lang=en':'';
+      const name='Lage '+width+' '+lang;
+      await p.goto(root+suffix);
+      await fit(name);
+      assert.equal(await q('html').getAttribute('lang'),lang);
+      assert.equal(await q('#cases button').count(),4);
+      assert.equal(await q('nav a:last-child').getAttribute('href'),'./militaer/'+suffix);
+      assert.equal(await q('#vision').getAttribute('href'),'./vision/'+suffix);
+      await enter('.intro .primary');
+      assert.equal(new URL(p.url()).hash,'#lage');
+      await enter('#expand');assert(await q('#app.expanded').count());
+      await p.keyboard.press('Escape');
+      assert.equal(await q('#app.expanded').count(),0);
+      await enter('#play');await enter('#play');
+      await enter('#zoomIn');await enter('#zoomOut');await enter('#resetView');
+      for(let i=0;i<4;i++){
+        await q('#cases button').nth(i).press('Enter');
+        assert.equal(await q('#caseID').textContent(),'NV–'+(247+i));
+        assert.equal(await q('#delivery button').count(),0);
+        await enter('#next');await enter('#next');
+        await q('#tips').press('Space');
+        assert(await q('#detail').isHidden());
+        await q('#tips').press('Space');
+        await q('#role').selectOption('2');
+        await enter('#delivery button');
+        await enter('#delivery button');
+        await enter('#next');
+        assert.equal(await q('#state').getAttribute('data-stand'),'offen');
+        assert(await q('#compare').isVisible());
+        await fit(name+' vor Ort');
+        await q('#units button').nth(1).press('Enter');
+        assert.equal(await q('#role').inputValue(),'1');
+        await enter('#delivery button');
+        await q('#delivery button').nth(1).press('Enter');
+        await enter('#next');
+        assert.equal(await q('#state').getAttribute('data-stand'),'korrigiert');
+        assert.equal(await q('#delivery button').count(),1);
+        await fit(name+' Korrektur');
+        await enter('#delivery button');
+        await q('#delivery button').last().press('Enter');
+        await enter('#next');
+        assert(await q('#review').isVisible());
+        assert.equal(await q('#log li').count(),17);
+        if(width===390&&i===0){
+          const [dl]=await Promise.all([p.waitForEvent('download'),enter('#save')]);
+          const text=readFileSync(await dl.path(),'utf8');
+          assert(text.includes('NV–247'));
+          assert(text.includes(lang==='de'?'frühere Fassung':'earlier version'));
+          assert(!text.includes('NV–248'));
+        }
+        await enter('summary');await fit(name+' Nachbesprechung');
+      }
+      await q('#cases button').first().press('Enter');
+      assert.equal(await q('#log li').count(),17);
+      await enter('#play');
+      assert.equal(await q('#log li').count(),1);
+      await enter('#burst');
+      assert.equal(await q('#result li').count(),4);
+      assert.match(await q('#result h3').textContent(),/24.*976/);
+      await fit(name+' Stapel');
+      await Promise.all([p.waitForEvent('load'),enter('#vision')]);
+      assert.equal(await q('article section').count(),8);
+      assert.equal(await q('html').getAttribute('lang'),lang);
+      await fit(name+' Paper');
+      if(width===1280){
+        const pdf=await p.pdf({preferCSSPageSize:true});
+        assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,8);
+      }
+      await Promise.all([p.waitForEvent('load'),enter('article a[href$="#lage"]:visible')]);
+      assert.equal(p.url(),root+suffix+'#lage');
+      await Promise.all([p.waitForEvent('load'),enter('nav a:last-child')]);
+      assert.equal(p.url(),root+'militaer/'+suffix);
+      await fit(name+' Militär');
+      await Promise.all([p.waitForEvent('load'),enter('nav a:first-child')]);
+      assert.equal(p.url(),root+suffix);
+      console.log(name,'· 4 Fälle, Fassung, Rolle, Übersicht und Rückwege geprüft');
+    }
+  }
+  await p.goto(root+'?lang=en#N435').catch(e=>{if(!e.message.includes('ERR_ABORTED'))throw e});
+  await p.waitForURL(root+'labor.html?lang=en#N435');
+  assert.match(await q('#code').innerText(),/435/);
+};
