@@ -582,6 +582,14 @@ h2{letter-spacing:-.05em}
   .tools a#lang .i,nav a[href="#pilot"]{display:none}
   .text .actions{flex-direction:column;align-items:flex-start;gap:0}
 }
+.medband{border-bottom:1px solid var(--line)}
+#medizin{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:8%;padding-block:clamp(44px,5vw,86px)}
+#medizin h2{margin:18px 0;font-size:clamp(32px,3.8vw,64px)}
+#medizin p{max-width:60ch}
+#medizin .zeiten{display:flex;align-items:center;gap:.32em;font:clamp(34px,4.2vw,79px)/1 var(--mono);letter-spacing:-.06em}
+.zeiten span{flex:1;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 9%);height:22px;border-right:1px solid}
+.zeiten span:after{content:'';display:block;background:var(--signal);height:2px;margin-top:10px}
+@media(max-width:800px){#medizin{grid-template-columns:1fr;gap:30px}#medizin .zeiten{max-width:460px}}
 
 </style>
 </head>
@@ -621,6 +629,16 @@ h2{letter-spacing:-.05em}
       <p><span data-en="A caller thinks there are two people in the car. Firefighters see only one. Where is the second person?">Eine Anruferin vermutet zwei Menschen im Auto. Die Feuerwehr sieht nur einen. Wo ist die zweite Person?</span></p>
       <span class="read"><span data-en="Read the vision paper">Visionspapier lesen</span> <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></span>
     </div>
+  </a>
+</section>
+<section class="wrap medband">
+  <a id="medizin" href="./medizin/">
+    <div><div class="eyebrow"><span data-en="Medical research · 01">Medizinische Forschung · 01</span></div>
+      <h2><span data-en="When did it start?">Wann fing es an?</span></h2>
+      <p><span data-en="At 08:10 a daughter notices her father’s speech has changed. At the hospital, the record says it started at 08:10. Replay a fictional stroke handover and see what an old copy can change.">Um 08:10 fällt einer Tochter auf, dass ihr Vater anders spricht. In der Klinik steht 08:10 als Beginn. Spiele die Übergabe bei Schlaganfallverdacht durch und schau, was eine alte Kopie verändern kann.</span></p>
+      <span class="read"><span data-en="Check the fictional handover">Fiktive Übergabe prüfen</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></span>
+    </div>
+    <div class="zeiten" aria-hidden="true">07:40<span></span>08:10</div>
   </a>
 </section>
 <section id="lernen" class="wrap lernen" aria-labelledby="lernfrage">
