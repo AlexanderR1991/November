@@ -96,7 +96,8 @@ h1{font-size:clamp(70px,6.5vw,110px);font-weight:700;letter-spacing:-.048em;marg
 .led{display:inline-block;background:var(--accent);border-radius:50%;width:7px;height:7px;flex:none}
 .paperBand,.more{background:var(--panel);border-block:1px solid var(--line)}
 .paper{gap:25px;padding:37px 0}
-.document{width:58px;height:66px;display:grid;place-items:center;border:1px solid #3c4850;border-radius:5px;background:linear-gradient(135deg,#252f36,#161e23);color:var(--accent)}
+.paper p{font-size:14px;line-height:1.45;margin-top:8px}
+.document{flex:none;width:58px;height:66px;display:grid;place-items:center;border:1px solid #3c4850;border-radius:5px;background:linear-gradient(135deg,#252f36,#161e23);color:var(--accent)}
 .document .i{width:32px;height:32px;stroke-width:1.25}
 .paper small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
 .paper h2{font-size:clamp(23px,2.1vw,32px);letter-spacing:-.03em}
@@ -151,6 +152,8 @@ h2{font-size:clamp(34px,3.35vw,54px)}
 #suggestion,#muted{margin:12px 0;color:#bdcbd3;font-size:14px}
 #delivery,#review{gap:6px;color:#b7c8d3;font-size:12px;flex-wrap:wrap;line-height:1.6}
 #review{white-space:pre-line;font-size:14px;margin-bottom:15px}
+.outlook{display:flex;align-items:center;gap:8px;width:fit-content;margin-top:16px;font-size:13px;color:var(--muted)}
+#robotik{scroll-margin-top:24px}
 #review:first-line{color:white;font-weight:600;line-height:2}
 #delivery>span{width:100%}
 .line{font-size:13px;gap:8px;border:1px solid #44505a;padding:6px 10px;min-height:36px;border-radius:4px}
@@ -399,8 +402,9 @@ footer{border-top:1px solid var(--line)}
 <section class="paperBand">
   <a class="wrap paper" href="./vision/" id="vision">
     <div class="document"><svg aria-hidden="true" class="i"><use href="#nv-papier"/></svg></div>
-    <div><small><span lang="de">Visionspapier &nbsp; / &nbsp; 8 Kapitel</span><span lang="en">Vision paper &nbsp; / &nbsp; 8 chapters</span></small>
-    <h2><span lang="de">Ein Einsatz, viele Perspektiven.</span><span lang="en">One incident, many perspectives.</span></h2></div>
+    <div><small><span lang="de">Visionspapier &nbsp; / &nbsp; 9 Kapitel</span><span lang="en">Vision paper &nbsp; / &nbsp; 9 chapters</span></small>
+    <h2><span lang="de">Ein Einsatz, viele Perspektiven.</span><span lang="en">One incident, many perspectives.</span></h2>
+    <p><span lang="de">Wie freigegebene Einsatzdaten künftig beim Training von Rettungsrobotern helfen könnten.</span><span lang="en">How incident data approved for research could help train rescue robots.</span></p></div>
     <span class="read"><span lang="de">Paper lesen</span><span lang="en">Read paper</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></span>
   </a>
 </section>
@@ -408,7 +412,7 @@ footer{border-top:1px solid var(--line)}
   <div id="lage" class="eyebrow"><span lang="de">Interaktive Simulation</span><span lang="en">Interactive simulation</span></div>
   <h2><span lang="de">Die Lagekarte der Einsatzleitung</span><span lang="en">The incident commander’s map</span></h2>
   <p class="lead"><span lang="de">Wähle einen Einsatz und blättere durch die Meldungen. Du entscheidest, wer einen Hinweis erhält. Jede Person kann ihn ablehnen.</span><span lang="en">Choose an incident and step through its reports. You decide who gets an update. Each recipient can decline it.</span></p>
-  <noscript><span lang="de">Die Übung benötigt JavaScript. Alle acht Kapitel des Visionspapiers sind ohne JavaScript lesbar.</span><span lang="en">This exercise needs JavaScript. You can read the entire paper without it.</span></noscript>
+  <noscript><span lang="de">Die Übung benötigt JavaScript. Alle Kapitel des Visionspapiers sind ohne JavaScript lesbar.</span><span lang="en">This exercise needs JavaScript. You can read the entire paper without it.</span></noscript>
   <div id="app">
     <div id="cases"></div>
     <div class="board">
@@ -450,6 +454,7 @@ footer{border-top:1px solid var(--line)}
           </div>
           <div id="after" hidden><div id="review"></div>
             <button class="line" id="save"><svg aria-hidden="true" class="i"><use href="#nv-download"/></svg> <span lang="de">Protokoll speichern</span><span lang="en">Save log</span></button>
+            <a class="outlook" href="./vision/#robotik"><span lang="de">Was Rettungsroboter aus Einsätzen lernen könnten</span><span lang="en">What rescue robots could learn from incidents</span> <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a>
           </div>
         </div>
       </div>
@@ -479,6 +484,7 @@ footer{border-top:1px solid var(--line)}
       <a href="./einsatz/"><span>01</span><div><h3><span lang="de">Vom Notruf zum Fahrzeug</span><span lang="en">From call to vehicle</span></h3><p><span lang="de">Verfolge einen Unfall in sieben Schritten. Trenne die Verbindung und prüfe, ob die Leitstelle eine Korrektur erhalten hat.</span><span lang="en">Follow a crash in seven steps. Interrupt the connection and check whether dispatch received a correction.</span></p></div><svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a>
       <a href="./aufmerksamkeit/"><span>02</span><div><h3><span lang="de">Zwei Autos, eine Verwechslung</span><span lang="en">Two cars, one mix-up</span></h3><p><span lang="de">Am Tor steht ein BMW. Im Hof sieht eine Helferin vier Ringe. Zieh den falschen Hinweis zurück und vergleiche die Einträge.</span><span lang="en">There’s a BMW at the gate. A responder sees four rings in the yard. Withdraw the mistaken match and compare the records.</span></p></div><svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a>
       <a href="./vision/#technik"><span>03</span><div><h3><span lang="de">Eine halbe Sekunde als Prüfziel</span><span lang="en">Testing a half-second target</span></h3><p><span lang="de">Im Testnetz sollen 95 % der strukturierten Meldungen in unter 500 ms sichtbar sein. Der Belastungstest steht noch aus.</span><span lang="en">The goal is to display 95% of structured reports in under 500 ms on a test network. Load testing is still ahead.</span></p></div><svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a>
+      <a id="robotik" href="./vision/#robotik"><span>04</span><div><h3><span lang="de">Wie Rettungsroboter aus Einsätzen lernen könnten</span><span lang="en">How rescue robots could learn from incidents</span></h3><p><span lang="de">Aus den Einsatzdaten der kommenden Jahre könnten Übungen für Drohnen und Bodenroboter entstehen. Dafür müssten die Daten anonymisiert und für die Forschung freigegeben sein. Heute sammle ich keine echten Einsatzdaten.</span><span lang="en">In the coming years, anonymised incident data approved for research could help train and test rescue drones and ground robots. I collect no real incident data today.</span></p></div><svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a>
     </div>
   </div>
 </section>
