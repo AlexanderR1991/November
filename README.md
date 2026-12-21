@@ -10,11 +10,13 @@
 
 Ich führe die Meldungen zu einem Einsatz zusammen. Vom ersten Notruf bis zur Nachbesprechung siehst du, was sich ändert, welche Quellen sich widersprechen und wem du eine Korrektur anbieten kannst.
 
-**[Lagekarte ausprobieren](https://alexanderr1991.github.io/November/#lage)** · [Visionspapier in acht Kapiteln](https://alexanderr1991.github.io/November/vision/) · [Pilotprojekt](https://alexanderr1991.github.io/November/#pilot)
+**[Lagekarte ausprobieren](https://alexanderr1991.github.io/November/#lage)** · [Visionspapier in neun Kapiteln](https://alexanderr1991.github.io/November/vision/) · [Pilotprojekt](https://alexanderr1991.github.io/November/#pilot)
 
 Der zivile Browser-Prototyp spielt vier Einsätze durch. Beim Verkehrsunfall geht es um die zweite Person, beim Gebäudebrand um zwei Eingänge mit derselben Hausnummer. Beim Hochwasser geraten Fußweg und Zufahrt durcheinander. Bei der Vermisstensuche kommt ein altes Foto verspätet an. Die Leitung entscheidet über jeden Hinweis. Annahme, Ablehnung und Rücknahme gelten je Empfänger und Fassung.
 
 Das [Modell](lage/modell.js) arbeitet mit [fiktiven, strukturierten Meldungen](lage/faelle.js) und festen Regeln. Eine lokale Probe sortiert 1.000 Eingänge für vier Einsätze. Die angezeigte Rechenzeit umfasst weder KI-Auswertung noch Übertragung oder Darstellung. Der geplante End-to-End-Test im Übungsnetz steht aus. Es gibt keine Anbindung an Notruf, Funk, Kamera oder echte Einsatzgeräte.
+
+**[Ausblick auf die Rettungsrobotik](https://alexanderr1991.github.io/November/vision/#robotik)** · Über die kommenden Jahre könnten anonymisierte, gesondert für die Forschung freigegebene Einsatzdaten zu Trainings- und Prüffällen für Rettungsdrohnen und Bodenroboter werden. Der Prototyp sammelt keine echten Einsatzdaten.
 
 [Militärische Nutzung](https://alexanderr1991.github.io/November/militaer/) und [Ethiklabor](https://alexanderr1991.github.io/November/labor.html) sind getrennt erreichbar. Der Schwerpunkt der Produktentwicklung liegt auf ziviler Rettung.
 

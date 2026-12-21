@@ -73,7 +73,7 @@ footer{border-top:1px solid var(--rule);margin-top:4rem;padding:1.5rem 0 2.5rem;
  main{display:block;width:min(90%,47rem);padding-top:2rem}
  aside{position:static;margin-bottom:3rem}
  .eyebrow,.back{display:none}
- nav{grid-template-columns:repeat(4,1fr);column-gap:.8rem;font-size:.85rem}
+ nav{grid-template-columns:repeat(3,1fr);column-gap:.8rem;font-size:.85rem}
  nav a{gap:.4rem}
  nav b{font-size:.74rem}
  h1{font-size:clamp(2.55rem,10vw,5.2rem)}
@@ -81,6 +81,7 @@ footer{border-top:1px solid var(--rule);margin-top:4rem;padding:1.5rem 0 2.5rem;
 @media screen and (max-width:44rem){
  body{font-size:1rem}
  nav{grid-template-columns:1fr 1fr}
+ nav a:last-child:nth-child(odd){grid-column:1/-1}
  aside{margin-bottom:2rem}
  header .wrap{gap:1rem}
  header .map{display:none}
