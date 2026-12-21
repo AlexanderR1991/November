@@ -375,6 +375,23 @@ footer{border-top:1px solid var(--line)}
 .zone-plan .primary{padding:0 15px}
 @media(min-width:1001px){.compact-plan{display:none}}
 
+/* Lernen am Beispiel Eilenburg */
+.lernen,.lernprobe{display:grid;grid-template-columns:1fr 1.14fr;column-gap:8%;align-items:start}
+.lernen{padding-block:clamp(50px,5.5vw,86px);border-bottom:1px solid var(--line);row-gap:36px}
+.lernort a{color:var(--fg);text-decoration:underline;text-decoration-color:#677783;text-underline-offset:4px}
+.lernort a:hover,.lernort .i{color:var(--accent)}
+.lernort .uferfrage{font-size:clamp(22px,1.9vw,30px);line-height:1.32;color:var(--fg);letter-spacing:-.03em;margin:24px 0}
+#zur-flut{display:flex;margin-top:16px;text-align:left;font-size:15px}
+.lernziele>div+div{margin-top:19px;border-top:1px solid var(--line);padding-top:19px}
+.lernziele h3{margin-bottom:7px;font-size:19px}
+.lernziele p,.lernprobe p{font-size:15px;line-height:1.55}
+.lernprobe{grid-column:1/-1;border-top:1px solid var(--line);padding-top:30px}
+.lernprobe blockquote{margin:0;padding-left:19px;border-left:2px solid var(--accent);font-size:clamp(19px,1.55vw,24px);line-height:1.4;letter-spacing:-.025em;text-wrap:pretty}
+@media(max-width:840px){
+  .lernen,.lernprobe{grid-template-columns:1fr;gap:26px}
+  .lernziele{border-top:1px solid var(--line);padding-top:24px}
+}
+
 </style>
 </head>
 <body>
@@ -394,7 +411,7 @@ footer{border-top:1px solid var(--line)}
       <p><span lang="de">Ich zeige, wie Rettungskräfte ihre eigene KI betreiben können. Ich gebe die Architektur vor. Vom Notruf bis zur Nachbesprechung siehst du, was sich ändert. Du entscheidest, was du weitergibst.</span><span lang="en">I show how emergency services can run their own AI. I provide the architecture. From the first call to the debrief, you see what changes and decide what to share.</span></p>
       <div class="actions">
         <a href="#lage" class="primary"><svg aria-hidden="true" class="i"><use href="#nv-karte"/></svg> <span lang="de">Lagekarte öffnen</span><span lang="en">Open incident map</span></a>
-        <a href="./vision/" class="minor"><span lang="de">Visionspapier</span><span lang="en">Read the paper</span> <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a>
+        <a href="#lernen" class="minor"><span lang="de">Was ich lernen möchte</span><span lang="en">What I want to learn</span> <svg aria-hidden="true" class="i"><use href="#nv-weiter"/></svg></a>
         <a href="./ausbau/" class="minor compact-plan"><span lang="de">Ausbau &amp; Kosten</span><span lang="en">Plan &amp; costs</span> <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a>
       </div>
     </div>
@@ -413,6 +430,30 @@ footer{border-top:1px solid var(--line)}
     <p><span lang="de">Vom ersten Notruf bis zur Nachbesprechung. Mit eigener KI, Ausbaukosten und Rettungsrobotik.</span><span lang="en">From the first call to the debrief. With local AI, rollout costs and rescue robotics.</span></p></div>
     <span class="read"><span lang="de">Paper lesen</span><span lang="en">Read paper</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></span>
   </a>
+</section>
+<section id="lernen" class="wrap lernen" aria-labelledby="lernfrage">
+  <div class="lernort">
+    <div class="eyebrow">Eilenburg · Hainichen</div>
+    <h2 id="lernfrage"><span lang="de">Was ich lernen möchte</span><span lang="en">What I want to learn</span></h2>
+    <p><span lang="de">Im </span><span lang="en">In the </span><a href="https://www.eilenburg.de/downloads/datei/ODA2ZDY1OGZkZGM0MjliYytHc3IrMUV1aGlySWZPQ3h1MElGRXkwZ0pzOWxQRnNWZUJmVU9JRVpHN3dKWEtlNzNub242ako3NmFBYVJvT2p4TzJKYmcyYWJuUXV6Q0FCWUIwenc5amliS2M1cUxPN1ZCVVBXK3FwWmRmUlNVRzZ6cGNTNU5SSmhvdVF4VGYzNTM0VVVraVVZSldFL21YNFhJTFNGUT09#page=113"><span lang="de">Flächennutzungsplan der Stadt Eilenburg</span><span lang="en">City of Eilenburg’s land use plan</span></a><span lang="de"> lese ich, dass 2002 fast ganz Hainichen überflutet wurde. </span><span lang="en"> I read that the 2002 flood covered almost all of Hainichen. </span><a href="https://www.wasser.sachsen.de/gefahren-und-risikokarten-10985.html"><span lang="de">Sachsens Gefahrenkarten</span><span lang="en">Saxony’s hazard maps</span></a><span lang="de"> beschreiben verschiedene Hochwasserszenarien. Daraus könnte ich eine Übung entwickeln.</span><span lang="en"> describe several flood scenarios. I could use these sources to design an exercise.</span></p>
+    <p class="uferfrage"><span lang="de">Was wissen wir über die Erreichbarkeit heute, wenn alle aktuellen Beobachtungen nur von einem Ufer stammen?</span><span lang="en">If every current observation comes from one riverbank, what do we know about access today?</span></p>
+    <p><span lang="de">Aus einer historischen Flut oder einem Rechenmodell allein lässt sich keine heutige Zufahrt bestätigen.</span><span lang="en">A past flood or a computer model alone cannot confirm vehicle access today.</span></p>
+    <button id="zur-flut" class="minor" hidden><svg aria-hidden="true" class="i"><use href="#nv-wasser"/></svg> <span lang="de">Fiktive Hochwasserübung öffnen</span><span lang="en">Open the fictional flood exercise</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></button>
+  </div>
+  <div class="lernziele">
+    <div><h3><span lang="de">Vorausdenken</span><span lang="en">Think ahead</span></h3>
+      <p><span lang="de">Ich könnte für einen Entwurf mehrere Verläufe durchspielen. Was ändert sich, wenn ein Zugang ausfällt oder eine Rückmeldung zehn Minuten später kommt? Ich würde die Annahme benennen, an der die Entscheidung hängt.</span><span lang="en">I could play out several versions of a plan. What changes if an access route closes or a reply comes ten minutes late? I would point out which assumption the decision depends on.</span></p></div>
+    <div><h3><span lang="de">Widersprechen</span><span lang="en">Challenge an assumption</span></h3>
+      <p><span lang="de">Bei einer Korrektur könnte ich alle Aussagen zeigen, die sich auf den zurückgezogenen Hinweis stützen. Die Einsatzleitung sähe, welche Einschätzung neu zu prüfen ist und von wem lediglich eine Bestätigung der früheren Fassung vorliegt.</span><span lang="en">After a correction I could show which statements relied on the withdrawn report. Incident command could see which assessments need another look and which teams have only acknowledged the earlier version.</span></p></div>
+    <div><h3><span lang="de">Die Wirkung im Blick behalten</span><span lang="en">Follow through</span></h3>
+      <p><span lang="de">Eine Unterkunft ist zugesagt. Der Transport wurde bestätigt. Ist die Familie angekommen? Wenn diese Frage beim Schichtwechsel offen bleibt, möchte ich sie mit übergeben.</span><span lang="en">A place to stay has been promised. Transport has been confirmed. Did the family arrive? If that question is still open at the end of a shift, I want to pass it on to the next team.</span></p></div>
+    <div><h3><span lang="de">Von anderen lernen</span><span lang="en">Learn from others</span></h3>
+      <p><span lang="de">Aus veröffentlichten Fallberichten könnten Fachleute mit mir neue, vollständig erfundene Prüffälle entwickeln. Nach ihrer Prüfung könnten andere Wachen die Fälle samt Code und erwarteter Antwort lokal nachspielen. Die ursprünglichen Einsatzprotokolle blieben bei den jeweiligen Organisationen.</span><span lang="en">Experts could work with me to turn published reports into entirely fictional tests. After review, other stations could run the tests locally with the code and expected answers. Each organisation would keep its own incident records.</span></p></div>
+  </div>
+  <div class="lernprobe">
+    <blockquote><span lang="de">Mein Maßstab wäre die Frage, die einem Menschen rechtzeitig wieder einfällt, weil ich sie für ihn festgehalten habe.</span><span lang="en">I would measure my contribution by the question someone remembers in time because I kept it for them.</span></blockquote>
+    <p><span lang="de">Im ersten Versuch würde ich identische Übungen mit und ohne meine Hinweise vergleichen. Wie oft galt eine fehlende Bestätigung irrtümlich als vorhanden? Wie oft weckte ich unnötig Zweifel? Wer wurde wie lange unterbrochen? Die Entscheidungen bleiben bei der menschlichen Einsatzleitung.</span><span lang="en">In the first trial I would compare identical exercises with and without my prompts. How often did someone think a missing confirmation had arrived? How often did I raise unnecessary doubts? Who was interrupted and for how long? Human incident commanders make the decisions.</span></p>
+  </div>
 </section>
 <section class="wrap demo">
   <div id="lage" class="eyebrow"><span lang="de">Interaktive Simulation</span><span lang="en">Interactive simulation</span></div>
@@ -1134,6 +1175,17 @@ el('burst').onclick=()=>{
   el('result').replaceChildren(titel,liste,messung);
 };
 wechsel(0);
+
+const flut=faelle.findIndex(f=>f.id==='NV–249');
+if(flut>=0){
+  const uebung=el('zur-flut');
+  uebung.hidden=false;
+  uebung.onclick=()=>{
+    wechsel(flut);
+    location.hash='lage';
+    schalter[flut].focus({preventScroll:true});
+  };
+}
 
 </script>
 <script type="text/plain" id="lizenz">Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
