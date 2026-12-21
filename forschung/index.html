@@ -106,7 +106,7 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
 <p id="about"></p>
 </section>
 </main>
-<footer><span id="note"></span><a id="return" href="#top"></a></footer>
+<footer><a id="labor" href="../labor.html">Ethiklabor</a><span id="note"></span><a id="return" href="#top"></a></footer>
 <noscript>Für die interaktiven Gegenproben bitte JavaScript aktivieren. Enable JavaScript for the interactive cases.</noscript>
 </div>
 <script>
@@ -462,6 +462,8 @@ const node=(tag,parent,copy)=>{const el=document.createElement(tag);if(copy!=nul
 document.documentElement.lang = t('de','en');
 document.title = t('November · Forschung','November · Research');
 byId('back').href = t('../','../?lang=en');
+byId('labor').href='../labor.html'+t('','?lang=en');
+set('labor','Ethiklabor','Ethics lab');
 set('index','Befunde','Findings');
 set('language','EN','DE');
 byId('language').lang = t('en','de');
@@ -582,7 +584,7 @@ for (const [id,group,title,...parts] of cases){
   const link=node('a',more,t('Direktlink zu ','Link to ')+id);
   link.href='#'+id;
   const question=node('a',more,t('Katalogfrage lesen','Read catalogue question'));
-  question.href='../'+t('','?lang=en')+'#'+id;
+  question.href=byId('labor').href+'#'+id;
 }
 function updateHash() {
   byId('language').href=t('?lang=en','?lang=de')+location.hash;

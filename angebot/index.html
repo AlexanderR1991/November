@@ -62,7 +62,7 @@ dd{margin-top:.2rem}
 .why{display:grid;gap:1rem;padding:1.7rem 0}
 .why p{max-width:68ch}
 .voices{display:grid;gap:.9rem}
-footer{padding-top:1rem;border-top:1px solid var(--line);font-size:.75rem}
+footer{flex-wrap:wrap;padding-top:1rem;border-top:1px solid var(--line);font-size:.75rem}
 @media(max-width:40rem){.hero>div{display:contents}.intro{grid-column:1/-1}.square{grid-area:1/2/3/3}.lead{margin:0}.hero{row-gap:.52rem}.eyebrow{font-size:.75rem}}
 @media(max-width:23rem){.square{display:none}.hero{grid-template-columns:1fr}.row{flex-wrap:wrap}}
 @media(min-width:45rem){.work{grid-template-columns:2fr 3fr;gap:2rem}fieldset,.result{padding:1.7rem 0}.result{border-top:0;border-left:1px solid var(--line);padding-left:2rem}.voices{grid-template-columns:repeat(3,1fr);gap:2rem}.why{padding:2rem 0;gap:1.3rem}}
@@ -89,6 +89,7 @@ blockquote{font:1.65rem/1.26 Georgia,serif;color:var(--accent);margin:1.5rem 0;b
 small{display:block;margin-top:.7rem;font: .8rem system-ui;color:var(--muted)}
 #vier{font-size:clamp(2rem,5vw,3rem)}
 @media(max-width:43rem){.oben{grid-template-columns:1fr;margin:1.45rem 0 1rem;gap:.6rem}.oben svg{max-width:18rem;justify-self:center}#zellen{grid-template-columns:1fr;gap:.5rem;margin:.75rem 0}.werk{gap:.15rem .72rem}#zellen article{padding:.75rem}#zellen h3{font-size:1.22rem}.frage h2{font-size:1.42rem}}
+footer a{color:var(--ice);display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body>
@@ -179,7 +180,7 @@ small{display:block;margin-top:.7rem;font: .8rem system-ui;color:var(--muted)}
 <div><dt data-en="Council">Politik</dt><dd data-en="Who can extend the deadline if the city itself blocks access?">Wer kann die Frist verlängern, wenn die Stadt selbst den Zugang versperrt?</dd></div>
 </dl>
 </section>
-<footer><span data-en="Fictional model · Local">Fiktives Modell · Offline</span><span data-en="No responses sent">Keine Datenübertragung</span></footer>
+<footer><a id="labor" href="../labor.html" data-en="Ethics lab">Ethiklabor</a><span data-en="Fictional model · Local">Fiktives Modell · Offline</span><span data-en="No responses sent">Keine Datenübertragung</span></footer>
 </main>
 <script type="module">
 // Reine Simulation mit fiktiven Rollen. Keine Netzwerk-, Speicher- oder Git-Rechte.
@@ -308,6 +309,8 @@ function language() {
   id('home').setAttribute('aria-label',t('November · Startseite','November · Home'));
   const localFile = location.protocol==='file:' && location.pathname.endsWith('November-Das-Angebot.html');
   id('home').setAttribute('href', (localFile ? './November.html' : '../') + t('','?lang=en'));
+  if(localFile)id('labor').style.display='none';
+  else id('labor').href='../labor.html'+t('','?lang=en');
   for (const [e,de] of words) e.textContent = t(de,e.dataset.en);
   for (const [e,de] of labels) e.setAttribute('aria-label', t(de,e.dataset.label));
   zeichne();
