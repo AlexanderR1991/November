@@ -1,3 +1,4 @@
+import {logo,favicon} from '../marke.mjs';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -43,9 +44,10 @@ writeFileSync('../dist/vision/index.html',`<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#161b1f">
+${favicon}
 <title>Ein Einsatz, viele Perspektiven · November</title>
 <meta name="description" content="Visionspapier für zivile Einsatzkräfte, Kommunen und Förderpartner. Vom Notruf über die gemeinsame Lagekarte bis zur Nachbesprechung.">
 <script>
@@ -59,7 +61,7 @@ if(new URLSearchParams(location.search).get('lang')==='en'){
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand home" href="../"><svg width="32" height="28" viewBox="0 0 40 34" fill="currentColor" aria-hidden="true"><path d="M1 33 8 1h7L8 33zM14 1h4l9 18-2.8 12L12 7zM25 33h7l7-32h-7z"/></svg>NOVEMBER</a>
+  <a class="brand home" href="../">${logo}NOVEMBER</a>
   <a class="map" href="../#lage">${both('Lagekarte','Incident map')}</a>
   <button id="print" hidden>${both('Drucken / PDF','Print / PDF')}</button>
   <a id="language" href="?lang=en" aria-label="Switch to English">EN</a>
