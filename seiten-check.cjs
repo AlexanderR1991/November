@@ -148,6 +148,7 @@ const server=createServer((req,res)=>{
    }
   }
   await require('./lage/browser.cjs')(p,root);
+  await require('./ausbau/browser.cjs')(p,root);
   await require('./einsatz/browser.cjs')(p,root);
   assert.deepEqual(errors,[]);
   console.log('Pages · DE/EN, 4 Breiten, Unterpfad, Rückwege, 25 Verweise, 17 Befunde, Film und Widerruf geprüft.');

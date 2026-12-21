@@ -1,8 +1,8 @@
 # Wer erfährt von der Korrektur?
 
-**November · Positionspapier für Gemeinden und Freiwillige Feuerwehren in Sachsen · 20. Dezember 2026**
+**November · Positionspapier für Gemeinden und Freiwillige Feuerwehren in Sachsen · 21.12.2026**
 
-**Entscheidungsvorschlag.** Die Gemeinde ermöglicht an einem Standort zwei Übungsabende von je 45 Minuten. Die Feuerwehr vergleicht eine lokale Bildschirmübung mit Papier. Leitfrage ist, ob eine Gruppe eine überholte Angabe erkennt und auch die Menschen erreicht, die noch mit der ersten Fassung arbeiten. Für Vorbereitung, Durchführung und Auswertung sind beispielhaft **1.854 €** einschließlich Reserve angesetzt. Der Vorschlag umfasst ausschließlich die Übung mit erfundenen Daten.
+**Entscheidungsvorschlag.** Die Gemeinde ermöglicht an einem Standort zwei Übungsabende von je 45 Minuten. Die Feuerwehr vergleicht eine lokale Bildschirmübung mit Papier. Die Gruppen prüfen, ob eine Korrektur auch die Empfänger der ersten Fassung erreicht. Für Vorbereitung, Durchführung und Auswertung sind beispielhaft **1.854 €** einschließlich Reserve angesetzt. Der Vorschlag umfasst ausschließlich die Übung mit erfundenen Daten.
 
 [Übung „Aufmerksamkeit“ öffnen](aufmerksamkeit/index.html) · [Simulation ansehen](https://alexanderr1991.github.io/November/einsatz/) · [Zum Projekt](README.md)
 
@@ -14,13 +14,15 @@ In diesem erfundenen Beispiel liest eine Gruppe die Meldung. Auf einem zweiten Z
 
 **Die ursprüngliche Meldung enthält keine Marke.** Eine Korrektur am ersten Zettel ändert die Kopie der zweiten Gruppe nicht. Genau an dieser Stelle soll die Übung zeigen, ob die Beteiligten eine Annahme wiederfinden und zurücknehmen können. Die Simulation illustriert das Problem an einer erfundenen Szene. Sie bildet keinen verbindlichen Einsatzablauf ab.
 
-## Was November heute kann
+## Was die Gemeinde hier erprobt
+
+November beschreibt eine Referenzarchitektur für KI in der zivilen Einsatzleitung. Die Träger wählen und betreiben ihre Modelle selbst. Dieser Übungsbaustein läuft mit festen Regeln und ganz ohne KI.
 
 - **Verfügbar.** In „Aufmerksamkeit“ lassen sich zwei vorbereitete Aussagen mit einem Übungsbogen vergleichen. Die Gruppe kann eine Zuordnung vorläufig übernehmen, offenlassen oder bestreiten. Zieht die Moderation den Beleg zurück, entfällt der darauf gestützte Eintrag im geöffneten Tab.
 - **Zu erproben.** Ob die Korrektur eine zweite Gruppe erreicht, spielt die Moderation mit Papierkopien durch. November kennt die Empfänger nicht und benachrichtigt niemanden. Die Wirkung der Anzeige ist offen.
-- **Vision.** Eine spätere Übungsfassung könnte an jeder Kopie zeigen, welche Quelle sie stützt und wann diese zurückgezogen wurde. Erst eine weitere Gegenprobe könnte zeigen, ob solche Hinweise helfen oder ablenken.
+- **Vision.** Eine spätere Fassung könnte an jeder Kopie Quelle und Widerruf anzeigen. Ob das hilft oder ablenkt, müsste die Gruppe eigens prüfen.
 
-November ist kein Einsatzsystem der Behörden und Organisationen mit Sicherheitsaufgaben (BOS). Es empfängt weder Funk noch Kamerabilder, wählt keine Rettungskarte aus und gibt keine Einsatzanweisungen.
+Die Übung hat keinen Zugang zu Leitstellen, Kameras oder dem Digitalfunk der Behörden und Organisationen mit Sicherheitsaufgaben (BOS). Sie gibt keine Einsatzanweisungen.
 
 ---
 
@@ -95,7 +97,7 @@ Die Gemeinde entscheidet über Rahmen und Aufwand. In Sachsen sind die Gemeinden
 - **Verteilung.** Eine Intranetkopie wäre ein eigener Schritt. Die IT klärt Rechte, Protokolle, Aufbewahrung, Versionswechsel und Rückkehr zur vorherigen Fassung. Der lokale Versuch braucht weder Datenbank noch KI-Server.
 - **Personenbezug.** Für kommunale Stellen sind im jeweiligen Anwendungsbereich das [SächsDSDG, § 2](https://www.revosax.sachsen.de/vorschrift/17647-Saechsisches-Datenschutzdurchfuehrungsgesetz) und die [DSGVO](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=de) zu prüfen. Zweck, Rechtsgrundlage, Datenumfang, Zugriff und Löschung vorab klären. Art. 5, 6, 25 und 32 betreffen Grundsätze, Zulässigkeit und Schutz. Bei Gesundheitsdaten ist Art. 9 zu beachten. Bei voraussichtlich hohem Risiko für Betroffene ist vorab eine Datenschutz-Folgenabschätzung nach Art. 35 erforderlich.
 - **Externe Anbieter.** Bei Bedarf Auftragsverarbeitung, Unterauftragnehmer, Fernwartung, Sicherungskopien und Drittlandzugriffe nach Art. 28 und Kapitel V DSGVO prüfen.
-- **Neuer Zweck.** Die [EU-KI-Verordnung, Anhang III Nr. 5 Buchst. d](https://ai-act-service-desk.ec.europa.eu/de/ai-act/annex-3) nennt unter anderem KI zur Einstufung von Notrufen und zur Priorisierung von Rettungsdiensten. Eine solche Anwendung läge außerhalb der Übung. Ihre Einstufung nach Art. 6 und die geltenden Fristen wären gesondert zu prüfen.
+- **Neuer Zweck.** Die [EU-KI-Verordnung, Anhang III Nr. 5 Buchst. d](https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=OJ:L_202401689) nennt unter anderem KI zur Einstufung von Notrufen und zur Priorisierung von Rettungsdiensten. Eine solche Anwendung läge außerhalb der Übung. Ihre Einstufung nach Art. 6 und die geltenden Fristen wären gesondert zu prüfen.
 
 ---
 
@@ -116,7 +118,7 @@ Die Gemeinde entscheidet über Rahmen und Aufwand. In Sachsen sind die Gemeinden
 
 Bei zwölf Teilnehmenden an beiden Terminen kommen **18 Personenstunden** hinzu. Sie sind ebenso wenig im Planwert enthalten wie Beschaffungen, externe Prüfungen, Fahrtkosten, Support im Schichtbetrieb oder eine Anbindung an Fachsysteme.
 
-Der lokale Versuch setzt für zusätzliche Servermiete und Modellaufrufe jeweils 0 € an. Eine optionale Intranetkopie würde bei 4 Stunden Einrichtung und 1 Stunde Pflege pro Monat zu 75 €/h im ersten Jahr weitere 1.200 € kosten.
+Für die Übung fallen weder Servermiete noch Kosten für Modellaufrufe an. Eine optionale Intranetkopie würde bei 4 Stunden Einrichtung und 1 Stunde Pflege pro Monat zu 75 €/h im ersten Jahr weitere 1.200 € kosten.
 
 ### Entscheidung nach dem zweiten Abend
 
@@ -124,4 +126,6 @@ Der lokale Versuch setzt für zusätzliche Servermiete und Modellaufrufe jeweils
 2. **Übung überarbeiten**, wenn die Korrektur im Original ankommt, aber auf der Kopie ausbleibt. Im nächsten Versuch nur eine Bedingung ändern, etwa die Quellenangabe auf der Kopie.
 3. **Einen weiteren Übungsversuch erwägen**, wenn die Anzeige eine übersehene Annahme sichtbar gemacht hat, die auf Papier bestehen blieb. Den Einwand gegen diese Beobachtung ausdrücklich festhalten.
 
-Zwei kleine Gruppen und unterschiedliche Fälle liefern Hinweise zur Gestaltung. Sie erlauben keine Aussage über die Sicherheit oder den Zeitgewinn in echten Einsätzen. Über jede Erweiterung entscheidet die Gemeinde gesondert.
+Die Übung kann weder Sicherheit noch Zeitgewinn im Einsatz belegen. Jede Erweiterung braucht eine eigene Entscheidung.
+
+**Separater Modelltest.** Auf einem geeigneten vorhandenen Laptop kann die IT mit erfundenen Meldungen ein kleines Modell prüfen. Beispielhaft ergeben 8 h × 100 € und 5 € Sachkosten **805 €**. Dieser Versuch ist unabhängig von den beiden Abenden. Der [Ausbauplan](https://alexanderr1991.github.io/November/ausbau/) zeigt weitere Varianten bis zum bundesweiten Verbund. Er enthält keine Finanzierungszusage.

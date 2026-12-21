@@ -1,6 +1,6 @@
 <h1>One incident,<br>many perspectives.</h1>
 <p class="lead">A caller thinks there are two people in the car on City Bridge. Firefighters see one. By now, the original report has appeared in the incident log four times.</p>
-<p>November aims to follow an incident from the first emergency call through to the team debrief. All four entries trace back to a single call. When a new observation changes the picture, the system should show <strong>which statement has changed, what supports it and who may still be working from the previous version.</strong></p>
+<p>November is a reference architecture for AI assistance from the first call through to the debrief. All four entries trace back to a single call. When a new observation changes the picture, the system should show <strong>which statement has changed, what supports it and who may still be working from the previous version.</strong></p>
 <figure>
 <figcaption>Example · Three views of the same incident</figcaption>
 <ol class="roles">
@@ -122,3 +122,48 @@
 <h3>What should improve over the years</h3>
 <p>An independent team evaluates new models on cases held out of training. It counts false claims of vehicle access, missed obstacles and unnecessary requests for clarification. A similar trial could test whether a ground robot recognises and reports that a passage is too narrow for it.</p>
 <p class="note"><strong>Separate approval for research.</strong> November collects no real incident data today. For future research we intend to use only anonymised descriptions specifically approved for that purpose. Approval to share an update during an incident does not cover research. Names, exact addresses, emergency call recordings and original images stay out of training. If a case can still be identified, we exclude it.</p>
+<!-- page -->
+<h2>Each operator runs its own AI</h2>
+<p class="lead">November defines the architecture. Operators choose their own model, test it on local examples and can withdraw it. The incident map must remain usable when the AI service is unavailable.</p>
+<h3>What passes between systems</h3>
+<p>An isolated interface initially accepts fictional reports. Live use would require a read-only feed from the dispatch system vendor. A report identifies the operator, incident, source and revision and includes observation and arrival times. Command can trace every update to its source.</p>
+<figure>
+<figcaption>Three services with separate permissions</figcaption>
+<ol class="steps compact">
+<li><h3>Maintain the incident record</h3>A regional server receives reports and checks for duplicates. A database records changes. Structured updates remain visible when the AI service fails.</li>
+<li><h3>Draft an update</h3>The model receives selected excerpts and returns a statement with evidence or flags uncertainty. Each source correction triggers a fresh check. The model version is recorded.</li>
+<li><h3>Share a correction</h3>A person approves a particular revision for specific recipients. The devices connect over a separate IP network. After losing connectivity the tablet first checks for withdrawn information.</li>
+</ol>
+</figure>
+<h3>Two sites per group</h3>
+<p>Up to five centres share two data centre sites in our plan. Each site has one AI host with two GPUs. If one site fails, the other must carry the test load alone. Writes are suspended if consistency is uncertain. Dispatch and emergency radio continue independently.</p>
+<p class="note"><a href="../ausbau/?lang=en#architektur">Simulate an interruption</a> · <a href="../ausbau/?lang=en#ki">Compare servers and model sizes</a></p>
+<!-- page -->
+<h2>What to build first</h2>
+<p class="lead">The first useful prototype shows whether a correction reached both devices. A vehicle loses connectivity for a minute while dispatch withdraws a report.</p>
+<dl class="records">
+<div><dt>Existing laptop</dt><dd>Ten fictional German cases test whether a small language model recognises negation, contradictions and missing evidence. The source archive includes the evaluator. Actual model measurements are pending.</dd></div>
+<div><dt>Test network</dt><dd>Two tablets show different roles. First test disconnection and delayed copies. Then try the mount, lighting, wet surfaces, gloves and power supply in a parked vehicle.</dd></div>
+<div><dt>Cameras</dt><dd>A drone crew approves one still with time and location. A helmet camera initially provides training footage for the debrief. We assume no live interface to the mask display.</dd></div>
+<div><dt>Headset</dt><dd>Compare operation, field of view and false commands with the tablet in a safe training room. Stop on distraction or obstructed vision. This trial cannot qualify an industrial headset for interior firefighting.</dd></div>
+</dl>
+<h3>Separate budget for specialist equipment</h3>
+<p>Five trials of an earpiece, smart glasses, thermal imaging, a drone and a body camera come to €226,000 before tax and contingency. This includes 205 days at €800 per day and €62,000 for hardware, rental and experiments. Each package needs its own decision.</p>
+<p class="note"><a href="../ausbau/?lang=en#geraete">Equipment, field reports and prices</a> · <a href="../ausbau/?lang=en#fahrplan">Acceptance criteria</a></p>
+<!-- page -->
+<h2>From one laptop to a national network</h2>
+<p class="lead">A simple experiment needs no dedicated server. National operations require regional data centres, round-the-clock support and an interface to every participating dispatch centre.</p>
+<dl class="budget">
+<div><dt>Browser · two hours on existing equipment</dt><dd>@start.first@</dd></div>
+<div><dt>Small AI · one day on an existing computer</dt><dd>@lokal.first@</dd></div>
+<div><dt>Test network · two tablets, router and five days</dt><dd>@netz.first@</dd></div>
+<div><dt>Lab development · six months with contingency</dt><dd>@labor.first@</dd></div>
+<div><dt>First centre · 10 stations, 30 vehicles</dt><dd>@stelle.first@</dd></div>
+<div><dt>Regional network · five centres</dt><dd>@region.first@</dd></div>
+<div><dt>Germany · 240 centres, 7,200 vehicles</dt><dd>@bund.first@</dd></div>
+</dl>
+<p>Each row represents total setup for one scenario. The lab and larger budgets include 25% contingency. Figures are estimates in 2026 euros excluding VAT. The municipal exercise on page 8 has its own purpose and separate funding.</p>
+<h3>Operating costs</h3>
+<p>The first centre needs an estimated @stelle.year@ per year. Across Germany, 48 groups share infrastructure for 2,400 stations. The 240 centres are based on <a href="https://dserver.bundestag.de/brd/2026/0255-26.pdf#page=66">Federal Council document 255/26</a>. Station and vehicle counts are scenario assumptions.</p>
+<p>Six years of phased rollout at half operating cost, then five full years, bring the total including setup to about €1.16 billion. Local AI accounts for about €65.3 million. A larger fleet or dedicated shift teams would change this figure considerably.</p>
+<p class="note"><a href="../ausbau/?lang=en&amp;stufe=bund#kosten">Adjust assumptions and export the calculation</a></p>

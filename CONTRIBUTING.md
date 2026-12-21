@@ -1,3 +1,11 @@
+# Zur zivilen Referenzarchitektur beitragen
+
+Beschreibe im [Ausbauplan](ausbau/README.md) den Anwendungsfall, die Grenze der Technik und einen reproduzierbaren Versuch mit erfundenen Daten. Nenne bei Preisen den Umfang, Steuerstatus, Stand und die Quelle. Bei einer neuen Rechenannahme passe die Tests und beide Sprachfassungen gemeinsam an. Keine Notrufaufnahmen, Zugangsdaten, Modellgewichte oder persönlichen Protokolle veröffentlichen.
+
+## Contributing to the civilian architecture
+
+Describe the use case, limitations and a reproducible trial using fictional records. State the scope, tax basis, date and source of prices. Keep cost tests and both language editions aligned. Leave out call recordings, credentials, model weights and personal logs.
+
 # Eine Gegenprobe beitragen
 
 Dieses Repository ist öffentlich. Teile nur Material, das alle lesen dürfen. Auch Zweige, Entwürfe von Pull Requests, frühere Commits und Artefakte von GitHub Actions können einsehbar sein. Bewahre private Notizen außerhalb des Projekts auf.

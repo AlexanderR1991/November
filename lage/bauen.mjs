@@ -32,7 +32,7 @@ const repo='https://github.com/AlexanderR1991/November';
 function html(mil) {
   const root=mil?'../':'./';
   const page=mil?'militaer/':'';
-  const title=mil?'Militärische Nutzung · November':'November · KI für die zivile Einsatzleitung';
+  const title=mil?'Militärische Nutzung · November':'November · Architektur für zivile KI-Einsatzassistenz';
   const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'Ein Einsatz vom Notruf bis zur Nachbesprechung. Vier interaktive Übungen für Leitstelle, Feuerwehr und Rettungskräfte.';
   const nav=(href,de,en,selected)=>`<a href="${href}" ${selected?'aria-current="page"':''}>${both(de,en)}</a>`;
   const content=read(mil?'militaer.html':'zivil.html')
@@ -68,7 +68,7 @@ document.documentElement.lang=t('de','en');
 ${mil?'':`function folgeLaborlink(){ if (/^#(N[0-9]{3}|wege|werteatlas|behoerden)$/i.test(location.hash)) location.replace('./labor.html'+location.search+location.hash); }
 folgeLaborlink();
 window.addEventListener('hashchange',folgeLaborlink);`}
-if(en)document.title='${mil?'Military use · November':'November · AI for emergency response'}';
+if(en)document.title='${mil?'Military use · November':'November · AI architecture for emergency response'}';
 </script>
 <style>
 @font-face{font-family:Inter;src:url(data:font/woff;base64,${file('../schrift/inter.woff').toString('base64')}) format('woff');font-display:swap}
@@ -81,7 +81,7 @@ ${read('seite.css').replace('@stadt@',()=>mil?'':file('stadt.svg').toString('bas
 <header><div class="wrap top">
 <a class="brand" href="${root}">${logo} NOVEMBER</a>
 <nav>${nav(root,'Zivile Nutzung','Civilian use',!mil)}${nav(root+'militaer/','Militärische Nutzung','Military use',mil)}</nav>
-<div class="tools">${mil?'':`<a class="pilot-link" href="#pilot">${both('Pilotprojekt','Pilot project')}${icon('extern')}</a>`}
+<div class="tools">${mil?'':`<a class="pilot-link" href="./ausbau/">${both('Ausbau & Kosten','Plan & costs')}${icon('extern')}</a>`}
 <a id="lang" href="?lang=en">${icon('welt')} ${both('EN','DE')}</a></div>
 </div></header>
 <main id="inhalt">${content}</main>
@@ -92,7 +92,7 @@ ${read('seite.css').replace('@stadt@',()=>mil?'':file('stadt.svg').toString('bas
 <script>
 for(const a of document.querySelectorAll('a[href]')){
   if (a.id==='lang' || a.hasAttribute('download') || !/^\\.{1,2}\\//.test(a.getAttribute('href'))) continue;
-  if(en)a.setAttribute('href',a.getAttribute('href').replace(/#|$/,m=>'?lang=en'+m));
+  if(en){const h=a.getAttribute('href');a.setAttribute('href',h.replace(/#|$/,m=>(h.includes('?')?'&':'?')+'lang=en'+m))}
 }
 const language=document.getElementById('lang');
 language.setAttribute('aria-label', t('English','Deutsch'));

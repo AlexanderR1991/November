@@ -1,6 +1,6 @@
 <h1>Ein Einsatz,<br>viele Perspektiven.</h1>
 <p class="lead">Die Anruferin vermutet zwei Menschen im Auto auf der Stadtbrücke. Die Feuerwehr sieht einen. Im Einsatzprotokoll steht die erste Meldung inzwischen viermal.</p>
-<p>November soll einen Einsatz vom ersten Notruf bis zur gemeinsamen Nachbesprechung begleiten. Alle vier Einträge gehen auf einen einzigen Anruf zurück. Wenn eine neue Beobachtung das Bild verändert, soll das System zeigen, <strong>welche Aussage sich ändert, worauf sie beruht und wer noch die alte Fassung vor sich haben könnte.</strong></p>
+<p>November ist eine Referenzarchitektur für KI-Assistenz vom Notruf bis zur Nachbesprechung. Alle vier Einträge gehen auf einen einzigen Anruf zurück. Wenn eine neue Beobachtung das Bild verändert, soll das System zeigen, <strong>welche Aussage sich ändert, worauf sie beruht und wer noch die alte Fassung vor sich haben könnte.</strong></p>
 <figure>
 <figcaption>Beispiel · Drei Ansichten desselben Einsatzes</figcaption>
 <ol class="roles">
@@ -122,3 +122,48 @@
 <h3>Was über die Jahre besser werden soll</h3>
 <p>Ein unabhängiges Team prüft neue Modelle an Fällen, die im Training nie vorkamen. Es zählt falsche Angaben zur Befahrbarkeit, übersehene Hindernisse und unnötige Rückfragen. Für einen Bodenroboter ließe sich ähnlich prüfen, ob er einen zu schmalen Durchgang erkennt und seine Grenze meldet.</p>
 <p class="note"><strong>Getrennte Freigabe für die Forschung.</strong> November sammelt heute keine echten Einsatzdaten. Für die spätere Forschung wollen wir nur eigens freigegebene, anonymisierte Beschreibungen verwenden. Die Freigabe eines Hinweises im Einsatz gilt dafür nicht. Namen, genaue Adressen, Notrufmitschnitte und Originalbilder bleiben außerhalb des Trainings. Bleibt ein Fall erkennbar, entfällt er.</p>
+<!-- page -->
+<h2>Die Leitstelle betreibt ihre eigene KI</h2>
+<p class="lead">November beschreibt die Architektur. Der Betreiber wählt ein Modell, prüft es mit eigenen Testfällen und kann es wieder aus dem Verkehr ziehen. Die Lagekarte muss auch ohne diesen Dienst funktionieren.</p>
+<h3>Was zwischen den Systemen fließt</h3>
+<p>Eine getrennte Schnittstelle übernimmt zunächst erfundene Meldungen. Im späteren Betrieb müsste der Hersteller des Einsatzleitsystems eine lesende Ausleitung ermöglichen. Eine Meldung trägt die Kennung von Betreiber, Einsatz und Quelle sowie Fassung, Beobachtungszeit und Eingangszeit. Die Einsatzleitung kann jede Änderung bis zur Quelle zurückverfolgen.</p>
+<figure>
+<figcaption>Drei Dienste mit getrennten Rechten</figcaption>
+<ol class="steps compact">
+<li><h3>Lage führen</h3>Ein regionaler Server nimmt die Meldungen entgegen und gleicht Kopien ab. Die Datenbank hält Änderungen fest. Bei einem Ausfall des KI-Dienstes zeigt sie weiter die strukturierten Meldungen an.</li>
+<li><h3>Einen Entwurf erzeugen</h3>Das Modell erhält ausgewählte Textausschnitte. Es liefert eine Aussage mit Belegen oder kennzeichnet eine offene Frage. Jede Korrektur der Quelle löst eine neue Prüfung aus. Die Modellversion bleibt nachvollziehbar.</li>
+<li><h3>Eine Änderung weitergeben</h3>Nur ein Mensch gibt die Fassung für bestimmte Empfänger frei. Ein getrenntes IP-Netz verbindet die Geräte. Nach einem Funkloch prüft das Tablet zuerst, ob eine alte Angabe inzwischen widerrufen wurde.</li>
+</ol>
+</figure>
+<h3>Zwei Standorte pro Betriebsgruppe</h3>
+<p>Bis zu fünf Leitstellen teilen sich im Plan zwei Rechenzentrumsstandorte. Pro Standort gibt es einen KI-Server mit zwei GPUs. Fällt ein Standort aus, muss der andere die Testlast allein bewältigen. Bei unklarer Datenlage bleibt der Schreibzugriff gesperrt. Leitstelle und BOS-Funk führen den Einsatz unabhängig weiter.</p>
+<p class="note"><a href="../ausbau/#architektur">Den Verbindungsabbruch durchspielen</a> · <a href="../ausbau/#ki">Server und Modellgrößen vergleichen</a></p>
+<!-- page -->
+<h2>Was wir zuerst bauen würden</h2>
+<p class="lead">Der erste brauchbare Prototyp zeigt auf zwei Geräten, ob eine Korrektur angekommen ist. Das Gerät im Fahrzeug verliert für eine Minute die Verbindung. Inzwischen zieht die Leitstelle eine Meldung zurück.</p>
+<dl class="records">
+<div><dt>Vorhandener Rechner</dt><dd>Zehn fiktive deutsche Fälle prüfen, ob ein kleines Sprachmodell Verneinungen, Widersprüche und fehlende Quellen erkennt. Die Auswertung ist im Quellpaket enthalten. Messwerte eines KI-Modells stehen aus.</dd></div>
+<div><dt>Testnetz</dt><dd>Zwei Tablets zeigen verschiedene Rollen. Zuerst Funkloch und verspätete Kopie prüfen, dann Halterung, Licht, Nässe, Handschuhe und Stromversorgung im stehenden Fahrzeug erproben.</dd></div>
+<div><dt>Kameras</dt><dd>Ein Drohnenteam gibt ein Einzelbild mit Zeit und Ort frei. Die Helmkamera liefert zunächst eine Übungsaufnahme für die Nachbesprechung. Eine Live-Schnittstelle zum Maskendisplay setzen wir nicht voraus.</dd></div>
+<div><dt>Datenbrille</dt><dd>In einem sicheren Übungsraum vergleichen wir Bedienung, Sichtfeld und Fehlbefehle mit dem Tablet. Bei verdeckter Sicht oder Ablenkung brechen wir ab. Ein Industriemodell erhält damit keine Freigabe für den Innenangriff.</dd></div>
+</dl>
+<h3>Zusatzbudget für Spezialgeräte</h3>
+<p>Fünf getrennte Versuche mit Ohrhörer, Datenbrille, Wärmebild, Drohne und Körperkamera veranschlagen wir zusammen mit 226.000 € netto vor Reserve. Enthalten sind 205 Arbeitstage zu je 800 € und 62.000 € für Technik, Leihe und Versuche. Über jedes Paket wird einzeln entschieden.</p>
+<p class="note"><a href="../ausbau/#geraete">Geräte, Praxisberichte und Einzelpreise</a> · <a href="../ausbau/#fahrplan">Abnahmekriterien</a></p>
+<!-- page -->
+<h2>Vom Laptop bis nach ganz Deutschland</h2>
+<p class="lead">Ein einfacher Versuch braucht keinen eigenen Server. Im bundesweiten Betrieb kommen regionale Rechenzentren, Personal im Schichtdienst und die Anbindungen jeder einzelnen Leitstelle hinzu.</p>
+<dl class="budget">
+<div><dt>Browserübung · kein Neukauf, zwei Arbeitsstunden</dt><dd>@start.first@</dd></div>
+<div><dt>Kleine KI · ein Tag auf vorhandenem Rechner</dt><dd>@lokal.first@</dd></div>
+<div><dt>Testnetz · zwei Tablets, Router und fünf Arbeitstage</dt><dd>@netz.first@</dd></div>
+<div><dt>Laborentwicklung · sechs Monate mit Reserve</dt><dd>@labor.first@</dd></div>
+<div><dt>Erste Leitstelle · 10 Wachen, 30 Fahrzeuge</dt><dd>@stelle.first@</dd></div>
+<div><dt>Regionaler Verbund · fünf Leitstellen</dt><dd>@region.first@</dd></div>
+<div><dt>Deutschland · 240 Leitstellen, 7.200 Fahrzeuge</dt><dd>@bund.first@</dd></div>
+</dl>
+<p>Jede Zeile zeigt den gesamten einmaligen Aufwand der Variante. Ab Labor sind 25 % Reserve enthalten. Das sind Planwerte in Euro 2026 ohne Umsatzsteuer. Die Übung der Gemeinde auf Seite 8 hat einen eigenen Zweck und ein separates Budget.</p>
+<h3>Was nach dem Aufbau hinzukommt</h3>
+<p>Für die erste Leitstelle rechnen wir mit @stelle.year@ Betrieb pro Jahr. Bundesweit teilen sich 48 Gruppen die Infrastruktur für 2.400 Wachen. Die 240 Leitstellen folgen einer <a href="https://dserver.bundestag.de/brd/2026/0255-26.pdf#page=66">Schätzung des Bundesratsdokuments 255/26</a>. Die Fahrzeug- und Wachenzahlen sind Szenarien.</p>
+<p>Mit sechs Jahren gestaffelter Einführung bei halben Betriebskosten und fünf vollen Betriebsjahren ergibt das rund 1,16 Mrd. € einschließlich Aufbau. Darin stecken rund 65,3 Mio. € für die eigene KI. Eine größere Flotte oder eigene Schichtteams verändern die Summe erheblich.</p>
+<p class="note"><a href="../ausbau/?stufe=bund#kosten">Annahmen ändern und Kalkulation herunterladen</a></p>

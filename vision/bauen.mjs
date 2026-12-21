@@ -1,3 +1,4 @@
+import {kosten,vorgabe} from '../ausbau/kosten.mjs';
 import {logo,favicon} from '../marke.mjs';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -12,7 +13,10 @@ const chapters=[
   ['technik','Technik und Zeit','Design and timing'],
   ['pruefung','Erprobung','Evaluation'],
   ['finanzierung','Finanzierung','Funding'],
-  ['robotik','Rettungsrobotik','Rescue robotics']
+  ['robotik','Rettungsrobotik','Rescue robotics'],
+  ['architektur','Eigene KI','Operator-hosted AI'],
+  ['prototypen','Prototypen','Prototypes'],
+  ['ausbau','Ausbau und Kosten','Scale and costs']
 ];
 const folio=i=>String(i+1).padStart(2,'0');
 const font=name=>readFileSync('../schrift/'+name+'.woff').toString('base64');
@@ -20,7 +24,10 @@ const css=readFileSync('papier.css','utf8')
   .replace('@inter@',font('inter')).replace('@cormorant@',font('cormorant-garamond'));
 const both=(de,en)=>'<span lang="de">'+de+'</span><span lang="en">'+en+'</span>';
 function pages(language){
-  const blocks=readFileSync(language+'.html','utf8').trim().split('\n<!-- page -->\n');
+  const blocks=readFileSync(language+'.html','utf8').trim().replace(/@(\w+)\.(\w+)@/g,(_,key,col)=>{
+    const value=kosten(vorgabe(key))[col];
+    return language==='de'?value.toLocaleString('de-DE')+' €':'€'+value.toLocaleString('en-GB');
+  }).split('\n<!-- page -->\n');
   assert.equal(blocks.length,chapters.length,language);
   blocks.forEach((s,i)=>assert(s.startsWith(i?'<h2>':'<h1>'),chapters[i][0]));
   return blocks;
@@ -50,12 +57,12 @@ writeFileSync('../dist/vision/index.html',`<!doctype html>
 <meta name="theme-color" content="#161b1f">
 ${favicon}
 <title>Ein Einsatz, viele Perspektiven · November</title>
-<meta name="description" content="Visionspapier für zivile Einsatzkräfte, Kommunen und Förderpartner. Vom Notruf bis zur Nachbesprechung und ein Ausblick auf zivile Rettungsrobotik.">
+<meta name="description" content="Visionspapier für zivile Einsatzkräfte, Kommunen und Förderpartner. Eigene KI, Rettungsrobotik und Kosten vom Test bis zum bundesweiten Verbund.">
 <script>
 if(new URLSearchParams(location.search).get('lang')==='en'){
   document.documentElement.lang='en';
   document.title='One incident, many perspectives · November';
-  document.querySelector('meta[name=description]').content='A proposal for civil emergency services, municipalities and funding partners. From the emergency call to the debrief, with a look ahead at civilian rescue robotics.';
+  document.querySelector('meta[name=description]').content='A proposal for civil emergency services, municipalities and funding partners. Local AI, rescue robotics and costs from lab to national rollout.';
 }
 </script>
 <style>${css}</style>
@@ -64,7 +71,8 @@ if(new URLSearchParams(location.search).get('lang')==='en'){
 <header><div class="wrap">
   <a class="brand home" href="../">${logo}NOVEMBER</a>
   <a class="map" href="../#lage">${both('Lagekarte','Incident map')}</a>
-  <button id="print" hidden>${both('Drucken / PDF','Print / PDF')}</button>
+  <a id="download" href="../November-Visionspapier.pdf" download>PDF ↓</a>
+  <button id="print" hidden>${both('Drucken','Print')}</button>
   <a id="language" href="?lang=en" aria-label="Switch to English">EN</a>
 </div></header>
 <main class="wrap">
@@ -83,6 +91,7 @@ if(new URLSearchParams(location.search).get('lang')==='en'){
 const en=document.documentElement.lang==='en';
 const language=document.querySelector('#language');
 if(en){
+  document.querySelector('#download').href='../November-Vision.pdf';
   language.textContent='DE';
   language.setAttribute('aria-label','Auf Deutsch wechseln');
   document.querySelectorAll('.home').forEach(link=>link.href='../?lang=en');
