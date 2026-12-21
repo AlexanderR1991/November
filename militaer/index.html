@@ -390,6 +390,7 @@ footer{border-top:1px solid var(--line)}
   .lernziele{border-top:1px solid var(--line);padding-top:24px}
 }
 
+
 </style>
 </head>
 <body class="mil">
@@ -412,6 +413,7 @@ footer{border-top:1px solid var(--line)}
     </div>
     <figure class="avatar">
       <canvas id="avatar" role="img" width="1" height="1"></canvas>
+      
       <button id="bewegung" hidden><svg aria-hidden="true" class="i"><use href="#nv-pause"/></svg></button>
       <noscript><svg width="37" height="32" viewBox="0 0 37 32" fill="none" aria-hidden="true"><path d="M2 30V2l26 28V2M6 30V2l26 28V2M10 30V2l25 27V2" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg></noscript>
     </figure>
@@ -437,6 +439,7 @@ footer{border-top:1px solid var(--line)}
 <a href="../November-Quellcode.zip" download><span lang="de">Quellcode</span><span lang="en">Source code</span> <svg aria-hidden="true" class="i"><use href="#nv-download"/></svg></a>
 <a id="projekt" href="https://github.com/AlexanderR1991/November">GitHub <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a></div></div></footer>
 <script>
+
 for(const a of document.querySelectorAll('a[href]')){
   if (a.id==='lang' || a.hasAttribute('download') || !/^\.{1,2}\//.test(a.getAttribute('href'))) continue;
   if(en){const h=a.getAttribute('href');a.setAttribute('href',h.replace(/#|$/,m=>(h.includes('?')?'&':'?')+'lang=en'+m))}
@@ -512,16 +515,23 @@ function lichteRing(ctx,time,ms,stimme){
   ctx.restore();
 }
 
+
 // Derselbe Wirbel wie im Ethiklabor, mit der mittleren Stellung des Zeitreglers.
 (()=>{
   const canvas=document.getElementById('avatar');
-  const kontext=canvas.getContext('2d',{alpha:false});
+  const zivil=!document.body.classList.contains('mil');
+  const kontext=canvas.getContext('2d',{alpha:zivil});
   if(!kontext)return;
   const taste=document.getElementById('bewegung');
   const reduziert=matchMedia('(prefers-reduced-motion: reduce)');
   const farbe=getComputedStyle(document.body).backgroundColor;
   let ruhe=reduziert.matches, sichtbar=true, zeit=0, zuletzt=0, frame=0;
   function zeichnen(){
+    if(zivil){
+      kontext.clearRect(0,0,640,640);
+      linienring(kontext,zeit);
+      return;
+    }
     kontext.fillStyle=farbe;
     kontext.fillRect(0,0,640,640);
     lichteRing(kontext,zeit,400);
@@ -561,7 +571,9 @@ function lichteRing(ctx,time,ms,stimme){
     sichtbar=eintrag.isIntersecting;
     aktualisieren();
   }).observe(canvas);
-  canvas.setAttribute('aria-label',t('Novembers Avatar aus bewegten weißen und orangefarbenen Linien','November’s avatar of moving white and orange lines'));
+  canvas.setAttribute('aria-label',zivil
+    ? t('Novembers Avatar aus feinen, dunklen und orangefarbenen Linien','November’s avatar of fine dark and orange lines')
+    : t('Novembers Avatar aus bewegten weißen und orangefarbenen Linien','November’s avatar of moving white and orange lines'));
   groesse();
   aktualisieren();
   taste.hidden=false;
