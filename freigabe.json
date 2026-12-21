@@ -111,6 +111,13 @@
     "lage/zivil.html",
     "layout.html",
     "marke.mjs",
+    "medizin.test.mjs",
+    "medizin/ansicht.js",
+    "medizin/bauen.mjs",
+    "medizin/browser.cjs",
+    "medizin/modell.mjs",
+    "medizin/seite.css",
+    "medizin/seite.html",
     "modell-eval.mjs",
     "modell.js",
     "modell.test.mjs",
@@ -180,6 +187,7 @@
     "feuerwehr.html",
     "index.html",
     "labor.html",
+    "medizin/index.html",
     "militaer/index.html",
     "vision/index.html"
   ]

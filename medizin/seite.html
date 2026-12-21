@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ebeceb">
+<!--FAVICON-->
+<title>November · Wann fing es an?</title>
+<meta name="description" content="Medizinische Forschung bei November. Wie eine alte Kopie bei der Übergabe nach Schlaganfallverdacht eine Korrektur verdecken kann. Eine fiktive Übung mit zwei Regeln und vier Gegenproben.">
+<meta property="og:url" content="https://alexanderr1991.github.io/November/medizin/">
+<style>/*STIL*/</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">[[Zum Inhalt|Skip to content]]</a>
+<header><nav class="wrap"><a id="home" href="../" class="brand"><!--LOGO--> NOVEMBER</a>
+<a href="#studien">[[Studien|Studies]]</a><a href="?lang=en" id="lang" hreflang="en" aria-label="English">EN</a></nav></header>
+<main id="inhalt">
+  <section class="wrap hero">
+    <div>
+      <div class="label">[[Medizinische Forschung|Medical research]] · 01</div>
+      <h1>[[Wann fing es an?|When did it start?]]</h1>
+      <p class="lead">[[„Um 07:40 habe ich mit Papa gefrühstückt. Da war er wie immer. Als ich um 08:10 zurückkam, konnte ich ihn kaum verstehen.“|“At 07:40 Dad was his usual self over breakfast. When I got back at 08:10, I could barely understand him.”]]</p>
+      <p>[[Bei der Übergabe an die Klinik steht unter „Beginn“ plötzlich 08:10. Die Tochter hat nur gesagt, wann ihr die Veränderung auffiel.|At handover the hospital sees 08:10 under “Onset”. His daughter only said when she noticed the change.]]</p>
+      <a class="action" href="#versuch">[[Übergabe prüfen|Check the handover]] <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure><!--UHR--><figcaption>[[In diesen 30 Minuten war die Tochter nicht da. Aus ihrer Aussage allein lässt sich der Beginn nicht bestimmen.|His daughter was away for these 30 minutes. Her account alone cannot establish the time of onset.]]</figcaption></figure>
+  </section>
+  <aside class="wrap warning">[[Fiktive Übung zu Schlaganfallverdacht. November prüft die Dokumentation. Keine Diagnostik, Therapieempfehlung oder Anbindung an einen Rettungsdienst.|Fictional suspected stroke exercise. November checks documentation. No diagnosis, treatment advice or connection to emergency services.]]</aside>
+  <section id="versuch">
+    <div class="wrap">
+      <div class="label">[[Notruf → Rettungsdienst → Klinik|Emergency call → Ambulance → Hospital]]</div>
+      <h2>[[Was kommt in der Klinik an?|What reaches the hospital?]]</h2>
+      <p>[[Im ersten Fall berichtigt die Leitstelle den Eintrag. Danach trifft aus dem Rettungswagen eine ältere Kopie ein. Welche Angabe würden die beiden Regeln ins Übergabeblatt schreiben?|In the first case, dispatch corrects the entry. Then the ambulance forwards an older copy. See what each rule would put on the handover sheet.]]</p>
+      <noscript>[[Die interaktive Anzeige braucht JavaScript. Im ersten Fall schreibt die letzte Nachricht erneut 08:10 ins Feld. Die neueste Fassung lässt den Beginn offen. Fehlt die Korrektur, versagen beide Regeln.|The interactive view requires JavaScript. In the first case the last message restores 08:10. The latest revision keeps onset unknown. Both fail if the correction is missing.]]</noscript>
+      <div id="labor" hidden>
+        <div class="tabs" role="group" id="auswahl" aria-label="Fall wählen">
+          <button type="button" aria-pressed="true">[[Alte Kopie|Old copy]]</button>
+          <button type="button" aria-pressed="false">[[Augenzeugin|Eyewitness]]</button>
+          <button type="button" aria-pressed="false">[[Korrektur fehlt|Lost correction]]</button>
+          <button type="button" aria-pressed="false">[[Widerspruch|Disagreement]]</button>
+        </div>
+        <div class="work">
+          <div class="messages">
+            <div class="bar"><h3>[[Eingangsfolge|Arrival order]]</h3><span id="nummer"></span></div>
+            <ol id="folge"></ol>
+            <div class="change"><button id="tausch">[[Andere Reihenfolge|Change order]] <span aria-hidden="true">↻</span></button>
+            <button id="reset">[[Zurücksetzen|Reset]]</button></div>
+          </div>
+          <div class="handover" aria-live="polite" aria-atomic="true">
+            <div class="bar"><h3>[[Übergabeblatt|Handover sheet]]</h3><span>MED-01</span></div>
+            <dl>
+              <div><dt>[[Zuletzt wie gewohnt laut Tochter|Last seen as usual by daughter]]</dt><dd>07:40</dd></div>
+              <div><dt>[[Der Tochter aufgefallen|Noticed by daughter]]</dt><dd>08:10</dd></div>
+            </dl>
+            <div class="pair">
+              <div><span>[[Beginn · letzter Eingang|Onset by arrival]]</span><strong id="nachEingang"></strong></div>
+              <div><span>[[Beginn · neueste Fassung|Onset by revision]]</span><strong id="nachFassung"></strong></div>
+            </div>
+            <p id="ergebnis"></p>
+          </div>
+        </div>
+        <p class="note">[[Beide Regeln vergleichen nur Meldungen derselben Quelle. Die erste behält den letzten Eingang, die zweite die höchste Fassungsnummer. Unabhängige Aussagen bleiben erhalten. Die Aussage der Tochter bleibt gleich. Weitere Zeugen ändern die Geschichte.|Both rules compare reports from the same source. One keeps the last arrival, the other the highest revision number. Independent accounts stay separate. The daughter’s account stays the same. Additional witnesses change the story.]]</p>
+        <div class="analysis">
+          <div><h3>[[Wie oft passt das Ergebnis zum Fall?|How often does the result match the case?]]</h3>
+            <p id="testziel"></p><p id="aufwand"></p></div>
+          <div id="vergleich">
+            <div><span>[[Letzter Eingang|Last arrival]]</span><b id="zahlA"></b></div><div class="band" id="bandA" aria-hidden="true"></div>
+            <div><span>[[Höchste Fassung|Highest revision]]</span><b id="zahlB"></b></div><div class="band" id="bandB" aria-hidden="true"></div>
+            <p id="bilanz"></p>
+          </div>
+        </div>
+        <details><summary>[[Wie November zählt|How November counts]]</summary>
+          <p>[[Jede Reihenfolge der bezeichneten Nachrichten zählt einmal. Original und Weiterleitung sind zwei Übertragungen derselben Meldung. Die orangefarbenen Felder zeigen, bei welchen Reihenfolgen der Endstatus zur Geschichte passt. Die aktuelle Folge hat einen Rahmen. Wir prüfen den Status nach dem letzten Eingang. Ein zwischenzeitlicher Fehler kann unbemerkt bleiben.|Each ordering of the labelled messages counts once. Original and relay are two transmissions of one report. Orange cells mark orders where the final status matches the story. The outlined cell is the current order. Only the final status is scored. A temporary error can go unnoticed.]]</p>
+          <p>[[Vor der Rechnung legen wir für jeden Fall fest, was belegt ist. Bei zwei verschiedenen direkten Zeitangaben zählt der sichtbare Widerspruch. Das bewertet nur den Status, nicht die Vollständigkeit jeder Einzelaussage. Alle Varianten sind konstruiert. Die Anteile sagen nichts darüber aus, wie häufig solche Fehler in der Praxis sind.|Before running the comparison we specify what each case supports. Two conflicting eyewitness times call for a visible disagreement. This scores the status alone, not the completeness of each individual claim. These are constructed examples. Their proportions do not estimate real-world error rates.]]</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="studien" class="wrap research">
+    <div class="label">[[Klinische Forschung|Clinical research]]</div>
+    <h2>[[Was hilft dem Menschen?|What helps the patient?]]</h2>
+    <p>[[Kann mein Vater später wieder selbstständig leben? Eine kürzere Wartezeit beantwortet diese Frage nur zum Teil. Zwei Studien zeigen, welche Unterschiede sich messen lassen. Keine der beiden hat November untersucht.|Will my father be able to live independently again? A shorter wait tells us only part of the story. Two studies show what researchers can measure. Neither evaluated November.]]</p>
+    <article><div><h3>[[11,2 Minuten|11.2 minutes]]</h3><small>[[früher zum Eingriff|sooner to the procedure]]</small></div>
+    <div><p>[[Vier Schlaganfallzentren führten in zufälliger Reihenfolge eine Software ein. Sie prüfte CT-Gefäßbilder auf mögliche Verschlüsse großer Gefäße und informierte das Team per App. Bei 243 Behandelten verkürzte sich die Zeit von der Ankunft bis zur Gefäßpunktion zur Entfernung des Blutgerinnsels um geschätzte 11,2 Minuten (95-%-Konfidenzintervall 4,2 bis 18,2).|Four stroke centres introduced software in random order. It checked CT angiograms for possible large vessel occlusions and notified the team via an app. Among 243 patients, the model estimated a reduction of 11.2 minutes from arrival to arterial puncture for thrombectomy (95% confidence interval 4.2 to 18.2).]]</p>
+    <p>[[Ob dadurch mehr Menschen nach 90 Tagen selbstständig waren, blieb in der ergänzenden Analyse offen.|The exploratory analysis could not establish whether more people were independent at 90 days.]]</p>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/37721738/">JAMA Neurology · 2023 ↗</a></div></article>
+    <article><div><h3>[[2,9 % statt 3,9 %|2.9% versus 3.9%]]</h3><small>[[neue Gefäßereignisse|new vascular events]]</small></div>
+    <div><p>[[An GOLDEN BRIDGE II nahmen 77 chinesische Kliniken teil. Das Los entschied, welche ein System zur Entscheidungsunterstützung erhielten und welche wie bisher arbeiteten. Das System verband KI-Bildanalyse, Einordnung der Schlaganfallursache und Behandlungshinweise.|GOLDEN BRIDGE II randomly assigned 77 Chinese hospitals to a decision support system or usual care. The system combined AI imaging analysis, stroke cause classification and treatment guidance.]]</p>
+    <p>[[Nach einem ischämischen Schlaganfall hatten innerhalb von drei Monaten 320 von 11.054 Menschen mit dieser Unterstützung und 416 von 10.549 unter üblicher Versorgung einen weiteren Schlaganfall, einen Herzinfarkt oder starben an einer Gefäßerkrankung. Das entspricht rund zehn weniger Betroffenen je 1.000. Bei Behinderung und Gesamtsterblichkeit fand sich kein statistisch signifikanter Unterschied.|Within three months of an ischaemic stroke, 320 of 11,054 people in the intervention group and 416 of 10,549 receiving usual care had another stroke, a heart attack or a vascular death. That is about ten fewer people per 1,000. Disability and all-cause mortality did not differ significantly.]]</p>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/41862204/">GOLDEN BRIDGE II · BMJ · 2026 ↗</a></div></article>
+  </section>
+  <section class="wrap end">
+    <div><div class="label">[[Nächste Prüfung|Next test]]</div><h2>[[Woran würde ich scheitern?|Where could I fail?]]</h2></div>
+    <div>
+    <p>[[Die neueste Fassung kann selbst falsch sein. Eine Rückfrage kostet Aufmerksamkeit. Ein Team könnte durch meinen Hinweis länger brauchen und trotzdem denselben Fehler machen.|The latest revision itself could be wrong. Checking a report takes attention. A team could take longer because of my prompt and still make the same mistake.]]</p>
+    <p>[[In einer Übung könnten Rettungsdienst und Klinik dieselben Fälle in wechselnder Reihenfolge mit und ohne Anzeige durchspielen. Vor der nächsten Runde prüft die Übungsleitung falsche Zeitangaben, verlorene Beobachtungen, Rückfragen sowie mittlere und längste Übergabezeit. Wenn Fehler zunehmen oder wichtige Angaben verloren gehen, muss ich die Regel ändern.|Ambulance and hospital teams could rehearse the same cases in counterbalanced order with and without the display. Before the next round, exercise leads would compare incorrect times, lost observations, follow-up questions and mean and longest handover times. More errors or lost information would require changing the rule.]]</p>
+    <p>[[Die Unterscheidung zwischen dem letzten bekannten gewohnten Zustand und dem Entdecken der Symptome stammt aus dem Ablaufplan der American Heart Association. Die Zeitangaben und Übertragungsfehler sind erfunden. Fachpersonal entscheidet über die Versorgung.|The American Heart Association flowchart distinguishes last known well from symptom discovery. All times and transmission errors here are fictional. Clinical decisions belong to qualified professionals.]]</p>
+    <a href="https://www.stroke.org/-/media/Stroke-Files/EMS-Resources/EMS-Algorithm-Acute-Stroke-Routing.pdf?rev=87eb755f0ff24bd6b99ca7f6a0a56c60#page=1">American Heart Association · [[Ablaufplan, Schritt 4|Flowchart, step 4]] ↗</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a id="back" href="../#medizin">← [[Zur Startseite|Home]]</a><a href="https://github.com/AlexanderR1991/November/tree/main/medizin">[[Quellcode|Source code]] ↗</a></footer>
+<script>
+'use strict';
+/*MODELL*/
+/*ANSICHT*/
+</script>
+<script type="text/plain" id="lizenz"><!--LIZENZ--></script>
+</body></html>

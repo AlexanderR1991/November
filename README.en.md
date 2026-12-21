@@ -10,6 +10,8 @@ I provide a reference architecture for civilian emergency services. Each operato
 
 **[Try the incident map](https://alexanderr1991.github.io/November/?lang=en#lage)** · [Twelve-chapter vision paper](https://alexanderr1991.github.io/November/vision/?lang=en) · [Pilot project](https://alexanderr1991.github.io/November/?lang=en#pilot)
 
+**[Medical research · When did it start?](https://alexanderr1991.github.io/November/medizin/?lang=en)** A daughter notices a change in her father’s speech at 08:10. When did it start? Use the [model](medizin/modell.mjs) to test whether an old copy hides a correction. Four fictional handovers and two clinical trials distinguish documentation errors, time saved and patient outcomes. For demonstration only.
+
 **[Architecture and costs](https://alexanderr1991.github.io/November/ausbau/?lang=en)** · [Vision paper PDF](November-Vision.pdf) · [Device comparison](https://alexanderr1991.github.io/November/ausbau/?lang=en#geraete)
 
 A small local model trial on an existing laptop is budgeted at €805 including time. A two-tablet network trial comes to €5,700. The calculator separates setup, self-hosted AI and ongoing operations through to [national rollout](https://alexanderr1991.github.io/November/ausbau/?lang=en&stufe=bund#kosten). These are alternative estimates excluding VAT. Quantities and unit rates can be exported as CSV.

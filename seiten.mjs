@@ -12,6 +12,7 @@ run('papier.mjs');
 run('vision/bauen.mjs');
 run('ausbau/bauen.mjs');
 run('lage/bauen.mjs');
+run('medizin/bauen.mjs');
 run('einsatz/bauen.mjs');
 run('generate.mjs');
 run('generate.mjs','--pages',output);
@@ -21,7 +22,7 @@ for(const path of ['.nojekyll','teilen.png','November-Entscheidungsvorlage.pdf',
   copyFileSync(path,join(output,path));
 }
 const read=file=>readFileSync(join(output,file),'utf8');
-for(const file of ['index.html','militaer/index.html','vision/index.html','ausbau/index.html','labor.html','einsatz/index.html','angebot/index.html','aufmerksamkeit/index.html','forschung/index.html','feuerwehr.html','November.html']){
+for(const file of ['index.html','militaer/index.html','medizin/index.html','vision/index.html','ausbau/index.html','labor.html','einsatz/index.html','angebot/index.html','aufmerksamkeit/index.html','forschung/index.html','feuerwehr.html','November.html']){
   const html=read(file);
   assert.match(html,/default-src 'none'/);
   assert.doesNotMatch(html,/<html[^>]+data-(spiel|film)|connect-src|november\.webp|data:image\/webp|<iframe|\/\*[A-Z]+\*\//,file);
@@ -33,7 +34,7 @@ for(const path of ['angebot','aufmerksamkeit','forschung']){
 }
 assert(!read('November.html').includes('id="wege"'));
 assert(read('labor.html').includes('id="wege"'));
-for(const link of ['militaer/','vision/','ausbau/','einsatz/','aufmerksamkeit/','labor.html','feuerwehr.html']){
+for(const link of ['militaer/','medizin/','vision/','ausbau/','einsatz/','aufmerksamkeit/','labor.html','feuerwehr.html']){
   assert(read('index.html').includes('href="./'+link+'"'),link);
 }
 assert(!read('index.html').includes('id="wege"'));
