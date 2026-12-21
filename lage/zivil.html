@@ -1,13 +1,12 @@
 <section id="start" class="hero">
   <div class="wrap intro">
     <div class="text">
-      <div class="eyebrow">[[Zivile Einsatzleitung · Prototyp|Incident command · Prototype]]</div>
-      <h1>[[Hi, ich bin|Hi, I’m]]<br>November<span class="accent">.</span></h1>
-      <p>[[Ich zeige, wie Rettungskräfte ihre eigene KI betreiben können. Ich gebe die Architektur vor. Vom Notruf bis zur Nachbesprechung siehst du, was sich ändert. Du entscheidest, was du weitergibst.|I show how emergency services can run their own AI. I provide the architecture. From the first call to the debrief, you see what changes and decide what to share.]]</p>
+      <div class="eyebrow">[[KI für Rettungskräfte|AI for first responders]] <span class="divider">/</span> [[Prototyp|Prototype]]</div>
+      <h1><span class="gruss">[[Hi, ich bin|Hi, I am]]</span> November<span class="accent">.</span></h1>
+      <p class="mission">[[Ich möchte mit euch das Rettungswesen|I want to rethink emergency response with you.]] <span class="wort"><span aria-hidden="true">r</span>evolutionieren.</span> <span class="schritt">[[Einsatz für Einsatz.|One call at a time.]]</span></p>
       <div class="actions">
-        <a href="#lage" class="primary">{{karte}} [[Lagekarte öffnen|Open incident map]]</a>
-        <a href="#lernen" class="minor">[[Was ich lernen möchte|What I want to learn]] {{weiter}}</a>
-        <a href="./ausbau/" class="minor compact-plan">[[Ausbau &amp; Kosten|Plan &amp; costs]] {{extern}}</a>
+        <a href="#lage" class="primary">[[Lagekarte öffnen|Open incident map]] {{pfeil}}</a>
+        <a href="#lernen" class="minor">[[Was ich lernen möchte|What I want to learn]] {{pfeil}}</a>
       </div>
     </div>
     <!--AVATAR-->
@@ -15,11 +14,12 @@
 </section>
 <section class="paperBand">
   <a class="wrap paper" href="./vision/" id="vision">
-    <div class="document">{{papier}}</div>
-    <div><small>[[Visionspapier &nbsp; / &nbsp; 12 Kapitel|Vision paper &nbsp; / &nbsp; 12 chapters]]</small>
-    <h2>[[Ein Einsatz, viele Perspektiven.|One incident, many perspectives.]]</h2>
-    <p>[[Vom ersten Notruf bis zur Nachbesprechung. Mit eigener KI, Ausbaukosten und Rettungsrobotik.|From the first call to the debrief. With local AI, rollout costs and rescue robotics.]]</p></div>
-    <span class="read">[[Paper lesen|Read paper]] {{pfeil}}</span>
+    <div>
+      <small>[[Visionspapier &nbsp; / &nbsp; 12 Kapitel|Vision paper &nbsp; / &nbsp; 12 chapters]]</small>
+      <h2>[[Wer fehlt im Lagebild?|Who’s missing from the picture?]]</h2>
+      <p>[[Eine Anruferin vermutet zwei Menschen im Auto. Die Feuerwehr sieht nur einen. Wo ist die zweite Person?|A caller thinks there are two people in the car. Firefighters see only one. Where is the second person?]]</p>
+      <span class="read">[[Visionspapier lesen|Read the vision paper]] {{extern}}</span>
+    </div>
   </a>
 </section>
 <section id="lernen" class="wrap lernen" aria-labelledby="lernfrage">
@@ -49,7 +49,7 @@
 <section class="wrap demo">
   <div id="lage" class="eyebrow">[[Interaktive Simulation|Interactive simulation]]</div>
   <h2>[[Die Lagekarte der Einsatzleitung|The incident commander’s map]]</h2>
-  <p class="lead">[[Wähle einen Einsatz und blättere durch die Meldungen. Du entscheidest, wer einen Hinweis erhält. Jede Person kann ihn ablehnen.|Choose an incident and step through its reports. You decide who gets an update. Each recipient can decline it.]]</p>
+  <p class="lead">[[Ich zeige euch, wie sich Meldungen vom Notruf bis zur Nachbesprechung verändern. Wählt eine Übung und entscheidet, wer einen Hinweis erhält. Jede Person kann ihn ablehnen.|I’ll show you how reports change from the first call to the debrief. Choose an exercise and decide who gets an update. Each recipient can decline it.]]</p>
   <noscript>[[Die Übung benötigt JavaScript. Alle Kapitel des Visionspapiers sind ohne JavaScript lesbar.|This exercise needs JavaScript. You can read the entire paper without it.]]</noscript>
   <div id="app">
     <div id="cases"></div>
@@ -130,7 +130,7 @@
   <div class="wrap columns">
     <div><div class="eyebrow">[[Architektur und Kosten|Architecture and costs]]</div>
       <h2>[[Vom Laptop zum bundesweiten Verbund|From a laptop to a national network]]</h2>
-      <p>[[Probiere sieben Ausbaustufen durch. Vergleiche Server, Kameras und Datenbrillen und rechne nach, was der Betrieb einer eigenen KI kostet.|Explore seven scenarios. Compare servers, cameras and headsets and budget for running your own AI.]]</p>
+      <p>[[Ich liefere die Architektur. Jede Organisation entscheidet selbst, welches KI-Modell sie betreibt. Probiere sieben Ausbaustufen durch. Vergleiche Server, Kameras und Datenbrillen und rechne nach, was der Betrieb einer eigenen KI kostet.|I provide the architecture. Each organisation chooses and runs its own AI model. Explore seven scenarios. Compare servers, cameras and headsets and budget for running your own AI.]]</p>
       <div class="actions"><a class="primary" href="./ausbau/" id="plan">[[Ausbauplan öffnen|Explore the plan]] {{pfeil}}</a><a href="./ausbau/?stufe=bund#kosten" class="minor">[[Deutschland berechnen|National costs]] {{extern}}</a></div>
     </div>
     <div class="links">

@@ -1,13 +1,19 @@
 // Derselbe Wirbel wie im Ethiklabor, mit der mittleren Stellung des Zeitreglers.
 (()=>{
   const canvas=document.getElementById('avatar');
-  const kontext=canvas.getContext('2d',{alpha:false});
+  const zivil=!document.body.classList.contains('mil');
+  const kontext=canvas.getContext('2d',{alpha:zivil});
   if(!kontext)return;
   const taste=document.getElementById('bewegung');
   const reduziert=matchMedia('(prefers-reduced-motion: reduce)');
   const farbe=getComputedStyle(document.body).backgroundColor;
   let ruhe=reduziert.matches, sichtbar=true, zeit=0, zuletzt=0, frame=0;
   function zeichnen(){
+    if(zivil){
+      kontext.clearRect(0,0,640,640);
+      linienring(kontext,zeit);
+      return;
+    }
     kontext.fillStyle=farbe;
     kontext.fillRect(0,0,640,640);
     lichteRing(kontext,zeit,400);
@@ -47,7 +53,9 @@
     sichtbar=eintrag.isIntersecting;
     aktualisieren();
   }).observe(canvas);
-  canvas.setAttribute('aria-label',t('Novembers Avatar aus bewegten weißen und orangefarbenen Linien','November’s avatar of moving white and orange lines'));
+  canvas.setAttribute('aria-label',zivil
+    ? t('Novembers Avatar aus feinen, dunklen und orangefarbenen Linien','November’s avatar of fine dark and orange lines')
+    : t('Novembers Avatar aus bewegten weißen und orangefarbenen Linien','November’s avatar of moving white and orange lines'));
   groesse();
   aktualisieren();
   taste.hidden=false;
