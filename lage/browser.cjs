@@ -4,6 +4,26 @@ const {readFileSync}=require('node:fs');
 module.exports=async function pruefeLage(p,root){
   const q=s=>p.locator(s);
   const enter=s=>q(s).first().press('Enter');
+  const marke=async()=>{
+    assert.equal(await q('header .brand svg path').getAttribute('d'),'M2 30V2l26 28V2M6 30V2l26 28V2M10 30V2l25 27V2');
+    assert.match(await q('link[rel=icon]').getAttribute('href'),/^data:image\/svg\+xml/);
+  };
+  const avatar=async lang=>{
+    await marke();
+    const taste=q('#bewegung');
+    const status=()=>taste.getAttribute('aria-label');
+    const starten=lang==='en'?'Play animation':'Avatar starten';
+    const pausieren=lang==='en'?'Pause animation':'Avatar pausieren';
+    // Bei reduzierter Bewegung steht das erste Bild, bis jemand es startet.
+    assert.equal(await status(),starten);
+    assert(await q('#avatar').evaluate(canvas=>{
+      const c=canvas.getContext('2d');
+      const pixel=c.getImageData(0,0,canvas.width,canvas.height).data;
+      return canvas.width>200 && pixel.some((v,i)=>i%4===0&&v>160);
+    }));
+    await enter('#bewegung');assert.equal(await status(),pausieren);
+    await enter('#bewegung');assert.equal(await status(),starten);
+  };
   const fit=async label=>{
     await p.evaluate(()=>document.fonts.ready);
     const bad=await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('button:not(.unit),h1,h2,.paper,.side,nav,summary')].filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.id||n.tagName,n.scrollWidth,n.clientWidth]));
@@ -16,6 +36,7 @@ module.exports=async function pruefeLage(p,root){
       const name='Lage '+width+' '+lang;
       await p.goto(root+suffix);
       await fit(name);
+      await avatar(lang);
       assert.equal(await q('html').getAttribute('lang'),lang);
       assert.equal(await q('#cases button').count(),4);
       assert.equal(await q('nav a:last-child').getAttribute('href'),'./militaer/'+suffix);
@@ -76,6 +97,7 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await q('article section').count(),8);
       assert.equal(await q('html').getAttribute('lang'),lang);
       await fit(name+' Paper');
+      await marke();
       if(width===1280){
         const pdf=await p.pdf({preferCSSPageSize:true});
         assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,8);
@@ -85,6 +107,7 @@ module.exports=async function pruefeLage(p,root){
       await Promise.all([p.waitForEvent('load'),enter('nav a:last-child')]);
       assert.equal(p.url(),root+'militaer/'+suffix);
       await fit(name+' Militär');
+      await avatar(lang);
       await Promise.all([p.waitForEvent('load'),enter('nav a:first-child')]);
       assert.equal(p.url(),root+suffix);
       console.log(name,'· 4 Fälle, Fassung, Rolle, Übersicht und Rückwege geprüft');

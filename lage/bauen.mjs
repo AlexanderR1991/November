@@ -1,3 +1,4 @@
+import {logo,favicon} from '../marke.mjs';
 import {readFileSync as file, writeFileSync, mkdirSync} from 'node:fs';
 process.chdir(import.meta.dirname);
 const read = path => file(path,'utf8');
@@ -27,7 +28,6 @@ const paths = {
 };
 const icons=Object.entries(paths).map(([name,d])=>`<symbol id="nv-${name}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join('');
 const icon=name=>`<svg aria-hidden="true" class="i"><use href="#nv-${name}"/></svg>`;
-const logo=`<svg class="logo" aria-hidden="true" viewBox="0 0 40 34" fill="currentColor"><path d="M1 33 8 1h7L8 33zM14 1h4l9 18-2.8 12L12 7zM25 33h7l7-32h-7z"/></svg>`;
 const repo='https://github.com/AlexanderR1991/November';
 function html(mil) {
   const root=mil?'../':'./';
@@ -36,6 +36,11 @@ function html(mil) {
   const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'Ein Einsatz vom Notruf bis zur Nachbesprechung. Vier interaktive Übungen für Leitstelle, Feuerwehr und Rettungskräfte.';
   const nav=(href,de,en,selected)=>`<a href="${href}" ${selected?'aria-current="page"':''}>${both(de,en)}</a>`;
   const content=read(mil?'militaer.html':'zivil.html')
+    .replace('<!--AVATAR-->',`<figure class="avatar">
+      <canvas id="avatar" role="img" width="1" height="1"></canvas>
+      <button id="bewegung" hidden>${icon('pause')}</button>
+      <noscript>${logo}</noscript>
+    </figure>`)
     .replaceAll(/\{\{([a-zä]+)\}\}/g,(_,name)=>{if(!paths[name])throw Error(name);return icon(name)})
     .replaceAll(/\[\[([^|]+)\|([^\]]+)\]\]/g,(_,de,en)=>both(de,en));
   return `<!doctype html>
@@ -46,6 +51,7 @@ function html(mil) {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b1014">
+${favicon}
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta property="og:type" content="website">
@@ -66,7 +72,7 @@ if(en)document.title='${mil?'Military use · November':'November · AI for emerg
 </script>
 <style>
 @font-face{font-family:Inter;src:url(data:font/woff;base64,${file('../schrift/inter.woff').toString('base64')}) format('woff');font-display:swap}
-${read('seite.css').replace('@stadt@',()=>file('stadt.svg').toString('base64'))}
+${read('seite.css').replace('@stadt@',()=>mil?'':file('stadt.svg').toString('base64'))}
 </style>
 </head>
 <body${mil?' class="mil"':''}>
@@ -94,6 +100,8 @@ language.hreflang=t('en','de');
 function sprachlink(){language.href=t('?lang=en','?lang=de')+location.hash}
 sprachlink();
 window.addEventListener('hashchange',sprachlink);
+${read('../wirbel.js')}
+${read('avatar.js')}
 ${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('ansicht.js')}
 </script>
 <script type="text/plain" id="lizenz">${read('../schrift/inter.txt')}</script>

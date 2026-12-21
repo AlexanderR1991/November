@@ -18,8 +18,8 @@ p{color:var(--muted);line-height:1.65}
 header{background:#0b0f12;border-bottom:1px solid var(--line);position:relative;z-index:2}
 .top,.foot,.foot>div,.brand,nav,.tools,.tools a,.actions,.primary,.minor,.paper,.read,.incident,.time,.mapInfo,.unit,.bar,.timeline,.line,.optHead,.feed,#cases button,#next,#delivery,.eyebrow{display:flex;align-items:center}
 .top{display:grid;grid-template-columns:1fr auto 1fr;height:78px}
-.brand{font-size:17px;font-weight:700;letter-spacing:.16em;gap:12px;width:max-content}
-.logo{width:34px;color:var(--accent)}
+.brand{font-size:17px;font-weight:700;letter-spacing:.22em;gap:14px;width:max-content}
+.brand svg{width:36px;height:auto;color:#f5eee6}
 nav,.tools,.foot{font-size:14px}
 nav{height:100%;gap:38px}
 nav a{height:100%;position:relative;display:grid;align-items:center;color:var(--muted)}
@@ -31,9 +31,9 @@ nav a[aria-current]:after{content:'';position:absolute;bottom:-1px;width:100%;he
 .tools a:only-child{border:0!important}
 .tools .pilot-link .i{color:var(--muted);width:15px}
 .hero{position:relative;overflow:hidden;isolation:isolate}
-.intro{min-height:clamp(532px,43vw,670px);display:flex;align-items:center;padding:clamp(55px,5.6vw,100px) 0;pointer-events:none}
-.text{position:relative;z-index:1;pointer-events:auto;width:47%}
-.eyebrow,small,.mapInfo,.district,#stats,#count,.links>*>span,.time,#caseID{font:500 12px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.intro{min-height:clamp(532px,43vw,670px);display:flex;align-items:center;justify-content:space-between}
+.text{position:relative;z-index:1;width:47%}
+.eyebrow,small,.mapInfo,#stats,#count,.links>*>span,.time,#caseID{font:500 12px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .eyebrow{gap:12px;color:var(--accent);font-weight:bold;letter-spacing:.13em}
 .eyebrow:before{content:'';height:2px;width:29px;background:currentColor}
 h1{font-size:clamp(70px,6.5vw,110px);font-weight:700;letter-spacing:-.048em;margin:26px 0 24px -.048em;line-height:1.01}
@@ -45,41 +45,24 @@ h1{font-size:clamp(70px,6.5vw,110px);font-weight:700;letter-spacing:-.048em;marg
 .primary:hover,#next:enabled:hover{background:#ff986f;color:#150d0b}
 .minor .i,.read .i{width:18px;height:18px}
 .minor .i{color:var(--muted)}
-/* Stadtplan und Übungskarte verwenden dieselbe Zeichnung. */
-.heroMap{display:block;position:absolute;inset:0 0 0 39%;color:var(--fg)!important;overflow:hidden;isolation:isolate}
+.avatar{position:relative;margin:0;width:min(51%,620px);aspect-ratio:1;flex:none}
+#avatar{display:block;width:100%;height:100%;position:absolute;inset:0}
+.avatar noscript svg{position:absolute;inset:32%;width:36%;height:36%}
+#bewegung{position:absolute;bottom:6%;right:2%;width:42px;height:42px;border:1px solid #3b444a;color:#c0cbd2;border-radius:50%;background:var(--bg)}
+#bewegung:hover{border-color:var(--accent);color:var(--accent)}
+#bewegung .i{height:17px;width:17px;stroke-width:2}
+.mil .avatar{width:min(44%,550px)}
+/* Interaktive Lagekarte */
 .movable{position:absolute;top:0;left:0;user-select:none;isolation:isolate}
-.heroMap .movable{position:absolute;left:50%;top:51%;width:clamp(920px,82vw,1530px);aspect-ratio:3/2;transform:translate(-50%,-50%)}
 .base{position:absolute;inset:0;z-index:-1;background:#162127 url(data:image/svg+xml;base64,@stadt@) no-repeat center/100% 100%}
-.heroMap .base{filter:brightness(.85) saturate(.85)}
-.heroMap:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg),#0b0f12b3 13%,transparent 36%),linear-gradient(0deg,#0b0f1266,transparent 25%,transparent 79%,#0b0f1240)}
-.heroMap:focus-visible{outline-offset:-5px}
-.routes{position:absolute;inset:0;width:100%;height:100%;fill:none}
-.routes path{stroke-width:3;stroke-linecap:round;stroke-dasharray:6 7}
-.routeBlue{stroke:var(--blue)}
-.routeGreen{stroke:var(--aqua)}
-.circle,.ring,.inner,.ticks{stroke:var(--accent)}
-.circle{fill:#ff693714;stroke-opacity:.72;stroke-width:1.4;stroke-dasharray:5 6}
-.ring{stroke-opacity:.47}
-.inner{fill:#ff69371a;stroke-opacity:.85;stroke-width:1.5}
-.routes .ticks{stroke-width:2;stroke-dasharray:none}
-.beacon,#spot,.unit,#radius{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;box-shadow:0 4px 15px #0005}
-.beacon,#spot{color:#160e0a;background:var(--accent);top:50%;left:50%;width:51px;height:51px;display:grid;place-items:center;border:2px solid #ffba97;border-radius:50%;box-shadow:0 0 0 8px #f8653926,0 0 35px 9px #ed541a69}
-.beacon .i,#spot .i{width:27px;height:27px;stroke-width:1.9}
-.beacon:before{content:'';position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--accent);animation:pulse 3.8s linear infinite}
-@keyframes pulse{0%{transform:scale(1);opacity:.9}85%,100%{transform:scale(2.4);opacity:0}}
-.callout{position:absolute;left:56.2%;bottom:61.5%;display:grid;min-width:172px;gap:3px;padding:13px 17px 14px;background:#0d1318f5;box-shadow:0 8px 26px #0004;border:1px solid #54616a;border-left:3px solid var(--accent);border-radius:4px}
-.callout:before{content:'';position:absolute;bottom:-1px;left:-2px;width:6.4vw;max-width:95px;height:1px;transform-origin:0 50%;transform:rotate(128deg);background:var(--accent)}
-.callout small{color:var(--accent);font-size:11px;letter-spacing:.07em;margin-bottom:2px}
-.callout strong{font-size:17px;line-height:1.25;letter-spacing:-.03em}
-.callout>span{font-size:13px;color:#c3ced4}
-.district{position:absolute;color:#cde0eb88;font-size:11px;letter-spacing:.24em;text-shadow:0 1px 5px #000}
-.dw{left:28%;top:37%}.dn{left:63%;top:23%}.ds{left:53%;top:72%}
+#spot,.unit,#radius{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;box-shadow:0 4px 15px #0005}
+#spot{color:#160e0a;background:var(--accent);top:50%;left:50%;width:51px;height:51px;display:grid;place-items:center;border:2px solid #ffba97;border-radius:50%;box-shadow:0 0 0 8px #f8653926,0 0 35px 9px #ed541a69}
+#spot .i{width:27px;height:27px;stroke-width:1.9}
 .unit{--c:#ced8e0;flex-direction:column;justify-content:center;gap:3px;font-size:11px;color:var(--c);transform:translate(-50%,-18px);box-shadow:none}
 .unit .i{height:36px;width:36px;padding:6px;background:#0a1822;border:1.6px solid currentColor;border-radius:6px;box-shadow:0 0 0 4px #06141b55,0 6px 16px #020a10bb}
 .unit b{font:600 11px/1.3 var(--mono);letter-spacing:.03em;padding:3px 6px;background:#0b151dea;border-radius:3px}
-.fire,.team1{left:30%;top:52.5%;--c:var(--blue)}
-.medic,.team2{left:69.41%;top:61.1%;--c:var(--aqua)}
-.radio{left:37.5%;top:75%}
+.team1{--c:var(--blue)}
+.team2{--c:var(--aqua)}
 .mapInfo{position:absolute;z-index:1;right:var(--pad);bottom:24px;gap:9px;font-size:10px;letter-spacing:.11em;background:#0b1014db;padding:7px 10px;border-radius:4px;border:1px solid #ffffff24}
 .led{display:inline-block;background:var(--accent);border-radius:50%;width:7px;height:7px;flex:none}
 .paperBand,.more{background:var(--panel);border-block:1px solid var(--line)}
@@ -181,29 +164,18 @@ h3{font-size:21px;letter-spacing:-.03em}
 footer{border-top:1px solid var(--line)}
 .foot{justify-content:space-between;padding:35px 0;color:var(--muted)}
 .foot .brand{color:#e2e8eb;font-size:14px}
-.foot .logo{width:26px}
+.foot .brand svg{width:26px}
 .foot>div{gap:26px}
 .foot .i{margin-left:5px;width:14px}
-.mil .text{width:70%}
+.mil .text{width:56%}
 .mil h1{font-size:clamp(52px,5.6vw,96px)}
-.mil .heroMap{left:53%;filter:grayscale(1)}
-.mil .heroMap:after{background:linear-gradient(90deg,var(--bg),transparent 65%)}
-.mil .beacon{width:85px;height:85px;background:var(--panel);color:white;box-shadow:0 0 0 35px #ffffff10,0 0 0 80px #ffffff0f;border:1px solid #ffffff90}
-.mil .beacon .i{width:46px;height:46px}
 .limit{padding-block:45px}
 .limit p{max-width:800px}
-@media(min-width:1900px){
-  .heroMap{left:calc(50% - 190px)}
-  .heroMap .movable{width:max(1530px,100%)}
-}
 @media(max-width:1180px){
   :root{--pad:4.7vw}
   .text{width:48%}
   .text p{max-width:415px}
-  .heroMap{left:43%}
   .actions{gap:22px}
-  .radio{left:41.5%;top:76%}
-  .callout{min-width:0}
   .scene{grid-template-columns:1fr 348px}
   .side{padding:20px}
   #steps button{font-size:12px}
@@ -216,17 +188,10 @@ footer{border-top:1px solid var(--line)}
   .actions{font-size:14px;gap:17px}
   .top{height:70px}
   .brand{font-size:15px;gap:8px}
-  .logo{width:28px}
+  .brand svg{width:28px}
   .tools .pilot-link{display:none}
   .tools a#lang{padding-left:0;border-left:0}
   .top{grid-template-columns:1fr auto .45fr}
-  .heroMap .movable{width:810px}
-  .callout{left:55.5%;font-size:14px;padding:12px}
-  .callout strong{font-size:16px}
-  .callout:before{width:57px}
-  .fire{left:30%}
-  .medic{left:70%}
-  .radio{left:42%}
   #cases{display:grid;grid-template-columns:repeat(4,1fr)}
   #cases button{padding:10px 4px;font-size:13px;gap:5px}
   .scene{grid-template-columns:1fr 315px}
@@ -242,11 +207,6 @@ footer{border-top:1px solid var(--line)}
   .text .actions{gap:16px}
   .text .primary{padding-inline:13px}
   .text .minor{gap:3px}
-  .heroMap .movable{width:750px}
-  .callout{bottom:64%;left:55%}
-  .callout:before{width:54px;transform:rotate(118deg)}
-  .radio{top:77%;left:41%}
-  .heroMap:after{background:linear-gradient(90deg,var(--bg),transparent 30%)}
   .paper{gap:18px}
   .read{padding:0 14px;font-size:14px}
   .scene{grid-template-columns:minmax(0,1.3fr) minmax(294px,1fr)}
@@ -260,6 +220,7 @@ footer{border-top:1px solid var(--line)}
   #map .mapInfo{bottom:auto;top:15px;left:auto;right:13px}
   .north{display:none}
 }
+@media(min-width:811px){.intro .text{padding:48px 0}}
 @media(max-width:810px){
   :root{--pad:5.7vw}
   .top{display:grid;grid-template-columns:1fr auto;height:auto}
@@ -267,28 +228,15 @@ footer{border-top:1px solid var(--line)}
   nav{grid-column:1/-1;grid-row:2;height:43px;gap:27px;font-size:14px}
   .tools{grid-column:2;grid-row:1}
   .text,.mil .text{width:100%}
-  .intro{padding:45px 0 0;min-height:0}
+  .intro{padding:38px 0 14px;min-height:0;flex-direction:column;align-items:flex-start}
+  .avatar,.mil .avatar{width:min(94%,365px);margin:8px auto 0}
+  #bewegung{right:0;bottom:4%}
   .text p{max-width:520px}
   .eyebrow{font-size:11px}
   h1{font-size:clamp(53px,11.8vw,76px);margin:19px 0}
   .actions{margin-top:25px;gap:14px 22px}
   .text .actions{gap:12px 20px}
   .text .primary{min-height:48px;padding-inline:17px}
-  .heroMap{position:relative;display:block;inset:auto;height:clamp(315px,68vw,390px);margin-top:2px}
-  .heroMap .movable{width:clamp(575px,120vw,820px);top:54%;left:48%}
-  .heroMap:after{background:linear-gradient(180deg,var(--bg),transparent 22%,transparent 86%,#0b0f1266)}
-  .callout{bottom:63%;left:55%;padding:8px 11px;gap:2px;z-index:1}
-  .callout:before{width:40px;transform:rotate(120deg)}
-  .callout small{font-size:9px}
-  .callout strong{font-size:14px}
-  .callout>span{font-size:12px}
-  .beacon{width:40px;height:40px}
-  .beacon .i{width:22px;height:22px}
-  .fire{left:30%}
-  .radio{top:71%;left:38%}
-  .medic{top:60%}
-  .district{font-size:9px}
-  .dn,.ds{display:none}
   .mapInfo{right:12px;bottom:12px;font-size:9px}
   .paper{gap:14px;padding:26px 0}
   .document{width:44px;height:53px;flex-shrink:0}
@@ -339,15 +287,24 @@ footer{border-top:1px solid var(--line)}
   .foot{display:block;padding:18px 0 26px}
   .foot>div{flex-wrap:wrap;gap:10px 22px;font-size:13px}
   .mil h1{font-size:clamp(32px,8.5vw,52px)}
-  .mil .heroMap{left:0;height:240px}
-  .mil .heroMap:after{background:linear-gradient(var(--bg),transparent 55%)}
+}
+@media(min-width:690px) and (max-width:810px){
+  .intro{flex-direction:row;align-items:center;padding:44px 0;min-height:450px}
+  .text{width:53%}
+  h1{font-size:clamp(52px,7vw,57px)}
+  .mil h1{font-size:5.7vw}
+  .mil .text{width:60%}
+  .avatar{width:47%;margin:0}
+  .mil .avatar{width:40%;margin:0}
+  .text .actions{gap:7px 15px;font-size:13px}
+  .text .primary{padding-inline:11px}
+  .eyebrow{letter-spacing:.09em}
 }
 @media(max-width:395px){
   nav{gap:19px;font-size:13px}
   .text .actions{font-size:13px;gap:12px}
   .text .primary{padding-inline:11px;gap:6px}
   .text p{font-size:15px}
-  .callout{left:54%;padding:8px 9px}
   .document{display:none}
   #cases button{font-size:12px;gap:4px}
   #cases .i{display:none}
@@ -359,10 +316,6 @@ footer{border-top:1px solid var(--line)}
   #map .unit b{font-size:9px}
   .paper h2{font-size:20px}
   #map .unit{transform:translate(-50%,-15px)}
-  .heroMap .movable{width:530px;left:46%}
-  .fire{left:31%}
-  .radio{left:36%}
-  .callout:before{width:34px}
 }
 @media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;scroll-behavior:auto!important}}
 #lage{scroll-margin-top:25px}
