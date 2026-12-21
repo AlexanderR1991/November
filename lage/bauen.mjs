@@ -2,7 +2,6 @@ import {logo,favicon} from '../marke.mjs';
 import {readFileSync as file, writeFileSync, mkdirSync} from 'node:fs';
 process.chdir(import.meta.dirname);
 const read = path => file(path,'utf8');
-const both = (de,en) => '<span lang="de">'+de+'</span><span lang="en">'+en+'</span>';
 const paths = {
   pfeil:'M4 12h16m-7-7 7 7-7 7', weiter:'m9 6 6 6-6 6', zurueck:'m15 6-6 6 6 6',
   extern:'M5 19 19 5M6 5h13v13', karte:'m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16',
@@ -30,6 +29,11 @@ const icons=Object.entries(paths).map(([name,d])=>`<symbol id="nv-${name}" viewB
 const icon=name=>`<svg aria-hidden="true" class="i"><use href="#nv-${name}"/></svg>`;
 const repo='https://github.com/AlexanderR1991/November';
 function html(mil) {
+  // Auf der Startseite hat jeder Text nur einen Platz. So bleibt die Auswahl
+  // auch in Vorschauen mit eigener Dokumentsprache oder ohne CSS eindeutig.
+  const both = mil
+    ? (de,en) => '<span lang="de">'+de+'</span><span lang="en">'+en+'</span>'
+    : (de,en) => '<span data-en="'+en.replaceAll('"','&quot;')+'">'+de+'</span>';
   const root=mil?'../':'./';
   const page=mil?'militaer/':'';
   const title=mil?'Militärische Nutzung · November':'November · Architektur für zivile KI-Einsatzassistenz';
@@ -38,6 +42,7 @@ function html(mil) {
   const content=read(mil?'militaer.html':'zivil.html')
     .replace('<!--AVATAR-->',`<figure class="avatar">
       <canvas id="avatar" role="img" width="1" height="1"></canvas>
+      ${mil?'':'<span class="marken" aria-hidden="true"></span>'}
       <button id="bewegung" hidden>${icon('pause')}</button>
       <noscript>${logo}</noscript>
     </figure>`)
@@ -50,7 +55,7 @@ function html(mil) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b1014">
+<meta name="theme-color" content="${mil?'#0b1014':'#ebeceb'}">
 ${favicon}
 <title>${title}</title>
 <meta name="description" content="${description}">
@@ -73,6 +78,7 @@ if(en)document.title='${mil?'Military use · November':'November · AI architect
 <style>
 @font-face{font-family:Inter;src:url(data:font/woff;base64,${file('../schrift/inter.woff').toString('base64')}) format('woff');font-display:swap}
 ${read('seite.css').replace('@stadt@',()=>mil?'':file('stadt.svg').toString('base64'))}
+${mil?'':read('licht.css').replace('@fluss@',()=>file('fluss.jpg').toString('base64'))}
 </style>
 </head>
 <body${mil?' class="mil"':''}>
@@ -80,8 +86,8 @@ ${read('seite.css').replace('@stadt@',()=>mil?'':file('stadt.svg').toString('bas
 <a href="#inhalt" class="skip">${both('Zum Inhalt','Skip to content')}</a>
 <header><div class="wrap top">
 <a class="brand" href="${root}">${logo} NOVEMBER</a>
-<nav>${nav(root,'Zivile Nutzung','Civilian use',!mil)}${nav(root+'militaer/','Militärische Nutzung','Military use',mil)}</nav>
-<div class="tools">${mil?'':`<a class="pilot-link" href="./ausbau/">${both('Ausbau & Kosten','Plan & costs')}${icon('extern')}</a>`}
+<nav>${nav(root,'Zivile Nutzung','Civilian use',!mil)}${mil?'':nav('#pilot','Pilotprojekt','Pilot project')}${nav(root+'militaer/','Militärische Nutzung','Military use',mil)}</nav>
+<div class="tools">${mil?'':`<a class="pilot-link" href="./ausbau/"><span class="langplan">${both('Ausbau & Kosten','Plan & costs')}</span><span class="kurzplan">${both('Kosten','Costs')}</span>${icon('extern')}</a>`}
 <a id="lang" href="?lang=en">${icon('welt')} ${both('EN','DE')}</a></div>
 </div></header>
 <main id="inhalt">${content}</main>
@@ -90,6 +96,10 @@ ${read('seite.css').replace('@stadt@',()=>mil?'':file('stadt.svg').toString('bas
 <a href="${root}November-Quellcode.zip" download>${both('Quellcode','Source code')} ${icon('download')}</a>
 <a id="projekt" href="${repo}">GitHub ${icon('extern')}</a></div></div></footer>
 <script>
+${mil?'':`if(en){
+  for(const node of document.querySelectorAll('[data-en]'))node.textContent=node.dataset.en;
+  document.querySelector('.wort').hidden=true;
+}`}
 for(const a of document.querySelectorAll('a[href]')){
   if (a.id==='lang' || a.hasAttribute('download') || !/^\\.{1,2}\\//.test(a.getAttribute('href'))) continue;
   if(en){const h=a.getAttribute('href');a.setAttribute('href',h.replace(/#|$/,m=>(h.includes('?')?'&':'?')+'lang=en'+m))}
@@ -101,6 +111,7 @@ function sprachlink(){language.href=t('?lang=en','?lang=de')+location.hash}
 sprachlink();
 window.addEventListener('hashchange',sprachlink);
 ${read('../wirbel.js')}
+${mil?'':read('linien.js')}
 ${read('avatar.js')}
 ${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('ansicht.js')}
 </script>

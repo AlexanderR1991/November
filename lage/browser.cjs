@@ -19,7 +19,16 @@ module.exports=async function pruefeLage(p,root){
     assert(await q('#avatar').evaluate(canvas=>{
       const c=canvas.getContext('2d');
       const pixel=c.getImageData(0,0,canvas.width,canvas.height).data;
-      return canvas.width>200 && pixel.some((v,i)=>i%4===0&&v>160);
+      if(canvas.width<=200)return false;
+      if(document.body.classList.contains('mil'))return pixel.some((v,i)=>i%4===0&&v>160);
+      // Ein leeres helles Bild würde die alte Prüfung ebenfalls erfüllen.
+      let linien=0,akzente=0;
+      for(let i=0;i<pixel.length;i+=4){
+        if(pixel[i+3]<80)continue;
+        if(pixel[i]<90)linien++;
+        if(pixel[i]>170&&pixel[i+1]<130)akzente++;
+      }
+      return linien>canvas.width && akzente>10;
     }));
     await enter('#bewegung');assert.equal(await status(),pausieren);
     await enter('#bewegung');assert.equal(await status(),starten);
@@ -36,6 +45,17 @@ module.exports=async function pruefeLage(p,root){
       const name='Lage '+width+' '+lang;
       await p.goto(root+suffix);
       await fit(name);
+      assert.equal(await q('body').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(235, 236, 235)');
+      const gruss=lang==='de'?'Hi, ich bin November.':'Hi, I am November.';
+      assert.equal(await q('h1').textContent(),gruss);
+      await p.evaluate(l=>document.documentElement.lang=l,lang==='de'?'de-DE':'en-US');
+      assert.equal((await q('h1').innerText()).replace(/\s+/g,' '),gruss);
+      await p.evaluate(l=>document.documentElement.lang=l,lang);
+      assert.equal(await q('.wort').isVisible(),lang==='de');
+      assert.equal(await q('.wort [aria-hidden=true]').textContent(),'r');
+      assert(await q('header .pilot-link').isVisible());
+      assert.equal(await q('header .pilot-link').getAttribute('href'),'./ausbau/'+suffix);
+      assert.equal(await q('#vision h2').innerText(),lang==='de'?'Wer fehlt im Lagebild?':'Who’s missing from the picture?');
       await avatar(lang);
       assert.equal(await q('html').getAttribute('lang'),lang);
       assert.equal(await q('#cases button').count(),4);

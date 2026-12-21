@@ -1,0 +1,190 @@
+/* Nur für die zivile Startseite. Die Karte behält ihre eigene Nachtansicht. */
+:root{
+  color-scheme:light;
+  --bg:#ebeceb;--fg:#131618;--muted:#434b50;--panel:#f3f4f3;
+  --line:#bfc3c3;--accent:#a33810;--signal:#f3541d;
+  --pad:clamp(20px,5.65vw,112px);
+}
+.wrap{width:min(1536px,100% - var(--pad)*2)}
+header{background:var(--bg)}
+.brand svg,.foot .brand,nav a[aria-current]{color:var(--fg)}
+.brand{font-size:16px;letter-spacing:.18em;gap:12px}
+.brand svg{width:34px}
+.top{height:80px}
+nav a,.tools a{font-size:14px;letter-spacing:-.02em;color:#262b2e}
+nav a[aria-current]:after{background:var(--fg)}
+nav{gap:clamp(22px,2.7vw,54px)}
+.tools a#lang{font:13px var(--mono);letter-spacing:.05em}
+.tools .pilot-link .i{color:inherit}
+.kurzplan{display:none}
+:focus-visible{outline:2px solid #a4350b}
+.hero{background:var(--bg)}
+.intro{min-height:clamp(520px,44.5vw,810px)}
+.intro .text{width:51%}
+.eyebrow,.paper small{color:#31383b;font:500 12px/1.45 var(--mono);letter-spacing:.105em;text-transform:uppercase;gap:12px}
+.eyebrow:before,.paper small:before{content:'';display:block;width:7px;height:7px;background:var(--signal);flex:none}
+.divider{color:#6b7072}
+h1,h2,h3{font-weight:400}
+h1{font-size:clamp(66px,7.65vw,136px);letter-spacing:-.048em;line-height:1.04;margin:clamp(26px,2.45vw,45px) 0 0 -.055em}
+.gruss{display:block;font-size:.62em;letter-spacing:-.03em;line-height:1.12;margin:0 0 .11em .035em}
+.accent{color:var(--signal)}
+.text .mission{
+  font-size:clamp(18px,1.6vw,27px);line-height:1.4;letter-spacing:-.032em;
+  color:#30373a;max-width:22em;margin-top:clamp(20px,2vw,40px)
+}
+.wort,.schritt{white-space:nowrap}
+.wort>span{display:inline-block;position:relative}
+.wort>span:after{content:'';position:absolute;inset:52% -.095em auto -.105em;height:max(2px,.1em);background:var(--signal);transform:rotate(-32deg)}
+.actions{gap:clamp(20px,2.3vw,42px)}
+.text .actions{margin-top:clamp(30px,2.65vw,55px)}
+.primary,.minor,.read{font-weight:400;letter-spacing:-.02em;font-size:15px}
+.primary{border-radius:1px;color:#fff;background:#16191a;gap:25px;padding:0 20px;min-height:52px}
+.primary:hover{background:#363e41;color:white}
+.text .minor .i{transform:rotate(90deg)}
+.minor .i,.read .i{color:inherit}
+.primary .i,.minor .i,.read .i{width:19px;height:19px}
+.minor{gap:13px}
+.avatar{width:51%;margin-right:-1.6%;margin-left:-.4%}
+/* Raum für die äußersten Fäden in jeder Phase der Bewegung. */
+.avatar #avatar{inset:-3.5%;width:107%;height:107%}
+.avatar:before{
+  content:'';position:absolute;inset:0 -25%;pointer-events:none;
+  background:radial-gradient(circle,#656e7166 .73px,transparent 1px) center / 22px 22px;
+  mask-image:radial-gradient(ellipse at center,#0004 0%,#0007 48%,transparent 73%)
+}
+.marken{position:absolute;inset:12% 6%;pointer-events:none}
+.marken:before,.marken:after{content:'';position:absolute;top:0;width:11px;height:100%;
+  background:linear-gradient(#697074,#697074) 0 5px/100% 1px,
+    linear-gradient(#697074,#697074) 5px 0/1px 11px,
+    linear-gradient(#697074,#697074) left 0 bottom 5px/100% 1px,
+    linear-gradient(#697074,#697074) left 5px bottom 0/1px 11px;
+  background-repeat:no-repeat}
+.marken:after{right:0}
+#bewegung{
+  border:1px solid #a8adad;color:#202526;background:var(--bg);
+  right:calc(6% - 15px);bottom:calc(12% - 15px);width:42px;height:42px
+}
+#bewegung .i{display:block;margin:auto}
+#bewegung:hover{background:#fff;color:var(--fg);border-color:#252b2e}
+.paperBand{
+  --fluss:url(data:image/jpeg;base64,@fluss@);
+  background:#e2e2e3 var(--fluss) center / cover no-repeat;
+  border-block-color:#b9bdbf
+}
+.paper{min-height:clamp(330px,28vw,560px);padding:clamp(42px,4.2vw,84px) 0}
+.paper>div{width:49%}
+.paper small{display:flex;align-items:center;color:#252a2d;margin-bottom:clamp(20px,1.6vw,32px)}
+.paper h2{font-size:clamp(32px,3.15vw,56px);letter-spacing:-.052em}
+.paper p{font-size:clamp(16px,1.18vw,21px);line-height:1.55;letter-spacing:-.015em;max-width:28em;margin-top:16px;color:#32383c}
+.read{margin:24px 0 0;width:fit-content;padding:0 0 3px;border:0;border-bottom:1px solid;border-radius:0;gap:18px;min-height:32px}
+.paper:hover{color:inherit}
+.paper:hover .read{color:var(--accent)}
+.paper:focus-visible{outline-offset:3px}
+#lernen,#pilot{scroll-margin-top:12px}
+.lernprobe blockquote{border-color:var(--signal)}
+.lernziele h3,.links h3,.needs h3{letter-spacing:-.032em;font-size:22px}
+.lernort .uferfrage{font-size:clamp(22px,1.8vw,32px)}
+.lernort .i,.links>*>span,.needs .i{color:#414c50}
+#zur-flut{gap:11px}
+.links>*,.needs>div{border-color:var(--line)}
+#burst{border:1px solid #82898b;color:var(--fg);border-radius:1px}
+#burst:hover{background:#fff}
+.note{color:#475055}
+h2{letter-spacing:-.05em}
+#cases button{color:var(--fg);border-radius:2px}
+#cases button[aria-pressed=true],#cases button:hover{border-color:#171a1c;background:#171a1c;color:white}
+.board{
+  color-scheme:dark;--panel:#151b20;--muted:#b3bfc9;--line:#37434c;--accent:#ff7849;
+  color:#f4f6f7;border-radius:2px
+}
+.board :focus-visible{outline-color:#ffd4af}
+.board .mapInfo,.board .mapCtrls,#stats{color:white}
+@media(min-width:1001px) and (max-width:1170px){
+  .top{grid-template-columns:1fr auto auto;gap:30px}
+  .tools{gap:18px}
+  .tools a#lang{padding-left:16px}
+}
+@media(max-width:1000px){
+  .top{height:68px;grid-template-columns:1fr auto 1fr}
+  .tools .pilot-link{display:flex;gap:4px}
+  .tools{gap:14px}
+  .tools a#lang{padding-left:12px;border-left:1px solid var(--line);gap:6px}
+  .langplan{display:none}
+  .kurzplan{display:inline}
+  .brand{font-size:14px;gap:8px;letter-spacing:.15em}
+  .brand svg{width:28px}
+  nav a,.tools a{font-size:13px}
+  .text .actions{gap:16px}
+  .text .minor,.text .primary{font-size:14px;gap:10px}
+  .text .primary{padding:0 14px;min-height:46px}
+  .eyebrow,.paper small{font-size:11px;gap:9px}
+  .paper{min-height:316px}
+  .paper>div{width:47%}
+}
+@media(min-width:690px) and (max-width:900px){
+  .intro{padding:55px 0;min-height:460px}
+  .intro .text{padding:0;width:54%}
+  h1{font-size:7.8vw}
+  .text .mission{font-size:17px}
+  .text .actions{gap:6px 15px}
+  .text .minor,.text .primary{font-size:13px;gap:6px}
+  .text .primary{padding:0 12px;min-height:44px}
+  .avatar{width:49%;margin-right:-3%;margin-left:0}
+  .paperBand{background-size:100% auto;background-position:right bottom}
+  .paper{min-height:300px;padding:34px 0}
+  .paper h2{font-size:29px}
+  .paper p{font-size:15px}
+  .read{margin-top:14px}
+}
+@media(max-width:810px){
+  .top{grid-template-columns:1fr auto;height:auto}
+  .brand{height:58px}
+  .langplan{display:inline}
+  .kurzplan{display:none}
+  nav{height:40px;gap:24px}
+}
+@media(max-width:689px){
+  .intro{min-height:0;padding:40px 0 12px}
+  .intro .text{width:100%}
+  h1{font-size:clamp(54px,15.2vw,88px);margin-top:22px}
+  .text .mission{font-size:clamp(16px,4.62vw,21px);margin-top:19px}
+  .text .actions{margin-top:23px;gap:6px 19px}
+  .text .minor,.text .primary{gap:7px;font-size:14px}
+  .text .primary{padding:0 13px}
+  .avatar{width:min(100%,405px);margin:7px auto 0}
+  .marken{inset:11% 1%}
+  #bewegung{right:0;bottom:4%;width:40px;height:40px}
+  .marken:after{background-size:100% 1px,1px 11px,0 0,0 0}
+  .paperBand{
+    background-image:linear-gradient(#e2e2e3 calc(100% - 51vw),transparent calc(100% - 38vw)),var(--fluss);
+    background-size:100% 100%,172% auto;background-position:bottom right
+  }
+  .paper{min-height:0;padding:42px 0 52vw}
+  .paper>div{width:100%}
+  .paper h2{font-size:clamp(26px,7.25vw,36px)}
+  .paper p{font-size:16px}
+  .read{margin-top:18px}
+  .lernen,.pilot,.demo,.columns{padding-block:46px}
+  .links h3,.needs h3{font-size:20px}
+  .primary,.minor{font-size:14px}
+}
+@media(max-width:480px){
+  .langplan{display:none}
+  .kurzplan{display:inline}
+  nav{gap:18px}
+  nav a{font-size:12px}
+}
+@media(max-width:406px){
+  .tools{gap:9px}
+  .tools a#lang{padding-left:9px}
+  nav{justify-content:space-between;gap:8px}
+  .text .actions{gap:6px 13px}
+  .text .primary,.text .minor{font-size:13px;gap:6px}
+  .text .primary{padding-inline:10px}
+  .text .actions .i{width:16px}
+  .eyebrow,.paper small{font-size:10px;gap:7px;letter-spacing:.08em}
+}
+@media(max-width:355px){
+  .tools a#lang .i,nav a[href="#pilot"]{display:none}
+  .text .actions{flex-direction:column;align-items:flex-start;gap:0}
+}
