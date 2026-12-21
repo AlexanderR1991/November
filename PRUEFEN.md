@@ -71,3 +71,9 @@ Baue mit `node seiten.mjs` die statische Ausgabe. Die Datei `dist/einsatz/index.
 `node pruefen.mjs` prüft auch den lokalen [Prüfstand](ausbau/pruefstand.mjs), die [Modellprobe](ausbau/MODELLPROBE.md) und die sieben Rechenvarianten. Der Browserlauf prüft zusätzlich Rollenwechsel nach Netzverlust, CSV, ungültige Mengen, Schichtdienst, deutsch-englische Rückwege und die Werte im Paper. Die Funktionsprobe liefert keine Leistungswerte eines Sprachmodells.
 
 Nach Änderungen am Visionspapier mit `node vision/bauen.mjs` und dem lokalen Playwright-Aufruf `node vision/pdf.cjs` beide PDF-Dateien aktualisieren. Linkziele und Druckbild prüfen, danach `node seiten.mjs` neu starten. Der normale Build braucht keinen Browser und übernimmt die freigegebenen PDF-Dateien.
+
+## Medizinische Forschung · MED-01
+
+Mit `node --test medizin.test.mjs` alle 6, 24, 2 und 120 möglichen Reihenfolgen innerhalb der vier fiktiven Fälle prüfen. Beide Regeln sehen dieselben Dokumente. Nur die Ersetzung je Quelle ändert sich. Ein unbekannter Beginn bleibt für die Auswertung auch dann unbekannt, wenn die Korrektur auf dem Weg verloren geht. Genau dort versagen beide Regeln. Ein richtiger Endstatus schließt weder vorübergehende Fehler noch eine unvollständige Darstellung aus. Keine Schätzung eines klinischen Nutzens.
+
+Nach dem Bau mit `node seiten.mjs` prüft `node seiten-check.cjs` den Einstieg von der Startseite, alle vier Fälle, Sprachwechsel, Tastatur, schmale Displays und den Rückweg bei reduzierter Bewegung.

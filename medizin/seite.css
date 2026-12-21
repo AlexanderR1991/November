@@ -1,0 +1,120 @@
+@font-face{font-family:Inter;src:url(data:font/woff;base64,@schrift@) format('woff');font-display:swap}
+:root{--ink:#131719;--fog:#ebeceb;--ash:#444e50;--rule:#bcc4c4;--hot:#ef501b;--mono:Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fog);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1200px,88%);margin:auto}
+nav,footer,.brand,.label,.bar,.change,.tabs,.pair,dl>div,#vergleich>div{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:1px solid var(--rule)}
+nav{height:78px;font-size:14px;gap:28px}
+.brand{font-weight:700;letter-spacing:.18em;margin-right:auto;font-size:16px}
+.brand svg{width:34px;height:auto}
+a{color:inherit;text-underline-offset:.25em}
+nav a,.action,footer a{text-decoration:none}
+button,summary,a{cursor:pointer;touch-action:manipulation}
+button{color:inherit;background:none;border:0;font:inherit}
+:focus-visible{outline:3px solid #b43e12;outline-offset:4px}
+a:hover,summary:hover{color:#a5360d}
+.skip:not(:focus){position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+.skip:focus{position:absolute;background:white;padding:10px}
+h1,h2,h3,p,figure,dl,dd,ol{margin:0}
+h1,h2,h3{font-weight:400;line-height:1.07;letter-spacing:-.046em;text-wrap:balance}
+h1{font-size:clamp(54px,6.65vw,103px);margin:24px 0}
+h2{font-size:clamp(36px,4.2vw,62px);margin:20px 0 25px}
+h3{font-size:clamp(23px,2.1vw,30px);letter-spacing:-.03em}
+p{color:var(--ash);max-width:70ch;text-wrap:pretty;margin:15px 0}
+.label,.bar>span,small,#lang{font:12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.label{justify-content:flex-start;gap:11px}
+.label:before{content:'';flex:none;width:7px;height:7px;background:var(--hot)}
+.hero,.work,.analysis,article,.end{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.hero{align-items:center;padding:clamp(50px,6.2vw,110px) 0}
+.lead{font-size:clamp(21px,1.9vw,30px);line-height:1.4;letter-spacing:-.023em;color:var(--ink);max-width:33ch}
+.action{display:inline-flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:34px;background:var(--ink);color:#fff;font-size:15px;margin-top:12px}
+.action:hover{background:#343e40;color:#fff}
+figure{max-width:520px;justify-self:center;width:100%}
+figure svg{width:100%;display:block}
+text{fill:var(--ink);font-size:16px}
+.zeit{font:21px var(--mono)}
+.dauer{font-size:61px;letter-spacing:-3px}
+figcaption{font-size:14px;line-height:1.5;text-align:center;max-width:40ch;margin:5px auto;color:var(--ash)}
+.warning{padding:18px 0 24px;border-top:1px solid var(--rule);font-size:14px;color:var(--ash)}
+#versuch{background:#13191c;color:#f6f7f5}
+#versuch,.research,.end{padding-block:clamp(48px,6.5vw,110px)}
+#versuch p{color:#c3cdcf}
+#versuch :focus-visible{outline-color:#ffa378}
+.tabs{gap:7px;justify-content:flex-start;flex-wrap:wrap;margin:30px 0 16px}
+button{font-size:14px;border:1px solid #647173;padding:11px 16px;min-height:44px}
+button:hover{border-color:white}
+button[aria-pressed=true]{background:#f3f5f4;color:#12191b;border-color:#f3f5f4}
+.work{gap:1px;background:#50595b;border:1px solid #50595b}
+.work>div{background:#1b2327;min-width:0;padding:clamp(20px,2.5vw,42px)}
+.work .messages{display:flex;flex-direction:column;background:#151c1f}
+.bar{margin-bottom:20px}
+.bar>span{color:#b4c1c5;white-space:nowrap}
+ol{list-style:none;padding:0;flex:1}
+li{display:grid;grid-template-columns:62px 1fr;padding-block:15px;border-top:1px solid #414a4d;font-size:15px}
+li b{color:#ffa57e;font:14px/1.65 var(--mono)}
+.change{margin-top:20px;justify-content:flex-start;gap:10px;flex-wrap:wrap}
+.change button:last-child{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+dl>div{font-size:14px;padding-block:13px;border-top:1px solid #414a4d}
+dd{font:19px var(--mono)}
+.pair{margin:17px 0 0;align-items:stretch}
+.pair>div{flex:1;display:grid;align-content:space-between;min-width:0;padding-top:12px;border-top:2px solid #91a1a5}
+.pair>div+div{border-color:#ff8351}
+.pair span{font-size:14px;color:#c3cdcf}
+.pair strong{margin-top:8px;font-size:clamp(22px,1.95vw,30px);letter-spacing:-.03em;font-weight:400;overflow-wrap:anywhere}
+#ergebnis{margin:20px 0 0;color:#fff}
+.note,#aufwand,#bilanz,details{font-size:14px}
+.note{max-width:98ch}
+.analysis{margin:40px 0 25px;padding-top:40px;border-top:1px solid #50595b}
+#vergleich>div{font-size:15px}
+#vergleich b{font:16px var(--mono)}
+#vergleich .band{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px;margin:12px 0 24px}
+.band i{height:12px;background:#50595b}
+.band .passt{background:#f78b55}
+.band .jetzt{outline:1px solid white;outline-offset:1px}
+summary{padding-block:17px;border-top:1px solid #50595b;text-decoration:underline;text-underline-offset:4px}
+#versuch summary:hover{color:#ffa57e}
+details p{max-width:90ch}
+article,.end{grid-template-columns:38% 1fr;border-top:1px solid var(--rule)}
+article{padding:44px 0}
+article:first-of-type{margin-top:44px}
+article h3{font-size:clamp(32px,3.8vw,58px);margin-bottom:10px}
+article p:first-child,.end p:first-child{margin-top:0}
+article a,.end a{font-size:14px;color:#993510}
+.research{padding-bottom:32px}
+footer{padding:30px 0 55px;border-top:1px solid var(--rule);font-size:14px}
+@media(max-width:940px){
+  .work,.analysis{grid-template-columns:1fr;gap:1px}
+  .hero{gap:2%;grid-template-columns:1.1fr 1fr}
+  .pair strong{font-size:26px}
+}
+@media(max-width:740px){
+  .wrap{width:calc(100% - 40px)}
+  .hero,article,.end{grid-template-columns:1fr;gap:22px}
+  .hero{padding-block:42px}
+  nav{height:62px;gap:15px;font-size:13px}
+  .brand{gap:8px;font-size:13px;letter-spacing:.13em}
+  .brand svg{width:26px}
+  figure{max-width:380px}
+  h1{font-size:clamp(45px,10.5vw,70px)}
+  h2{font-size:clamp(31px,8.5vw,48px)}
+  .label{font-size:11px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr}
+  .tabs button,.change button{padding:9px 5px}
+  .pair strong{font-size:clamp(18px,4.5vw,23px)}
+  li{grid-template-columns:54px auto}
+  .change{gap:4px}
+  .change button{font-size:13px}
+  .analysis{margin-top:28px;padding-top:28px}
+  article{padding:32px 0}
+  .end{gap:0}
+  .bar>span{font-size:11px}
+  .bar h3{font-size:21px}
+}
+@media(max-width:460px){
+  .pair{display:grid;grid-template-columns:1fr}
+  .pair>div{grid-template-columns:1fr;gap:2px;padding-top:6px}
+  .pair strong{margin:0;font-size:22px}
+  .work>div{padding:16px}
+}
+@media(max-width:359px){nav{gap:9px}.brand{font-size:12px}.tabs button{font-size:13px}}

@@ -12,6 +12,8 @@ Ich bin eine Referenzarchitektur für zivile KI-Einsatzassistenz. Jede Organisat
 
 **[Lagekarte ausprobieren](https://alexanderr1991.github.io/November/#lage)** · [Visionspapier in zwölf Kapiteln](https://alexanderr1991.github.io/November/vision/) · [Pilotprojekt](https://alexanderr1991.github.io/November/#pilot)
 
+**[Medizinische Forschung · Wann fing es an?](https://alexanderr1991.github.io/November/medizin/)** Eine Tochter bemerkt um 08:10, dass ihr Vater anders spricht. Wann hat die Veränderung begonnen? Prüfe im [Modell](medizin/modell.mjs), ob eine alte Kopie die Korrektur verdeckt. Vier fiktive Übergaben und zwei klinische Studien zeigen, wie sich Dokumentationsfehler, Zeitgewinn und Nutzen für Menschen unterscheiden. Keine klinische Anwendung.
+
 **[Ausbau und Kosten](https://alexanderr1991.github.io/November/ausbau/)** · [Referenzarchitektur](ausbau/README.md) · [Visionspapier als PDF](November-Visionspapier.pdf) · [Gerätevergleich](https://alexanderr1991.github.io/November/ausbau/#geraete)
 
 Ein kleiner Modelltest auf einem vorhandenen Laptop ist mit 805 € einschließlich Arbeitszeit angesetzt. Das Testnetz mit zwei Tablets liegt bei 5.700 €. Der Rechner trennt Aufbau, Eigenbetrieb der KI und laufende Kosten bis zu einem [bundesweiten Verbund](https://alexanderr1991.github.io/November/ausbau/?stufe=bund#kosten). Das sind alternative Planwerte vor Umsatzsteuer. Die Mengen und Einzelpreise lassen sich als CSV exportieren.
