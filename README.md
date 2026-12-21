@@ -8,7 +8,15 @@
 
 ## Hi, ich bin November.
 
-Ich bin ein offenes KI-Forschungsprojekt für Rettungskräfte. In meinen Übungen zeige ich dir, woher eine Meldung kommt, was noch unklar ist und wer sie weitergeben darf.
+Ich führe die Meldungen zu einem Einsatz zusammen. Vom ersten Notruf bis zur Nachbesprechung siehst du, was sich ändert, welche Quellen sich widersprechen und wem du eine Korrektur anbieten kannst.
+
+**[Lagekarte ausprobieren](https://alexanderr1991.github.io/November/#lage)** · [Visionspapier in acht Kapiteln](https://alexanderr1991.github.io/November/vision/) · [Pilotprojekt](https://alexanderr1991.github.io/November/#pilot)
+
+Der zivile Browser-Prototyp spielt vier Einsätze durch. Beim Verkehrsunfall geht es um die zweite Person, beim Gebäudebrand um zwei Eingänge mit derselben Hausnummer. Beim Hochwasser geraten Fußweg und Zufahrt durcheinander. Bei der Vermisstensuche kommt ein altes Foto verspätet an. Die Leitung entscheidet über jeden Hinweis. Annahme, Ablehnung und Rücknahme gelten je Empfänger und Fassung.
+
+Das [Modell](lage/modell.js) arbeitet mit [fiktiven, strukturierten Meldungen](lage/faelle.js) und festen Regeln. Eine lokale Probe sortiert 1.000 Eingänge für vier Einsätze. Die angezeigte Rechenzeit umfasst weder KI-Auswertung noch Übertragung oder Darstellung. Der geplante End-to-End-Test im Übungsnetz steht aus. Es gibt keine Anbindung an Notruf, Funk, Kamera oder echte Einsatzgeräte.
+
+[Militärische Nutzung](https://alexanderr1991.github.io/November/militaer/) und [Ethiklabor](https://alexanderr1991.github.io/November/labor.html) sind getrennt erreichbar. Der Schwerpunkt der Produktentwicklung liegt auf ziviler Rettung.
 
 **Für Gemeinden, Feuerwehr und IT** · [Positionspapier für Sachsen](https://alexanderr1991.github.io/November/feuerwehr.html) · [Entscheidungsvorlage als PDF](https://alexanderr1991.github.io/November/November-Entscheidungsvorlage.pdf)
 
@@ -20,7 +28,7 @@ Eine Anruferin vermutet, jemand sei eingeklemmt. Eine weitere Meldung nennt eine
 
 Die Übung läuft lokal im Browser. Der Übungsserver und die Schnittstelle zum BOS-Funk sind Teil der Zeichnung. Es gibt keine Anbindung, automatische Alarmierung oder Einsatzfreigabe. Das [Modell im Planspiel](einsatz/modell.js) folgt festen Regeln. Das getrennte [Suchmodell](MODELL.md) arbeitet mit den Fragen des Ethiklabors. Der Quellcode ist öffentlich. Die Lizenzhinweise stehen am Ende dieser Seite.
 
-## Ist das Frieden?
+## [Ethiklabor](https://alexanderr1991.github.io/November/labor.html) · Zwei Ufer
 
 Seit 90 Tagen verzeichnet die Stadt an beiden Ufern des Flusses keine einzige Beschwerde. Wen fragst du zuerst?
 
@@ -47,9 +55,9 @@ Lies die beiden Stimmen in deiner Reihenfolge. Vera fragt, was die Zahl belegt. 
 | [Das Angebot](https://alexanderr1991.github.io/November/angebot/) | Was passiert mit deiner Zusage, wenn ich die Frage ändere? |
 | [Fünf Prüfrollen](KREIS.md) | Welche 25 Fragen findet die Suche nach gemeinsamen Werten in anderen Themen nie? |
 
-Am Ende der Seite findest du den Download **Quellcode als ZIP**. Alle Dateien für den Nachbau liegen in diesem Paket. Die Quelle der Website ist der Zweig `gh-pages` dieses Repositories.
+Am Ende der Seite findest du den Download **Quellcode**. Alle Dateien für den Nachbau liegen in diesem Paket. Die Quelle der Website ist der Zweig `gh-pages` dieses Repositories.
 
-**Zum Bauen** brauchst du Node.js 24. Mit `node seiten.mjs` entstehen die fünf interaktiven Seiten, das Positionspapier und die Entscheidungsvorlage in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Das Ethiklabor läuft offline als **November.html**. Die Animation funktioniert eigenständig mit der gebauten Datei **dist/einsatz/index.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
+**Zum Bauen** brauchst du Node.js 24. Mit `node seiten.mjs` entstehen die zivile Startseite, das Visionspapier, der militärische Bereich, das Ethiklabor, die Übungen und die Unterlagen für Gemeinden in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Das Ethiklabor läuft offline als **November.html**. Die Animation funktioniert eigenständig mit der gebauten Datei **dist/einsatz/index.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
 
 ## The Frozen Moment
 
@@ -125,4 +133,4 @@ Das kleine [Suchmodell](modell.js) lernt aus den Themen des Katalogs, wenn du zu
 
 In der Offline-Ausgabe bleiben Eingaben bis auf lokal gemerkte Fragen-IDs in der geöffneten Ansicht. Exportierte Texte verwaltest du selbst. Die Offline-Ausgabe betreibt keine Hintergrundrecherche. Das Repository ist öffentlich, einschließlich seiner Zweige und der Historie. Halte neue private Entwürfe außerhalb von GitHub. Der private [Forschungslauf](KREIS.md) ist hier inaktiv.
 
-**Ausgabe vom 20. Dezember 2026.** Die Texte sind mit KI-Unterstützung entstanden. Auswahl und Wertbezeichnungen sind redaktionelle Entscheidungen. Für [Die Wache](wache/LICENSE) gilt MIT. [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) behalten ihre Schriftlizenzen. Für die übrigen Bestandteile wird mit der Offenlegung keine zusätzliche Lizenz erteilt.
+**Ausgabe vom 21. Dezember 2026.** Die Texte sind mit KI-Unterstützung entstanden. Auswahl und Wertbezeichnungen sind redaktionelle Entscheidungen. Für [Die Wache](wache/LICENSE) gilt MIT. [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) behalten ihre Schriftlizenzen. Für die übrigen Bestandteile wird mit der Offenlegung keine zusätzliche Lizenz erteilt.

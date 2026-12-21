@@ -59,3 +59,9 @@ Der Forschungslauf zeigt unter `Mathematik.ohnePaar` jede betroffene ID. Eine fe
 Baue mit `node seiten.mjs` die statische Ausgabe. Die Datei `dist/einsatz/index.html` enthält die Illustration, Schriften, Regeln und Texte der Übung. Die Vorlage im Quellpaket wird erst durch den Bau ausführbar. Das Modell trennt Entwurf, Übergabe, Empfang und ungeklärten Empfang.
 
 `node --test einsatz.test.mjs` prüft die Freigabebedingungen in allen sieben Schritten, den Ausfall vor und nach einer Übergabe sowie die rein lokale Ausführung. `node seiten-check.cjs` verwendet zusätzlich `einsatz/browser.cjs` für die Bedienung auf Deutsch und Englisch. Das Abspielen hält bei der freiwilligen Meldung. Im Modell ist eine verlorene Bestätigung kein Nachweis einer gescheiterten Zustellung. Der Rücksprung vor die Übergabe spielt eine andere Variante der Übung durch.
+
+## Zivile Lagekarte und Visionspapier
+
+`node --test lage.test.mjs` prüft die Trennung nach Einsatz-ID, die Zuordnung von Kopien, die Auswirkungen verspäteter Meldungen und die Bindung einer Freigabe an Fassung und Empfänger. Die vier Szenarien enthalten jeweils sechs verschiedene Ursprünge vor der Nachbesprechung. Im lokalen Stapeltest treffen absichtlich 976 zusätzliche Kopien ein. Eine schnelle Verarbeitung dieser vorstrukturierten Daten erlaubt keine Aussage über die Verzögerung im Testnetz.
+
+`node seiten-check.cjs` prüft über `lage/browser.cjs` alle vier Fälle auf Deutsch und Englisch, schmale Displays, Tastaturbedienung, reduzierte Bewegung, Rückwege, den lokalen Protokollexport und die Drucklänge von acht Seiten je Sprachfassung. Beim Wechsel der Übung bleibt der jeweilige Stand im geöffneten Tab. Der Sprung zu einem früheren Zeitpunkt verwirft spätere Entscheidungen dieser Übung. Nach dem Neuladen beginnt die Simulation von vorn.

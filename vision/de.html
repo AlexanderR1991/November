@@ -1,0 +1,109 @@
+<h1>Ein Einsatz,<br>viele Perspektiven.</h1>
+<p class="lead">Die Anruferin vermutet zwei Menschen im Auto auf der Stadtbrücke. Die Feuerwehr sieht einen. Im Einsatzprotokoll steht die erste Meldung inzwischen viermal.</p>
+<p>November soll einen Einsatz vom ersten Notruf bis zur gemeinsamen Nachbesprechung begleiten. Alle vier Einträge gehen auf einen einzigen Anruf zurück. Wenn eine neue Beobachtung das Bild verändert, soll das System zeigen, <strong>welche Aussage sich ändert, worauf sie beruht und wer noch die alte Fassung vor sich haben könnte.</strong></p>
+<figure>
+<figcaption>Beispiel · Drei Ansichten desselben Einsatzes</figcaption>
+<ol class="roles">
+<li><strong>Leitstelle</strong>Zwei Insassen vermutet. Ein Anruf, mehrere Kopien.</li>
+<li><strong>Einsatzleitung</strong>Eine Person am Wagen sichtbar. Anzahl der Insassen offen.</li>
+<li><strong>Rettungsdienst</strong>Die zweite Person könnte außerhalb des Wagens sein.</li>
+</ol>
+</figure>
+<h3>Was heute funktioniert</h3>
+<p>Die <a href="../#lage">interaktive Lagekarte</a> spielt fiktive Einsätze im Browser durch. Die <a href="../einsatz/">Pkw-Übung</a> trennt Freigabe, Übergabe und Empfang einer Meldung. Die Abläufe folgen vorgegebenen Regeln. Die Website verarbeitet keine echten Notrufe und alarmiert niemanden.</p>
+<h3>Was wir erproben wollen</h3>
+<p>Eine KI soll Hinweise aus mehreren Quellen herausarbeiten. Menschen prüfen jeden Vorschlag und entscheiden, ob sie ihn weitergeben und an wen. Wir suchen eine Kommune, Einsatzkräfte und technische Partner für einen gestuften Versuch mit erfundenen Daten.</p>
+<!-- page -->
+<h2>Vom Anruf bis zur Übergabe</h2>
+<p class="lead">Die Leitstelle führt das Gespräch. Parallel entsteht eine erste, korrigierbare Übersicht. Der Einsatz läuft auch dann weiter, wenn November schweigt.</p>
+<ol class="steps">
+<li><h3>Notruf aufnehmen</h3>Die Leitstelle eröffnet einen Vorgang mit einer Einsatz-ID. Ein Sprachmodell könnte aus einem freigegebenen Gesprächsausschnitt Ort, Beobachtung und Unsicherheit herauslösen. Der Entwurf bleibt neben dem Wortlaut prüfbar.</li>
+<li><h3>Informationen zuordnen</h3>Ein zweiter Anruf nennt dieselbe Brücke. Die Leitstelle sieht beide Quellen und entscheidet, ob sie zusammengehören. Zwei Unfälle am selben Ort behalten getrennte IDs. Eine falsche Zusammenführung lässt sich samt betroffenen Hinweisen rückgängig machen.</li>
+<li><h3>Alarmierung und Anfahrt begleiten</h3>Die zuständige Stelle alarmiert auf ihrem regulären Weg. Für die Anfahrt kann sie eine knappe Zusatzmeldung freigeben. Die Freigabe gilt genau für diese Fassung und diese Empfänger.</li>
+<li><h3>Vor Ort neu bewerten</h3>Eine Rückmeldung, eine verstrichene Gültigkeitsfrist oder ein Widerspruch löst eine neue Prüfung aus. Die Einsatzleitung sieht die Änderung mit Zeitpunkt und Quelle. Sie kann eine Zuordnung korrigieren, zurückstellen oder verwerfen.</li>
+<li><h3>Übergeben und nachbesprechen</h3>Beim Führungswechsel stehen offene Widersprüche und fehlende Empfangsbestätigungen zuerst. Nach Abschluss rekonstruiert die Gruppe, was zum jeweiligen Zeitpunkt bekannt war. Spätere Erkenntnisse bleiben als solche erkennbar.</li>
+</ol>
+<p class="note"><strong>Ein Vorgang kann mehrere Abschnitte haben.</strong> Bei Hochwasser verbindet eine gemeinsame Lage die örtlichen Einsätze. Jede Stelle behält ihre eigene Zuständigkeit und ihren begrenzten Einblick.</p>
+<!-- page -->
+<h2>Die Spur einer Korrektur</h2>
+<p class="lead">„Ich sehe eine Person“ sagt etwas über den Blick der Anruferin. „Es gibt nur eine Person“ wäre eine zusätzliche Behauptung.</p>
+<p>Für einen zweiten Versuch drehen wir die Reihenfolge um. Erst meldet sich die Person, die nur einen Menschen sieht. Alle Einträge tragen dieselbe Einsatz-ID. Jeder Eintrag erhält eine eigene Kennung. November hält Beobachtungszeit und Eingangszeit getrennt fest, dazu Ort, Quelle, Bezug zum Fahrzeug und die Gültigkeit der Angabe.</p>
+<figure>
+<figcaption>Zweite Variante · Brücke · erfundene Uhrzeiten</figcaption>
+<dl class="records">
+<div><dt>09:12 · A</dt><dd>Die Anruferin sieht eine Person im Pkw. <strong>Fassung 1</strong> lautet „Eine Person sichtbar“. Ein Tablet bestätigt den Empfang.</dd></div>
+<div><dt>09:13 · B</dt><dd>Ein Zeuge vermutet eine zweite Person. <strong>Fassung 2</strong> ergänzt den Vorbehalt. Die Leitung gibt die Änderung frei. Das Tablet ist jetzt offline.</dd></div>
+<div><dt>09:14 · C</dt><dd>Ein anderer Kanal wiederholt die Aussage aus B. Beide Meldungen haben denselben Ursprung. Die Vermutung bleibt unbestätigt.</dd></div>
+<div><dt>09:16 · D</dt><dd>Der Zeuge bezog sich auf ein anderes Fahrzeug. Der Verweis auf B und seine Kopie entfällt. <strong>Fassung 3</strong> hält fest, dass die Gesamtzahl weiter offen ist.</dd></div>
+</dl>
+</figure>
+<h3>Wenn das Tablet wieder erreichbar ist</h3>
+<p>Nach erneuter Freigabe bietet der Server die gültige Änderung mit Bezug auf Fassung 1 an. Fassung 2 wird aus der Versandliste entfernt. Eine verspätete Bestätigung für Fassung 1 ändert den Status von Fassung 3 nicht.</p>
+<p>Die Leitung sieht je Empfänger, was freigegeben, gesendet und technisch bestätigt wurde. Ohne Quittung bleibt der Empfang offen. Ob jemand die Änderung verstanden hat, kann nur eine Rückmeldung klären.</p>
+<!-- page -->
+<h2>Vier Lagen, vier Entscheidungen</h2>
+<p class="lead">Ein guter Hinweis macht sichtbar, welche Entscheidung an einer unsicheren Angabe hängt. Die vier fiktiven Fälle lassen sich auf der <a href="../#lage">Lagekarte</a> nachspielen.</p>
+<dl class="cases">
+<div><dt>Verkehrsunfall <small>Feuerwehr · Rettungsdienst</small></dt><dd>Die zweite Person kam von der Bushaltestelle zum Auto. Die Leitung kann die korrigierte Zahl der Insassen weitergeben. Im <a href="../einsatz/">Pkw-Planspiel</a> bleibt eine andere Angabe offen. November schlägt allein aufgrund der Marke keine Rettungskarte vor.</dd></div>
+<div><dt>Gebäudebrand <small>Feuerwehr · Betreuung</small></dt><dd>Zwei Eingänge tragen die Hausnummer 8. Eine Bewohnerin der Dachwohnung meldet sich am Sammelplatz. Die Betreuung ergänzt, dass sie im Hinterhaus wohnt. Die Leitung kann die Meldung zu dieser Bewohnerin als geklärt markieren. Ob weitere Menschen im Haus sind, bleibt offen.</dd></div>
+<div><dt>Hochwasser <small>Wasserrettung · THW</small></dt><dd>Eine Gruppe erreichte die Uferwiese zu Fuß über den Steg. Die Wasserrettung sieht Wasser auf der Straße. Die Leitung kann die pauschale Angabe „Sammelplatz erreichbar“ auf den tatsächlich genutzten Zugang und den Zeitpunkt der Beobachtung begrenzen. Die Zufahrt für Fahrzeuge bleibt ungeklärt.</dd></div>
+<div><dt>Vermisstensuche <small>Hundestaffel · Polizei</small></dt><dd>Ein eben eingetroffenes Bild vom Waldrand stammt von gestern. Die Suchleitung kann die Aufnahme in den Verlauf verschieben und die aktuelle Markierung zurückziehen. Die beteiligten Teams sehen, warum der Punkt verschwand. Der heutige Aufenthaltsort bleibt offen.</dd></div>
+</dl>
+<p class="note"><strong>Gemeinsamer Prüfstein.</strong> In der Nachbesprechung vergleicht die Gruppe die erste Anzeige mit der späteren Korrektur. Ein besonders wichtiger Fall ist der, in dem eine Person die falsche Zuordnung früher erkannt hat als die Software.</p>
+<!-- page -->
+<h2>Ein Lagebild für die Leitung</h2>
+<p class="lead">Die Karte soll auf einen Blick zeigen, was sich seit der letzten Übergabe geändert hat. Die Einsatzleitung kann die Begründung zu jedem Hinweis einblenden.</p>
+<p>Auf dem Tablet der Einsatzleitung liegen Orte, Abschnitte und Rückmeldungen übereinander. Ein Antippen öffnet die Quelle, das Alter, abweichende Berichte und die letzte Freigabe. Ein Zeitregler rekonstruiert den früheren Stand. Beim Zurückblättern kennzeichnet ein Zeitstempel die Rückschau.</p>
+<h3>Welche Ansicht zur Aufgabe passt</h3>
+<dl class="records">
+<div><dt>Leitstelle</dt><dd>Am Arbeitsplatz bleiben Wortlaut und maschineller Entwurf vergleichbar. Die zuständige Person korrigiert die Zuordnung vor einer Weitergabe.</dd></div>
+<div><dt>Fahrzeug</dt><dd>Das Display zeigt auf Wunsch nur den eigenen Abschnitt mit dem letzten bestätigten Stand. Bei einer Unterbrechung bleiben Alter und Verbindungsstatus sichtbar.</dd></div>
+<div><dt>Ohr und Brille</dt><dd>Ein kurzer Satz oder eine Textzeile kann die freigegebene Änderung wiedergeben. Beides ist einzeln abschaltbar. Eine technische Quittung ersetzt keine Antwort des Teams.</dd></div>
+<div><dt>Helmkamera</dt><dd>Eine Aufnahme zeigt einen Ausschnitt. Im Labor genügt ein künstliches Einzelbild mit Zeitpunkt und Blickrichtung. Verdeckte Bereiche bleiben unbekannt. Eine dauernde Übertragung ist nicht vorgesehen.</dd></div>
+</dl>
+<h3>Ein Nein ohne Umweg</h3>
+<p>Die Organisation legt Zugriffsrechte fest. Jede Person kann innerhalb dieser Grenzen weniger Hinweise wählen, sie stummschalten oder ganz ablehnen. Eine widerrufene Angabe verliert auf erreichbaren Geräten ihren Gültigkeitsvermerk auch bei stummgeschalteten Hinweisen. Bestehende Meldewege und verbindliche Weisungen bleiben von der Zusatzanzeige unabhängig.</p>
+<!-- page -->
+<h2>Was in 500 Millisekunden passen soll</h2>
+<p class="lead">Eine Meldung vom Tablet soll auch dann sichtbar werden, wenn die Spracherkennung gerade einen anderen Bericht auswertet. Dafür trennen wir die Verarbeitung fertiger Meldungen von der KI-Auswertung.</p>
+<figure>
+<figcaption>Technischer Entwurf · isoliertes Übungsnetz</figcaption>
+<ol class="steps compact">
+<li><h3>Eingang am Testserver</h3>Ein Simulator liefert strukturierte Meldungen ins Testnetz. Es gibt keine Anbindung an eine echte Leitstelle oder den Digitalfunk der Behörden und Organisationen mit Sicherheitsaufgaben (BOS). Der Server prüft ID, Zeit, Berechtigung und Duplikate. Unklare Verknüpfungen bleiben zur Prüfung getrennt.</li>
+<li><h3>Änderungen berechnen</h3>Ein Ereignisprotokoll verknüpft Meldungen mit den Aussagen, die auf ihnen beruhen. Eine Korrektur löst nur für betroffene Aussagen eine erneute Prüfung aus. Ein getrennter KI-Dienst darf weitere Entwürfe mit Quellen anbieten.</li>
+<li><h3>Ansicht aktualisieren</h3>Die Leitung sieht zuerst die Änderung. Für weitere Rollen prüft der Server Freigabe, Berechtigung und gewählte Kanäle. Fällt er aus, zeigt jedes Gerät den letzten lokalen Stand als veraltet an.</li>
+</ol>
+</figure>
+<h3>Vorgeschlagener Belastungstest</h3>
+<p>Der Test simuliert 1.000 strukturierte Meldungen in zehn Sekunden. Für jede messen wir vom Eingang am Server bis zur sichtbaren Aktualisierung der Prüfansicht im Testnetz. Die Uhren müssen dafür abgeglichen sein. Messunsicherheit und fehlende Anzeigen werden gesondert ausgewiesen.</p>
+<p class="note"><strong>Prüfziel · p95 unter 500 ms.</strong> Mindestens 950 der 1.000 Meldungen sollen in weniger als einer halben Sekunde sichtbar sein. Das ist ein Ziel für den Testaufbau. Messwerte liegen noch nicht vor.</p>
+<p>Wir dokumentieren auch den Median, den langsamsten Fall, Verluste und Fehler bei gleichzeitigen Korrekturen. Spracherkennung, menschliche Prüfung, Übermittlung an weitere Geräte und Bestätigung messen wir getrennt. Auch ein schneller Bildschirm kann einen falschen Hinweis zeigen.</p>
+<!-- page -->
+<h2>Woran wir den Nutzen messen</h2>
+<p class="lead">Zuerst zählt, welche Fehler bestehen bleiben. Dann zählen die zusätzliche Arbeit und die Zeit, die das gesamte Team braucht.</p>
+<h3>01 · Vergleich mit Papier</h3>
+<p>Zwei Gruppen wechseln zwischen Bildschirm und Papier. Sie geben dieselbe fiktive Meldung an die jeweils andere Gruppe weiter. Danach zieht die Übungsleitung einen Beleg zurück. Beide Gruppen prüfen Original und Kopie getrennt. Am zweiten Abend wechselt die Reihenfolge. Wer die Auflösung kennt, hat einen Lernvorteil.</p>
+<h3>02 · Versuch mit mehreren Geräten</h3>
+<p>In einer getrennten Testumgebung wiederholt das Team identische Fälle mit und ohne KI-Vorschlag. Die Übungsleitung spielt doppelte Quellen ein, vertauscht Eingangszeiten und trennt ein Tablet vom Netz. Eine absichtlich falsche Zusammenfassung macht sichtbar, ob jemand der Anzeige zu viel Gewicht gibt.</p>
+<dl class="records">
+<div><dt>Qualität</dt><dd>Veraltete Aussagen je empfangener Kopie, unbelegte Zusammenführungen und ausgelassene Korrekturen mit Zähler und Nenner berichten.</dd></div>
+<div><dt>Belastung</dt><dd>Rückfragen, Unterbrechungen und Nacharbeit je Rolle erfassen. Eine Zeitersparnis am Leitstellentisch kann die Arbeit draußen erhöhen.</dd></div>
+<div><dt>Abbruch</dt><dd>Den digitalen Versuch bei echten Einsatzdaten, wirkungslosem Widerruf, unbefugter Freigabe oder Nachteilen durch Ablehnung beenden. Fehler vor einem neuen Durchlauf klären.</dd></div>
+</dl>
+<h3>Vor einer Änderung des Zwecks</h3>
+<p>Die Moderation erfasst nur Gruppenergebnisse und vernichtet die Übungsbögen am selben Abend. Für andere Zwecke sind Datenschutz, Zugriffe, Löschfristen, IT-Sicherheit und betriebliche Verantwortung vorab zu klären. Die EU-KI-Verordnung nennt die Notrufbewertung und die Priorisierung von Rettungsdiensten in <a href="https://ai-act-service-desk.ec.europa.eu/de/ai-act/annex-3">Anhang III Nr. 5 d</a>. Die Einstufung nach <a href="https://ai-act-service-desk.ec.europa.eu/de/ai-act/article-6">Artikel 6</a> ist für die konkrete Funktion zu prüfen. Die Übung gibt keinen Realbetrieb frei.</p>
+<!-- page -->
+<h2>Der nächste finanzierbare Schritt</h2>
+<p class="lead">Wir suchen einen Übungsort, zwei kleine Gruppen und eine Person, die den Ablauf mit uns auswertet. Eine Kommune kann diesen ersten Versuch unabhängig vom Bau der Technik prüfen.</p>
+<h3>Stufe A · Zwei Abende zu je 45 Minuten</h3>
+<p>Das <a href="../feuerwehr.html">Positionspapier für Sachsen</a> enthält Ablauf, Prüfbogen und eine Beispielrechnung für die <a href="../aufmerksamkeit/">Übung „Aufmerksamkeit“</a>. Die Rechnung setzt einen vorhandenen Raum und Rechner voraus. Sämtliche Stundensätze sind frei gewählte Planannahmen.</p>
+<dl class="budget">
+<div><dt>Vorbereitung, IT, Datenschutz, Moderation und Auswertung · 24 Arbeitsstunden</dt><dd>1.545 €</dd></div>
+<div><dt>Reserve für Überarbeitung · 20 %</dt><dd>309 €</dd></div>
+<div><dt>Planwert für einen Standort</dt><dd>1.854 €</dd></div>
+</dl>
+<p>Hinzu kommen bei zwölf Teilnehmenden insgesamt 18 Personenstunden. Beschaffung, Reisekosten, externe Prüfungen und Betrieb sind im Betrag nicht enthalten. Die Rechnung ist ein Vorschlag. Eine Finanzierung ist damit nicht zugesagt.</p>
+<h3>Stufe B · Technischer Versuch mit eigenem Budget</h3>
+<p>Eine Leitstelle könnte einen Schulungsplatz stellen, ein IT-Partner einen isolierten Server und ein Testnetz. Für den ersten Gerätevergleich brauchen wir zwei Tablets. In einer weiteren Runde möchten wir geliehene Ohrhörer, eine Datenbrille und eine Helmkamera einzeln testen.</p>
+<p>Für Entwicklung, unabhängige Prüfung und Betreuung holen wir vorab Aufwandsschätzungen und Angebote ein. Als Förderschritte schlagen wir einen reproduzierbaren Testaufbau, ein Fehler- und Zeitprotokoll und eine gemeinsame Entscheidung über die Fortsetzung vor. Auch ein begründeter Abbruch wäre ein verwertbares Ergebnis.</p>
+<p class="note"><a href="../#pilot">Am Pilotversuch mitwirken</a> · <a href="../#lage">Lagekarte öffnen</a> · <a href="../November-Entscheidungsvorlage.pdf">Kurzvorlage für die Kommune (PDF)</a></p>

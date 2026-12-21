@@ -1,0 +1,136 @@
+<section id="start" class="hero">
+  <div class="wrap intro">
+    <div class="text">
+      <div class="eyebrow">[[KI für Rettungskräfte · Prototyp|AI for first responders · Prototype]]</div>
+      <h1>[[Hi, ich bin|Hi, I’m]]<br>November<span class="accent">.</span></h1>
+      <p>[[Vom ersten Notruf bis zur Nachbesprechung führe ich alle Meldungen zu einem Einsatz zusammen. Ich zeige dir, was sich ändert und wer es wissen sollte.|From the first emergency call to the debrief, I bring reports together in one incident record. I show you what changed and who needs to know.]]</p>
+      <div class="actions">
+        <a href="#lage" class="primary">{{karte}} [[Lagekarte öffnen|Open incident map]]</a>
+        <a href="./vision/" class="minor">[[Visionspapier|Read the paper]] {{extern}}</a>
+      </div>
+    </div>
+  </div>
+  <a class="heroMap" href="#lage">
+    <div class="movable">
+      <div class="base"></div>
+      <svg class="routes" viewBox="0 0 1200 800" aria-hidden="true">
+        <path class="routeBlue" d="M357 421 476 410 558 404"/>
+        <path class="routeGreen" d="M833 489 850 485 Q837 433 843 378L641 397"/>
+        <circle cx="600" cy="400" r="118" class="circle"/>
+        <circle cx="600" cy="400" r="104" class="ring"/>
+        <circle cx="600" cy="400" r="64" class="inner"/>
+        <path class="ticks" d="M600 275v14m0 222v14M475 400h14m222 0h14"/>
+      </svg>
+      <span class="district dw">[[Weststadt|West End]]</span><span class="district dn">[[Stadtwald|City Woods]]</span>
+      <span class="district ds">[[Mühlviertel|Mill Quarter]]</span>
+      <span class="beacon">{{auto}}</span>
+      <div class="callout"><small>NV–247 &nbsp; / &nbsp; 14:13</small><strong>[[Verkehrsunfall|Road collision]]</strong><span>[[Stadtbrücke|City Bridge]]</span></div>
+      <span class="unit fire">{{wagen}} <b>[[HLF 1|FIRE 1]]</b></span>
+      <span class="unit medic">{{kreuz}} <b>[[RTW 2|EMS 2]]</b></span>
+      <span class="unit radio">{{funkturm}} <b>[[Leitstelle|Dispatch]]</b></span>
+    </div>
+    <div class="mapInfo"><span class="led"></span> [[Übungsszenario|Training scenario]]</div>
+  </a>
+</section>
+<section class="paperBand">
+  <a class="wrap paper" href="./vision/" id="vision">
+    <div class="document">{{papier}}</div>
+    <div><small>[[Visionspapier &nbsp; / &nbsp; 8 Kapitel|Vision paper &nbsp; / &nbsp; 8 chapters]]</small>
+    <h2>[[Ein Einsatz, viele Perspektiven.|One incident, many perspectives.]]</h2></div>
+    <span class="read">[[Paper lesen|Read paper]] {{pfeil}}</span>
+  </a>
+</section>
+<section class="wrap demo">
+  <div id="lage" class="eyebrow">[[Interaktive Simulation|Interactive simulation]]</div>
+  <h2>[[Die Lagekarte der Einsatzleitung|The incident commander’s map]]</h2>
+  <p class="lead">[[Wähle einen Einsatz und blättere durch die Meldungen. Du entscheidest, wer einen Hinweis erhält. Jede Person kann ihn ablehnen.|Choose an incident and step through its reports. You decide who gets an update. Each recipient can decline it.]]</p>
+  <noscript>[[Die Übung benötigt JavaScript. Alle acht Kapitel des Visionspapiers sind ohne JavaScript lesbar.|This exercise needs JavaScript. You can read the entire paper without it.]]</noscript>
+  <div id="app">
+    <div id="cases"></div>
+    <div class="board">
+      <div class="bar">
+        <div class="incident"><span class="led"></span><b id="caseID"></b><span id="place"></span></div>
+        <div class="time">{{uhr}} <span id="clock"></span></div>
+        <button id="expand">{{gross}}</button>
+      </div>
+      <div class="scene">
+        <div id="map">
+          <div class="movable" id="plane">
+            <div class="base"></div>
+            <div id="radius"></div>
+            <button id="spot"></button>
+            <div id="units"></div>
+          </div>
+          <div class="mapCtrls">
+            <button id="zoomIn">{{zoom}}</button><button id="zoomOut">{{minus}}</button>
+            <button id="resetView">{{mitte}}</button>
+          </div>
+          <span class="north" aria-hidden="true">N</span>
+          <div class="mapInfo"><span class="led"></span> [[Simulation|Simulation]]</div>
+          <div id="stats"></div>
+        </div>
+        <div class="side">
+          <div id="update" aria-live="polite" aria-atomic="true">
+            <div class="feed"><small id="source"></small><small id="state"></small></div>
+            <p id="message"></p><p id="compare" hidden></p>
+          </div>
+          <div id="optional">
+            <div class="optHead"><label for="tips">[[Hinweise|Suggestions]]</label><input id="tips" type="checkbox" checked></div>
+            <div id="detail">
+              <label class="sr" for="role">[[Empfänger|Recipient]]</label>
+              <select id="role"></select>
+              <p id="suggestion" aria-live="polite"></p>
+              <div id="delivery"></div>
+            </div>
+            <p id="muted" hidden>[[Hinweise sind aus. Der Verlauf und die ursprünglichen Meldungen bleiben sichtbar.|Suggestions are off. Original reports and the incident log remain visible.]]</p>
+          </div>
+          <div id="after" hidden><div id="review"></div>
+            <button class="line" id="save">{{download}} [[Protokoll speichern|Save log]]</button>
+          </div>
+        </div>
+      </div>
+      <div class="timeline">
+        <button id="play">{{play}}</button>
+        <div id="steps"></div>
+        <button id="back">{{zurueck}}</button>
+        <button id="next">[[Weiter|Next]] {{weiter}}</button>
+      </div>
+      <details id="history">
+        <summary><span>[[Meldungen und Entscheidungen|Reports and decisions]]</span><b id="count"></b></summary>
+        <ol id="log"></ol>
+      </details>
+    </div>
+  </div>
+  <p class="note">[[Funktionsfähiger Browser-Prototyp mit fiktiven Daten und festen Regeln. Alle Freigaben bleiben in diesem Tab. Keine Verbindung zu Notruf, Funk oder Einsatzgeräten.|Working browser prototype with fictional data and fixed rules. All approvals stay in this tab. No connection to emergency calls, radios or field devices.]]</p>
+</section>
+<section class="more">
+  <div class="wrap columns">
+    <div><div class="eyebrow">[[So arbeitet November|How November works]]</div>
+      <h2>[[Was sich mit einer Meldung ändert|What one report can change]]</h2>
+      <p>[[Vier Einsätze laufen gleichzeitig. Dazwischen treffen immer wieder Kopien alter Meldungen ein. Probiere aus, wie November die Einträge trennt.|Four incidents run at once. Copies of old reports keep arriving. Try sorting the incoming records with November.]]</p>
+      <button id="burst" class="line">{{play}} [[1.000 Meldungen sortieren|Sort 1,000 reports]]</button>
+      <div id="result" role="status"></div>
+    </div>
+    <div class="links">
+      <a href="./einsatz/"><span>01</span><div><h3>[[Vom Notruf zum Fahrzeug|From call to vehicle]]</h3><p>[[Verfolge einen Unfall in sieben Schritten. Trenne die Verbindung und prüfe, ob die Leitstelle eine Korrektur erhalten hat.|Follow a crash in seven steps. Interrupt the connection and check whether dispatch received a correction.]]</p></div>{{extern}}</a>
+      <a href="./aufmerksamkeit/"><span>02</span><div><h3>[[Zwei Autos, eine Verwechslung|Two cars, one mix-up]]</h3><p>[[Am Tor steht ein BMW. Im Hof sieht eine Helferin vier Ringe. Zieh den falschen Hinweis zurück und vergleiche die Einträge.|There’s a BMW at the gate. A responder sees four rings in the yard. Withdraw the mistaken match and compare the records.]]</p></div>{{extern}}</a>
+      <a href="./vision/#technik"><span>03</span><div><h3>[[Eine halbe Sekunde als Prüfziel|Testing a half-second target]]</h3><p>[[Im Testnetz sollen 95 % der strukturierten Meldungen in unter 500 ms sichtbar sein. Der Belastungstest steht noch aus.|The goal is to display 95% of structured reports in under 500 ms on a test network. Load testing is still ahead.]]</p></div>{{extern}}</a>
+    </div>
+  </div>
+</section>
+<section id="pilot" class="wrap pilot">
+  <div class="eyebrow">[[Pilotprojekt|Pilot project]]</div>
+  <h2>[[Mit Rettungskräften erproben|Testing with first responders]]</h2>
+  <p class="lead">[[Wir suchen eine Gemeinde und Einsatzkräfte für zwei Übungsabende. Zwei Gruppen vergleichen die Lageanzeige mit Papier. Entscheidend ist, ob eine Korrektur auch die letzte Gruppe erreicht.|We’re looking for a municipality and first responders for two training sessions. Two groups compare the display with paper. What matters is whether a correction reaches the last group.]]</p>
+  <div class="needs">
+    <div>{{raum}}<h3>[[Testumgebung|Test environment]]</h3><p>[[Zunächst ein Übungsraum mit Rechner. Später eine simulierte Leitstelle und ein getrenntes Testnetz, in dem wir Verbindungen gezielt unterbrechen können.|First, a training room with a computer. Later, simulated dispatch and an isolated network where we can interrupt connections on purpose.]]</p></div>
+    <div>{{gerät}}<h3>[[Geräte|Equipment]]</h3><p>[[Für den nächsten Versuch suchen wir Leihgeräte und einen lokalen Server. Tablet, Ohrhörer, Datenbrille und Helmkamera sollen einzeln erprobt werden.|For the next trial we need loan devices and a local server. We plan to test tablets, earpieces, smart glasses and helmet cameras separately.]]</p></div>
+    <div>{{sicher}}<h3>[[Finanzierung|Funding]]</h3><p>[[Für den Papiervergleich rechnen wir beispielhaft mit 1.854 € inklusive Reserve. Entwicklung, Geräte und unabhängige Prüfung brauchen eine eigene Finanzierung.|Our illustrative budget for the paper comparison is €1,854 including contingency. Development, hardware and independent evaluation need separate funding.]]</p></div>
+  </div>
+  <div class="actions">
+    <a class="primary" href="./feuerwehr.html">[[Pilotplan für Sachsen|Saxony pilot plan (DE)]] {{extern}}</a>
+    <a class="minor" href="./November-Entscheidungsvorlage.pdf" download>[[Kurzfassung als PDF|Brief (DE, PDF)]] {{download}}</a>
+    <a class="minor" href="https://github.com/AlexanderR1991/November/issues">[[Mitwirken auf GitHub|Get involved on GitHub]] {{extern}}</a>
+  </div>
+  <p class="note">[[GitHub ist öffentlich. Bitte dort nur Projektideen teilen und alle Einsatz- und Personendaten weglassen.|GitHub is public. Share project ideas only and leave out all personal and incident data.]]</p>
+</section>

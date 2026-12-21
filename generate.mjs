@@ -32,15 +32,16 @@ if(pages){
  parts.WEGCODE='wege.js';
 }
 const output=text('layout.html')
- .replace('<title>November · Ist das Frieden?</title>',pages?'<title>November · KI-Forschung für Rettungskräfte</title>':'<title>November · Ist das Frieden?</title>')
- .replace('Zwei Ufer. 90 Tage ohne Beschwerden. Ist das Frieden? Lies beide Stimmen und widersprich November im interaktiven Ethiklabor.',pages?'Ein offenes KI-Forschungsprojekt für Rettungskräfte. Erkunde den Weg einer Meldung vom Notruf bis zur Rückmeldung an die Leitstelle.':'Zwei Ufer, zwei Stimmen und eine Frage. Ist das Frieden?')
+ .replace('<title>November · Ist das Frieden?</title>',pages?'<title>November · Ethiklabor</title>':'<title>November · Ist das Frieden?</title>')
+ .replace('Zwei Ufer. 90 Tage ohne Beschwerden. Ist das Frieden? Lies beide Stimmen und widersprich November im interaktiven Ethiklabor.',pages?'Erprobe in fiktiven Fällen, wie eine fehlende Stimme, eine späte Korrektur oder ein anderer Blickwinkel eine Entscheidung verändert.':'Zwei Ufer, zwei Stimmen und eine Frage. Ist das Frieden?')
+ .replace('<div class="shell">',tag=>pages?'<div class="laborPfad"><a id="zivil" href="./">← Zivile Nutzung</a><a id="lagebild" href="./#lage">Lagekarte ↗</a></div>'+tag:tag)
  .replace('<!--RETTUNG-->',()=>pages?'<template id="unfall">'+text('einsatz/szene.svg')+'</template>':'')
  .replace('<!--VORSCHAU-->',pages?`<meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="November">
-<meta property="og:title" content="November · KI-Forschung für Rettungskräfte">
-<meta property="og:description" content="Pkw verunfallt, Person eingeklemmt. Ein animiertes Gedankenspiel für Feuerwehr, Leitstelle und Gemeinde.">
-<meta property="og:url" content="https://alexanderr1991.github.io/November/">
+<meta property="og:title" content="November · Ethiklabor">
+<meta property="og:description" content="Fiktive Fälle, zwei Perspektiven und ein Werteatlas. Einblicke in die Forschung hinter November.">
+<meta property="og:url" content="https://alexanderr1991.github.io/November/labor.html">
 <meta property="og:image" content="https://alexanderr1991.github.io/November/teilen.png">
 <meta property="og:image:alt" content="Hi, ich bin November. KI-Forschung für Rettungskräfte. Ein Wirbel aus weißen und orangefarbenen Linien.">
 <meta property="og:image:width" content="1200">
@@ -67,7 +68,7 @@ function zaehle() {
 }
 if(pages){
  assert(process.argv[3],'Zielverzeichnis fehlt');
- write(process.argv[3]+'/index.html',output);
+ write(process.argv[3]+'/labor.html',output);
 }else write('November.html',output);
 if(process.argv[2]==='--site'){
  const dir=process.argv[3];
@@ -75,4 +76,4 @@ if(process.argv[2]==='--site'){
  const site=output.replace('<html lang="de">','<html lang="de" data-film data-spiel>').replace("font-src data:;", "media-src 'self'; connect-src 'self'; font-src data:;");
  write(dir+'/index.html',site);
 }
-console.log(de.length+' Fragen in '+themes.size+' Themen in DE und EN. '+(pages?'Startseite':'November.html')+' ist fertig.');
+console.log(de.length+' Fragen in '+themes.size+' Themen in DE und EN. '+(pages?'labor.html':'November.html')+' ist fertig.');
