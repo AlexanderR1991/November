@@ -1,4 +1,4 @@
-[![Hi, ich bin November. KI-Forschung für Rettungskräfte](titel.svg)](https://alexanderr1991.github.io/November/)
+[![Hi, ich bin November. KI-Architektur für Rettungskräfte](titel.svg)](https://alexanderr1991.github.io/November/)
 
 # November
 
@@ -8,9 +8,15 @@
 
 ## Hi, ich bin November.
 
-Ich führe die Meldungen zu einem Einsatz zusammen. Vom ersten Notruf bis zur Nachbesprechung siehst du, was sich ändert, welche Quellen sich widersprechen und wem du eine Korrektur anbieten kannst.
+Ich bin eine Referenzarchitektur für zivile KI-Einsatzassistenz. Jede Organisation wählt und betreibt ihr eigenes Modell. Vom ersten Notruf bis zur Nachbesprechung siehst du, was sich ändert, welche Quellen sich widersprechen und wem du eine Korrektur anbieten kannst.
 
-**[Lagekarte ausprobieren](https://alexanderr1991.github.io/November/#lage)** · [Visionspapier in neun Kapiteln](https://alexanderr1991.github.io/November/vision/) · [Pilotprojekt](https://alexanderr1991.github.io/November/#pilot)
+**[Lagekarte ausprobieren](https://alexanderr1991.github.io/November/#lage)** · [Visionspapier in zwölf Kapiteln](https://alexanderr1991.github.io/November/vision/) · [Pilotprojekt](https://alexanderr1991.github.io/November/#pilot)
+
+**[Ausbau und Kosten](https://alexanderr1991.github.io/November/ausbau/)** · [Referenzarchitektur](ausbau/README.md) · [Visionspapier als PDF](November-Visionspapier.pdf) · [Gerätevergleich](https://alexanderr1991.github.io/November/ausbau/#geraete)
+
+Ein kleiner Modelltest auf einem vorhandenen Laptop ist mit 805 € einschließlich Arbeitszeit angesetzt. Das Testnetz mit zwei Tablets liegt bei 5.700 €. Der Rechner trennt Aufbau, Eigenbetrieb der KI und laufende Kosten bis zu einem [bundesweiten Verbund](https://alexanderr1991.github.io/November/ausbau/?stufe=bund#kosten). Das sind alternative Planwerte vor Umsatzsteuer. Die Mengen und Einzelpreise lassen sich als CSV exportieren.
+
+Mit Node.js 24 zeigt `node ausbau/pruefstand.mjs`, wie sich eine Korrektur bei Netzverlust auswirkt. Die [Modellprobe](ausbau/MODELLPROBE.md) liefert zehn fiktive Fälle für ein selbst gewähltes Sprachmodell. Für die vorliegende Version wurden die Auswertung und die regelbasierte Simulation getestet. Ein Praxistest mit KI, Geräten oder einer echten Leitstelle steht aus.
 
 Der zivile Browser-Prototyp spielt vier Einsätze durch. Beim Verkehrsunfall geht es um die zweite Person, beim Gebäudebrand um zwei Eingänge mit derselben Hausnummer. Beim Hochwasser geraten Fußweg und Zufahrt durcheinander. Bei der Vermisstensuche kommt ein altes Foto verspätet an. Die Leitung entscheidet über jeden Hinweis. Annahme, Ablehnung und Rücknahme gelten je Empfänger und Fassung.
 
@@ -59,7 +65,7 @@ Lies die beiden Stimmen in deiner Reihenfolge. Vera fragt, was die Zahl belegt. 
 
 Am Ende der Seite findest du den Download **Quellcode**. Alle Dateien für den Nachbau liegen in diesem Paket. Die Quelle der Website ist der Zweig `gh-pages` dieses Repositories.
 
-**Zum Bauen** brauchst du Node.js 24. Mit `node seiten.mjs` entstehen die zivile Startseite, das Visionspapier, der militärische Bereich, das Ethiklabor, die Übungen und die Unterlagen für Gemeinden in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Das Ethiklabor läuft offline als **November.html**. Die Animation funktioniert eigenständig mit der gebauten Datei **dist/einsatz/index.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
+**Zum Bauen** brauchst du Node.js 24. Mit `node seiten.mjs` entstehen die zivile Startseite, der Ausbauplan, das Visionspapier, der militärische Bereich, das Ethiklabor, die Übungen und die Unterlagen für Gemeinden in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Das Ethiklabor läuft offline als **November.html**. Die Animation funktioniert eigenständig mit der gebauten Datei **dist/einsatz/index.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
 
 ## The Frozen Moment
 

@@ -95,14 +95,14 @@ module.exports=async function pruefeLage(p,root){
       assert.match(await q('#result h3').textContent(),/24.*976/);
       await fit(name+' Stapel');
       await Promise.all([p.waitForEvent('load'),enter('#vision')]);
-      assert.equal(await q('article section').count(),9);
+      assert.equal(await q('article section').count(),12);
       assert.equal(await q('nav a[href="#robotik"]').count(),1);
       assert.equal(await q('html').getAttribute('lang'),lang);
       await fit(name+' Paper');
       await marke();
       if(width===1280){
         const pdf=await p.pdf({preferCSSPageSize:true});
-        assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,9);
+        assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,12);
       }
       await Promise.all([p.waitForEvent('load'),enter('article a[href$="#lage"]:visible')]);
       assert.equal(p.url(),root+suffix+'#lage');

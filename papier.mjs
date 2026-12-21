@@ -11,7 +11,7 @@ const sections=[
  ['kosten','Kosten']
 ];
 const tables=['Informationen in Fall A','Beobachtung je Medium','Zuständigkeiten im Pilotversuch','Interner Planaufwand'];
-const urls=new Map([['aufmerksamkeit/index.html','./aufmerksamkeit/'],['https://alexanderr1991.github.io/November/einsatz/','./einsatz/'],['README.md','./']]);
+const urls=new Map([['aufmerksamkeit/index.html','./aufmerksamkeit/'],['https://alexanderr1991.github.io/November/einsatz/','./einsatz/'],['https://alexanderr1991.github.io/November/ausbau/','./ausbau/'],['README.md','./']]);
 const inline=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
   .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
   .replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>')
@@ -185,6 +185,6 @@ footer{color:var(--muted);font-size:.87rem;border-top:1px solid var(--line);bord
 <div role="navigation" class="toc" aria-label="Inhalt">${contents}</div>
 </header>
 <main><article>${html}</article>
-<p class="print-url">Übung und Quellen · alexanderr1991.github.io/November/feuerwehr.html</p></main>
+<p class="print-url">alexanderr1991.github.io/November/feuerwehr.html · alexanderr1991.github.io/November/ausbau/</p></main>
 <footer><span>Zum Ausdrucken die Druckfunktion des Browsers verwenden.</span><a href="#vorschlag">Zum Anfang</a></footer>
 </body></html>\n`);

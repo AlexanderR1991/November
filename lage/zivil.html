@@ -3,10 +3,11 @@
     <div class="text">
       <div class="eyebrow">[[Zivile Einsatzleitung · Prototyp|Incident command · Prototype]]</div>
       <h1>[[Hi, ich bin|Hi, I’m]]<br>November<span class="accent">.</span></h1>
-      <p>[[Ich bin ein KI-System für Rettungskräfte. Vom Notruf bis zur Nachbesprechung führe ich Meldungen zusammen und zeige dir, wo sie sich widersprechen. Du entscheidest, was du weitergibst.|I’m an AI system for first responders. From the first call to the debrief, I bring reports together and show you where they disagree. You decide what to share.]]</p>
+      <p>[[Ich zeige, wie Rettungskräfte ihre eigene KI betreiben können. Ich gebe die Architektur vor. Vom Notruf bis zur Nachbesprechung siehst du, was sich ändert. Du entscheidest, was du weitergibst.|I show how emergency services can run their own AI. I provide the architecture. From the first call to the debrief, you see what changes and decide what to share.]]</p>
       <div class="actions">
         <a href="#lage" class="primary">{{karte}} [[Lagekarte öffnen|Open incident map]]</a>
         <a href="./vision/" class="minor">[[Visionspapier|Read the paper]] {{extern}}</a>
+        <a href="./ausbau/" class="minor compact-plan">[[Ausbau &amp; Kosten|Plan &amp; costs]] {{extern}}</a>
       </div>
     </div>
     <!--AVATAR-->
@@ -15,9 +16,9 @@
 <section class="paperBand">
   <a class="wrap paper" href="./vision/" id="vision">
     <div class="document">{{papier}}</div>
-    <div><small>[[Visionspapier &nbsp; / &nbsp; 9 Kapitel|Vision paper &nbsp; / &nbsp; 9 chapters]]</small>
+    <div><small>[[Visionspapier &nbsp; / &nbsp; 12 Kapitel|Vision paper &nbsp; / &nbsp; 12 chapters]]</small>
     <h2>[[Ein Einsatz, viele Perspektiven.|One incident, many perspectives.]]</h2>
-    <p>[[Wie freigegebene Einsatzdaten künftig beim Training von Rettungsrobotern helfen könnten.|How incident data approved for research could help train rescue robots.]]</p></div>
+    <p>[[Vom ersten Notruf bis zur Nachbesprechung. Mit eigener KI, Ausbaukosten und Rettungsrobotik.|From the first call to the debrief. With local AI, rollout costs and rescue robotics.]]</p></div>
     <span class="read">[[Paper lesen|Read paper]] {{pfeil}}</span>
   </a>
 </section>
@@ -101,6 +102,20 @@
     </div>
   </div>
 </section>
+<section class="zone-plan">
+  <div class="wrap columns">
+    <div><div class="eyebrow">[[Architektur und Kosten|Architecture and costs]]</div>
+      <h2>[[Vom Laptop zum bundesweiten Verbund|From a laptop to a national network]]</h2>
+      <p>[[Probiere sieben Ausbaustufen durch. Vergleiche Server, Kameras und Datenbrillen und rechne nach, was der Betrieb einer eigenen KI kostet.|Explore seven scenarios. Compare servers, cameras and headsets and budget for running your own AI.]]</p>
+      <div class="actions"><a class="primary" href="./ausbau/" id="plan">[[Ausbauplan öffnen|Explore the plan]] {{pfeil}}</a><a href="./ausbau/?stufe=bund#kosten" class="minor">[[Deutschland berechnen|National costs]] {{extern}}</a></div>
+    </div>
+    <div class="links">
+      <a href="./ausbau/#architektur"><span>01</span><div><h3>[[Zwei Geräte, ein Funkloch|Two devices, one outage]]</h3><p>[[Verfolge eine Korrektur von der Leitstelle bis ins Fahrzeug.|Trace a correction from dispatch to the vehicle.]]</p></div>{{extern}}</a>
+      <a href="./ausbau/#geraete"><span>02</span><div><h3>[[Was sich heute testen lässt|What we can test today]]</h3><p>[[Sechs Geräte mit Praxisberichten, Grenzen und Preisen.|Six devices with field reports, limits and prices.]]</p></div>{{extern}}</a>
+      <a href="./ausbau/#ki"><span>03</span><div><h3>[[Kleine Modelle und eigene Server|Small models and local servers]]</h3><p>[[Ein Test mit zehn Fällen als Einstieg in den eigenen KI-Betrieb.|Start with ten test cases before running your own AI.]]</p></div>{{extern}}</a>
+    </div>
+  </div>
+</section>
 <section id="pilot" class="wrap pilot">
   <div class="eyebrow">[[Pilotprojekt|Pilot project]]</div>
   <h2>[[Mit Rettungskräften erproben|Testing with first responders]]</h2>
@@ -108,7 +123,7 @@
   <div class="needs">
     <div>{{raum}}<h3>[[Testumgebung|Test environment]]</h3><p>[[Zunächst ein Übungsraum mit Rechner. Später eine simulierte Leitstelle und ein getrenntes Testnetz, in dem wir Verbindungen gezielt unterbrechen können.|First, a training room with a computer. Later, simulated dispatch and an isolated network where we can interrupt connections on purpose.]]</p></div>
     <div>{{gerät}}<h3>[[Geräte|Equipment]]</h3><p>[[Für den nächsten Versuch suchen wir Leihgeräte und einen lokalen Server. Tablet, Ohrhörer, Datenbrille und Helmkamera sollen einzeln erprobt werden.|For the next trial we need loan devices and a local server. We plan to test tablets, earpieces, smart glasses and helmet cameras separately.]]</p></div>
-    <div>{{sicher}}<h3>[[Finanzierung|Funding]]</h3><p>[[Für den Papiervergleich rechnen wir beispielhaft mit 1.854 € inklusive Reserve. Entwicklung, Geräte und unabhängige Prüfung brauchen eine eigene Finanzierung.|Our illustrative budget for the paper comparison is €1,854 including contingency. Development, hardware and independent evaluation need separate funding.]]</p></div>
+    <div>{{sicher}}<h3>[[Finanzierung|Funding]]</h3><p>[[Für den Papiervergleich rechnen wir beispielhaft mit 1.854 € inklusive Reserve. Für ein getrenntes Testnetz mit zwei Tablets planen wir 5.700 € netto. Beide Vorhaben suchen noch Partner.|We estimate €1,854 for the paper comparison including contingency. A separate two-tablet network trial is budgeted at €5,700 before tax. Both projects need partners.]]</p></div>
   </div>
   <div class="actions">
     <a class="primary" href="./feuerwehr.html">[[Pilotplan für Sachsen|Saxony pilot plan (DE)]] {{extern}}</a>

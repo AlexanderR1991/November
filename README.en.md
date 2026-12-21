@@ -6,9 +6,15 @@
 
 ## Hi, I’m November.
 
-I keep reports together from the first emergency call to the debrief. See what changed, which sources disagree and who may need an update.
+I provide a reference architecture for civilian emergency services. Each operator selects and runs its own AI model, from call intake to debrief. See what changed, which sources disagree and who may need an update.
 
-**[Try the incident map](https://alexanderr1991.github.io/November/?lang=en#lage)** · [Nine-chapter vision paper](https://alexanderr1991.github.io/November/vision/?lang=en) · [Pilot project](https://alexanderr1991.github.io/November/?lang=en#pilot)
+**[Try the incident map](https://alexanderr1991.github.io/November/?lang=en#lage)** · [Twelve-chapter vision paper](https://alexanderr1991.github.io/November/vision/?lang=en) · [Pilot project](https://alexanderr1991.github.io/November/?lang=en#pilot)
+
+**[Architecture and costs](https://alexanderr1991.github.io/November/ausbau/?lang=en)** · [Vision paper PDF](November-Vision.pdf) · [Device comparison](https://alexanderr1991.github.io/November/ausbau/?lang=en#geraete)
+
+A small local model trial on an existing laptop is budgeted at €805 including time. A two-tablet network trial comes to €5,700. The calculator separates setup, self-hosted AI and ongoing operations through to [national rollout](https://alexanderr1991.github.io/November/ausbau/?lang=en&stufe=bund#kosten). These are alternative estimates excluding VAT. Quantities and unit rates can be exported as CSV.
+
+Use Node.js 24 to run `node ausbau/pruefstand.mjs` for a simulated disconnection and correction. The [model test kit](ausbau/MODELLPROBE.md) supplies ten fictional German cases. We tested the evaluator and simulation. Actual models, hardware and dispatch integration await evaluation.
 
 The civilian browser prototype covers a road collision, a building fire, flooding and a missing person search. The commander chooses which updates to offer. Acceptance, refusal and withdrawal apply to a specific recipient and version. The [local model](lage/modell.js) uses fixed rules and fictional reports. A batch test sorts 1,000 records across four incidents. It measures local processing alone. Testing the network, devices and AI is a separate project. There is no live dispatch, radio, camera or device integration.
 

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1014">
+@icon@
+<title>November · Architektur und Kosten</title>
+<meta name="description" content="Testumgebung, eigene KI, Geräte und Kosten einer zivilen Einsatzassistenz. Sieben Szenarien vom Laptop bis zum bundesweiten Verbund.">
+<script>
+'use strict';
+const en=new URLSearchParams(location.search).get('lang')==='en';
+const t=(de,english)=>en?english:de;
+document.documentElement.lang=t('de','en');
+if(en)document.title='November · Architecture and costs';
+</script>
+<style>@stil@</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="../">@logo@ NOVEMBER</a>
+<nav><a href="#kosten">[[Kosten|Costs]]</a><a href="#architektur">[[Datenweg|Data flow]]</a><a href="#ki">[[Eigene KI|Local AI]]</a><a href="#geraete">[[Geräte|Devices]]</a><a href="#fahrplan">[[Erprobung|Trials]]</a></nav>
+<div class="tools"><a href="../vision/#ausbau">[[Paper|Paper]] ↗</a><a id="lang" href="?lang=en">[[EN|DE]]</a></div>
+</div></header>
+<main>
+<section class="wrap intro">
+ <div><div class="eyebrow">[[Zivile Einsatzassistenz · Ausbauplan|Civil emergency response · Rollout plan]]</div>
+ <h1>[[Vom Laptop<br>zum bundesweiten Verbund|From a laptop<br>to a national network]]<em>.</em></h1>
+ <p>[[November gibt die Architektur vor. Eine Leitstelle wählt ihr KI-Modell, betreibt es selbst und entscheidet, welche Informationen sie teilt. Der erste Versuch passt auf einen vorhandenen Rechner.|November provides the architecture. A dispatch centre chooses its model, runs it locally and decides what to share. The first experiment fits on an existing computer.]]</p></div>
+ <figure class="scheme">
+ <svg viewBox="0 0 360 244" aria-hidden="true">
+ <defs>
+ <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".72" fill="#45505b"/></pattern>
+ <g id="server" stroke="currentColor" fill="#141e24" stroke-linejoin="round"><path d="M-39-22 0-44 39-22V16L0 38-39 16Z"/><path d="M-39-22 0 0 39-22M0 0V38M-39-10 0 12 39-10M-39 3 0 25 39 3"/><path stroke-width="2.6" d="M-33-13l6 3.5m-6 9.5 6 3.5m-6 9.5 6 3.5"/><path stroke-width="1.6" d="m-14-20 1-8 26 10 1-8"/></g>
+ <g id="client" stroke="#d4e4ee" fill="#13202a"><path d="m-15-1 19-11 13 7v6l-19 11-13-7zM-15-1l13 7 19-11m-19 11v6"/></g>
+ </defs>
+ <rect width="360" height="244" fill="url(#grid)"/>
+ <g stroke="#77d9bd" stroke-width="1.25" fill="none"><path d="m73 176 50-29 54 31 68-39 42 25M123 147V89l-70-40M245 139V89l66-38M123 89l59 34 63-34" stroke-dasharray="4 4"/><path d="M182 123v54l-56 33m56-33 58 34"/><circle cx="182" cy="123" r="4" fill="#77d9bd"/></g>
+ <use href="#client" x="53" y="49"/><use href="#client" x="311" y="51"/><use href="#client" x="73" y="176"/><use href="#client" x="126" y="210"/><use href="#client" x="240" y="211"/><use href="#client" x="287" y="164"/>
+ <use href="#server" color="#ff8250" x="123" y="81"/><use href="#server" color="#ff8250" x="245" y="81"/>
+ <g font-size="10" font-family="monospace" fill="#ff966f" text-anchor="middle"><text x="123" y="25">A</text><text x="245" y="25">B</text></g>
+ </svg>
+ <figcaption>[[Zielbild · Zwei Standorte je Betriebsgruppe|Proposed design · Two sites per group]]</figcaption></figure>
+</section>
+<section class="zone" id="kosten"><div class="wrap">
+ <div class="head"><div><div class="eyebrow">01 &nbsp; / &nbsp; [[Kostenrechner|Cost calculator]]</div>
+ <h2 id="scope-title">[[Wie viel der Aufbau kostet|What it costs to build]]</h2></div><div class="stamp">[[Planwerte · EUR 2026 · netto|Planning estimates · 2026 EUR · excl. VAT]]</div></div>
+ <p class="lead">[[Wähle einen Umfang. Die Zahlen zeigen den einmaligen Aufwand je Variante. Jede Stufe enthält die dafür nötigen Vorarbeiten.|Pick a scope. The figures across the selector are the default setup budgets. Each scenario includes the work it needs from earlier stages. Read each budget separately.]]</p>
+ <div class="stages" role="group" aria-labelledby="scope-title">@stufen@</div>
+ <noscript>[[Die Übersicht zeigt die Grundwerte. Für Varianten und Einzelposten bitte JavaScript einschalten.|The overview shows default figures. Enable JavaScript for custom scenarios and line items.]]</noscript>
+ <div id="calculator" hidden>
+ <div class="dash">
+ <div class="choices">
+ <h3 id="caption"></h3><p id="description"></p>
+ <div class="inputs" id="scope">
+ <label>[[Leitstellen|Centres]]<input id="zentren" type="number" min="1" max="400" step="1" required></label>
+ <label>[[Wachen|Stations]]<input id="wachen" type="number" min="0" max="30000" step="1" required></label>
+ <label>[[Fahrzeuge|Vehicles]]<input id="wagen" type="number" min="0" max="120000" step="1" required></label>
+ </div>
+ <div id="opts">
+ <label id="ai-row"><input type="checkbox" id="kiOn">[[Eigene KI betreiben|Run our own AI]]</label>
+ <label id="duty-row"><input type="checkbox" id="dienst">[[Eigener 24/7-IT-Platz je Gruppe|Dedicated 24/7 IT desk per group]]</label>
+ </div>
+ <details id="settings"><summary>[[Planwerte anpassen|Adjust assumptions]]</summary>
+ <div class="inputs">
+ <label>[[Arbeit €/h|Labour €/h]]<input id="satz" type="number" min="40" max="250" required></label>
+ <label id="reserve-row">[[Reserve %|Reserve %]]<input id="reserve" type="number" min="0" max="60" required></label>
+ <label id="power-row">[[Strom €/kWh|Power €/kWh]]<input id="strom" type="number" min="0.05" max="1" step="0.01" required></label>
+ </div></details>
+ </div>
+ <div class="estimate" aria-live="polite" aria-atomic="true">
+ <p id="warning" hidden></p>
+ <div id="valid">
+ <div class="stamp" id="term"></div>
+ <strong id="total"></strong>
+ <div id="strip"></div>
+ <dl id="parts"></dl>
+ <p id="extra"></p>
+ </div>
+ </div>
+ </div>
+ <div class="controls"><button id="save">[[Kalkulation als CSV|Download CSV]] ↓</button><button id="print">[[Drucken / PDF|Print / PDF]]</button><button id="reset">[[Zurücksetzen|Reset values]] ↺</button></div>
+ <p id="assumptions"></p>
+ <p id="range"></p>
+ <details class="fold" id="entries"><summary>[[Alle Mengen, Einzelpreise und Summen|All quantities, unit rates and totals]]</summary><div id="rows"></div></details>
+ </div>
+ <details class="fold"><summary>[[So rechnen wir den Betrieb bis zur letzten Leitstelle|How we budget through the last deployment]]</summary>
+ <div class="columns"><div>
+ <h3>[[Einmal entwickeln, vor Ort integrieren|Build once, integrate locally]]</h3>
+ <p>[[Ein Personentag (PT) sind acht Stunden. 100 €/h ist ein Mischsatz für Projektarbeit. Die Kosten einer technischen Stelle im Betrieb setzen wir dagegen mit 130.000 € pro Jahr inklusive Personalnebenkosten an. Gemeinsame Software wird einmal gebaut. Pro Leitstelle kommen 800 PT für lokale Anpassung, Tests und Einführung sowie eigene Herstellerkosten hinzu.|One day is eight hours. €100/h is a blended project rate. An operational full-time position costs an assumed €130,000 per year including employment costs. Software is developed once. Each centre adds 800 days for local adaptation, testing and deployment plus its own vendor costs.]]</p>
+ <p>[[Ein Vertrag über 180.000 € pro Gruppe und Jahr setzt einen bestehenden Schichtdienst voraus. Alternativ kalkulieren wir 6,5 Vollzeitstellen je ständig besetztem IT-Platz für 8.760 Stunden, Übergaben und Ausfälle. Der Betreiber muss die Schichtplanung vor Ort belegen.|A €180,000 annual service contract per group assumes an existing shift team. For a dedicated IT desk we budget 6.5 full-time positions to cover 8,760 hours, handovers and absences. Operators must validate staffing locally.]]</p></div>
+ <div><h3>[[Betrieb während der Einführung|Operations during rollout]]</h3>
+ <p>[[Die ersten 30 Monate umfassen Entwicklung, Pilot und erste Abnahme. Für den Verbund folgen zwei Jahre, bundesweit sechs Jahre Ausbau. Wir setzen dabei im Mittel die Hälfte der späteren Jahreskosten an. Danach rechnen wir fünf volle Jahre. Die Reserve gilt nur für den Aufbau. Jede Position wird auf Euro gerundet.|The first 30 months cover development, pilot and initial acceptance. Allow another two years for a regional rollout or six for Germany. We budget half the final annual operating cost on average during rollout, then five full years. Contingency applies to setup only. Each line is rounded to euros.]]</p>
+ <p>[[Vorhandene Räume, Stromversorgung und Rechenzentren sind Voraussetzung. Preissteigerungen, Finanzierungskosten, Neubau, vollständiger Ersatz der Leitstellentechnik, Robotikforschung, Sondergeräte und ein eigenes Grundlagenmodell sind separat zu finanzieren. Steuer und Vorsteuerabzug vor Ort klären.|Existing facilities, power and data centres are assumed. Budget separately for inflation, financing, new buildings, dispatch system replacement, robotics research, specialist devices and foundation model training. Check tax treatment locally.]]</p></div></div></details>
+ <details class="fold"><summary>[[Woher die Zahlen kommen|What the estimates are based on]]</summary>
+ <p>[[Die Bundesratsdrucksache 255/26 schätzt 240 Leitstellen der 112. Wir rechnen beispielhaft mit zehn Wachen und 30 Fahrzeugen pro Leitstelle. Die bundesweite Stufe erreicht damit jede modellierte Leitstelle und eine Auswahl von 7.200 Fahrzeugen. Für mehr Fahrzeuge die Menge erhöhen. 16 Länderpakete zu je 800.000 € decken im Modell Abstimmung, Ausschreibungen und Vergleichstests ab.|Federal Council document 255/26 estimates 240 emergency call centres. We assume ten stations and 30 vehicles per centre. The national scenario covers every modelled centre and a selection of 7,200 vehicles. Increase the count for a larger fleet. Sixteen state-level work packages of €800,000 cover coordination, procurement and cross-testing in the model.]]</p>
+ <p>[[Der Freelancer-Kompass 2026 nennt 91 €/h für Software, 100 €/h für IT-Infrastruktur und 108 €/h für Datenanalyse. Gerätepreise stehen bei den jeweiligen Geräten. Alle übrigen Stückpreise, Personalbedarfe, Lasten, Zeiträume und Reserven sind eigene Annahmen. Verbindliche Angebote für Schnittstellen, Service und Abnahme stehen aus.|The 2026 Freelancer-Kompass lists €91/h for software, €100/h for IT infrastructure and €108/h for data analytics. Device prices are linked below. Other unit prices, staffing, loads, durations and reserves are our own assumptions. Vendor, service and acceptance quotes are pending.]]</p>
+ <p>[[Größenvergleich mit anderem Leistungsumfang. Mannheim nennt 5,1 Mio. € für die Modernisierung der Einsatzleit- und Kommunikationstechnik. Das DFKI nennt knapp 12 Mio. € Förderung für den Forschungsverbund SPELL. Beide Beträge bleiben außerhalb der Rechnung.|For scale, Mannheim reports €5.1 million for replacing dispatch and communications technology. DFKI reported nearly €12 million in funding for the SPELL research consortium. Both scopes differ from this project and are excluded from the calculation.]]</p>
+ <p class="refs"><a href="https://dserver.bundestag.de/brd/2026/0255-26.pdf#page=66">Bundesrat · 255/26</a> · <a href="https://www.freelancermap.de/files/survey/freelancer-kompass-2026.pdf#page=17">Freelancer-Kompass 2026</a> · <a href="https://www.mannheim.de/de/presse/modernisierung-der-integrierten-leitstelle-neues-einsatzleit-und-kommunikationssystem">Mannheim</a> · <a href="https://www.dfki.de/web/news/projekt-spell-ki-plattform-rettungsleitstellen/">DFKI · SPELL</a></p>
+ </details>
+</div></section>
+<section id="architektur" class="wrap block">
+<div class="eyebrow">02 &nbsp; / &nbsp; [[Server und Anbindung|Servers and integration]]</div>
+<h2>[[Der Weg einer Korrektur|How a correction travels]]</h2>
+<p class="lead">[[Eine Gruppe hat einen Steg überquert. Das sagt wenig über die Zufahrt für einen Lkw. Während die Leitstelle die Meldung präzisiert, verliert das Fahrzeug des Technischen Hilfswerks die Verbindung.|A group crossed a footbridge. That says little about access for a truck. As dispatch clarifies the report, a technical rescue vehicle loses connectivity.]]</p>
+<div class="trace" id="trace" hidden>
+ <div class="head"><div class="stamp">NV–249 &nbsp; / &nbsp; [[Fiktives Hochwasser|Fictional flood]]</div><div class="stamp" id="progress"></div></div>
+ <div class="trace-buttons"><button id="back" aria-label="Zurück">←</button><button id="forward">[[Weiter|Next]] →</button></div>
+ <div aria-live="polite"><h3 id="step"></h3>
+ <div class="twins"><div><small>[[Leitstelle|Dispatch]]</small><strong id="src"></strong><p id="a"></p></div><div><small>[[THW-Fahrzeug|Rescue vehicle]]</small><strong id="dest"></strong><p id="b"></p></div></div></div>
+ <p class="fine">[[Sechs Zustände aus dem lokalen Prüfstand. Beide Ansichten laufen in einer Simulation. Netz, Hardware und Laufzeit müssen wir separat messen.|Six states from the local test rig. Both views are simulated. Network, hardware and timing require separate tests.]]</p>
+</div>
+<ol class="path">
+<li><div><h3>[[Leitstelle · nur lesen|Dispatch · read only]]</h3><p>[[Zuerst liefert ein Simulator erfundene Meldungen. Danach kann der Hersteller eine getrennte Testausleitung bereitstellen. Betreiber und Hersteller vereinbaren Feldbedeutung, Herkunft, Version, Korrektur, Quittung und Abschaltung. UCRI 2 beschreibt JSON-Schemata für den Austausch zwischen Leitstellen. Ob das vorhandene System sie unterstützt, klären wir vor der Beschaffung.|Start with a simulator producing fictional records. The vendor can then supply an isolated test feed. Operator and vendor agree on field semantics, provenance, versions, corrections, receipts and disconnection. UCRI 2 describes inter-centre JSON schemas. Verify local support before procurement.]]</p></div></li>
+<li><div><h3>[[Eingangsserver · jede Quelle einmal|Gateway · one record per source]]</h3><p>[[Ein Adapter im getrennten Netz prüft Berechtigung und Format. Betreiber-ID, Einsatz-ID, Quell-ID und Revision kennzeichnen ein Ereignis. Eine Warteschlange nimmt Lastspitzen auf. Ein Ereignisprotokoll hält Eingangszeit und Beobachtungszeit getrennt. Widersprüche bleiben nebeneinander stehen.|An adapter in an isolated network checks permissions and format. Operator, incident, source and revision identify each event. A queue absorbs bursts. An event log separates arrival time from observation time. Conflicting accounts remain distinct.]]</p></div></li>
+<li><div><h3>[[Lagekern · die KI arbeitet parallel|Incident record · AI runs in parallel]]</h3><p>[[Eine Datenbank hält den Stand pro Einsatz. Ein separater Dienst kann aus freigegebenen Textausschnitten einen Vorschlag mit Quellen und Modellversion liefern. Eine Korrektur macht abhängige Entwürfe ungültig. Bei Zeitüberschreitung bleibt die strukturierte Meldung sichtbar. Das Modell hat keinen Schreibzugriff auf das Einsatzleitsystem.|A database tracks each incident. A separate service can turn approved excerpts into a draft with sources and model version. Corrections invalidate dependent drafts. The structured report remains visible after a timeout. The model cannot write to the dispatch system.]]</p></div></li>
+<li><div><h3>[[Freigabe · Fahrzeug und Gerät|Approval · vehicle and device]]</h3><p>[[Ein Mensch wählt Fassung und Empfänger. Verwaltete Geräte nutzen ein getrenntes IP-Netz mit verschlüsselter Verbindung und Geräteidentität. Eine lokale Kopie zeigt Alter und Netzstatus. Beim Wiederverbinden haben Widerrufe Vorrang. Transport, Empfang und menschliche Bestätigung sind drei eigene Einträge. Hinweise lassen sich stummschalten.|A person selects a revision and recipient. Managed devices use an isolated IP network with encrypted transport and device identity. A local copy shows age and connectivity. Revocations take precedence on reconnection. Delivery, receipt and human acknowledgement are separate events. Hints can be muted.]]</p></div></li>
+<li><div><h3>[[Nachbesprechung · regional speichern|Debrief · keep records regional]]</h3><p>[[Die Organisation legt Zugriffe und Löschfristen fest. Der Verbund teilt Felddefinitionen, Testfälle und geprüfte Softwarestände. Einsatzübergreifende Hilfe läuft über konkret freigegebene Übergaben. Ein bundesweiter Speicher für Notrufmitschnitte ist nicht vorgesehen. Forschung an Rettungsrobotern braucht eine eigene Freigabe.|The operator defines access and retention. The federation shares schemas, test cases and reviewed releases. Mutual assistance uses explicitly approved handovers. There is no national repository of emergency call recordings in this design. Rescue robotics research requires separate approval.]]</p></div></li>
+</ol>
+<div class="columns">
+<div><h3>[[BOS-Funk bleibt unabhängig|Radio remains independent]]</h3>
+<p>[[Das Testnetz hat keinen Zugang zu Notruf oder Digitalfunk. TETRA bleibt für die vorhandenen Sprach- und Alarmwege verfügbar. Fotos laufen bei Bedarf über einen getrennt freigegebenen Datenweg. Vor einer direkten Funkanbindung sind Autorisierte Stelle und Zertifizierungsumfang zu klären.|The test network has no access to emergency calls or digital radio. Existing TETRA voice and alert paths stay independent. Images use a separately authorised data link. Consult the responsible authority and check certification requirements before direct radio integration.]]</p>
+<p class="refs"><a href="https://pmev.de/wp-content/uploads/2026/03/Dokument-UCRI-ueber-VIDaL.pdf">PMeV · UCRI 2</a> · <a href="https://www.smi.sachsen.de/bos-digitalfunk-5259.html">Sachsen · BOS</a> · <a href="https://www.gesetze-im-internet.de/bdboszertv/__1.html">§ 1 BDBOSZertV</a></p></div>
+<div><h3>[[Ausfall eines Standorts|Loss of a site]]</h3>
+<p>[[Pro Gruppe planen wir zwei getrennte Standorte mit replizierter Datenbank und unabhängiger Sicherung. Bei unklarer Schreibhoheit wechseln beide in den Lesemodus. Der IT-Dienst prüft den Datenstand vor der Umschaltung. Wiederanlauf in 30 Minuten und höchstens fünf Minuten Datenverlust sind Prüfziele für das Zusatzsystem. Die reguläre Führung läuft weiter.|Each group uses two separate sites, a replicated database and independent backup. Both go read-only if write ownership is uncertain. IT checks consistency before failover. Recovery within 30 minutes and at most five minutes of data loss are targets for the auxiliary service. Normal command continues.]]</p></div>
+</div>
+</section>
+<section class="zone" id="ki"><div class="wrap">
+<div class="eyebrow">03 &nbsp; / &nbsp; [[Das KI-System des Betreibers|Operator-hosted AI]]</div>
+<h2>[[Das Modell bleibt austauschbar|Keeping the model replaceable]]</h2>
+<p class="lead">[[November definiert, was ein Modell bekommt und was es zurückgeben darf. Der Betreiber entscheidet über Gewichte, Lizenz, Rechner und Updates. Im Rechner zeigt die Option „Eigene KI betreiben“ die Mehrkosten gegenüber einer rein regelbasierten Lösung.|November defines model inputs and permitted outputs. The operator chooses weights, licences, hardware and releases. Toggle local AI above to compare its cost with the rules-only system.]]</p>
+<div class="specs">
+<article><small>01 &nbsp; / &nbsp; CPU</small><h3>[[Ein Laptop, zehn Fälle|One laptop, ten cases]]</h3>
+<p>[[Mit 16 GB Arbeitsspeicher als Testannahme beginnen. Zwei mögliche Textmodelle sind Qwen3 1.7B und 8B. Die verlinkten Pakete sind etwa 1,4 und 5,2 GB groß. Laufzeit, Kontext und Betriebssystem brauchen zusätzlich Speicher. Erst jeweils eine Anfrage, 2.048 Token Kontext, deutsche Texte, kein Audio und keine Bilder.|Start by testing a laptop with 16 GB RAM. Qwen3 1.7B and 8B are two possible text models. The linked packages are about 1.4 and 5.2 GB. Runtime, context and OS need additional memory. Start with one request at a time, 2,048 tokens of context and German text only.]]</p><p class="refs"><a href="https://ollama.com/library/qwen3:1.7b">1.7B</a> · <a href="https://ollama.com/library/qwen3:8b">8B</a> · <a href="https://github.com/AlexanderR1991/November/blob/main/ausbau/MODELLPROBE.md">[[Modellprobe|Test kit]]</a></p></article>
+<article><small>02 &nbsp; / &nbsp; GPU</small><h3>[[Zwei KI-Server pro Gruppe|Two AI servers per group]]</h3>
+<p>[[Je Standort ein Server mit 256 GB RAM, zwei 48-GB-GPUs und gespiegelten lokalen Laufwerken. Je 20.000 € für den Grundserver und 10.000 € pro GPU ergeben 80.000 € pro Paar. Als Referenz dient die NVIDIA L40S mit maximal 350 W pro Karte. Für den gesamten KI-Server rechnen wir mit 750 W im Mittel und dem Faktor 1,4 für die Rechenzentrumsinfrastruktur.|Per site, allow one server with 256 GB RAM, two 48 GB GPUs and mirrored local drives. €20,000 per host plus €10,000 per GPU gives €80,000 per pair of servers. Reference NVIDIA L40S cards peak at 350 W each. We assume 750 W average per complete AI server and a data centre overhead factor of 1.4.]]</p><p class="refs"><a href="https://www.nvidia.com/de-de/data-center/l40s/">NVIDIA L40S</a> · <a href="https://aplion.de/nvidia-l40s-48gb">[[Preisvergleich|GPU price range]]</a></p></article>
+<article><small>03 &nbsp; / &nbsp; [[Lasttest|Load test]]</small><h3>[[Zehn parallele Einsätze|Ten concurrent incidents]]</h3>
+<p>[[Beispiel je Gruppe mit fünf Leitstellen und je zwei aktiven Fällen. Ein Entwurf alle zehn Sekunden pro Fall ergibt eine Anfrage pro Sekunde. Mit 800 Eingabe- und 80 Ausgabetoken je Anfrage muss ein verbleibender Standort bei Ausfall des anderen 800 Eingabe- und 80 Ausgabetoken pro Sekunde bewältigen. Das prüfen wir 30 Minuten lang und anschließend bei dreifacher Last.|Assume five centres with two active cases each. One draft every ten seconds per case gives one request per second. With 800 input and 80 output tokens each, a surviving site must process 800 input and 80 output tokens per second. Test for 30 minutes and repeat at three times the load.]]</p></article>
+</div>
+<details class="fold"><summary>[[Inferenz, Anpassung und Grundlagentraining|Inference, fine-tuning and pretraining]]</summary>
+<p>[[Eingerechnet sind der Betrieb eines verfügbaren Modells, Versionsprüfung und Rückkehr zur vorherigen Fassung. Vor jedem Wechsel vergleichen zwei Fachleute dieselben zurückgehaltenen Fälle. Falsche Bestätigungen, fehlende Quellen, Antwortzeit und Warteschlangen werden einzeln gezählt. Der Rechner unterstellt ein Modell ohne laufende Lizenzgebühr. Nutzungsrechte sind je Modellversion zu prüfen.|The budget includes operating an existing model, validating versions and rollback. Before each change two specialists compare the same held-out cases. Count false confirmations, missing sources, latency and queuing separately. Our budget assumes no recurring model licence fee. Check usage rights per release.]]</p>
+<p>[[Optionale Anpassung eines vorhandenen Modells mit fiktiven Daten. 100 Personentage für Aufbereitung, Training und Gegenproben zu 800 € plus 1.000 GPU-Stunden zu 3 € ergeben 83.000 € vor Reserve. Der IONOS-Tarif liefert nur den Preisvergleich. Training muss von der Betriebsumgebung getrennt bleiben.|Optional fine-tuning with fictional cases. At €800 per day, 100 days for preparation, training and evaluation plus 1,000 GPU hours at €3 give €83,000 before contingency. The IONOS rate is a price reference only. Keep training separate from operations.]]</p>
+<p>[[Ein neues Basismodell wäre ein eigenes Forschungsprojekt. Meta nennt für Llama 3.1 8B rund 1,46 Millionen H100-GPU-Stunden. Bei einem angenommenen Preis von 3 bis 5 € je Stunde wären das allein 4,38 bis 7,30 Mio. € Rechenzeit. Datenrechte, Cluster, Personal und Fehlversuche kämen hinzu. Beide Forschungsoptionen bleiben außerhalb des Rechners.|A new foundation model would be a separate research project. Meta reports 1.46 million H100 GPU hours for Llama 3.1 8B. An illustrative €3 to €5 per hour implies €4.38–7.30 million for compute alone. Data rights, cluster operations, people and failed runs add to the cost. Both research options sit outside the calculator.]]</p>
+<p class="refs"><a href="https://cloud.ionos.de/cloud-gpu-vm">IONOS H200 S</a> · <a href="https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct">Meta · Llama 3.1 8B</a></p>
+</details>
+<details class="fold"><summary>[[Sprache, Bilder und Bandbreite|Speech, images and bandwidth]]</summary>
+<p>[[Erst nach der Textprobe testen wir Spracherkennung mit eingesprochenen Übungssätzen, Dialekt, Lärm und verneinten Ortsangaben. Ein getrenntes Bildmodell bekommt ein freigegebenes Einzelbild. Beide Dienste brauchen eigene Messungen und ein Zusatzbudget. Fünf Kameras mit angenommenen 2 Mbit/s benötigen zusammen 10 Mbit/s und erzeugen in einer Stunde 4,5 GB vor Protokollaufwand. Zehn einzelne Fotos à 500 kB belegen zusammen 5 MB.|After text trials, test speech with staged phrases, accents, noise and negated locations. A separate vision model receives an approved still. Both services need separate benchmarks and funding. Five cameras at an assumed 2 Mbit/s each require 10 Mbit/s and generate 4.5 GB per hour before overhead. Ten 500 kB photos total 5 MB.]]</p>
+<p>[[Für die Basisdaten nehmen wir 20.000 strukturierte Ereignisse pro Gruppe und Tag mit je 10 kB an. Das sind 73 GB im Jahr vor Indizes, Replikaten und Sicherungen. Ein Speicherbudget ist keine Aufbewahrungsfrist. Daueraufzeichnung bleibt ausgeschaltet.|For sizing we assume 20,000 structured events per group per day at 10 kB each, or 73 GB per year before indexes, replicas and backups. Sizing does not set retention. Continuous recording stays off.]]</p></details>
+</div></section>
+<section id="geraete" class="wrap block">
+<div class="eyebrow">04 &nbsp; / &nbsp; [[Geräte und Prototypen|Devices and prototypes]]</div>
+<h2>[[Was sich heute erproben lässt|What we can trial today]]</h2>
+<p class="lead">[[Zuerst ein Tablet im stehenden Führungsfahrzeug. Danach je ein Sensor im getrennten Übungsbetrieb. Die Beispiele zeigen verfügbare Technik und ihre Grenzen. Kein Gerät wurde mit November im Einsatz abgenommen.|Start with a tablet in a parked command vehicle. Then test one sensor at a time in separate exercises. These are available products with specific limitations. No device has been approved for operational use with November.]]</p>
+<p class="fine">[[Herstellerangaben, Praxisberichte und einzelne Händlerpreise · recherchiert am 21.12.2026 · keine Angebote|Manufacturer specifications, field reports and individual retailer prices · reviewed 21 Dec 2026 · no binding quotes]]</p>
+<div class="devices">@geraete@</div>
+<h3 class="sub">[[Fünf getrennt finanzierbare Versuche|Five trials that can be funded separately]]</h3>
+<p>[[Zusatzpakete für ein bestehendes Labor. Jeweils 800 € pro Personentag plus ein eigenes Budget für Technik, Leihe und Versuchskosten. Planwerte netto vor Reserve. Im Rechner sind diese Spezialversuche nicht enthalten.|Optional work for an existing lab. Each uses €800 per person-day plus hardware, rental and trial expenses. Net estimates before contingency. These specialist projects are outside the calculator.]]</p>
+<dl class="packs">
+<div><dt>[[Spracherkennung und Ohrhörer|Speech recognition and earpiece]]</dt><dd>[[30 PT + 4.000 € · Erkennt das Team eine falsche Ortsangabe trotz Lärm und kann es die Stimme sofort abschalten?|30 days + €4,000 · Test a wrong location in noise and immediate muting.]]</dd><dd>[[28.000 €|€28,000]]</dd></div>
+<div><dt>[[Datenbrille mit Kamera|Camera headset]]</dt><dd>[[45 PT + 8.000 € · Zwei Geräte, App, Sichtfeld- und Fehlbedienungstest.|45 days + €8,000 · Two devices, app, field-of-view and handling tests.]]</dd><dd>[[44.000 €|€44,000]]</dd></div>
+<div><dt>[[Wärmebild zur Nachbesprechung|Thermal image for debrief]]</dt><dd>[[20 PT + 9.000 € · Übungsausrüstung und Dateiimport mit Zeitbezug. Keine Änderung an der Schutzausrüstung.|20 days + €9,000 · Training kit and timestamped file import. No changes to protective equipment.]]</dd><dd>[[25.000 €|€25,000]]</dd></div>
+<div><dt>[[Drohnenbild auf der Karte|Drone still on the map]]</dt><dd>[[50 PT + 16.000 € · Flugteam, Akkus, Testgelände und Ortsabgleich. Verdeckte Straßen bleiben ungeklärt.|50 days + €16,000 · Crew, batteries, training site and geolocation. Obscured roads remain unknown.]]</dd><dd>[[56.000 €|€56,000]]</dd></div>
+<div><dt>[[Körperkamera im Testnetz|Body camera on a test network]]</dt><dd>[[60 PT + 25.000 € · Zwei Kameras, Server und Lizenz als Platzhalter bis zum Angebot. Widerruf und Standbild erkennen.|60 days + €25,000 · Two cameras, server and licence pending a quote. Test revocation and frozen frames.]]</dd><dd>[[73.000 €|€73,000]]</dd></div>
+</dl>
+<p class="fine">[[Alle fünf Versuche zusammen ergeben 226.000 € vor Reserve. Eine spätere Serienausstattung, Bildmodelle und laufender Support erfordern eigene Angebote.|All five trials total €226,000 before contingency. Fleet purchases, vision models and ongoing support need separate quotes.]]</p>
+</section>
+<section class="zone" id="fahrplan"><div class="wrap">
+<div class="eyebrow">05 &nbsp; / &nbsp; [[Erprobung und Verantwortung|Evaluation and responsibility]]</div>
+<h2>[[Was vor dem nächsten Schritt zählen muss|When to move forward]]</h2>
+<ol class="path">
+<li><div><h3>[[Woche 1 · Feuerwehr und kommunale IT|Week 1 · fire service and municipal IT]]</h3><p>[[Mit der Lagekarte beginnen. Dieselbe Korrektur auf Papier und im Browser wiederholen. Die separate Gemeindeübung kostet im Beispiel 1.854 € einschließlich Reserve zuzüglich 18 Stunden der Teilnehmenden. Beim Modelltest jede falsche Bestätigung prüfen. Zehn Fälle sind ein Funktionstest.|Start with the map. Repeat the same correction on paper and in the browser. The separate municipal exercise has a budget of €1,854 including contingency plus 18 participant hours. Review every false confirmation in the model test. Ten cases are a functional check.]]</p></div></li>
+<li><div><h3>[[Monate 1–6 · Entwicklungsteam|Months 1–6 · engineering]]</h3><p>[[Fünf Personen entwickeln den Prototyp. Im Testnetz 1.000 strukturierte Eingänge in zehn Sekunden einspielen. Ziel sind mindestens 950 sichtbare Aktualisierungen unter 500 ms ab Servereingang. Fehlende Anzeigen als Fehler zählen. Sprachverarbeitung, Freigabe und Empfang getrennt messen. Falsche Zuordnung oder ein wirkungsloser Widerruf stoppen den Versuch.|Five people build the prototype. Inject 1,000 structured events in ten seconds. Target at least 950 visible updates within 500 ms of server receipt. Count missing updates as failures. Measure speech, approval and receipt separately. Stop for cross-incident errors or failed revocation.]]</p></div></li>
+<li><div><h3>[[Monate 7–18 · Leitstelle, Hersteller und unabhängige Prüfer|Months 7–18 · dispatch, vendor and independent reviewers]]</h3><p>[[Acht Personen erproben fiktive Paralleleinsätze mit Stromausfall, verspäteten Bildern, Sprachfehlern und Schichtwechsel. Je Rolle Zeit, Rückfragen und ausgelassene Korrekturen mit und ohne Assistenz erfassen. Bei mehr Fehlern in einer Rolle untersuchen wir zuerst die Ursache.|Eight people test simultaneous fictional incidents with power loss, late images, speech errors and handovers. Measure time, follow-up questions and missed corrections by role with and without assistance. Investigate any increase in errors before going further.]]</p></div></li>
+<li><div><h3>[[Monate 19–30 · Betreiber und örtlicher Träger|Months 19–30 · operator and local authority]]</h3><p>[[Sechs Personen für das gemeinsame System und vier für die erste Leitstelle. Betriebshandbuch, Wiederanlauf, Löschung, Modellwechsel, Schulung und Rückkehr zum bisherigen Verfahren vorführen. Erst nach dokumentierter Abnahme entscheidet der Träger über den Einsatz. Weitere Gruppen starten in Wellen mit eigener Abnahme.|Six staff work on the shared system and four on the first centre. Demonstrate operations, recovery, deletion, model replacement, training and rollback. The authority decides on deployment after documented acceptance. Subsequent groups need their own acceptance.]]</p></div></li>
+</ol>
+<div class="columns"><div><h3>[[Vor jeder echten Meldung|Before any live data]]</h3><p>[[Bereits für einen mitlesenden Test mit echten Daten sind Verantwortlichkeit, Zweck, Rechtsgrundlage, Zugriffe, Sicherheit und Löschung zu klären. Bei Gesundheitsdaten zusätzlich Art. 9 DSGVO prüfen. Bei voraussichtlich hohem Risiko ist vorab eine Datenschutz-Folgenabschätzung erforderlich.|Even a read-only trial with real records requires review of responsibility, purpose, legal basis, access, security and deletion. Check GDPR Article 9 for health data. Where high risk is likely, assess data protection impacts in advance.]]</p><p class="refs"><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu">[[DSGVO|GDPR]] · Art. 5, 6, 9, 32, 35</a></p></div>
+<div><h3>[[Grenzen der KI|AI boundaries]]</h3><p>[[Notrufbewertung, Entsendung, Priorisierung und Notfalltriage gehören im Pilot nicht zum Auftrag. Für diese Zwecke sieht die KI-Verordnung eine Hochrisikoeinstufung vor. Die konkrete Funktion und mögliche Ausnahmen sind nach Art. 6 zu prüfen. Auch eine menschliche Freigabe ersetzt diese Prüfung nicht.|The pilot excludes emergency call evaluation, dispatch, prioritisation and emergency triage. The AI Act identifies such functions as high-risk uses. Assess the actual purpose and any exceptions under Article 6, including where a human approves outputs.]]</p><p class="refs"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3">AI Act · III 5(d)</a> · <a href="https://ai-act-service-desk.ec.europa.eu/de/ai-act/article-6">Art. 6</a></p></div></div>
+</div></section>
+</main>
+<footer class="wrap bar"><a href="../">← November</a><a href="../#lage">[[Lagekarte|Incident map]]</a><a href="../vision/">[[Visionspapier|Vision paper]]</a><a href="../November-Quellcode.zip" download>[[Prüfstand & Quellcode|Test rig & source]] ↓</a></footer>
+<script>@code@</script>
+<script type="text/plain">@lizenz@</script>
+</body></html>

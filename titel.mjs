@@ -35,7 +35,7 @@ function motiv(teilen){
   const schrift=teilen?`<style>@font-face{font-family:Inter;src:url(data:font/woff;base64,${readFileSync(datei('schrift/inter.woff')).toString('base64')}) format('woff');font-weight:400 700}</style>`:'';
   const titel=teilen?'<text x="65" y="291">Hi, ich bin</text><text x="65" y="400">November.</text>':'<text x="66" y="221">Hi, ich bin November.</text>';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${breite}" height="${hoehe}" viewBox="0 0 ${breite} ${hoehe}" role="img" aria-labelledby="n">
-<title id="n">Hi, ich bin November. · KI-Forschung für Rettungskräfte</title>
+<title id="n">Hi, ich bin November. · KI-Architektur für Rettungskräfte</title>
 <defs>
 ${schrift}
 <linearGradient id="licht" gradientUnits="userSpaceOnUse" x1="147" y1="96" x2="527" y2="510">
@@ -54,7 +54,7 @@ ${schrift}
 </g>
 <g font-size="${teilen?101:72}" font-weight="500" letter-spacing="${teilen?'-0.06em':'-0.045em'}">${titel}</g>
 <g transform="${teilen?'translate(74 532) scale(1.02)':'translate(73 321)'}">
-<rect y="-13" width="11" height="11" fill="#ff683b"/><text x="30" font-size="19" letter-spacing="1.8" fill="#ccd1d5">KI-FORSCHUNG FÜR RETTUNGSKRÄFTE</text>
+<rect y="-13" width="11" height="11" fill="#ff683b"/><text x="30" font-size="19" letter-spacing="1.8" fill="#ccd1d5">KI-ARCHITEKTUR FÜR RETTUNGSKRÄFTE</text>
 </g></g>
 <g transform="${teilen?'translate(460 -33) scale(1.13)':'translate(701 -46) scale(.79)'}">
 ${teilen?wirbel(164,196):wirbel(84,108)}</g>

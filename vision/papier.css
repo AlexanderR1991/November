@@ -145,3 +145,12 @@ footer{border-top:1px solid var(--rule);margin-top:4rem;padding:1.5rem 0 2.5rem;
  .design{margin:0 0 1em}
  .printed{display:block;color:var(--soft);border-top:1px solid var(--rule);margin-top:7mm;padding-top:3mm;font-size:8pt}
 }
+@media screen and (min-width:60.01rem){
+ aside{max-height:calc(100vh - 4rem);overflow:auto}
+ nav a{padding:.49rem 0}
+}
+@media print{
+ #ausbau dl div{padding:.52em 0}
+ #ausbau .budget dt{font-size:.94em}
+}
+@media screen and (max-width:27rem){#print{display:none}}
