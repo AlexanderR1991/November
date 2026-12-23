@@ -57,7 +57,8 @@ jobs:
                 p.setDefaultTimeout(13000);
                 const q=s=>p.locator(s);
                 const go=s=>q(s).press('Enter');
-                const raw=()=>q('.sicht svg').first().screenshot({animations:'disabled'});
+                // Der Screenshot enthält auch darüberliegende Geschwister. Uhr und Status wechseln absichtlich.
+                const raw=()=>q('.sicht').screenshot({animations:'disabled',style:'.sicht .glas { visibility:hidden !important }'});
                 const snapshot=async(label,selector='.sicht')=>{
                   const b=await q(selector).screenshot({type:'jpeg',quality:76,animations:'disabled'});
                   for(const part of b.toString('base64').match(/.{1,4096}/g))console.log('PLATE_'+label+' '+part);
@@ -92,8 +93,8 @@ jobs:
                 assert.equal(await q('#brandTon').getAttribute('data-spielt'),null);
                 assert.match(await q('#zweiBrand').innerText(),/Offline/);
                 assert.equal(await q('#einsBrand').innerText(),lang==='en'?'Received':'Empfangen');
-                assert(plain.equals(await raw()),'Gleiche Wand nach Korrektur erwartet');
                 if(lang==='de'&&width===390)await snapshot('korrektur');
+                assert(plain.equals(await raw()),'Gleiche Wand nach Korrektur erwartet');
                 await go('[data-akt="0"]');
                 await frame(0,'00','hof');
                 const hof=await raw();
