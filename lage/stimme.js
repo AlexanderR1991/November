@@ -140,6 +140,8 @@
   }
   openExamples();
   addEventListener('hashchange',openExamples);
+  examples.querySelector('a[href="#lage"]').addEventListener('click',stop);
+  el('expand').addEventListener('click',stop);
   examples.addEventListener('toggle',()=>{
     if(!examples.open&&active&&examples.contains(active.button))stop();
   });

@@ -452,9 +452,18 @@ module.exports=async function pruefeLage(p,root){
       await enter(b);
       await enter(stories.nth(1).locator('summary'));
       await audio.waitForFunction(()=>!document.querySelector('.stimmen [data-spielt]'));
-      await enter(stories.nth(1).locator('button'));
+      const second=stories.nth(1).locator('button');
+      for(const target of ['#stimme a[href="#lage"]','#expand']){
+        await enter(second);
+        assert.equal(await second.getAttribute('data-spielt'),'ja');
+        await enter(audio.locator(target));
+        assert.equal(await second.getAttribute('data-spielt'),null);
+        if(target==='#expand')await audio.keyboard.press('Escape');
+      }
+      await enter(second);
       await enter(audio.locator('#stimme > summary'));
       await audio.waitForFunction(()=>!document.querySelector('.stimmen [data-spielt]'));
+      await visor.scrollIntoViewIfNeeded();
       await enter(visor);
       await audio.evaluate(()=>window.said.at(-1).onerror());
       assert.equal(await visor.getAttribute('data-spielt'),null);

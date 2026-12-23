@@ -180,14 +180,15 @@ h2{letter-spacing:-.05em}
 }
 /* Der regionale Leitfaden bleibt auch ohne JavaScript erreichbar. */
 #halt-finden{background:#f8f9f8;border-top:1px solid var(--line);scroll-margin-top:12px}
-.vorsorge{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,3vw,60px);padding-block:15px}
+.vorsorge{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:clamp(16px,2.4vw,48px);padding-block:15px}
 .buch,.ausgaben a{display:flex;align-items:center;gap:12px}
 .buch img{width:34px;height:auto;box-shadow:0 2px 6px #12181d24}
 .buch h2{font-size:clamp(16px,1.3vw,22px);font-weight:600;letter-spacing:-.03em}
-.vorsorge .read{margin:0;gap:9px;font-size:14px;min-height:44px;border:0;padding:0;grid-column:3;grid-row:1}
+.vorsorge .read{margin:0;gap:9px;font-size:14px;min-height:44px;border:0;padding:0;grid-column:2;grid-row:1}
 .ausgaben{display:grid;grid-template-columns:repeat(3,1fr)}
 .ausgaben a{justify-content:space-between;font-size:clamp(14px,1.05vw,17px);font-weight:600;letter-spacing:-.015em;min-height:44px;border-left:1px solid var(--line);padding-inline:clamp(14px,2.1vw,36px)}
-.ausgaben a:last-child{border-right:1px solid var(--line)}
+.ausgaben a:last-child{padding-right:0}
+.ausgaben small>span:last-child:before{content:"· "}
 .ausgaben .i{color:var(--accent)}
 .ausgaben small{display:block;color:var(--muted);font:400 clamp(12px,.85vw,14px)/1.45 Inter,Arial,sans-serif;text-transform:none;letter-spacing:0}
 @media(max-width:1120px){
@@ -196,16 +197,17 @@ h2{letter-spacing:-.05em}
 }
 @media(max-width:980px){
   .vorsorge{grid-template-columns:1fr auto;gap:4px;padding-block:4px 12px}
-  .vorsorge .read{grid-column:2;font-size:13px}
+  .vorsorge .read{font-size:13px}
   .buch img{width:22px}
   .ausgaben{grid-column:1/-1}
   .ausgaben a:first-child{padding-left:0;border-left:0}
-  .ausgaben a:last-child{padding-right:0;border-right:0}
 }
 @media(max-width:610px){
   .vorsorge{padding-block:2px 10px}
   .ausgaben a{position:relative;padding-inline:9px;min-height:52px;font-size:13px}
-  .ausgaben small{margin-top:3px;font-size:11px;max-width:11ch}
+  .ausgaben small{margin-top:3px;font-size:11px}
+  .ausgaben small>span:last-child{display:block}
+  .ausgaben small>span:last-child:before{content:none}
   .ausgaben .i{position:absolute;bottom:2px;right:9px;width:14px;height:14px}
   .ausgaben a:last-child .i{right:0}
 }
@@ -261,7 +263,7 @@ nav a,.tools a{font-weight:500}
 /* Der Linienring bleibt auf großen Monitoren bei der Wortmarke. */
 .hero{background:radial-gradient(ellipse at 68% 46%,#f8fafb 0%,transparent 48%),linear-gradient(112deg,#eef1f3 4%,#e0e5eb 53%,#c9d0d5)}
 .intro{min-height:clamp(486px,44vw,770px)}
-.intro .avatar{width:min(47%,680px)}
+.intro .avatar{width:min(47%,680px);margin:0}
 .intro .avatar:after{content:'';position:absolute;inset:1%;border-radius:50%;pointer-events:none;
   background:repeating-conic-gradient(#404f5680 0 .24deg,transparent .24deg 5deg);
   mask-image:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px),#000 calc(100% - 1px),transparent)}
@@ -273,7 +275,7 @@ nav a,.tools a{font-weight:500}
 .intro .eyebrow{font-size:clamp(11px,.88vw,14px);letter-spacing:.075em}
 .intro h1{font-size:clamp(56px,8.35vw,145px);line-height:1;font-weight:700;letter-spacing:-.045em;color:#0c1012}
 .intro .gruss{font-size:.46em;line-height:1.13;font-weight:400;letter-spacing:-.04em;margin:0 0 .16em .08em}
-.text .mission{font-size:clamp(18px,1.58vw,26px);max-width:22em;letter-spacing:-.024em;color:#262d32}
+.text .mission{font-size:clamp(18px,1.58vw,26px);max-width:22em;text-wrap:balance;letter-spacing:-.024em;color:#262d32}
 .text .primary,.text .minor{font-weight:600;letter-spacing:-.02em}
 .text .primary{border-radius:0;background:#111619;gap:22px}
 .text .primary .i{color:#ff7946;stroke-width:2}
@@ -290,7 +292,7 @@ footer{background:#11171a;color:white;border:0}
 .foot :focus-visible{outline-color:#ff9968}
 @media(max-width:1000px){
   .intro{min-height:clamp(430px,54vw,515px)}
-  .intro .text{width:55%;padding-block:24px}
+  .intro .text{width:53%;padding-block:24px}
   .intro .eyebrow{font-size:10px;gap:8px;letter-spacing:.025em}
   .text .mission{font-size:clamp(16px,1.92vw,18px)}
   .intro .actions{gap:6px 16px}
@@ -318,7 +320,7 @@ footer{background:#11171a;color:white;border:0}
   .intro .actions{gap:4px 12px}
 }
 @media(max-width:355px){
-  .intro .eyebrow{letter-spacing:0;font-size:9px}
+  .intro .eyebrow{letter-spacing:0;font-size:9px;gap:5px;text-wrap:balance}
   .intro .actions{flex-direction:row;align-items:center;gap:8px}
   .intro .text .primary,.intro .text .minor{font-size:12px;gap:4px;min-height:44px}
   .intro .text .minor .i{display:none}
