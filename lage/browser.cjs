@@ -96,6 +96,22 @@ module.exports=async function pruefeLage(p,root){
       await enter('.intro .primary');
       assert.equal(new URL(p.url()).hash,'#brand');
       const outline=q('#bKontur');
+      // Ein sichtbarer SVG-Rahmen allein beweist noch kein ladbares Einsatzbild.
+      const fotos=await q('#brand .sicht svg image').evaluateAll(nodes=>Promise.all(nodes.map(async node=>{
+        const src=node.getAttribute('href');
+        if(!src.startsWith('data:image/jpeg;base64,'))throw Error('Einsatzbild fehlt');
+        const img=new Image();
+        img.src=src;
+        await img.decode();
+        return [img.naturalWidth,img.naturalHeight];
+      })));
+      assert.equal(fotos.length,2);
+      const [[wa,ha],[wi,hi]]=fotos;
+      assert(wa>=1000 && Math.abs(wa/(ha/2)-5/3)<0.01);
+      assert(wi>=1000 && Math.abs(wi/hi-5/3)<0.01);
+      const wand=q('#brand [data-szene="flur"] image');
+      const flur=await wand.getAttribute('href');
+      assert(await wand.isVisible());
       const frame=async (i,sec,scene)=>{
         assert.equal(await q('#zeitbild').textContent(),'00:'+sec);
         assert.equal(await q('#brand [aria-pressed=true][data-akt]').getAttribute('data-akt'),String(i));
@@ -115,6 +131,8 @@ module.exports=async function pruefeLage(p,root){
       assert.match(await q('#sichtText').innerText(),lang==='de'?/Symbol/:/symbol/);
       await enter('#weiterBrand');
       await frame(3,'12','flur');
+      assert(await wand.isVisible());
+      assert((await wand.getAttribute('href'))===flur,'Bei Korrektur muss der Flur gleich bleiben');
       assert(await q('#gegenprobeBrand').isHidden());
       assert.match(await q('#sichtText').innerText(),/offline/);
       assert.match(await q('#zweiBrand').innerText(),/Offline/);
