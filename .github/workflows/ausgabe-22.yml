@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: b11a004f66c3422a38a5b0d5dc43addfb3e268b9
+          ref: e06f95592c3685837a0e8fd154dfd980ca509bec
           persist-credentials: false
       - name: Ansichten vergleichen
         run: |
@@ -43,13 +43,16 @@ jobs:
                   const b=document.querySelector(s).getBoundingClientRect();return [s,b.x|0,b.y|0,b.width|0,b.height|0]
                 }))));
                 console.log('OVERFLOW',width,JSON.stringify(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('button:not(.unit),h1,h2,.paper,.side,nav,summary,.ausgaben a')].filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.id||n.tagName,n.scrollWidth,n.clientWidth]))));
-                if([1366,390,320,768,1024].includes(width))await snap('start'+width);
-                if([1366,390,768].includes(width))await snap('brand'+width,'#brand');
-                if(width===4500)await snap('wide',null,true);
-                if(width===390)await snap('paper','#vision');
+                if([1366,390,320,768].includes(width))await snap('start'+width);
+                if(width===768)await snap('brand'+width,'#brand');
+                if(width===4500)await snap('wide');
+                if(width===390)await snap('learning','#lernen');
                 if(width===1366){
                   await q('#stimme > summary').click();
                   await snap('stories','#stimme');
+                  await snap('demo','.demo');
+                  await snap('lower','.more');
+                  await snap('pilot','#pilot');
                 }
                 await p.close();
               }
