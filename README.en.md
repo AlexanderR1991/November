@@ -17,7 +17,7 @@ November is a public reference architecture for civilian AI assistance across fi
 
 **We extend the human senses.** In the smoky corridor you see a wall. Outside, your teammate sees a hand at the window. In the [fire scene preview (German)](brand/visier.jpg), a dashed outline marks the last sighting. On the home page you can hide the outline and play a correction. Your crew receives it. The second crew loses its connection.
 
-**[Six fictional incidents](https://alexanderr1991.github.io/November/?lang=en#stimme)** · Scripted messages with optional local speech playback. The data centre AI is a proposal.
+**[Hear November](https://alexanderr1991.github.io/November/?lang=en#stimme)** · The greeting and messages in six fictional incidents use a local voice on your device. You can switch between available voices in the page language. Pacing, pauses and emphasis follow the sentence. The data centre AI is a proposal.
 
 **[Try the incident map](https://alexanderr1991.github.io/November/?lang=en#lage)** · [Twelve-chapter vision paper](https://alexanderr1991.github.io/November/vision/?lang=en) · [Pilot project](https://alexanderr1991.github.io/November/?lang=en#pilot)
 

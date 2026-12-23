@@ -116,7 +116,7 @@ window.addEventListener('hashchange',sprachlink);
 ${read('../wirbel.js')}
 ${mil?'':read('linien.js')}
 ${read('avatar.js')}
-${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('ansicht.js')+'\n'+read('../brand/szene.js')}
+${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('ansicht.js')+'\n'+read('stimme.js')+'\n'+read('../brand/szene.js')}
 </script>
 <script type="text/plain" id="lizenz">${read('../schrift/inter.txt')}</script>
 </body></html>`;

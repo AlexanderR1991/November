@@ -19,7 +19,7 @@ November ist eine öffentlich einsehbare Referenzarchitektur für zivile KI-Assi
 
 **Wir erweitern die Sinne des Menschen.** Im verrauchten Flur siehst du eine Wand. Deine Kameradin im Hof sieht eine Hand am Fenster. In der [Vorschau der Feuerwehrszene](brand/visier.jpg) markiert eine gestrichelte Kontur die letzte Sichtung. Auf der Startseite kannst du die Kontur ausblenden und eine Korrektur einspielen. Dein Trupp erhält sie. Beim zweiten Trupp bricht die Verbindung ab.
 
-**[Sechs fiktive Einsätze](https://alexanderr1991.github.io/November/#stimme)** · Geschriebene Hinweise, auf Wunsch mit passender lokaler Gerätestimme. Die KI im Rechenzentrum ist ein Entwurf.
+**[November anhören](https://alexanderr1991.github.io/November/#stimme)** · Die Begrüßung und die Hinweise in sechs fiktiven Einsätzen nutzen eine lokale Stimme deines Geräts. Du kannst zwischen verfügbaren Stimmen der Seitensprache wechseln. Tempo, Pausen und Betonung richten sich nach dem Satz. Die KI im Rechenzentrum ist ein Entwurf.
 
 **[Lagekarte ausprobieren](https://alexanderr1991.github.io/November/#lage)** · [Visionspapier in zwölf Kapiteln](https://alexanderr1991.github.io/November/vision/) · [Pilotprojekt](https://alexanderr1991.github.io/November/#pilot)
 
