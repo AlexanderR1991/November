@@ -1,6 +1,9 @@
 <section class="brandfall" id="brand" aria-labelledby="brandTitel" data-bild="2">
   <div class="wrap">
-    <div class="eyebrow">[[Vision · Gebäudebrand|Vision · Building fire]]</div>
+    <div class="brandkopf">
+      <div class="eyebrow">[[Simulation · Gebäudebrand|Simulation · Building fire]]</div>
+      <button type="button" class="minor" id="bildGross" aria-haspopup="dialog" aria-controls="visierRahmen" hidden>{{gross}} [[Großansicht|Expand]]</button>
+    </div>
     <h2 id="brandTitel">[[Wir erweitern die Sinne des Menschen.|We extend the human senses.]]</h2>
     <p class="brandvorspann">[[Du kniest vor Zimmer 214. Am Ende des Flurs brennt es. Über Funk meldet deine Kameradin eine Hand am Fenster.|You’re on your knees outside room 214. Fire lights up the far end of the corridor. Over the radio, your teammate reports a hand at a window.]]</p>
     <div class="buehne">
@@ -40,6 +43,12 @@
         </div>
       </div>
     </div>
+    <dialog id="visierRahmen" aria-labelledby="grossTitel">
+      <div class="brandkopf">
+        <div class="eyebrow" id="grossTitel">[[Brand im Visier · Simulation|Inside the fire · Simulation]]</div>
+        <button type="button" class="minor" id="bildKlein" autofocus>[[Schließen|Close]] {{zu}}</button>
+      </div>
+    </dialog>
     <div class="bildlegende">
       <p>[[Fiktiver Einsatz mit KI-generierten Bildern und Stimmen. Alle Zeiten sind erfunden. Die Website nutzt weder Sensoren noch echte Einsatzdaten.|Fictional incident with AI-generated images and voices. All timings are illustrative. This page uses no sensors or real incident data.]]</p>
       <details id="brandTechnik">
