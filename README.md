@@ -63,7 +63,7 @@ Lies die beiden Stimmen in deiner Reihenfolge. Vera fragt, was die Zahl belegt. 
 
 [Die Stimme im Ohr](AUFTRAG.md#die-stimme-im-ohr) · Wer kann mir widersprechen, wenn nur du mich hörst? Ein Gedankenexperiment.
 
-[Landesversuch in Sachsen](FEUERWEHR.md) · Vorschlag für fünf Leitstellen zur Prüfung der Wirkung von Anzeige und Stimme bei gleichzeitigen Meldungen.
+[Landesversuch in Sachsen](FEUERWEHR.md) · Wie fünf Leitstellen die Wirkung von Anzeige und Stimme bei gleichzeitigen Meldungen prüfen könnten.
 
 ## Wo möchtest du anfangen?
 
@@ -152,4 +152,4 @@ Das kleine [Suchmodell](modell.js) lernt aus den Themen des Katalogs, wenn du zu
 
 In der Offline-Ausgabe bleiben Eingaben bis auf lokal gemerkte Fragen-IDs in der geöffneten Ansicht. Exportierte Texte verwaltest du selbst. Die Offline-Ausgabe betreibt keine Hintergrundrecherche. Das Repository ist öffentlich, einschließlich seiner Zweige und der Historie. Halte neue private Entwürfe außerhalb von GitHub. Der private [Forschungslauf](KREIS.md) ist hier inaktiv.
 
-**Ausgabe vom 21. Dezember 2026.** Die Texte sind mit KI-Unterstützung entstanden. Auswahl und Wertbezeichnungen sind redaktionelle Entscheidungen. Für [Die Wache](wache/LICENSE) gilt MIT. [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) behalten ihre Schriftlizenzen. Für die übrigen Bestandteile wird mit der Offenlegung keine zusätzliche Lizenz erteilt.
+**Ausgabe vom 23. Dezember 2026.** Die Texte sind mit KI-Unterstützung entstanden. Auswahl und Wertbezeichnungen sind redaktionelle Entscheidungen. Für [Die Wache](wache/LICENSE) gilt MIT. [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) behalten ihre Schriftlizenzen. Für die übrigen Bestandteile wird mit der Offenlegung keine zusätzliche Lizenz erteilt.

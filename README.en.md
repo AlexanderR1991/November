@@ -120,4 +120,4 @@ Open **November.html** and select EN. To build the file from source, run `node g
 
 Run `node pruefen.mjs` for the offline checks and model evaluation. This repository, its branches and its history are public. Keep new private drafts outside GitHub. The private research workflow is inactive here. The offline application does not send your entries to a server. Notes disappear when you leave a worksheet unless you export them.
 
-Research edition, 21 December 2026. The fictional cases were drafted with AI assistance. The Watch is MIT licensed. Both fonts retain their own licences. Publication grants no additional licence for other project materials.
+Research edition, 23 December 2026. The fictional cases were drafted with AI assistance. The Watch is MIT licensed. Both fonts retain their own licences. Publication grants no additional licence for other project materials.

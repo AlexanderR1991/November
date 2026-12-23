@@ -56,7 +56,7 @@ export function kosten(p,lang='de'){
   else annual('24/7-Vertrag mit bestehendem IT-Dienst','24/7 cover from existing provider',r,180000);
   annual('Räume, WAN, Backup und Basiswartung je Standort','Facilities, WAN, backup and maintenance per site',sites,72000);
   annual('Support und Erneuerung KI-Knoten · 20 %','AI hardware support and renewal · 20%',nodes,preis/5,units,true);
-  annual('Modellsupport, Lizenzen und Audits','Model support, licences and audits',r,100000,units,true);
+  annual('Modellsupport, Betriebssoftware und Audits','Model support, operating software and audits',r,100000,units,true);
   // PUE 1,4 einschließlich Kühlung. Mittlere Lasten, keine Typenschildwerte.
   const kWh=kw=>Math.round(kw*8760*1.4);
   annual('Basisstrom · 1,5 kW je Standort','Base energy · 1.5 kW per site',kWh(sites*1.5),strom,'kWh');

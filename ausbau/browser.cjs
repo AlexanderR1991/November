@@ -60,7 +60,11 @@ module.exports=async function(p,root){
       await p.evaluate(()=>document.querySelectorAll('details').forEach(n=>n.open=true));
       await fit('Geräte '+width);
       await p.goto(root+'vision/'+suffix+'#ausbau');
-      assert.match(await q('#ausbau .budget:visible').innerText(),/526[.,]762[.,]500/);
+      const budgets=q('#ausbau .budget:visible');
+      assert.equal(await budgets.count(),2);
+      assert.match(await budgets.first().innerText(),/13[.,]461[.,]791/);
+      assert.match(await budgets.first().innerText(),/1[.,]769[.,]811[.,]972/);
+      assert.match(await budgets.last().innerText(),/526[.,]762[.,]500/);
       assert.equal(await q('#download').getAttribute('href'),lang==='de'?'../November-Visionspapier.pdf':'../November-Vision.pdf');
       await Promise.all([p.waitForEvent('load'),enter('#ausbau .note:visible a')]);
       assert.equal(await total(),1769811972);

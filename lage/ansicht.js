@@ -295,7 +295,9 @@ if(flut>=0){
   if(!synth||!window.SpeechSynthesisUtterance){status.textContent=fallback;return}
   let active,voice;
   function refresh(){
-    voice=synth.getVoices().find(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===t('de','en'));
+    const next=synth.getVoices().find(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===t('de','en'));
+    if(!next)stop();
+    voice=next;
     for(const b of buttons)b.hidden=!voice;
     status.textContent=voice?original:fallback;
   }

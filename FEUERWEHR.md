@@ -8,11 +8,11 @@
 
 ## Warum eine Stimme?
 
-Vor dem brennenden Hotel stehen alle Gäste, die auf der Liste stehen. In der Leitstelle liegt noch der Anruf des Nachtportiers. Er hat vor dem Alarm die Wäscherei für die Nachtschicht aufgeschlossen.
+Vor dem brennenden Hotel zählt die Hotelleitung 48 Gäste. Genau so viele hat das Hotel einquartiert. In der Leitstelle liegt noch der Anruf des Nachtportiers. Er hat vor dem Alarm die Wäscherei für die Nachtschicht aufgeschlossen.
 
 > „Die Gästeliste ist vollständig. Wer hat die Nachtschicht der Wäscherei gesehen?“
 
-Zwei zutreffende Meldungen können zusammen eine gefährliche Lücke offenlegen. Eine KI könnte in vielen autorisierten Meldungen zugleich nach solchen Zusammenhängen suchen. Über einen kurzen, geprüften Hinweis im Ohr könnten sie auch die Person erreichen, die gerade beide Hände braucht.
+Erst zusammen machen diese Meldungen eine Lücke sichtbar. Eine KI könnte in vielen autorisierten Meldungen zugleich nach solchen Zusammenhängen suchen. Über einen kurzen, geprüften Hinweis im Ohr könnten sie auch die Person erreichen, die gerade beide Hände braucht.
 
 **Die Gegenprobe.** Während die Stimme spricht, geht ein wichtiger Funkspruch unter. Selbst ein sachlich richtiger Hinweis kann dann schaden. Im Versuch zählen beide Folgen.
 

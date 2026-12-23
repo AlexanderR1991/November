@@ -4,7 +4,7 @@ const num=n=>n.toLocaleString(t('de-DE','en-GB'),{maximumFractionDigits:2});
 const money=n=>t(num(n)+' €','€'+num(n));
 const text=(id,value)=>{el(id).textContent=value};
 const explain={
- land:t('Sachsen als Beispiel. Fünf Leitstellen erproben die Assistenz zwei Jahre lang mit erfundenen Einsätzen in einem getrennten Netz. Teilnahme und Finanzierung sind offen.','Saxony as an example. Five centres would test the assistant on fictional incidents over two years on a separate network. Participation and funding are open.'),
+ land:t('Sachsen als Beispiel. Fünf Leitstellen könnten die Assistenz zwei Jahre lang mit erfundenen Einsätzen in einem getrennten Netz erproben. Teilnahme und Finanzierung sind offen.','Saxony as an example. Five centres would test the assistant on fictional incidents over two years on a separate network. Participation and funding are open.'),
  region:t('Mehr Wachen und Fahrzeuge, eigene Abnahme je Leitstelle. Zwei Jahre Einführung, danach fünf volle Betriebsjahre.','More stations and vehicles with local acceptance. Two years of rollout followed by five full years of operation.'),
  bund:t('Deutschland als Größenvergleich. Sechs Jahre Einführung und fünf volle Betriebsjahre. Die Stückzahlen sind Schätzungen.','Germany for scale. Six years of rollout and five full years of operation. Quantities are estimates.')
 };
@@ -55,14 +55,24 @@ function draw(){
   el('parts').innerHTML=lines.map(([s,v])=>'<div><dt>'+s+'</dt><dd>'+money(v)+'</dd></div>').join('');
   el('strip').innerHTML=lines.map(([,v])=>'<span style="width:'+100*v/c.total+'%"></span>').join('');
   text('extra',t('Enthaltener KI-Anteil ','AI share included ')+money(c.aiTotal)+t(', davon Serverhardware ',', including server hardware of ')+money(c.hardware)+'.');
-  const note=c.groups+t(' Betriebsgruppen · ',' operating groups · ')+c.sites+t(' Standorte · ',' sites · ')+c.nodes+t(' KI-Server · ',' AI servers · ')+c.gpus+' GPUs · '+num(c.fte)+t(' Vollzeitstellen im Betrieb. Kapazität unter Spitzenlast nachweisen.',' operational FTEs. Peak capacity requires testing.');
+  const note=c.groups+t((c.groups===1?' Betriebsgruppe · ':' Betriebsgruppen · '),(c.groups===1?' operating group · ':' operating groups · '))+c.sites+t(' Standorte · ',' sites · ')+c.nodes+t(' KI-Server · ',' AI servers · ')+c.gpus+' GPUs · '+num(c.fte)+t(' Vollzeitstellen im Betrieb. Kapazität unter Spitzenlast nachweisen.',' operational FTEs. Peak capacity requires testing.');
   text('assumptions',note);
   const lower=kosten({...p,satz:80,reserve:15,preis:100000,stelle:110000}).total;
   const higher=kosten({...p,satz:125,reserve:40,preis:200000,stelle:155000}).total;
   text('range',t('Bei gleicher Stückzahl ergeben 80 €/h, 15 % Reserve, 100.000 € pro Server und 110.000 € je Stelle im Jahr ','At fixed quantities, €80/h, 15% contingency, €100,000 per server and €110,000 per annual FTE give ')+money(lower)+t('. Mit 125 €/h, 40 %, 200.000 € und 155.000 € sind es ','. At €125/h, 40%, €200,000 and €155,000 the total is ')+money(higher)+t('. Zwei Rechenbeispiele ohne Preisgarantie.','. These are scenarios. Prices may differ.'));
   const headings=[t('Leistung','Item'),t('Menge','Quantity'),t('Einzelpreis','Unit rate'),t('Betrag','Total')];
-  let out='',csv=[[t('Stufe','Scope'),p[lang]],[t('Mengen','Quantities'),note],[t('Preise','Prices'),t('EUR 2026 netto, Planwerte','2026 EUR excl. VAT, estimates')],[t('Volle Betriebsjahre','Full operating years'),c.years],[t('kW je Knoten','kW per server'),String(p.leistung).replace('.',en?'.':',')],['PUE',en?'1.4':'1,4'],[t('Ausbaujahre','Rollout years'),c.rampYears],[t('Reserve %','Contingency %'),p.reserve],[]];
   const val=v=>en?String(v):String(v).replace('.',',');
+  let out='',csv=[
+    [t('Stufe','Scope'),p[lang]],[t('Mengen','Quantities'),note],
+    [t('Preise','Prices'),t('EUR 2026 netto, Planwerte','2026 EUR excl. VAT, estimates')],
+    [t('Leitstellen','Centres'),p.zentren],[t('Wachen','Stations'),p.wachen],
+    [t('Fahrzeuge','Vehicles'),p.wagen],[t('Knoten je Standort','Servers per site'),p.knoten],
+    [t('Stundensatz','Hourly rate'),p.satz],[t('Vollkosten je Stelle','Annual cost per FTE'),p.stelle],
+    [t('kW je Knoten','kW per server'),val(p.leistung)],['PUE',val(1.4)],
+    [t('Volle Betriebsjahre','Full operating years'),c.years],
+    [t('Ausbaujahre bei halber Last','Rollout years at half cost'),c.rampYears],
+    [t('Reserve %','Contingency %'),p.reserve],[]
+  ];
   for(const g of ['B','Y']){
     if(g==='Y'&&!c.year)continue;
     const label=g==='Y'?t('Jährlicher Betrieb','Annual operations'):t('Aufbau vor Reserve','Setup before contingency');
