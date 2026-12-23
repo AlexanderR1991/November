@@ -94,6 +94,17 @@ module.exports=async function pruefeLage(p,root){
       assert(await q('#cases button:focus').count());
       await q('#cases button').first().press('Enter');
       await enter('.intro .primary');
+      assert.equal(new URL(p.url()).hash,'#stimme');
+      const stories=q('.stimmen details');
+      assert.equal(await stories.count(),6);
+      for(let i=0;i<6;i++){
+        const story=stories.nth(i);
+        if(!await story.evaluate(d=>d.open))await story.locator('summary').press('Enter');
+        assert.equal(await q('.stimmen details[open]').count(),1);
+        assert.match(await story.locator('blockquote').innerText(),lang==='de'?/^„/:/^“/);
+        await fit(name+' Stimme '+i);
+      }
+      await enter('#stimme a[href="#lage"]');
       assert.equal(new URL(p.url()).hash,'#lage');
       await enter('#expand');assert(await q('#app.expanded').count());
       await p.keyboard.press('Escape');
@@ -136,7 +147,7 @@ module.exports=async function pruefeLage(p,root){
           assert(text.includes(lang==='de'?'frühere Fassung':'earlier version'));
           assert(!text.includes('NV–248'));
         }
-        await enter('summary');await fit(name+' Nachbesprechung');
+        await enter('#history summary');await fit(name+' Nachbesprechung');
       }
       await q('#cases button').first().press('Enter');
       assert.equal(await q('#log li').count(),17);
@@ -173,6 +184,41 @@ module.exports=async function pruefeLage(p,root){
       console.log(name,'· 4 Fälle, Fassung, Rolle, Übersicht und Rückwege geprüft');
     }
   }
+  // Ausschließlich Teststimmen. Keine echte Audioausgabe im Prüflauf.
+  const audio=await p.context().browser().newPage({reducedMotion:'reduce'});
+  audio.setDefaultTimeout(5000);
+  try{
+    await audio.addInitScript(()=>{
+      let voices=[{lang:'de-DE',localService:false},{lang:'en-US',localService:false}];
+      const synth=new EventTarget();
+      window.calls=[];
+      synth.getVoices=()=>voices;
+      synth.speak=m=>window.calls.push([m.voice.localService,m.lang,m.text]);
+      synth.cancel=()=>window.calls.push('stop');
+      window.localVoice=lang=>{
+        voices.push({lang,localService:true});
+        synth.dispatchEvent(new Event('voiceschanged'));
+      };
+      Object.defineProperty(window,'speechSynthesis',{value:synth});
+      Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}}});
+    });
+    for(const lang of ['de-DE','en-US']){
+      await audio.goto(root+'?lang='+lang.slice(0,2)+'#stimme');
+      const b=audio.locator('.stimmen button').first();
+      assert(await b.isHidden());
+      await audio.evaluate(l=>window.localVoice(l),lang);
+      assert(await b.isVisible());
+      const quote=await audio.locator('.stimmen blockquote').first().textContent();
+      assert.deepEqual(await audio.evaluate(()=>window.calls),[]);
+      await b.press('Enter');
+      await audio.keyboard.press('Escape');
+      assert.deepEqual(await audio.evaluate(()=>window.calls),[[true,lang,quote],'stop']);
+      await b.press('Enter');
+      await audio.locator('.stimmen summary').nth(1).press('Enter');
+      await audio.waitForFunction(()=>window.calls.length===4,null,{timeout:3000});
+      assert.deepEqual(await audio.evaluate(()=>window.calls.slice(2)),[[true,lang,quote],'stop']);
+    }
+  }finally{await audio.close()}
   await p.goto(root+'?lang=en#N435').catch(e=>{if(!e.message.includes('ERR_ABORTED'))throw e});
   await p.waitForURL(root+'labor.html?lang=en#N435');
   assert.match(await q('#code').innerText(),/435/);

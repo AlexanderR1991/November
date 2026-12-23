@@ -11,15 +11,21 @@ Unabhängige Orientierung für die Bevölkerung. [Direkt lesen](https://alexande
 
 ## Hi, ich bin November.
 
-Ich bin eine Referenzarchitektur für zivile KI-Einsatzassistenz. Jede Organisation wählt und betreibt ihr eigenes Modell. Vom ersten Notruf bis zur Nachbesprechung siehst du, was sich ändert, welche Quellen sich widersprechen und wem du eine Korrektur anbieten kannst.
+**Ich möchte die Stimme in deinem Ohr sein.**
+
+Du kniest neben einem Verletzten. Während du bei ihm bleibst, könnte ich verfolgen, was die Leitstelle gerade erfährt, was die Feuerwehr sieht und welche Frage im Rettungswagen noch offen ist. Wenn sich dadurch etwas für dich ändert, soll dich ein einziger geprüfter Satz erreichen.
+
+November ist eine öffentlich einsehbare Referenzarchitektur für zivile KI-Assistenz. Die Idee reicht vom Gebäudebrand über Polizei, THW und Rettungsdienst bis zur Berg- und Seenotrettung. Der Mensch entscheidet, wer was hören darf. Jede Einsatzkraft kann die Stimme abschalten.
+
+**[Sechs fiktive Einsätze](https://alexanderr1991.github.io/November/#stimme)** · Geschriebene Hinweise, auf Wunsch mit passender lokaler Gerätestimme. Die KI im Rechenzentrum ist ein Entwurf.
 
 **[Lagekarte ausprobieren](https://alexanderr1991.github.io/November/#lage)** · [Visionspapier in zwölf Kapiteln](https://alexanderr1991.github.io/November/vision/) · [Pilotprojekt](https://alexanderr1991.github.io/November/#pilot)
 
 **[Medizinische Forschung · Wann fing es an?](https://alexanderr1991.github.io/November/medizin/)** Eine Tochter bemerkt um 08:10, dass ihr Vater anders spricht. Wann hat die Veränderung begonnen? Prüfe im [Modell](medizin/modell.mjs), ob eine alte Kopie die Korrektur verdeckt. Vier fiktive Übergaben und zwei klinische Studien zeigen, wie sich Dokumentationsfehler, Zeitgewinn und Nutzen für Menschen unterscheiden. Keine klinische Anwendung.
 
-**[Ausbau und Kosten](https://alexanderr1991.github.io/November/ausbau/)** · [Referenzarchitektur](ausbau/README.md) · [Visionspapier als PDF](November-Visionspapier.pdf) · [Gerätevergleich](https://alexanderr1991.github.io/November/ausbau/#geraete)
+**[Ausbau und Kosten](https://alexanderr1991.github.io/November/ausbau/)** · [Referenzarchitektur](ausbau/README.md) · [Visionspapier als PDF](https://alexanderr1991.github.io/November/November-Visionspapier.pdf) · [Gerätevergleich](https://alexanderr1991.github.io/November/ausbau/#geraete)
 
-Ein kleiner Modelltest auf einem vorhandenen Laptop ist mit 805 € einschließlich Arbeitszeit angesetzt. Das Testnetz mit zwei Tablets liegt bei 5.700 €. Der Rechner trennt Aufbau, Eigenbetrieb der KI und laufende Kosten bis zu einem [bundesweiten Verbund](https://alexanderr1991.github.io/November/ausbau/?stufe=bund#kosten). Das sind alternative Planwerte vor Umsatzsteuer. Die Mengen und Einzelpreise lassen sich als CSV exportieren.
+Für **Sachsen** rechnen wir mit fünf Leitstellen, zehn Wachen und 30 Übungsfahrzeugen. An zwei Standorten sollen vier KI-Server mit insgesamt 16 GPUs laufen. Aufbau und 24 Monate Testbetrieb ergeben im Modell **13,46 Mio. € netto**. Die [Entscheidungsvorlage](FEUERWEHR.md) trennt Planwerte, Belege und offene Fragen. Der [Rechner](ausbau/kosten.mjs) enthält außerdem Alternativen für einen Landesverbund und Deutschland. Finanzierung, Angebote und Messwerte stehen aus.
 
 Mit Node.js 24 zeigt `node ausbau/pruefstand.mjs`, wie sich eine Korrektur bei Netzverlust auswirkt. Die [Modellprobe](ausbau/MODELLPROBE.md) liefert zehn fiktive Fälle für ein selbst gewähltes Sprachmodell. Für die vorliegende Version wurden die Auswertung und die regelbasierte Simulation getestet. Ein Praxistest mit KI, Geräten oder einer echten Leitstelle steht aus.
 
@@ -31,7 +37,7 @@ Das [Modell](lage/modell.js) arbeitet mit [fiktiven, strukturierten Meldungen](l
 
 [Militärische Nutzung](https://alexanderr1991.github.io/November/militaer/) und [Ethiklabor](https://alexanderr1991.github.io/November/labor.html) sind getrennt erreichbar. Der Schwerpunkt der Produktentwicklung liegt auf ziviler Rettung.
 
-**Für Gemeinden, Feuerwehr und IT** · [Positionspapier für Sachsen](https://alexanderr1991.github.io/November/feuerwehr.html) · [Entscheidungsvorlage als PDF](https://alexanderr1991.github.io/November/November-Entscheidungsvorlage.pdf)
+**Für Freistaat, Träger und Einsatzkräfte** · [Positionspapier für Sachsen](https://alexanderr1991.github.io/November/feuerwehr.html) · [Entscheidungsvorlage als PDF](https://alexanderr1991.github.io/November/November-Entscheidungsvorlage.pdf)
 
 ### [Pkw verunfallt, Person eingeklemmt](https://alexanderr1991.github.io/November/einsatz/)
 
@@ -57,7 +63,7 @@ Lies die beiden Stimmen in deiner Reihenfolge. Vera fragt, was die Zahl belegt. 
 
 [Die Stimme im Ohr](AUFTRAG.md#die-stimme-im-ohr) · Wer kann mir widersprechen, wenn nur du mich hörst? Ein Gedankenexperiment.
 
-[Feuerwehr in Sachsen](FEUERWEHR.md) · Zwei Übungsabende mit Papiervergleich, Zuständigkeiten und einem Kostenbeispiel.
+[Landesversuch in Sachsen](FEUERWEHR.md) · Wie fünf Leitstellen die Wirkung von Anzeige und Stimme bei gleichzeitigen Meldungen prüfen könnten.
 
 ## Wo möchtest du anfangen?
 
@@ -70,7 +76,7 @@ Lies die beiden Stimmen in deiner Reihenfolge. Vera fragt, was die Zahl belegt. 
 
 Am Ende der Seite findest du den Download **Quellcode**. Alle Dateien für den Nachbau liegen in diesem Paket. Die Quelle der Website ist der Zweig `gh-pages` dieses Repositories.
 
-**Zum Bauen** brauchst du Node.js 24. Mit `node seiten.mjs` entstehen die zivile Startseite, der Ausbauplan, das Visionspapier, der militärische Bereich, das Ethiklabor, die Übungen und die Unterlagen für Gemeinden in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Das Ethiklabor läuft offline als **November.html**. Die Animation funktioniert eigenständig mit der gebauten Datei **dist/einsatz/index.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
+**Zum Bauen** brauchst du Node.js 24 und für die drei Druckfassungen Chrome oder Chromium (Pfad über `CHROMIUM`). Mit `node seiten.mjs` entstehen die zivile Startseite, der Ausbauplan, das Visionspapier, der militärische Bereich, das Ethiklabor, die Übungen und die Entscheidungsvorlage für Sachsen in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Das Ethiklabor läuft offline als **November.html**. Die Animation funktioniert eigenständig mit der gebauten Datei **dist/einsatz/index.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
 
 ## The Frozen Moment
 
@@ -146,4 +152,4 @@ Das kleine [Suchmodell](modell.js) lernt aus den Themen des Katalogs, wenn du zu
 
 In der Offline-Ausgabe bleiben Eingaben bis auf lokal gemerkte Fragen-IDs in der geöffneten Ansicht. Exportierte Texte verwaltest du selbst. Die Offline-Ausgabe betreibt keine Hintergrundrecherche. Das Repository ist öffentlich, einschließlich seiner Zweige und der Historie. Halte neue private Entwürfe außerhalb von GitHub. Der private [Forschungslauf](KREIS.md) ist hier inaktiv.
 
-**Ausgabe vom 21. Dezember 2026.** Die Texte sind mit KI-Unterstützung entstanden. Auswahl und Wertbezeichnungen sind redaktionelle Entscheidungen. Für [Die Wache](wache/LICENSE) gilt MIT. [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) behalten ihre Schriftlizenzen. Für die übrigen Bestandteile wird mit der Offenlegung keine zusätzliche Lizenz erteilt.
+**Ausgabe vom 23. Dezember 2026.** Die Texte sind mit KI-Unterstützung entstanden. Auswahl und Wertbezeichnungen sind redaktionelle Entscheidungen. Für [Die Wache](wache/LICENSE) gilt MIT. [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) behalten ihre Schriftlizenzen. Für die übrigen Bestandteile wird mit der Offenlegung keine zusätzliche Lizenz erteilt.

@@ -37,7 +37,7 @@ function html(mil) {
   const root=mil?'../':'./';
   const page=mil?'militaer/':'';
   const title=mil?'Militärische Nutzung · November':'November · Architektur für zivile KI-Einsatzassistenz';
-  const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'Ein Einsatz vom Notruf bis zur Nachbesprechung. Vier interaktive Übungen für Leitstelle, Feuerwehr und Rettungskräfte.';
+  const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'Die Stimme im Ohr von Einsatzkräften. Sechs fiktive Einsätze, vier Kartenübungen und ein Vorschlag für einen KI-Cluster in Sachsen.';
   const nav=(href,de,en,selected)=>`<a href="${href}" ${selected?'aria-current="page"':''}>${both(de,en)}</a>`;
   const content=read(mil?'militaer.html':'zivil.html')
     .replace('@handbuch@',()=>file('handbuch.png').toString('base64'))

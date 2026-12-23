@@ -19,12 +19,9 @@
     "LABOR.md",
     "MODELL.md",
     "MOMENT.md",
-    "November-Entscheidungsvorlage.pdf",
     "November-Halt-finden-Eilenburg.pdf",
     "November-Soforthilfe-Deutschland.pdf",
     "November-Soforthilfe-Eilenburg.pdf",
-    "November-Vision.pdf",
-    "November-Visionspapier.pdf",
     "PRUEFEN.md",
     "QUELLEN.md",
     "README.en.md",
@@ -185,6 +182,9 @@
     "wirbel.js"
   ],
   "gebaut": [
+    "November-Entscheidungsvorlage.pdf",
+    "November-Visionspapier.pdf",
+    "November-Vision.pdf",
     "November.html",
     "angebot/index.html",
     "ausbau/index.html",

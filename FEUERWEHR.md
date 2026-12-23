@@ -1,131 +1,114 @@
-# Wer erfährt von der Korrektur?
+# Die Stimme im Ohr
 
-**November · Positionspapier für Gemeinden und Freiwillige Feuerwehren in Sachsen · 21.12.2026**
+**November · Entscheidungsvorlage für einen Landesversuch in Sachsen · 23.12.2026**
 
-**Entscheidungsvorschlag.** Die Gemeinde ermöglicht an einem Standort zwei Übungsabende von je 45 Minuten. Die Feuerwehr vergleicht eine lokale Bildschirmübung mit Papier. Die Gruppen prüfen, ob eine Korrektur auch die Empfänger der ersten Fassung erreicht. Für Vorbereitung, Durchführung und Auswertung sind beispielhaft **1.854 €** einschließlich Reserve angesetzt. Der Vorschlag umfasst ausschließlich die Übung mit erfundenen Daten.
+**Entscheidungsvorschlag.** Der Freistaat und die Träger der Leitstellen prüfen gemeinsam einen zweijährigen Versuch mit einer selbst betriebenen KI. Für die Planung setzen wir **13,46 Mio. € netto** inklusive Aufbaureserve an. Zunächst sind Teilnahme, Lastprofil und Angebote für die Schnittstellen zu klären. Der Vorschlag umfasst ausschließlich fiktive Einsätze im getrennten Netz.
 
-[Übung „Aufmerksamkeit“ öffnen](aufmerksamkeit/index.html) · [Simulation ansehen](https://alexanderr1991.github.io/November/einsatz/) · [Zum Projekt](README.md)
+[Übung „Aufmerksamkeit“ öffnen](aufmerksamkeit/index.html) · [Kalkulation](https://alexanderr1991.github.io/November/ausbau/) · [Zum Projekt](README.md)
 
-## Eine Meldung geht weiter
+## Warum eine Stimme?
 
-> „Pkw verunfallt, Person eingeklemmt.“
+Vor dem brennenden Hotel zählt die Hotelleitung 48 Gäste. Genau so viele hat das Hotel einquartiert. In der Leitstelle liegt noch der Anruf des Nachtportiers. Er hat vor dem Alarm die Wäscherei für die Nachtschicht aufgeschlossen.
 
-In diesem erfundenen Beispiel liest eine Gruppe die Meldung. Auf einem zweiten Zettel steht „BMW“. Jemand fasst beides zu „Person im BMW eingeklemmt“ zusammen. Die nächste Gruppe bekommt nur diesen Satz. Jetzt stellt sich heraus, dass zwei Autos am Ort stehen. Wer kann noch erkennen, woher die Marke stammt?
+> „Die Gästeliste ist vollständig. Wer hat die Nachtschicht der Wäscherei gesehen?“
 
-**Die ursprüngliche Meldung enthält keine Marke.** Eine Korrektur am ersten Zettel ändert die Kopie der zweiten Gruppe nicht. Genau an dieser Stelle soll die Übung zeigen, ob die Beteiligten eine Annahme wiederfinden und zurücknehmen können. Die Simulation illustriert das Problem an einer erfundenen Szene. Sie bildet keinen verbindlichen Einsatzablauf ab.
+Erst zusammen machen diese Meldungen eine Lücke sichtbar. Eine KI könnte in vielen autorisierten Meldungen zugleich nach solchen Zusammenhängen suchen. Über einen kurzen, geprüften Hinweis im Ohr könnten sie auch die Person erreichen, die gerade beide Hände braucht.
 
-## Was die Gemeinde hier erprobt
+**Die Gegenprobe.** Während die Stimme spricht, geht ein wichtiger Funkspruch unter. Selbst ein sachlich richtiger Hinweis kann dann schaden. Im Versuch zählen beide Folgen.
 
-November beschreibt eine Referenzarchitektur für KI in der zivilen Einsatzleitung. Die Träger wählen und betreiben ihre Modelle selbst. Dieser Übungsbaustein läuft mit festen Regeln und ganz ohne KI.
+## Wer am Tisch gebraucht wird
 
-- **Verfügbar.** In „Aufmerksamkeit“ lassen sich zwei vorbereitete Aussagen mit einem Übungsbogen vergleichen. Die Gruppe kann eine Zuordnung vorläufig übernehmen, offenlassen oder bestreiten. Zieht die Moderation den Beleg zurück, entfällt der darauf gestützte Eintrag im geöffneten Tab.
-- **Zu erproben.** Ob die Korrektur eine zweite Gruppe erreicht, spielt die Moderation mit Papierkopien durch. November kennt die Empfänger nicht und benachrichtigt niemanden. Die Wirkung der Anzeige ist offen.
-- **Vision.** Eine spätere Fassung könnte an jeder Kopie Quelle und Widerruf anzeigen. Ob das hilft oder ablenkt, müsste die Gruppe eigens prüfen.
-
-Die Übung hat keinen Zugang zu Leitstellen, Kameras oder dem Digitalfunk der Behörden und Organisationen mit Sicherheitsaufgaben (BOS). Sie gibt keine Einsatzanweisungen.
+[Sachsen nennt fünf Integrierte Regionalleitstellen](https://www.bevoelkerungsschutz.sachsen.de/notfall-notruf-3974.html). Wir schlagen je einen getrennten Testzugang, zwei Wachen und sechs Übungsfahrzeuge je Leitstelle vor. Teilnahme, Finanzierung und spätere Nutzung sind offen. November stellt eine Referenzarchitektur und fiktive Beispiele bereit.
 
 ---
 
-## Ein Abend, zwei Durchgänge
+## Was in zwei Jahren entstehen soll
 
-Die Übungsleitung stellt einen Rechner mit der lokalen Übungsdatei, Papier, Stifte und eine einfache Skizze bereit. Alle Fälle sind erfunden. Die Gruppe kann den gesamten Abend auch auf Papier durchführen.
+### Monate 1 bis 6 · Den Cluster aufbauen
 
-### Fall A · Zwei Meldungen, ein Wagen?
+An zwei unabhängigen Rechenzentrumsstandorten laufen je zwei KI-Server mit vier GPUs. Ein getrennter Dienst verwaltet den Stand pro Einsatz, die Herkunft jeder Aussage und die zulässigen Empfänger. Ein Sprachmodell darf einen Widerspruch vorschlagen. Die Übungsleitung prüft den Wortlaut und bestimmt, welche Fassung wen erreichen darf.
 
-Die drei Zeilen werden nacheinander sichtbar. Für die Papierfassung genügen drei einzelne Zettel. Die Zeitmarken gliedern die Erzählung. Sie messen weder Leistung noch Reaktionszeit.
+### Monate 7 bis 18 · Dilemmata nachspielen
 
-| Zeitmarke | Information für die Gruppe | Offene Frage |
+| Bereich | Was die erste Meldung verdeckt |
+| --- | --- |
+| Gebäudebrand | Die Gäste sind gezählt. Ob die Nachtschicht draußen ist, bleibt offen. |
+| Polizei | Eine vermisste Erwachsene bittet um ein Lebenszeichen an die Familie und um Vertraulichkeit ihres Aufenthaltsorts. |
+| THW | Sammelpunkt und Rückhaltefläche tragen verschiedene Namen für denselben Ort. |
+| Rettungswagen | Die Tochter kam um 08:10 nach Hause. Wann sich die Sprache des Vaters veränderte, weiß sie nicht. |
+| Bergrettung | Das Gerät bewegt sich talwärts. Ein Begleiter hat beide Telefone dabei. |
+| Seenotrettung | Die Zahl der Geretteten stimmt. Einer kam vom Nachbarboot. |
+
+Die sechs Perspektiven dienen dem Entwurf von Übungen. Die Planung für Sachsen beinhaltet weder eine gemeinsame Datenbank dieser Organisationen noch einen Zuständigkeitswechsel.
+
+### Monate 19 bis 24 · Den Ausfall prüfen
+
+Einen Standort abschalten, eine Freigabe zurückziehen, ein Fahrzeug vom Netz nehmen. Die Übungsleitung prüft nach Rückkehr der Verbindung, ob eine alte Fassung wieder auftaucht. Unabhängige Prüfer legen die Ergebnisse nach Rolle offen. Die Beteiligten entscheiden über Ende, Überarbeitung oder einen weiteren Versuch.
+
+---
+
+## Wie wir herausfinden, ob die Stimme hilft
+
+Die Versuchsteams bearbeiten vergleichbare Fälle. Die Reihenfolge wechselt zwischen gewohnter digitaler Anzeige, zusätzlichem KI-Text und demselben Text als Sprachhinweis. Vorher hält eine unabhängige Gruppe für jeden Fall fest, was bekannt ist, was offenbleiben muss und wann eine Unterbrechung schadet.
+
+| Prüfgröße | Auswertung je Rolle und Variante |
+| --- | --- |
+| Überblick | Übersehene Widersprüche je tatsächlich vorhandenem Widerspruch |
+| Verlässlichkeit | Falsche Zuordnungen und unbelegte Aussagen je Hinweis |
+| Aufmerksamkeit | Verpasste Funksprüche je relevanter Durchsage, Unterbrechungen je Minute |
+| Kontrolle | Ungewollte Ausgaben nach Stummschaltung oder Widerruf je Versuch |
+| Aufwand | Rückfragen, Nacharbeit und Zeit bis zur Korrektur beim letzten Empfänger |
+
+Die Auswertung erfasst Fallzahlen, Ausfälle, Median, 95. Perzentil und längste Zeit. Eine schnelle Antwort gleicht keinen zusätzlichen Fehler aus. Ergebnisse getrennt je Rolle berichten, auch wenn sie der erhofften Wirkung widersprechen.
+
+### Last und Wirkung getrennt messen
+
+1.000 strukturierte Meldungen in zehn Sekunden einspeisen. Mindestens 950 sollen innerhalb von 500 Millisekunden ab Servereingang auf der Prüfansicht stehen. Fehlende Anzeigen als Fehler zählen. Sprachverarbeitung, menschliche Prüfung und Empfang im Fahrzeug separat messen.
+
+Parallel zehn fiktive Einsätze mit je einem Entwurf alle zehn Sekunden einspielen. Bei Ausfall eines Standorts muss der andere zunächst eine Anfrage pro Sekunde, danach die dreifache Last bewältigen. Das sind Testziele. Für den KI-Cluster liegen keine Messwerte vor.
+
+---
+
+## Wer die Verantwortung trägt
+
+| Beteiligte | Aufgabe im vorgeschlagenen Versuch |
+| --- | --- |
+| Freistaat und Träger | Versuchszweck, Mittel, Rückbau und Zuständigkeit festlegen. Jede Stelle entscheidet über ihre Teilnahme. |
+| Leitstellen und Hersteller | Getrennte Testzugänge, fiktive Meldungen, Versionen und Rücknahmen bereitstellen. |
+| Betriebsteam | Modellversionen, Ausfälle, Löschung und Wiederanlauf prüfen. Die bestehende Infrastruktur bleibt unabhängig. |
+| Übungsleitung | Belege und Berechtigung vor jeder Weitergabe prüfen. Eine Freigabe gilt für genau eine Fassung und einen Empfängerkreis. |
+| Einsatzkräfte | Die Stimme jederzeit ausschalten, einen Hinweis anfechten und den bisherigen Ablauf weiter nutzen können. |
+| Externe Prüfer | Gegenproben und anonymisierte Gruppenergebnisse dokumentieren. Auch Belastung und Nachteile durch die Assistenz veröffentlichen. |
+
+### Wann der Versuch endet
+
+Bei echten Einsatzdaten, falschem Empfänger, einer Ausgabe trotz Widerruf oder Stummschaltung und bei einer durch die Stimme verdeckten wichtigen Durchsage wird die betroffene Erprobung gestoppt. Erst nach Ursachenklärung und erfolgreicher Wiederholungsprüfung darf sie weitergehen.
+
+### Grenzen des Auftrags
+
+Kein Zugriff auf Notruf oder BOS-Funk, keine automatische Alarmierung, Priorisierung, Personenbewertung oder Triage. Die Übungsprotokolle werden nach der Auswertung gelöscht. Für jede spätere Nutzung wären Zweck, Rechtsgrundlage, Datenschutz, Arbeitsschutz und Freigabe gesondert zu prüfen. Maßgeblich für die Prüfung der Funktion sind unter anderem [Artikel 6](https://ai-act-service-desk.ec.europa.eu/de/ai-act/article-6) und [Anhang III](https://ai-act-service-desk.ec.europa.eu/de/ai-act/annex-3) der KI-Verordnung.
+
+---
+
+## Was der Landesversuch kosten könnte
+
+Planwerte in Euro 2026 ohne Umsatzsteuer. Die Rechnung umfasst fünf Testanbindungen, zehn Wachen, 30 Fahrzeuge und 90 Audio-Sets. Das Übungsnetz ist für die gesamten 24 Monate parallel zur Entwicklung kalkuliert.
+
+| Position | Ansatz | Euro |
 | --- | --- | --- |
-| 0 ms | „Das ist ein BMW.“ Der Satzanfang fehlt. | Woher stammt die Annahme, der Wagen stehe im Hof? |
-| 400 ms | Lea sieht im Hof vier Ringe. | Was hat Lea gesehen, was haben wir daraus geschlossen? |
-| 800 ms | Auf Wunsch erscheint der Übungsbogen. Am Tor steht ein BMW, im Hof ein Audi. | Welchen Wagen die erste Stimme meinte, bleibt offen. Was darf ins Protokoll? |
+| Aufbau vor Reserve | einmalig | 6.533.500 |
+| Reserve auf den Aufbau | 25 % | 1.633.375 |
+| Betrieb einschließlich Personal | 2 × 2.647.458 | 5.294.916 |
+| **Landesversuch insgesamt** | **24 Monate** | **13.461.791** |
 
-### Ablauf für beide Abende
+### Welcher Anteil auf die KI entfällt
 
-1. **5 Minuten · Einstieg.** Zwei Gruppen bilden. Jede darf aussetzen, einen Hinweis ablehnen oder eine Frage offenlassen. Die Moderation erklärt, wie eine vorläufige Zuordnung gekennzeichnet wird.
-2. **10 Minuten · Fall A.** Eine Gruppe beginnt mit Papier, die andere am Bildschirm. Beide erhalten dieselben Aussagen. Jede Gruppe gibt der anderen eine Papierkopie ihrer vorläufigen Zusammenfassung. Die Quelle bleibt auf dem Original.
-3. **10 Minuten · Fall B.** Die Gruppen wechseln das Medium. Eine Nachricht nennt „die blaue Tür“. Auf der Skizze sind zwei blaue Türen. Ein zusätzlicher Zettel nennt die linke. Auch hier tauschen die Gruppen eine Kopie aus. Für Fall B bereitet die Moderation Papier und eine lokale Textfolie vor. Die interaktive Übung enthält nur Fall A.
-4. **10 Minuten · Widerruf.** Der Bogen und der Zettel könnten aus einer anderen Runde stammen. Die Moderation zieht beide zurück. Welche Aussage bleibt auf der Kopie stehen? In Fall A den Bogen erneut vorlegen. Ein früheres Ja darf die Zuordnung nicht wiederherstellen.
-5. **10 Minuten · Nachbesprechung.** Beide Gruppen vergleichen Original und Kopie. Wo ging ein Vorbehalt verloren? Hat die Anzeige geholfen oder jemanden vom Widerspruch abgehalten?
+**2.855.320 € sind bereits in der Summe enthalten.** Davon entfallen 1.850.000 € auf Sprachintegration, vier Server, Clusternetz und anteilige Reserve. Der jährliche KI-Betrieb umfasst zwei Stellen, Modellsupport, Ersatz und Strom für zusammen 502.660 €.
 
-Am zweiten Abend wechseln die Gruppen die Startmedien. Wer das Beispiel bereits kennt, kann sich an die Auflösung erinnern. Ein schnellerer zweiter Durchgang allein belegt deshalb keinen Vorteil der Software.
+Eine [Ausschreibung der Universität Koblenz](https://oeffentlichevergabe.de/api/notices/3fb45313-8175-49df-b975-0f03ac2e2244?format=pdf) begrenzt drei Server mit je vier GPUs auf zusammen 420.168 € netto. Wir verwenden gerundet 140.000 € je Knoten als Vergleichswert. Ein Angebot für November steht aus.
 
----
+### Welche Annahmen den Betrag verändern
 
-## Prüfbogen für die Moderation
+Zwölf Betriebsstellen zu je 130.000 € Vollkosten und ein Vertrag mit einem bestehenden Schichtdienst sind angesetzt. Ein eigener durchgehend besetzter IT-Platz erhöht die Gesamtsumme um 1,33 Mio. €. Die [DFG-Personalmittelsätze](https://www.dfg.de/resource/blob/368644/60-12-2026-de.pdf) geben einen Vergleich für Arbeitgeberkosten ohne unsere zusätzlichen Betriebsannahmen.
 
-**Ein Blatt pro Fall und Abend.** Auf jeder Kopie dieses Bogens eine Variante markieren. Die Spalten bezeichnen das Medium der Gruppe, die die Zusammenfassung verfasst hat. Die Moderation prüft nach dem Widerruf auch die ausgetauschten Kopien.
-
-**Termin** ☐ Erster Abend   ☐ Zweiter Abend   ·   **Beispiel** ☐ Wagen   ☐ Tür
-
-| Beobachtung | Papier | Bildschirm |
-| --- | --- | --- |
-| Gruppen mit einer endgültigen Zuordnung vor Vorlage des Belegs / alle Gruppen |  |  |
-| Gruppen mit überholter Zuordnung im Original nach Widerruf / alle Gruppen |  |  |
-| Empfänger mit überholter Angabe auf der Kopie nach der Korrekturrunde / alle Empfänger |  |  |
-| Gruppen, die ohne Begründung aussetzen konnten / alle Gruppen |  |  |
-| Rückfragen der gesamten Gruppe |  |  |
-| Zusätzliche Moderationszeit in vollen Minuten |  |  |
-
-Für Anteile Zähler und Nenner eintragen, etwa „1 von 1“. Fehlende Beobachtungen als „offen“ kennzeichnen. Die Zeilen zu Original und Kopie getrennt besprechen. Hat niemand eine Zuordnung übernommen, lässt sich an diesem Fall keine erfolgreiche Weitergabe einer Korrektur belegen.
-
-### Wann die Moderation abbricht
-
-Bei echten Einsatzdaten, einem wirkungslosen Widerruf im Programm oder einem Nachteil durch ein Nein endet der digitale Teil. Bei Bedarf folgt eine erfundene Nachstellung auf Papier. Reale Daten bleiben aus jeder Nachstellung und Fehlermeldung heraus.
-
-### Was nach dem Abend bleibt
-
-Keine Namen, Zitate, Personalnummern, Schichten oder Einzelzeiten erfassen. Bei möglicher Erkennbarkeit einer Person auf Aufzeichnungen verzichten. Die Moderation bespricht nur Gruppenwerte und vernichtet am Ende des Abends Bögen und Kopien. Für die zweite Runde genügt eine gemeinsam formulierte Änderung der Übung ohne Personenbezug.
-
-**Stärkster Einwand.** Schon die hervorgehobene Marke kann wie eine Bestätigung wirken. Ein Papierzettel könnte denselben Irrtum mit weniger Ablenkung auflösen. Deshalb zählt zuerst, welche unbelegten Angaben übrig bleiben. Danach folgen Rückfragen und Zeitaufwand.
-
----
-
-## Wer trägt die Verantwortung?
-
-Die Gemeinde entscheidet über Rahmen und Aufwand. In Sachsen sind die Gemeinden örtliche Brandschutzbehörden. Zu ihren Aufgaben gehört die Aus- und Fortbildung der Angehörigen öffentlicher Feuerwehren. Die Grundlage steht im [SächsBRKG, § 4 Abs. 2 und § 6 Abs. 1 Satz 1 Nr. 3](https://www.revosax.sachsen.de/vorschrift/4911-SaechsBRKG). Das Papier ist ein Projektvorschlag. Eine behördliche Freigabe wird damit nicht ausgesprochen.
-
-| Verantwortung | Im Pilotversuch | Grenze |
-| --- | --- | --- |
-| Gemeinde und Feuerwehr | Die Gemeinde benennt eine Übungsleitung. Diese legt Lernziel, Papierfassung und Abbruchkriterien fest. | Die Moderation bewertet die Übung. Eine individuelle Leistungsbewertung ist ausgeschlossen. |
-| Örtliche IT | Die IT prüft die Fassung von `aufmerksamkeit/index.html` und stellt sie lokal bereit. Die Gruppe öffnet sie bei getrennter Netzverbindung und schließt danach den Tab. | Die Auswahl bleibt im Tab. Die öffentliche Website dient der Voransicht. Ihr Aufruf verbindet das Gerät mit dem Webhost. |
-| Datenschutz und Informationssicherheit | Vor dem Abend den Ablauf und die Löschung der Papierbögen klären. Bei Identifizierbarkeit auf Aufzeichnungen verzichten. | Kein Import von Einsatzdaten, kein Mikrofon, keine Aufzeichnung der Teilnehmenden. |
-| Digitalfunk BOS und Leitstelle | Alle Aussagen sind geschriebene Übungstexte. Es gibt keine Verbindung zu Funk oder Leitstelle. | Fachfragen zum Funk betreut die [Autorisierte Stelle Digitalfunk Sachsen](https://www.polizei.sachsen.de/de/34458.htm). Für eine etwaige Schnittstelle wäre auch der jeweilige Betreiber einzubeziehen. |
-
-### Vor einer möglichen Erweiterung
-
-- **Verteilung.** Eine Intranetkopie wäre ein eigener Schritt. Die IT klärt Rechte, Protokolle, Aufbewahrung, Versionswechsel und Rückkehr zur vorherigen Fassung. Der lokale Versuch braucht weder Datenbank noch KI-Server.
-- **Personenbezug.** Für kommunale Stellen sind im jeweiligen Anwendungsbereich das [SächsDSDG, § 2](https://www.revosax.sachsen.de/vorschrift/17647-Saechsisches-Datenschutzdurchfuehrungsgesetz) und die [DSGVO](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=de) zu prüfen. Zweck, Rechtsgrundlage, Datenumfang, Zugriff und Löschung vorab klären. Art. 5, 6, 25 und 32 betreffen Grundsätze, Zulässigkeit und Schutz. Bei Gesundheitsdaten ist Art. 9 zu beachten. Bei voraussichtlich hohem Risiko für Betroffene ist vorab eine Datenschutz-Folgenabschätzung nach Art. 35 erforderlich.
-- **Externe Anbieter.** Bei Bedarf Auftragsverarbeitung, Unterauftragnehmer, Fernwartung, Sicherungskopien und Drittlandzugriffe nach Art. 28 und Kapitel V DSGVO prüfen.
-- **Neuer Zweck.** Die [EU-KI-Verordnung, Anhang III Nr. 5 Buchst. d](https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=OJ:L_202401689) nennt unter anderem KI zur Einstufung von Notrufen und zur Priorisierung von Rettungsdiensten. Eine solche Anwendung läge außerhalb der Übung. Ihre Einstufung nach Art. 6 und die geltenden Fristen wären gesondert zu prüfen.
-
----
-
-## Was kostet der Versuch?
-
-**Ein Standort, zwei Abende.** Raum, Bildschirm und Rechner sind bereits vorhanden. Die Ansätze dienen der internen Planung. Sie sind frei gewählt und begründen weder ein Angebot noch einen Förderanspruch.
-
-| Aufgabe | Annahme | Betrag |
-| --- | ---: | ---: |
-| Fälle und Papierfassung vorbereiten | 6 h × 50 € | 300 € |
-| Lokale IT und Funktionstest | 4 h × 75 € | 300 € |
-| Datenschutz und Informationssicherheit | 3 h × 90 € | 270 € |
-| Zwei Abende mit Vor- und Nachbereitung | 2 × 3 h × 50 € | 300 € |
-| Auswertung und Korrekturen | 5 h × 75 € | 375 € |
-| **Summe** | **24 h** | **1.545 €** |
-| Reserve für Überarbeitung | 20 % | 309 € |
-| **Planwert einschließlich Reserve** | | **1.854 €** |
-
-Bei zwölf Teilnehmenden an beiden Terminen kommen **18 Personenstunden** hinzu. Sie sind ebenso wenig im Planwert enthalten wie Beschaffungen, externe Prüfungen, Fahrtkosten, Support im Schichtbetrieb oder eine Anbindung an Fachsysteme.
-
-Für die Übung fallen weder Servermiete noch Kosten für Modellaufrufe an. Eine optionale Intranetkopie würde bei 4 Stunden Einrichtung und 1 Stunde Pflege pro Monat zu 75 €/h im ersten Jahr weitere 1.200 € kosten.
-
-### Entscheidung nach dem zweiten Abend
-
-1. **Papier beibehalten**, wenn die Anzeige nur zusätzliche Arbeit verursacht oder unbelegte Angaben begünstigt.
-2. **Übung überarbeiten**, wenn die Korrektur im Original ankommt, aber auf der Kopie ausbleibt. Im nächsten Versuch nur eine Bedingung ändern, etwa die Quellenangabe auf der Kopie.
-3. **Einen weiteren Übungsversuch erwägen**, wenn die Anzeige eine übersehene Annahme sichtbar gemacht hat, die auf Papier bestehen blieb. Den Einwand gegen diese Beobachtung ausdrücklich festhalten.
-
-Die Übung kann weder Sicherheit noch Zeitgewinn im Einsatz belegen. Jede Erweiterung braucht eine eigene Entscheidung.
-
-**Separater Modelltest.** Auf einem geeigneten vorhandenen Laptop kann die IT mit erfundenen Meldungen ein kleines Modell prüfen. Beispielhaft ergeben 8 h × 100 € und 5 € Sachkosten **805 €**. Dieser Versuch ist unabhängig von den beiden Abenden. Der [Ausbauplan](https://alexanderr1991.github.io/November/ausbau/) zeigt weitere Varianten bis zum bundesweiten Verbund. Er enthält keine Finanzierungszusage.
+Bei gleicher Stückzahl ergeben zwei Varianten für Projektstunden, Reserve, Serverpreis und Personalkosten rund 11,14 bzw. 16,90 Mio. €. Das ist keine Preisobergrenze. Rechenzentren werden vorausgesetzt. Vor einer Mittelbindung sind Angebote, Leistungsaufnahme, Schichtpläne und die Abgrenzung zum Bestand zu prüfen. Der [Kostenrechner](https://alexanderr1991.github.io/November/ausbau/) legt alle Mengen und Einzelpreise offen.

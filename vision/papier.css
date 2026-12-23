@@ -154,3 +154,5 @@ footer{border-top:1px solid var(--rule);margin-top:4rem;padding:1.5rem 0 2.5rem;
  #ausbau .budget dt{font-size:.94em}
 }
 @media screen and (max-width:27rem){#print{display:none}}
+
+@media print{#faelle .cases div{padding:.65em 0}}

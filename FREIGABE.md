@@ -1,6 +1,6 @@
 # November auf GitHub Pages
 
-Der [Ausbauplan mit Kostenrechner](https://alexanderr1991.github.io/November/ausbau/) enthält keine Verbindung zu einem KI-Dienst. Die beiden PDF-Fassungen [Deutsch](November-Visionspapier.pdf) und [Englisch](November-Vision.pdf) werden wie die kommunale Entscheidungsvorlage aus der geprüften Quelle übernommen.
+Der [Ausbauplan mit Kostenrechner](https://alexanderr1991.github.io/November/ausbau/) enthält keine Verbindung zu einem KI-Dienst. Die Druckfassungen in beiden Sprachen und die Entscheidungsvorlage für Sachsen werden aus den aktuellen HTML-Seiten erzeugt.
 
 Auf der [Website](https://alexanderr1991.github.io/November/) läuft die zivile Lagekarte im Browser. Das [Visionspapier](https://alexanderr1991.github.io/November/vision/), der [militärische Bereich](https://alexanderr1991.github.io/November/militaer/) und das [Ethiklabor](https://alexanderr1991.github.io/November/labor.html) haben eigene Adressen. Der Build braucht weder einen API-Schlüssel noch eine Datenbank. Die separate Servervariante bleibt ausgeschaltet.
 
@@ -8,7 +8,7 @@ Das [Repository](https://github.com/AlexanderR1991/November) ist öffentlich. Je
 
 ## Bauen und prüfen
 
-Mit Node.js 24 in einem sauberen Arbeitsverzeichnis ausführen.
+Mit Node.js 24 und Chrome oder Chromium (Pfad über `CHROMIUM`) in einem sauberen Arbeitsverzeichnis ausführen.
 
 ```sh
 node pruefen.mjs
