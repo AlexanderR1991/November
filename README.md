@@ -7,7 +7,7 @@
 **[November öffnen](https://alexanderr1991.github.io/November/)** · [English edition](https://alexanderr1991.github.io/November/?lang=en) · [Offline-Ausgabe](https://alexanderr1991.github.io/November/November.html)
 
 **[Halt finden · Eilenburg und Umgebung](https://alexanderr1991.github.io/November/#halt-finden)**  
-Unabhängige Orientierung für die Bevölkerung. [Direkt lesen](https://alexanderr1991.github.io/November/soforthilfe/) · [Soforthilfe](November-Soforthilfe-Eilenburg.pdf) · [Notfallhandbuch mit ausfüllbaren Plänen](November-Halt-finden-Eilenburg.pdf)
+Unabhängige Orientierung für die Bevölkerung. [Direkt lesen](https://alexanderr1991.github.io/November/soforthilfe/) · [Soforthilfe](November-Soforthilfe-Eilenburg.pdf) · [Notfallhandbuch mit ausfüllbaren Plänen](November-Halt-finden-Eilenburg.pdf) · [Soforthilfe für Deutschland](November-Soforthilfe-Deutschland.pdf)
 
 ## Hi, ich bin November.
 

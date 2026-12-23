@@ -5,7 +5,7 @@
 **[Open November](https://alexanderr1991.github.io/November/?lang=en)** · [Offline edition](https://alexanderr1991.github.io/November/November.html)
 
 **[Halt finden · Eilenburg and nearby towns](https://alexanderr1991.github.io/November/#halt-finden)**  
-Independent guidance in German. [Read online](https://alexanderr1991.github.io/November/soforthilfe/) · [Local quick guide](November-Soforthilfe-Eilenburg.pdf) · [Handbook with fillable plans](November-Halt-finden-Eilenburg.pdf)
+Independent guidance in German. [Read online](https://alexanderr1991.github.io/November/soforthilfe/) · [Local quick guide](November-Soforthilfe-Eilenburg.pdf) · [Handbook with fillable plans](November-Halt-finden-Eilenburg.pdf) · [Quick guide for Germany](November-Soforthilfe-Deutschland.pdf)
 
 ## Hi, I’m November.
 

@@ -62,7 +62,7 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await q('nav a:last-child').getAttribute('href'),'./militaer/'+suffix);
       assert.equal(await q('#vision').getAttribute('href'),'./vision/'+suffix);
       const docs = q('#halt-finden a[download]');
-      const pdfs = ["November-Soforthilfe-Eilenburg.pdf", "November-Halt-finden-Eilenburg.pdf"];
+      const pdfs = ["November-Soforthilfe-Eilenburg.pdf", "November-Halt-finden-Eilenburg.pdf", "November-Soforthilfe-Deutschland.pdf"];
       assert.deepEqual(await docs.evaluateAll(a=>a.map(x=>x.getAttribute('href'))),pdfs.map(f=>'./'+f));
       assert.equal(await q('#halt-finden .read').getAttribute('href'),'soforthilfe/');
       assert.equal(await q('#halt-finden .buch img').evaluate(img=>img.naturalWidth>300),true);

@@ -17,7 +17,7 @@ run('einsatz/bauen.mjs');
 run('generate.mjs');
 run('generate.mjs','--pages',output);
 run('horizont/bauen.mjs',join(output,'angebot/index.html'));
-for(const path of ['soforthilfe/index.html','November-Soforthilfe-Eilenburg.pdf','November-Halt-finden-Eilenburg.pdf',
+for(const path of ['soforthilfe/index.html','November-Soforthilfe-Eilenburg.pdf','November-Halt-finden-Eilenburg.pdf','November-Soforthilfe-Deutschland.pdf',
   '.nojekyll','teilen.png','November-Entscheidungsvorlage.pdf','November-Visionspapier.pdf','November-Vision.pdf','November.html','fragen.tsv','fragen.en.tsv','schrift/inter.txt',
   'schrift/cormorant-garamond.txt','wache/LICENSE','aufmerksamkeit/index.html','forschung/index.html']){
   copyFileSync(path,join(output,path));
