@@ -58,7 +58,15 @@ jobs:
                 const q=s=>p.locator(s);
                 const go=s=>q(s).press('Enter');
                 // Der Screenshot enthält auch darüberliegende Geschwister. Uhr und Status wechseln absichtlich.
-                const raw=()=>q('.sicht').screenshot({animations:'disabled',style:'.sicht .glas { visibility:hidden !important }'});
+                const raw=async()=>{
+                  const view=q('.sicht');
+                  await view.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+                  const b=await view.boundingBox();
+                  // Außen auf ganze Pixel gerundete Bildschirmfotos enthalten mitunter die aktive Filmtaste.
+                  const clip={x:Math.ceil(b.x)+2,y:Math.ceil(b.y)+2,width:Math.floor(b.width)-5,height:Math.floor(b.height)-5};
+                  console.log('SICHT',clip);
+                  return p.screenshot({clip,animations:'disabled',style:'.sicht .glas { visibility:hidden !important }'});
+                };
                 const snapshot=async(label,selector='.sicht')=>{
                   const b=await q(selector).screenshot({type:'jpeg',quality:76,animations:'disabled'});
                   for(const part of b.toString('base64').match(/.{1,4096}/g))console.log('PLATE_'+label+' '+part);
@@ -102,6 +110,7 @@ jobs:
                 assert(await q('#bKontur').isHidden());
                 assert.match(await q('#sichtText').innerText(),/214/);
                 const plain=await raw();
+                const original=await q('[data-szene="flur"] image').getAttribute('href');
                 assert(!plain.equals(visor));
                 await go('#gegenprobeBrand');
                 assert(await q('#bKontur').isVisible());
@@ -114,6 +123,7 @@ jobs:
                 assert.match(await q('#zweiBrand').innerText(),/Offline/);
                 assert.equal(await q('#einsBrand').innerText(),lang==='en'?'Received':'Empfangen');
                 if(lang==='de'&&width===390)await snapshot('korrektur');
+                assert(original===(await q('[data-szene="flur"] image').getAttribute('href')));
                 assert(plain.equals(await raw()),'Gleiche Wand nach Korrektur erwartet');
                 await go('[data-akt="0"]');
                 await frame(0,'00','hof');
