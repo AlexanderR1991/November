@@ -129,7 +129,7 @@ jobs:
                   result=np.column_stack([dry+depth*shade(.997,.012)+.042*shade(1.004,.054),
                                           dry+depth*shade(1.003,.018)+.042*shade(.996,.063)])
               result*=.17/level(result)
-              return .92*np.tanh(result/.92)
+              return .70*np.tanh(result/.92)
           
           def encode(key,a,review=True):
               exe=ff.get_ffmpeg_exe()
