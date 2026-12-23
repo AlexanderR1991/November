@@ -7,7 +7,7 @@ permissions: {}
 jobs:
   studio:
     if: github.repository == 'AlexanderR1991/November' && !github.event.deleted
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Sprechtempo und Artikulation vergleichen
@@ -16,7 +16,7 @@ jobs:
           cd "$RUNNER_TEMP"
           python3 -m venv ./env
           source ./env/bin/activate
-          pip -q install --disable-pip-version-check 'kokoro-onnx>=0.4.9,<0.7'
+          pip -q install --disable-pip-version-check 'kokoro-onnx==0.6.1'
           pip freeze | grep -E 'piper|kokoro|numpy|onnxruntime|lameenc'
           
           python -u - <<'PY'
