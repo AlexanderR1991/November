@@ -75,7 +75,7 @@ test('1.000 Eingänge, vier getrennte Einsätze und keine Wiederbelebung alter A
   });
 });
 test('Lokale Karte ohne Gerätezugriff, Telemetrie und aktive Netzverbindung',()=>{
-  for(const path of ['lage/ansicht.js','lage/modell.js','lage/faelle.js','lage/stadt.svg']){
+  for(const path of ['lage/ansicht.js','lage/modell.js','lage/faelle.js','lage/stadt.svg','lage/stimme.js','brand/szene.js']){
     const code=readFileSync(path,'utf8');
     assert.doesNotMatch(code,/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|mediaDevices|geolocation|localStorage|sessionStorage|indexedDB)\b/i);
     assert.doesNotMatch(code,/<script|<foreignObject|href="(?!#)/i);

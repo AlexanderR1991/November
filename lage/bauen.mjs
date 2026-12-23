@@ -29,6 +29,14 @@ const paths = {
 const icons=Object.entries(paths).map(([name,d])=>`<symbol id="nv-${name}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join('');
 const icon=name=>`<svg aria-hidden="true" class="i"><use href="#nv-${name}"/></svg>`;
 const repo='https://github.com/AlexanderR1991/November';
+// Die Seite enthält nur die fertigen Hörproben. Text und Ton haben dieselbe ID.
+const texte=JSON.parse(read('funk/texte.json'));
+function hoerproben(lang){
+  return Object.fromEntries(Object.entries(texte).map(([id,paar])=>{
+    if(!/^[a-z]+$/.test(id)||!paar[lang]||/[<>&"\n]/.test(paar[lang]))throw Error(id);
+    return [id,{text:paar[lang],mp3:file('funk/'+lang+'-'+id+'.mp3').toString('base64')}];
+  }));
+}
 function html(mil) {
   // Auf der Startseite hat jeder Text nur einen Platz. So bleibt die Auswahl
   // auch in Vorschauen mit eigener Dokumentsprache oder ohne CSS eindeutig.
@@ -42,6 +50,7 @@ function html(mil) {
   const nav=(href,de,en,selected)=>`<a href="${href}" ${selected?'aria-current="page"':''}>${both(de,en)}</a>`;
   const content=read(mil?'militaer.html':'zivil.html')
     .replace('<!--BRAND-->',()=>read('../brand/szene.html').replace('<!--ZEICHNUNG-->',()=>read('../brand/bild.svg')))
+    .replaceAll(/@zitat:([a-z]+)@/g,(_,id)=>both('„'+texte[id].de+'“','“'+texte[id].en+'”'))
     .replace('@handbuch@',()=>file('handbuch.png').toString('base64'))
     .replace('<!--AVATAR-->',`<figure class="avatar">
       <canvas id="avatar" role="img" width="1" height="1"></canvas>
@@ -56,7 +65,7 @@ function html(mil) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:;${mil?'':' media-src data:;'} base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="${mil?'#0b1014':'#ebeceb'}">
 ${favicon}
@@ -116,6 +125,7 @@ window.addEventListener('hashchange',sprachlink);
 ${read('../wirbel.js')}
 ${mil?'':read('linien.js')}
 ${read('avatar.js')}
+${mil?'':'const funk=t('+JSON.stringify(hoerproben('de'))+','+JSON.stringify(hoerproben('en'))+');'}
 ${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('ansicht.js')+'\n'+read('stimme.js')+'\n'+read('../brand/szene.js')}
 </script>
 <script type="text/plain" id="lizenz">${read('../schrift/inter.txt')}</script>

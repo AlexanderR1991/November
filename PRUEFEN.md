@@ -68,7 +68,9 @@ Baue mit `node seiten.mjs` die statische Ausgabe. Die Datei `dist/einsatz/index.
 
 Zur Brandvision auf der Startseite gehört eine Gegenprobe. Blende bei 00:08 die Kontur aus und wieder ein. Spiele dann die Korrektur ein. Die Wand bleibt gleich, die Markierung muss verschwinden und die alte Sprachausgabe abbrechen. Die Meldung vom Hof bleibt erhalten, die Zustellung an den zweiten Trupp bleibt offen. Der Browser prüft beide Sprachen, die vier Ansichten, Tastatursteuerung und lokale Teststimmen. Die Zeitangaben sind Teil der Erzählung. Der Test misst weder Funklaufzeiten noch die Genauigkeit einer Ortung.
 
-Die [Sprachausgabe](lage/stimme.js) nutzt nur als lokal gemeldete Stimmen der Seitensprache. Für die automatische Wahl dienen Namen als Anhaltspunkt. Die Auswahl gilt bis zum Neuladen. Der Browsertest prüft mit Teststimmen die Wortfolge, Sprechparameter, Pausen, gemeinsames Umschalten, Änderungen der Stimmenliste und den Abbruch. Er bewertet keine Klangqualität. Für eine Hörprobe auf dem eigenen Gerät zuerst „November anhören“ wählen. Dann die Visiermeldung in der Pause korrigieren. Der alte zweite Satz muss ausbleiben.
+Die [Sprachausgabe](lage/stimme.js) startet nur auf Wunsch. Der Browser spielt in jeder Sprache alle elf [Hörproben](lage/funk/README.md) an, vergleicht den sichtbaren Wortlaut und die ausgewählte Aufnahme und springt ans Ende, um die Rückkehr zur Ruhetaste zu prüfen. Spiele bei 00:08 den Ton ab und wähle während der Ansage „Korrektur einspielen“. Die alte Aufnahme muss sofort abbrechen. Auch Escape beendet die Wiedergabe. Die Oberfläche bleibt ohne Ton lesbar.
+
+Eine wählbare Gerätestimme muss als lokal gemeldet sein und zur Seitensprache passen. Die Wahl gilt bis zum Neuladen. Der Test prüft mit simulierten Stimmen Satzfolge, Pausen, Sprecherwechsel und Abbruch. Nur eine Hörprobe kann zeigen, ob „acht Sekunden“ verständlich ist oder ob der Funkklang einzelne Wörter verschluckt.
 
 ## Architektur und Kosten
 

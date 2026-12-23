@@ -1,12 +1,13 @@
-// Nur lokale Stimmen der Seitensprache, nur nach Tastendruck. Keine Aufnahme.
+// Eingebettete Aufnahmen oder lokale Gerätestimmen. Nur auf Tastendruck.
 (()=>{
-  const synth=window.speechSynthesis;
+  const synth=window.SpeechSynthesisUtterance && window.speechSynthesis;
+  const studio=typeof Audio==='function' && !!new Audio().canPlayType('audio/mpeg');
+  const standard=studio?'studio':'';
   const buttons=[...document.querySelectorAll('#brandTon, #stimmprobe, .stimmen button')];
   const selectors=[...document.querySelectorAll('.tonwahl select')];
   const status=el('tonstatus'), original=status.textContent, fire=el('brandTonInfo');
-  const fallback=t('Nur Text · keine passende lokale Stimme verfügbar.','Text only · no matching local voice available.');
+  const fallback=t('Nur Text · keine Wiedergabe verfügbar.','Text only · playback unavailable.');
   const failed=t('Wiedergabe fehlgeschlagen. Der Text bleibt lesbar.','Playback failed. You can still read the text.');
-  if(!synth||!window.SpeechSynthesisUtterance){status.textContent=fallback;return}
 
   // Das Gerät liefert keine einheitlichen Stimmlabels. Namen sind nur ein Anhaltspunkt.
   const preferred=t(
@@ -24,30 +25,38 @@
     return named+quality+(lang(v)===locale.toLowerCase()?10:0)+(v.default?2:0);
   }
 
-  let voices=[], choice='', active=null;
+  let voices=[], choice=standard, active=null;
   function refresh(){
-    const local=synth.getVoices().filter(v=>v.localService===true&&v.lang&&lang(v).split('-')[0]===t('de','en'));
+    const local=(synth?.getVoices()||[]).filter(v=>v.localService===true&&v.lang&&lang(v).split('-')[0]===t('de','en'));
     voices=[...new Map(local.map(v=>[key(v),v])).values()].sort((a,b)=>score(b)-score(a));
     const available=id=>voices.some(v=>key(v)===id);
-    if(active&&!available(key(active.voice)))stop();
-    if(choice&&!available(choice))choice='';
+    if(active?.voice&&!available(key(active.voice)))stop();
+    if(choice!=='studio'&&(!voices.length||choice&&!available(choice)))choice=standard;
     for(const select of selectors){
-      select.replaceChildren(new Option(t('Automatisch','Automatic'),''));
+      select.replaceChildren();
+      if(studio)select.add(new Option('November','studio'));
+      if(voices.length)select.add(new Option(t('Gerät · Automatisch','Device · Automatic'),''));
       for(const v of voices)select.add(new Option(v.name||v.lang,key(v)));
       select.value=choice;
-      select.closest('label').hidden=voices.length<2;
+      select.closest('label').hidden=studio?!voices.length:voices.length<2;
     }
-    for(const button of buttons)button.hidden=!voices.length;
-    status.textContent=voices.length?original:fallback;
+    for(const button of buttons)button.hidden=!studio&&!voices.length;
+    status.textContent=studio||voices.length?original:fallback;
     fire.textContent='';
   }
   function stop(){
     if(!active)return;
-    const {button,markup,timer,msg}=active;
+    const {button,markup,timer,msg,media}=active;
     active=null;
     clearTimeout(timer);
     button.innerHTML=markup;
     delete button.dataset.spielt;
+    if(media){
+      media.onended=media.onerror=null;
+      media.pause();
+      media.removeAttribute('src');
+      media.load();
+    }
     if(msg)synth.cancel();
   }
   for(const select of selectors)select.onchange=()=>{
@@ -55,6 +64,19 @@
     choice=select.value;
     for(const other of selectors)other.value=choice;
   };
+
+  function play(run,clip){
+    const media=run.media=new Audio();
+    function error(){
+      if(active!==run)return;
+      stop();
+      run.info.textContent=failed;
+    }
+    media.onended=()=>{if(active===run)stop()};
+    media.onerror=error;
+    media.src='data:audio/mpeg;base64,'+clip.mp3;
+    try{media.play()?.catch(error)}catch{error()}
+  }
 
   // Erst wenn ein Satz zu Ende ist, folgt die Denkpause. Kein zweiter Satz
   // liegt bei einer Korrektur schon in der Warteschlange des Betriebssystems.
@@ -94,22 +116,26 @@
     button.onclick=()=>{
       const toggle=active?.button===button;
       stop();
-      if(toggle||!voices.length)return;
-      const voice=voices.find(v=>key(v)===choice)||voices[0];
+      if(toggle||choice!=='studio'&&!voices.length)return;
       const quote=panel?panel.querySelector('blockquote'):el(visor?'brandwort':'stimmgruss');
       const text=quote.textContent.trim().replace(/^[„“]|[“”]$/gu,'');
-      const parts=text.match(/[^.!?]+[.!?]?/gu).map(s=>s.trim());
-      const role=button.id==='stimmprobe'?'hello':visor&&el('brand').dataset.bild!=='2'?'radio':'november';
+      // Nach einem Szenenwechsel darf nur der sichtbare Wortlaut erklingen.
+      const clip=Object.values(funk).find(item=>item.text===text);
       const info=visor?fire:status;
+      if(!clip){info.textContent=failed;return}
+      const voice=choice==='studio'?null:voices.find(v=>key(v)===choice)||voices[0];
+      const parts=text.split(/(?<=[.!?])\s+/u);
+      const role=button.id==='stimmprobe'?'hello':visor&&el('brand').dataset.bild!=='2'?'radio':'november';
       info.textContent=visor?'':original;
       active={button,voice,role,parts,info,markup:button.innerHTML,timer:null,msg:null};
       button.dataset.spielt='ja';
       button.textContent=t('Wiedergabe stoppen','Stop playback');
-      speak(active,0);
+      if(voice)speak(active,0);
+      else play(active,clip);
     };
   }
   refresh();
-  synth.addEventListener('voiceschanged',refresh);
+  synth?.addEventListener('voiceschanged',refresh);
   document.addEventListener('november-stille',stop);
   addEventListener('pagehide',stop);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
