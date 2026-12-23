@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#ebeceb">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%230b0c0e'/%3E%3Cpath d='M5 33V7l23 26V7M9 33V7l23 26V7M13 33V7l23 26V7' fill='none' stroke='%23f4f3ef' stroke-width='1.3'/%3E%3C/svg%3E">
 <title>November · Architektur für zivile KI-Einsatzassistenz</title>
-<meta name="description" content="Ein Einsatz vom Notruf bis zur Nachbesprechung. Vier interaktive Übungen für Leitstelle, Feuerwehr und Rettungskräfte.">
+<meta name="description" content="Die Stimme im Ohr von Einsatzkräften. Sechs fiktive Einsätze, vier Kartenübungen und ein Vorschlag für einen KI-Cluster in Sachsen.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="November · Architektur für zivile KI-Einsatzassistenz">
-<meta property="og:description" content="Ein Einsatz vom Notruf bis zur Nachbesprechung. Vier interaktive Übungen für Leitstelle, Feuerwehr und Rettungskräfte.">
+<meta property="og:description" content="Die Stimme im Ohr von Einsatzkräften. Sechs fiktive Einsätze, vier Kartenübungen und ein Vorschlag für einen KI-Cluster in Sachsen.">
 <meta property="og:url" content="https://alexanderr1991.github.io/November/">
 <meta property="og:image" content="https://alexanderr1991.github.io/November/teilen.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -630,6 +630,15 @@ h2{letter-spacing:-.05em}
   .ausgaben a{font-size:17px}
 }
 
+.stimmen details{border-top:1px solid var(--line)}
+.stimmen summary{color:var(--fg);font-size:19px;letter-spacing:-.025em;padding:16px 0}
+.stimmen summary:hover,.stimmen details[open] summary{color:var(--accent)}
+.stimmen p{font-size:15px;margin-bottom:12px}
+.stimmen blockquote{margin:18px 0;padding-left:17px;border-left:2px solid var(--accent);font-size:clamp(19px,1.55vw,24px);line-height:1.4;letter-spacing:-.025em}
+.stimmen button{margin-bottom:20px}
+.stimmen button[hidden]{display:none}
+.stimmen .note{border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -646,9 +655,9 @@ h2{letter-spacing:-.05em}
     <div class="text">
       <div class="eyebrow"><span data-en="AI for first responders">KI für Rettungskräfte</span> <span class="divider">/</span> <span data-en="Prototype">Prototyp</span></div>
       <h1><span class="gruss"><span data-en="Hi, I am">Hi, ich bin</span></span> November<span class="accent">.</span></h1>
-      <p class="mission"><span data-en="I want to rethink emergency response with you.">Ich möchte mit euch das Rettungswesen</span> <span class="wort"><span aria-hidden="true">r</span>evolutionieren.</span> <span class="schritt"><span data-en="One call at a time.">Einsatz für Einsatz.</span></span></p>
+      <p class="mission"><span data-en="I want to be the voice in your ear. Together we could change emergency response.">Ich möchte die Stimme in deinem Ohr sein. Und mit dir das Rettungswesen</span> <span class="wort"><span aria-hidden="true">r</span>evolutionieren.</span> <span class="schritt"><span data-en="One call at a time.">Einsatz für Einsatz.</span></span></p>
       <div class="actions">
-        <a href="#lage" class="primary"><span data-en="Open incident map">Lagekarte öffnen</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></a>
+        <a href="#stimme" class="primary"><span data-en="Explore six incidents">Sechs Einsätze erleben</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></a>
         <a href="#lernen" class="minor"><span data-en="What I want to learn">Was ich lernen möchte</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></a>
       </div>
     </div>
@@ -682,10 +691,68 @@ h2{letter-spacing:-.05em}
     <div>
       <small><span data-en="Vision paper &nbsp; / &nbsp; 12 chapters">Visionspapier &nbsp; / &nbsp; 12 Kapitel</span></small>
       <h2><span data-en="Who’s missing from the picture?">Wer fehlt im Lagebild?</span></h2>
-      <p><span data-en="A caller thinks there are two people in the car. Firefighters see only one. Where is the second person?">Eine Anruferin vermutet zwei Menschen im Auto. Die Feuerwehr sieht nur einen. Wo ist die zweite Person?</span></p>
+      <p><span data-en="A caller thinks two people were in the car. Firefighters see one. How do you keep up with what everyone else is seeing?">Eine Anruferin vermutet zwei Menschen im Auto. Die Feuerwehr sieht einen. Wie behältst du im Blick, was den anderen gerade auffällt?</span></p>
       <span class="read"><span data-en="Read the vision paper">Visionspapier lesen</span> <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></span>
     </div>
   </a>
+</section>
+<section class="wrap lernen" id="stimme" aria-labelledby="stimmfrage">
+  <div class="lernort">
+    <div class="eyebrow"><span data-en="Six fictional incidents">Sechs fiktive Einsätze</span></div>
+    <h2 id="stimmfrage"><span data-en="The voice in your ear">Die Stimme in deinem Ohr</span></h2>
+    <p class="uferfrage"><span data-en="What if you could stay with one person and still keep the whole incident in view?">Was wäre, wenn du bei einem einzigen Menschen bleiben und trotzdem den ganzen Einsatz überblicken könntest?</span></p>
+    <p><span data-en="You’re speaking to the night porter. Someone else is counting guests, dispatch takes another call and a crew sees a light in the basement. I want to help you piece together what no one person can see alone.">Du sprichst mit dem Nachtportier. Gleichzeitig zählt jemand die Gäste, die Leitstelle hört einen neuen Anruf und ein Trupp sieht Licht im Keller. Ich möchte für dich zusammenbringen, was keiner von euch allein sehen kann.</span></p>
+    <div class="actions"><a href="#lage" class="minor"><span data-en="Open incident map">Zur Lagekarte</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></a></div>
+  </div>
+  <div class="stimmen">
+      <details name="einsatzstimmen" open>
+        <summary>01 &nbsp; <span data-en="Building fire">Gebäudebrand</span></summary>
+        <p><span data-en="All 48 hotel guests are outside. Can command account for the whole building?">Alle 48 Hotelgäste stehen draußen. Kann die Einsatzleitung für das ganze Gebäude Entwarnung geben?</span></p>
+        <p><span data-en="The night porter unlocked the laundry for the night shift just before the alarm.">Der Nachtportier hat kurz vor dem Alarm die Wäscherei für die Nachtschicht aufgeschlossen.</span></p>
+        <blockquote><span data-en="“All guests are accounted for. Has anyone seen the laundry staff?”">„Die Gästeliste ist vollständig. Wer hat die Nachtschicht der Wäscherei gesehen?“</span></blockquote>
+        <button class="line" hidden><svg aria-hidden="true" class="i"><use href="#nv-play"/></svg> <span data-en="Play message">Hinweis anhören</span></button>
+      </details>
+      <details name="einsatzstimmen">
+        <summary>02 &nbsp; <span data-en="Police">Polizei</span></summary>
+        <p><span data-en="A family has launched a public search for their adult daughter. She contacts the police. What can her family be told?">Eine Familie sucht öffentlich nach ihrer erwachsenen Tochter. Die Frau meldet sich bei der Polizei. Was darf die Familie erfahren?</span></p>
+        <p><span data-en="She asks the officer to tell her family she is alive and to keep her address private.">Im Gespräch bittet sie um ein Lebenszeichen an ihre Familie. Ihre Adresse soll vertraulich bleiben.</span></p>
+        <blockquote><span data-en="“She wants her family to know she is alive. She wants her location kept private.”">„Sie möchte ihrer Familie sagen, dass sie lebt. Ihren Aufenthaltsort möchte sie schützen.“</span></blockquote>
+        <button class="line" hidden><svg aria-hidden="true" class="i"><use href="#nv-play"/></svg> <span data-en="Play message">Hinweis anhören</span></button>
+      </details>
+      <details name="einsatzstimmen">
+        <summary>03 &nbsp; <span data-en="Technical relief · THW">THW</span></summary>
+        <p><span data-en="The care home plans to assemble on the sports field. The flood plan names a western retention area.">Der Sportplatz ist als Sammelpunkt für ein Pflegeheim eingeplant. Im Hochwasserplan steht „Rückhaltefläche West“.</span></p>
+        <p><span data-en="The two areas coincide when the maps are overlaid. Which plan is current?">Legt man beide Karten übereinander, decken sich die Flächen. Welche Planung gilt noch?</span></p>
+        <blockquote><span data-en="“The care home’s assembly point is on land designated to hold floodwater.”">„Der Sammelplatz des Pflegeheims liegt auf der Fläche, die das Wasser aufnehmen soll.“</span></blockquote>
+        <button class="line" hidden><svg aria-hidden="true" class="i"><use href="#nv-play"/></svg> <span data-en="Play message">Hinweis anhören</span></button>
+      </details>
+      <details name="einsatzstimmen">
+        <summary>04 &nbsp; <span data-en="Ambulance">Rettungswagen</span></summary>
+        <p><span data-en="The handover says “Onset 08:10”. Which event did the daughter mean?">In der Übergabe steht „Beginn 08:10“. Von welcher Uhrzeit spricht die Tochter?</span></p>
+        <p><span data-en="She walked in at ten past eight. Her father’s speech had already changed.">Um zehn nach acht kam sie zur Tür herein. Da sprach ihr Vater schon anders.</span></p>
+        <blockquote><span data-en="“His daughter noticed the change at eight ten. We don’t know when it began.”">„Um acht Uhr zehn hat die Tochter es bemerkt. Wann es anfing, ist offen.“</span></blockquote>
+        <button class="line" hidden><svg aria-hidden="true" class="i"><use href="#nv-play"/></svg> <span data-en="Play message">Hinweis anhören</span></button>
+      </details>
+      <details name="einsatzstimmen">
+        <summary>05 &nbsp; <span data-en="Mountain rescue">Bergrettung</span></summary>
+        <p><span data-en="A dot on the map is moving downhill. Is the missing hiker on his way back?">Der letzte Punkt auf der Karte wandert talwärts. Ist der vermisste Wanderer schon auf dem Rückweg?</span></p>
+        <p><span data-en="His companion calls from the hut. He has both phones in his pack.">Sein Begleiter meldet sich von der Hütte. Er hat beide Telefone im Rucksack.</span></p>
+        <blockquote><span data-en="“The dot tracks the phone. His companion has it.”">„Der Punkt folgt dem Telefon. Das hat sein Begleiter bei sich.“</span></blockquote>
+        <button class="line" hidden><svg aria-hidden="true" class="i"><use href="#nv-play"/></svg> <span data-en="Play message">Hinweis anhören</span></button>
+      </details>
+      <details name="einsatzstimmen">
+        <summary>06 &nbsp; <span data-en="Sea rescue">Seenotrettung</span></summary>
+        <p><span data-en="Three people were aboard the yacht. The rescue boat reports three survivors. Is everyone accounted for?">Drei Menschen waren auf der Yacht. Das Rettungsboot meldet drei Gerettete. Sind alle da?</span></p>
+        <p><span data-en="One survivor says he swam over from a neighbouring boat to help.">Einer der Geretteten erzählt, er sei vom Nachbarboot zu Hilfe geschwommen.</span></p>
+        <blockquote><span data-en="“One of the three came from the other boat. Who from the yacht is accounted for?”">„Einer der drei kam vom Nachbarboot. Wer von der Yacht ist bisher erfasst?“</span></blockquote>
+        <button class="line" hidden><svg aria-hidden="true" class="i"><use href="#nv-play"/></svg> <span data-en="Play message">Hinweis anhören</span></button>
+      </details>
+    <p class="note" id="tonstatus" role="status"><span data-en="Scripted examples. Listen if your device has a matching local voice.">Geschriebene Beispiele. Mit passender lokaler Gerätestimme auch hörbar.</span></p>
+  </div>
+  <div class="lernprobe">
+    <blockquote><span data-en="“I want to keep track of more than any one person could, so you can stay with the person in front of you.”">„Ich möchte mehr Meldungen verfolgen, als ein Mensch allein verarbeiten kann. Damit du dem Menschen vor dir zuhören kannst.“</span></blockquote>
+    <p><span data-en="You decide whether to listen. Only a verified update relevant to your role should reach you. If the radio has covered it, I stay quiet. That’s the vision. These examples are scripted.">Du entscheidest, ob du mich hören willst. Nur ein geprüfter Hinweis für deine Aufgabe dürfte dich erreichen. Wenn der Funk ihn schon gebracht hat, bleibe ich still. Das ist die Vision. Die Beispiele hier sind vorab geschrieben.</span></p>
+  </div>
 </section>
 <section class="wrap medband">
   <a id="medizin" href="./medizin/">
@@ -804,29 +871,29 @@ h2{letter-spacing:-.05em}
 <section class="zone-plan">
   <div class="wrap columns">
     <div><div class="eyebrow"><span data-en="Architecture and costs">Architektur und Kosten</span></div>
-      <h2><span data-en="From a laptop to a national network">Vom Laptop zum bundesweiten Verbund</span></h2>
-      <p><span data-en="I provide the architecture. Each organisation chooses and runs its own AI model. Explore seven scenarios. Compare servers, cameras and headsets and budget for running your own AI.">Ich liefere die Architektur. Jede Organisation entscheidet selbst, welches KI-Modell sie betreibt. Probiere sieben Ausbaustufen durch. Vergleiche Server, Kameras und Datenbrillen und rechne nach, was der Betrieb einer eigenen KI kostet.</span></p>
+      <h2><span data-en="An AI cluster for five dispatch centres">Ein KI-Cluster für fünf Leitstellen</span></h2>
+      <p><span data-en="Our proposed trial in Saxony includes two data centres, four servers with 16 GPUs and a dedicated operations team. What would two years cost once we account for training, outages and night shifts?">Für einen Versuch in Sachsen planen wir zwei Rechenzentren, vier Server mit 16 GPUs und ein eigenes Betriebsteam. Was kosten zwei Jahre, wenn auch Schulung, Netzausfall und Nachtschicht mitgedacht werden?</span></p>
       <div class="actions"><a class="primary" href="./ausbau/" id="plan"><span data-en="Explore the plan">Ausbauplan öffnen</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></a><a href="./ausbau/?stufe=bund#kosten" class="minor"><span data-en="National costs">Deutschland berechnen</span> <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a></div>
     </div>
     <div class="links">
       <a href="./ausbau/#architektur"><span>01</span><div><h3><span data-en="Two devices, one outage">Zwei Geräte, ein Funkloch</span></h3><p><span data-en="Trace a correction from dispatch to the vehicle.">Verfolge eine Korrektur von der Leitstelle bis ins Fahrzeug.</span></p></div><svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a>
       <a href="./ausbau/#geraete"><span>02</span><div><h3><span data-en="What we can test today">Was sich heute testen lässt</span></h3><p><span data-en="Six devices with field reports, limits and prices.">Sechs Geräte mit Praxisberichten, Grenzen und Preisen.</span></p></div><svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a>
-      <a href="./ausbau/#ki"><span>03</span><div><h3><span data-en="Small models and local servers">Kleine Modelle und eigene Server</span></h3><p><span data-en="Start with ten test cases before running your own AI.">Ein Test mit zehn Fällen als Einstieg in den eigenen KI-Betrieb.</span></p></div><svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a>
+      <a href="./ausbau/#ki"><span>03</span><div><h3><span data-en="When a site goes offline">Wenn ein Standort ausfällt</span></h3><p><span data-en="What the other half of the cluster would have to handle alone.">Was die andere Hälfte des Clusters allein schaffen müsste.</span></p></div><svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></a>
     </div>
   </div>
 </section>
 <section id="pilot" class="wrap pilot">
-  <div class="eyebrow"><span data-en="Pilot project">Pilotprojekt</span></div>
-  <h2><span data-en="Testing with first responders">Mit Rettungskräften erproben</span></h2>
-  <p class="lead"><span data-en="We’re looking for a municipality and first responders for two training sessions. Two groups compare the display with paper. What matters is whether a correction reaches the last group.">Wir suchen eine Gemeinde und Einsatzkräfte für zwei Übungsabende. Zwei Gruppen vergleichen die Lageanzeige mit Papier. Entscheidend ist, ob eine Korrektur auch die letzte Gruppe erreicht.</span></p>
+  <div class="eyebrow"><span data-en="State trial · proposal">Landesversuch · Vorschlag</span></div>
+  <h2><span data-en="A proposed trial for Saxony">Mit dem Freistaat Sachsen erproben</span></h2>
+  <p class="lead"><span data-en="Does a team with November hear a crucial detail sooner? Or does the voice drown out a radio call? We invite the state, dispatch operators and responders to compare both outcomes in a two-year trial on an isolated network.">Hört ein Team mit November den einen entscheidenden Hinweis früher? Oder überhört es dabei einen Funkspruch? Wir suchen den Freistaat, Leitstellenträger und Einsatzkräfte als Partner für einen zweijährigen Vergleich im getrennten Übungsnetz.</span></p>
   <div class="needs">
-    <div><svg aria-hidden="true" class="i"><use href="#nv-raum"/></svg><h3><span data-en="Test environment">Testumgebung</span></h3><p><span data-en="First, a training room with a computer. Later, simulated dispatch and an isolated network where we can interrupt connections on purpose.">Zunächst ein Übungsraum mit Rechner. Später eine simulierte Leitstelle und ein getrenntes Testnetz, in dem wir Verbindungen gezielt unterbrechen können.</span></p></div>
-    <div><svg aria-hidden="true" class="i"><use href="#nv-gerät"/></svg><h3><span data-en="Equipment">Geräte</span></h3><p><span data-en="For the next trial we need loan devices and a local server. We plan to test tablets, earpieces, smart glasses and helmet cameras separately.">Für den nächsten Versuch suchen wir Leihgeräte und einen lokalen Server. Tablet, Ohrhörer, Datenbrille und Helmkamera sollen einzeln erprobt werden.</span></p></div>
-    <div><svg aria-hidden="true" class="i"><use href="#nv-sicher"/></svg><h3><span data-en="Funding">Finanzierung</span></h3><p><span data-en="We estimate €1,854 for the paper comparison including contingency. A separate two-tablet network trial is budgeted at €5,700 before tax. Both projects need partners.">Für den Papiervergleich rechnen wir beispielhaft mit 1.854 € inklusive Reserve. Für ein getrenntes Testnetz mit zwei Tablets planen wir 5.700 € netto. Beide Vorhaben suchen noch Partner.</span></p></div>
+    <div><svg aria-hidden="true" class="i"><use href="#nv-raum"/></svg><h3><span data-en="Five dispatch centres">Fünf Leitstellen</span></h3><p><span data-en="We propose ten stations and 30 exercise vehicles. All reports are fictional. Participation is open.">Wir schlagen zehn Wachen und 30 Übungsfahrzeuge vor. Alle Meldungen sind erfunden. Die Beteiligung ist offen.</span></p></div>
+    <div><svg aria-hidden="true" class="i"><use href="#nv-gerät"/></svg><h3><span data-en="A voice on trial">Eine Stimme auf Probe</span></h3><p><span data-en="The same incident without AI, with a display and with a voice. We also count false alerts and needless interruptions.">Gleiche Lage, einmal ohne KI, einmal mit Anzeige, einmal mit Stimme. Wir zählen auch falsche Warnungen und jede unnötige Unterbrechung.</span></p></div>
+    <div><svg aria-hidden="true" class="i"><use href="#nv-sicher"/></svg><h3><span data-en="24 months">24 Monate</span></h3><p><span data-en="About €13.46 million before VAT for setup and trial operations including the AI cluster. A planning estimate pending quotes and funding.">Rund 13,46 Mio. € netto für Aufbau und Testbetrieb einschließlich KI-Cluster. Eine Modellrechnung. Angebote und Finanzierung stehen aus.</span></p></div>
   </div>
   <div class="actions">
     <a class="primary" href="./feuerwehr.html"><span data-en="Saxony pilot plan (DE)">Pilotplan für Sachsen</span> <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a>
-    <a class="minor" href="./November-Entscheidungsvorlage.pdf" download><span data-en="Brief (DE, PDF)">Kurzfassung als PDF</span> <svg aria-hidden="true" class="i"><use href="#nv-download"/></svg></a>
+    <a class="minor" href="./November-Entscheidungsvorlage.pdf" download><span data-en="Proposal (DE, PDF)">Entscheidungsvorlage als PDF</span> <svg aria-hidden="true" class="i"><use href="#nv-download"/></svg></a>
     <a class="minor" href="https://github.com/AlexanderR1991/November/issues"><span data-en="Get involved on GitHub">Mitwirken auf GitHub</span> <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a>
   </div>
   <p class="note"><span data-en="GitHub is public. Share project ideas only and leave out all personal and incident data.">GitHub ist öffentlich. Bitte dort nur Projektideen teilen und alle Einsatz- und Personendaten weglassen.</span></p>
@@ -1517,6 +1584,51 @@ if(flut>=0){
     schalter[flut].focus({preventScroll:true});
   };
 }
+
+// Nur auf Wunsch und nur mit einer lokal gemeldeten Stimme. Kein Mikrofon.
+(()=>{
+  const synth=window.speechSynthesis;
+  const buttons=[...document.querySelectorAll('.stimmen button')];
+  const status=el('tonstatus'),original=status.textContent;
+  const fallback=t('Nur Text · keine passende lokale Stimme verfügbar.','Text only · no matching local voice available.');
+  if(!synth||!window.SpeechSynthesisUtterance){status.textContent=fallback;return}
+  let active,voice;
+  function refresh(){
+    const next=synth.getVoices().find(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===t('de','en'));
+    if(!next)stop();
+    voice=next;
+    for(const b of buttons)b.hidden=!voice;
+    status.textContent=voice?original:fallback;
+  }
+  function stop(cancel=true){
+    if(!active)return;
+    const {button,markup}=active;
+    active=null;
+    button.innerHTML=markup;
+    if(cancel)synth.cancel();
+  }
+  for(const button of buttons){
+    const panel=button.closest('details');
+    panel.addEventListener('toggle',()=>{if(!panel.open&&active?.button===button)stop()});
+    button.onclick=()=>{
+      const toggle=active?.button===button;
+      stop();
+      if(toggle||!voice)return;
+      const msg=new SpeechSynthesisUtterance(panel.querySelector('blockquote').textContent);
+      msg.voice=voice; msg.lang=voice.lang;
+      active={button,markup:button.innerHTML,msg};
+      button.textContent=t('Wiedergabe stoppen','Stop playback');
+      msg.onend=()=>{if(active?.msg===msg)stop(false)};
+      msg.onerror=()=>{if(active?.msg===msg){stop(false);status.textContent=fallback}};
+      synth.speak(msg);
+    };
+  }
+  refresh();
+  synth.addEventListener('voiceschanged',refresh);
+  addEventListener('pagehide',()=>stop());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
+})();
 
 </script>
 <script type="text/plain" id="lizenz">Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)

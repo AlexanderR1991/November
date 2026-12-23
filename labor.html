@@ -5556,14 +5556,14 @@ function wege(){
   const papier=element('section',root,'','behoerden');
   papier.id='behoerden';papier.tabIndex=-1;
   const links=element('div',papier);
-  element('p',links,t('Für Behörden und Feuerwehr','For public authorities and fire services'),'kennung');
-  element('h2',links,t('Wer erfährt von der Korrektur?', 'Who hears about a correction?'));
+  element('p',links,t('Für Freistaat und Leitstellenträger','For the state and dispatch operators'),'kennung');
+  element('h2',links,t('Die Stimme im Ohr', 'The voice in your ear'));
   const rechts=element('div',papier);
-  element('p',rechts,t('Zwei Übungsabende für eine Gemeinde in Sachsen. Die Feuerwehr vergleicht Papier und Bildschirm. Erreicht eine Korrektur auch die Gruppe, die noch mit der ersten Meldung arbeitet?', 'Two training sessions for a municipality in Saxony. The fire service compares paper and a screen. Does a correction reach the crew still using the first report?'));
+  element('p',rechts,t('Ein Vorschlag für Sachsen. Fünf Leitstellen, ein KI-Cluster und zwei Jahre im Übungsnetz. Was ändert sich, wenn ein Hinweis die Einsatzkraft im Ohr erreicht?', 'A proposal for Saxony. Five dispatch centres, a dedicated AI cluster and two years of trials. What changes when a responder hears an update directly?'));
   const papierLinks=element('div',rechts,'','papierLinks');
   const voll=element('a',papierLinks,t('Positionspapier lesen ↗','Read the paper (DE) ↗'));
   voll.id='positionspapier';voll.href='./feuerwehr.html';
-  const pdf=element('a',papierLinks,t('Kurzfassung · PDF, 1 Seite ↓','Brief · PDF, 1 page (DE) ↓'));
+  const pdf=element('a',papierLinks,t('Vorlage · PDF, 5 Seiten ↓','Proposal · PDF, 5 pages (DE) ↓'));
   pdf.id='kurzfassung';pdf.href='./November-Entscheidungsvorlage.pdf';pdf.download='November-Entscheidungsvorlage.pdf';
   const fall=element('section',root,'','rettungsFall');
   const szene=element('a',fall);
@@ -5600,7 +5600,7 @@ function wege(){
   const local=(title,url)=>{const a=element('a',bar,title);a.href=url;return a};
   local(t('Zivile Nutzung','Civilian use'),'./'+suffix);
   local(t('Offline-Ausgabe','Offline edition'),'./November.html').download='November.html';
-  local(t('Übungsbogen','Exercise plan (DE)'),'./feuerwehr.html');
+  local(t('Landesversuch','State trial (DE)'),'./feuerwehr.html');
   local(t('Fragen als TSV','Questions as TSV'),en?'./fragen.en.tsv':'./fragen.tsv');
   const info=link(bar,t('Daten und Quellen','Data and sources'),()=>{
     oeffne(t('Daten und Quellen','Data and sources'));
