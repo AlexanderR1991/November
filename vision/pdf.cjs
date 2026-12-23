@@ -1,25 +1,38 @@
-// Optionaler Neuaufbau der beiden freigegebenen Druckfassungen nach node vision/bauen.mjs.
-// Lokale Eingabedatei, öffentliche Basisadresse für die Links im PDF, kein Netzabruf.
-const {chromium}=require('playwright');
+// Druck aus denselben eigenständigen HTML-Dateien wie die Website.
+// Keine Leitstellendaten, keine externen Ressourcen, keine zusätzlichen npm-Pakete.
+const {execFileSync}=require('node:child_process');
+const {join,resolve}=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {mkdtempSync,readFileSync,writeFileSync,rmSync}=require('node:fs');
+const {tmpdir}=require('node:os');
 const assert=require('node:assert/strict');
-const path=require('node:path');
-const fs=require('node:fs');
-(async()=>{
- const root=path.resolve(__dirname,'..');
- const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
- try{
-   for(const [lang,name] of [['de','November-Visionspapier.pdf'],['en','November-Vision.pdf']]){
-     const p=await browser.newPage({reducedMotion:'reduce'});
-     const url='https://alexanderr1991.github.io/November/vision/'+(lang==='de'?'':'?lang=en');
-     await p.route('**/*',r=>r.request().url()===url?
-       r.fulfill({path:path.join(root,'dist/vision/index.html'),contentType:'text/html; charset=utf-8'}):r.abort());
-     await p.goto(url);
-     await p.evaluate(()=>document.fonts.ready);
-     assert.equal(await p.locator('html').getAttribute('lang'),lang);
-     const data=await p.pdf({preferCSSPageSize:true,tagged:true,outline:true});
-     assert.equal((data.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,12);
-     fs.writeFileSync(path.join(root,name),data);
-     await p.close();
-   }
- }finally{await browser.close()}
-})().catch(err=>{console.error(err);process.exitCode=1});
+const dist=resolve(__dirname,'../dist');
+const browser=process.env.CHROMIUM || 'google-chrome';
+const root='https://alexanderr1991.github.io/November/';
+for(const [file,lang,name,pages] of [
+  ['vision/index.html','de','November-Visionspapier.pdf',12],
+  ['vision/index.html','en','November-Vision.pdf',12],
+  ['feuerwehr.html','de','November-Entscheidungsvorlage.pdf',5]
+]){
+  const dir=mkdtempSync(join(tmpdir(),'november-print-'));
+  try{
+    // Interne Verweise schon im Druck-HTML auf ihre öffentliche Adresse setzen.
+    const html=readFileSync(join(dist,file),'utf8').replace(/(<a\b[^>]*?\shref=")(\.\.?\/[^"]*)"/g,
+      (_,start,href)=>start+new URL(href,root+file).href+'"');
+    const page=join(dir,lang+'.html');
+    writeFileSync(page,html);
+    const url=pathToFileURL(page);
+    url.searchParams.set('lang',lang);
+    const target=join(dir,name);
+    execFileSync(browser,['--headless','--disable-background-networking','--no-first-run',
+      '--user-data-dir='+join(dir,'profile'),'--no-pdf-header-footer','--print-to-pdf='+target,url.href],
+      {timeout:60000,stdio:['ignore','ignore','pipe']});
+    const pdf=readFileSync(target),str=pdf.toString('latin1');
+    assert(str.startsWith('%PDF-'),name);
+    const count=(str.match(/\/Type\s*\/Page\b/g)||[]).length;
+    console.log(name,count,'Seiten');
+    assert.equal(count,pages,name);
+    if(file.startsWith('vision/'))assert(str.includes(lang==='en'?'?lang=en#stimme':'/November/#stimme'),name+' Sprache');
+    writeFileSync(join(dist,name),pdf);
+  }finally{rmSync(dir,{recursive:true,force:true,maxRetries:3})}
+}

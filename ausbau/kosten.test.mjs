@@ -1,40 +1,46 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {stufen,kosten,vorgabe} from './kosten.mjs';
+import {readFileSync} from 'node:fs';
 
-test('Sieben eigenständige Budgets, keine Aufsummierung der Vorversuche',()=>{
+test('Drei alternative Projekte mit KI-Cluster und eigenem Zeithorizont',()=>{
   const results=stufen.map(([id])=>kosten(vorgabe(id)));
-  assert.deepEqual(results.map(x=>x.first),[200,805,5700,550000,5587500,11950000,351662500]);
-  assert.deepEqual(results.map(x=>x.total),[200,805,5700,550000,14188025,30763030,1164656268]);
-  assert.equal(results[1].total-results[1].work,5);
-  assert.equal(results[2].total-results[2].work,1700);
-  assert.equal(results[3].build,500*800+40000);
-  assert.equal(results[4].build,4100*800+1190000);
-  assert.equal(results[6].groups,48);
-  assert.equal(results[6].ramp,3*results[6].year);
-  assert.equal(results[6].aiTotal,65305016);
+  assert.deepEqual(results.map(x=>x.first),[8166875,14965625,526762500]);
+  assert.deepEqual(results.map(x=>x.year),[2647458,3478858,155381184]);
+  assert.deepEqual(results.map(x=>x.total),[13461791,35838773,1769811972]);
+  assert.deepEqual(results.map(x=>x.gpus),[16,16,768]);
+  assert.deepEqual(results.map(x=>x.fte),[12,16.5,510]);
+  assert.equal(results[0].hardware,560000);
+  assert.equal(results[0].aiTotal,2855320);
+  assert.equal(results[0].year*2+results[0].first,results[0].total);
+  assert.equal(results[1].ramp,results[1].year);
+  assert.equal(results[2].ramp,3*results[2].year);
+  const proposal=readFileSync(new URL('../FEUERWEHR.md',import.meta.url),'utf8');
+  for(const key of ['build','year','margin','total','aiTotal','aiYear','aiFirst']){
+    assert(proposal.includes(results[0][key].toLocaleString('de-DE')),key);
+  }
 });
-test('Mehrkosten des Modellbetriebs, Schichten und Übersetzung',()=>{
-  for(const key of ['netz','labor','stelle','region','bund']){
+test('KI-Teilbeträge, Rundungen, Schichten und Übersetzung',()=>{
+  for(const [key] of stufen){
     for(const strom of [0.25,0.31,0.46]){
       const p={...vorgabe(key),strom};
-      const a=kosten(p),b=kosten({...p,ki:false});
-      assert.equal(a.total-b.total,a.aiTotal);
-      assert.equal(a.first-b.first,a.aiFirst);
-      assert.equal(a.year-b.year,a.aiYear);
-      assert.equal(a.total,kosten(p,'en').total);
-      assert.equal(a.total,a.first+a.ramp+5*a.year);
-      assert.equal(b.rows.some(r=>r.ai),false);
+      const a=kosten(p),b=kosten(p,'en');
+      assert.equal(a.total,b.total);
+      assert.equal(a.total,a.first+a.ramp+a.years*a.year);
+      const sum=g=>a.rows.filter(l=>l.gr===g&&l.ai).reduce((s,l)=>s+l.value,0);
+      assert.equal(a.aiTotal,Math.round(sum('B')*1.25)+sum('Y')*(a.years+a.rampYears/2));
+      assert(a.rows.every(l=>l.n>0&&l.value===Math.round(l.n*l.price)));
+      assert.equal(kosten({...p,dienst:true}).year-a.year,a.groups*(6.5*130000-180000));
     }
   }
-  const p=vorgabe('bund');
-  assert.equal(kosten({...p,dienst:true}).year-kosten(p).year,48*(6.5*130000-180000));
 });
-test('Standortgrenzen, Abweichungen und Eingabefehler',()=>{
-  const p=vorgabe('region');
+test('Standortgrenzen, Leistung und Eingabefehler',()=>{
+  const p=vorgabe('land');
   assert.equal(kosten({...p,zentren:6}).groups,2);
-  assert.equal(kosten({...p,wagen:151}).year-kosten(p).year,12*60+700);
-  for(const bad of [{wagen:-1},{zentren:0},{zentren:2.5},{satz:NaN},{strom:Infinity},{reserve:70},{key:'fehlt'}]){
+  assert.equal(kosten({...p,knoten:3}).gpus,24);
+  assert.equal(kosten({...p,leistung:3.5}).year-kosten(p).year,12264);
+  assert.equal(kosten({...p,wagen:31}).year-kosten(p).year,12*60+1000);
+  for(const bad of [{wagen:-1},{zentren:0},{zentren:2.5},{satz:NaN},{strom:Infinity},{reserve:70},{key:'fehlt'},{knoten:1},{preis:-1},{stelle:NaN},{leistung:0}]){
     assert.throws(()=>kosten({...p,...bad}));
   }
 });

@@ -9,7 +9,7 @@ const b=(de,en)=>'<span lang="de">'+de+'</span><span lang="en">'+en+'</span>';
 const euro=n=>b(n.toLocaleString('de-DE')+' €','€'+n.toLocaleString('en-GB'));
 const stages=stufen.map(([id,de,en],i)=>{
  const a=kosten(vorgabe(id));
- return `<button type="button" data-key="${id}" aria-pressed="${i===1}"><small>0${i}</small><strong>${b(de,en)}</strong><span>${euro(a.first)}</span></button>`;
+ return `<button type="button" data-key="${id}" aria-pressed="${i===0}"><small>0${i+1}</small><strong>${b(de,en)}</strong><span>${euro(a.first)}</span></button>`;
 }).join('\n');
 const refs=read('plan.html')
  .replace('@stufen@',()=>stages)

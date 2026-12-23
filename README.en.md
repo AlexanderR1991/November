@@ -9,15 +9,21 @@ Independent guidance in German. [Read online](https://alexanderr1991.github.io/N
 
 ## Hi, I’m November.
 
-I provide a reference architecture for civilian emergency services. Each operator selects and runs its own AI model, from call intake to debrief. See what changed, which sources disagree and who may need an update.
+**I want to be the voice in your ear.**
+
+You kneel beside someone who is hurt. While you stay with them, I could keep track of what dispatch just heard, what firefighters can see and which question the ambulance crew still has. When something changes for you, one verified sentence should reach you.
+
+November is a public reference architecture for civilian AI assistance across fire, police, technical relief, ambulance, mountain and sea rescue services. People decide what to share and with whom. Each responder can mute the voice.
+
+**[Six fictional incidents](https://alexanderr1991.github.io/November/?lang=en#stimme)** · Scripted messages with optional local speech playback. The data centre AI is a proposal.
 
 **[Try the incident map](https://alexanderr1991.github.io/November/?lang=en#lage)** · [Twelve-chapter vision paper](https://alexanderr1991.github.io/November/vision/?lang=en) · [Pilot project](https://alexanderr1991.github.io/November/?lang=en#pilot)
 
 **[Medical research · When did it start?](https://alexanderr1991.github.io/November/medizin/?lang=en)** A daughter notices a change in her father’s speech at 08:10. When did it start? Use the [model](medizin/modell.mjs) to test whether an old copy hides a correction. Four fictional handovers and two clinical trials distinguish documentation errors, time saved and patient outcomes. For demonstration only.
 
-**[Architecture and costs](https://alexanderr1991.github.io/November/ausbau/?lang=en)** · [Vision paper PDF](November-Vision.pdf) · [Device comparison](https://alexanderr1991.github.io/November/ausbau/?lang=en#geraete)
+**[Architecture and costs](https://alexanderr1991.github.io/November/ausbau/?lang=en)** · [Vision paper PDF](https://alexanderr1991.github.io/November/November-Vision.pdf) · [Device comparison](https://alexanderr1991.github.io/November/ausbau/?lang=en#geraete)
 
-A small local model trial on an existing laptop is budgeted at €805 including time. A two-tablet network trial comes to €5,700. The calculator separates setup, self-hosted AI and ongoing operations through to [national rollout](https://alexanderr1991.github.io/November/ausbau/?lang=en&stufe=bund#kosten). These are alternative estimates excluding VAT. Quantities and unit rates can be exported as CSV.
+Our proposed **Saxony trial** includes five dispatch centres, ten stations and 30 exercise vehicles. Four AI servers with 16 GPUs would run across two sites. Setup plus 24 months of trial operations comes to **€13.46 million excluding VAT**. The [calculator](ausbau/kosten.mjs) also models a state network and a national rollout. Funding, quotes and benchmarks are pending.
 
 Use Node.js 24 to run `node ausbau/pruefstand.mjs` for a simulated disconnection and correction. The [model test kit](ausbau/MODELLPROBE.md) supplies ten fictional German cases. We tested the evaluator and simulation. Actual models, hardware and dispatch integration await evaluation.
 
@@ -27,7 +33,7 @@ The civilian browser prototype covers a road collision, a building fire, floodin
 
 [Military use](https://alexanderr1991.github.io/November/militaer/?lang=en) and the [ethics lab](https://alexanderr1991.github.io/November/labor.html?lang=en) have separate pages. Development focuses on civilian rescue.
 
-[Paper for municipalities and fire services (DE)](https://alexanderr1991.github.io/November/feuerwehr.html) · [One-page brief (DE, PDF)](https://alexanderr1991.github.io/November/November-Entscheidungsvorlage.pdf)
+[Proposal for Saxony (DE)](https://alexanderr1991.github.io/November/feuerwehr.html) · [Five-page proposal (DE, PDF)](https://alexanderr1991.github.io/November/November-Entscheidungsvorlage.pdf)
 
 ### [Car crash, person trapped](https://alexanderr1991.github.io/November/einsatz/?lang=en)
 
@@ -57,7 +63,7 @@ Try [Attention](https://alexanderr1991.github.io/November/aufmerksamkeit/?lang=e
 
 Select **Source code** at the bottom of the page for the files needed to build this edition. The site uses the `gh-pages` branch of this repository.
 
-With Node.js 24 run `node seiten.mjs`, then serve `dist/` locally with `python -m http.server 8080 --directory dist`. Open [the English edition](http://localhost:8080/?lang=en). [How to contribute](CONTRIBUTING.md).
+With Node.js 24 and Chrome or Chromium (`CHROMIUM` for the PDF build), run `node seiten.mjs`, then serve `dist/` locally with `python -m http.server 8080 --directory dist`. Open [the English edition](http://localhost:8080/?lang=en). [How to contribute](CONTRIBUTING.md).
 
 ## The Frozen Moment
 

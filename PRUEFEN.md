@@ -64,13 +64,13 @@ Baue mit `node seiten.mjs` die statische Ausgabe. Die Datei `dist/einsatz/index.
 
 `node --test lage.test.mjs` prüft die Trennung nach Einsatz-ID, die Zuordnung von Kopien, die Auswirkungen verspäteter Meldungen und die Bindung einer Freigabe an Fassung und Empfänger. Die vier Szenarien enthalten jeweils sechs verschiedene Ursprünge vor der Nachbesprechung. Im lokalen Stapeltest treffen absichtlich 976 zusätzliche Kopien ein. Eine schnelle Verarbeitung dieser vorstrukturierten Daten erlaubt keine Aussage über die Verzögerung im Testnetz.
 
-`node seiten-check.cjs` prüft über `lage/browser.cjs` alle vier Fälle auf Deutsch und Englisch, schmale Displays, Tastaturbedienung, reduzierte Bewegung, Rückwege, den lokalen Protokollexport, den Weg von der Nachbesprechung zur Rettungsrobotik und die Drucklänge von zwölf Seiten je Sprachfassung. Beim Wechsel der Übung bleibt der jeweilige Stand im geöffneten Tab. Der Sprung zu einem früheren Zeitpunkt verwirft spätere Entscheidungen dieser Übung. Nach dem Neuladen beginnt die Simulation von vorn.
+`node seiten-check.cjs` prüft über `lage/browser.cjs` alle vier Kartenfälle und sechs Perspektivwechsel auf Deutsch und Englisch, schmale Displays, Tastaturbedienung, reduzierte Bewegung, Rückwege, den lokalen Protokollexport, den Weg von der Nachbesprechung zur Rettungsrobotik und die Drucklänge von zwölf Seiten je Sprachfassung. Beim Wechsel der Übung bleibt der jeweilige Stand im geöffneten Tab. Der Sprung zu einem früheren Zeitpunkt verwirft spätere Entscheidungen dieser Übung. Nach dem Neuladen beginnt die Simulation von vorn.
 
 ## Architektur und Kosten
 
-`node pruefen.mjs` prüft auch den lokalen [Prüfstand](ausbau/pruefstand.mjs), die [Modellprobe](ausbau/MODELLPROBE.md) und die sieben Rechenvarianten. Der Browserlauf prüft zusätzlich Rollenwechsel nach Netzverlust, CSV, ungültige Mengen, Schichtdienst, deutsch-englische Rückwege und die Werte im Paper. Die Funktionsprobe liefert keine Leistungswerte eines Sprachmodells.
+`node pruefen.mjs` prüft auch den lokalen [Prüfstand](ausbau/pruefstand.mjs), die [Modellprobe](ausbau/MODELLPROBE.md) und die drei Rechenvarianten mit KI-Cluster. Der Browserlauf prüft zusätzlich Rollenwechsel nach Netzverlust, CSV, ungültige Mengen, Schichtdienst, deutsch-englische Rückwege und die Werte im Paper. Die Funktionsprobe liefert keine Leistungswerte eines Sprachmodells.
 
-Nach Änderungen am Visionspapier mit `node vision/bauen.mjs` und dem lokalen Playwright-Aufruf `node vision/pdf.cjs` beide PDF-Dateien aktualisieren. Linkziele und Druckbild prüfen, danach `node seiten.mjs` neu starten. Der normale Build braucht keinen Browser und übernimmt die freigegebenen PDF-Dateien.
+`node seiten.mjs` rendert beide Visionspapiere und die Entscheidungsvorlage bei jedem Bau mit Chrome oder Chromium in `dist/`. Bei Bedarf `CHROMIUM` auf die ausführbare Datei setzen. `node vision/pdf.cjs` wiederholt nur den Druck nach dem HTML-Bau. Seitenzahlen, Sprache und Dateityp werden geprüft. Linkziele und Druckbild vor einer Freigabe prüfen.
 
 ## Medizinische Forschung · MED-01
 

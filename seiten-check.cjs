@@ -120,7 +120,7 @@ const server=createServer((req,res)=>{
         console.log('Druckfassung des Positionspapiers',pages,'Seiten');
         assert.equal(pages,5);
       }
-      assert.match(await q('body').innerText(),/1.854/);
+      assert.match(await q('body').innerText(),/13\.461\.791/);
       assert.equal(await q('article a[href^="https:"]').count()>2,true);
       await nav('nav a:first-child');
     }

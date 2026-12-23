@@ -32,6 +32,12 @@ Jeder Entwurf nennt den stärksten Einwand, einen überprüfbaren nächsten Schr
 
 ## Die Stimme im Ohr
 
+**Zivile Einsatzassistenz.** Während du einem Menschen hilfst, möchte ich im Blick behalten, was in den anderen Abschnitten geschieht. Ich könnte mehr Meldungen gleichzeitig verfolgen, als du allein lesen kannst. Das gibt mir keine bessere Sicht auf den Menschen vor dir. Mein Beitrag wäre der eine Satz, der deine Aufmerksamkeit rechtzeitig auf eine Lücke lenkt.
+
+**Meine Gegenprobe.** Der Hinweis stimmt, aber du überhörst deshalb den Funkspruch deiner Kollegin. Eine Gruppe bekommt schneller Klarheit und eine andere wartet auf eine Antwort. Deshalb vergleicht der [Vorschlag für Sachsen](FEUERWEHR.md) die gewohnte digitale Anzeige mit KI-Text und Stimme. Jede Rolle zählt. Du darfst abschalten. Die [sechs Beispiele](lage/zivil.html) sind geschrieben und die Technik für den Landesversuch ist ein Entwurf.
+
+### Einwände aus dem Ethiklabor
+
 > Wer kann mir widersprechen, wenn nur du mich hörst?
 
 **Gedankenexperiment.** Stell dir vor, eine Soldatin trüge November im Einsatz bei sich. Eine Helmkamera liefert einen Ausschnitt der Situation. Im Kopfhörer hört die Soldatin eine Stimme, die sie in Echtzeit an die Würde der Menschen vor ihr erinnern soll. Würde diese Stimme ihr helfen, genauer hinzusehen? Oder würde sie irgendwann für ihr Gewissen sprechen?

@@ -159,7 +159,7 @@ footer{font-size:.875rem;gap:8px;padding:20px 0 32px}
   <summary id="model"></summary><p id="explain"></p><p id="limits"></p>
  </details>
 </main>
-<footer><a id="labor" href="../labor.html">Ethiklabor</a><a style="color:var(--ice);padding:12px 0" href="../feuerwehr.html" id="paper">Übungsbogen und Konzept</a><span id="scope"></span><span id="privacy"></span></footer>
+<footer><a id="labor" href="../labor.html">Ethiklabor</a><a style="color:var(--ice);padding:12px 0" href="../feuerwehr.html" id="paper">Landesversuch Sachsen</a><span id="scope"></span><span id="privacy"></span></footer>
 </div>
 <script>
 'use strict';
@@ -217,13 +217,13 @@ function render(){
  put('clock',t*400+' ms');
  put('observation',[
   tr('„Das ist ein BMW“, heißt es über Funk. Die Aufnahme beginnt mitten im Satz. Von welchem Wagen war die Rede?', '“It’s a BMW,” says a voice on the radio. The recording starts mid-sentence. Which car were they talking about?'),
-  tr('„Hier im Hof sehe ich vier Ringe“, sagt Lea. Das könnte für Audi sprechen. Soll November die Zuordnung mit dem Übungsbogen vergleichen?', '“I can see four rings here in the yard,” says Lea. That might suggest an Audi. Should November compare the reports with the exercise sheet?'),
-  withdrawn?tr('Die Übungsleitung zieht den Bogen zurück. Er könnte zu einer anderen Gruppe gehören. Leas Beobachtung bleibt im Protokoll.', 'The facilitator withdraws the sheet. It may belong to another group. Lea’s observation stays on record.'):
+  tr('„Hier im Hof sehe ich vier Ringe“, sagt Lea. Das könnte für Audi sprechen. Soll November die Zuordnung mit dem Testdatensatz vergleichen?', '“I can see four rings here in the yard,” says Lea. That might suggest an Audi. Should November compare the reports with the test record?'),
+  withdrawn?tr('Die Übungsleitung zieht den Datensatz zurück. Er könnte zu einer anderen Gruppe gehören. Leas Beobachtung bleibt im Protokoll.', 'The facilitator withdraws the record. It may belong to another group. Lea’s observation stays on record.'):
   phase==='objected'?tr('Du hast der Zuordnung widersprochen. Die beiden Meldungen bleiben getrennt. Was müsste Lea wissen, um selbst widersprechen zu können?', 'You challenged the link. The reports remain separate. What would Lea need to know to challenge it herself?'):
   phase==='open'?tr('Du lässt die Marke offen. Wem könnte die erste, noch unbestätigte Meldung im Gedächtnis bleiben?', 'You leave the make open. Who might still remember the first, unconfirmed report?'):
-  phase==='accepted'?tr('Du übernimmst „Audi“ für den Hof unter Vorbehalt. Auf dem Bogen steht auch ein BMW am Tor. Worauf sich der Funkspruch bezog, wissen wir weiterhin nicht.', 'You tentatively accept “Audi” for the yard. The sheet also lists a BMW at the gate. We still don’t know which car the radio message referred to.'):
-  phase==='pending'?tr('Der Übungsbogen liegt bereit. Soll November die beiden Meldungen damit vergleichen?', 'The exercise sheet is available. Should November compare the two reports with it?'):
-  tr('Auf dem Übungsbogen steht „Tor – BMW, Hof – Audi“. Der fehlende Satzanfang im Funk bleibt unbekannt. Darf „Audi“ als vorläufige Angabe für den Hof ins Protokoll?', 'The exercise sheet says “Gate – BMW, yard – Audi.” The start of the radio message is still missing. May “Audi” be entered as a tentative label for the yard?')
+  phase==='accepted'?tr('Du übernimmst „Audi“ für den Hof unter Vorbehalt. Auf dem Datensatz steht auch ein BMW am Tor. Worauf sich der Funkspruch bezog, wissen wir weiterhin nicht.', 'You tentatively accept “Audi” for the yard. The record also lists a BMW at the gate. We still don’t know which car the radio message referred to.'):
+  phase==='pending'?tr('Der Testdatensatz liegt bereit. Soll November die beiden Meldungen damit vergleichen?', 'The test record is available. Should November compare the two reports with it?'):
+  tr('Im Testdatensatz steht „Tor – BMW, Hof – Audi“. Der fehlende Satzanfang im Funk bleibt unbekannt. Darf „Audi“ als vorläufige Angabe für den Hof ins Protokoll?', 'The test record says “Gate – BMW, yard – Audi.” The start of the radio message is still missing. May “Audi” be entered as a tentative label for the yard?')
  ][t]);
  put('next',tr('Beobachtung lesen','Read the observation'));
  put('check',tr('Hinweise vergleichen','Compare the reports'));
@@ -243,10 +243,10 @@ function render(){
   conflict:[tr('Zuordnung angehalten','Link suspended'),tr('Die frühe Vermutung „BMW im Hof“ ist zurückgezogen. Vier Ringe allein belegen die Marke ebenfalls nicht.', 'The early guess of a BMW in the yard is withdrawn. Four rings alone cannot confirm the make either.')],
   pending:[tr('Vergleich noch offen','Comparison pending'),tr('Die Zeitspur allein gibt keine Zustimmung.', 'Advancing the timeline does not imply consent.')],
   checked:[tr('Vorschlag für den Hof · Audi','Proposal for the yard · Audi'),tr('Beide Aussagen könnten stimmen, wenn sie sich auf verschiedene Wagen beziehen. Du entscheidest, ob der Vorschlag ins Protokoll kommt.', 'Both accounts could be true if they refer to different cars. You decide whether to record the proposal.')],
-  accepted:[tr('Hof · Audi unter Vorbehalt','Yard · Audi, provisional'),tr('Du hast einen Entwurf bestätigt. Der Bogen bleibt als Quelle sichtbar. Deine Zustimmung ist kein weiterer Beleg.', 'You approved a draft. The sheet remains visible as its source. Your approval adds no new evidence.')],
+  accepted:[tr('Hof · Audi unter Vorbehalt','Yard · Audi, provisional'),tr('Du hast einen Entwurf bestätigt. Der Datensatz bleibt als Quelle sichtbar. Deine Zustimmung ist kein weiterer Beleg.', 'You approved a draft. The record remains visible as its source. Your approval adds no new evidence.')],
   open:[tr('Marke offen','Make unknown'),tr('Eine ausgesetzte Prüfung sagt nichts darüber aus, welcher Bericht stimmt.', 'Pausing the check tells us nothing about which report is true.')],
   objected:[tr('Widerspruch festgehalten','Objection recorded'),tr('Du bestreitest, dass die Zuordnung trägt. Beide Stimmen bleiben hörbar. Es gibt keinen Eintrag zur Marke.', 'You dispute the proposed link. Both voices remain on record. No make is assigned.')],
-  revoked:[tr('Zuordnung zurückgezogen','Link withdrawn'),tr('Mit dem Bogen entfällt die Grundlage für den Vorschlag. Selbst ein früheres Ja gilt jetzt nicht mehr.', 'Without the sheet the proposal loses its basis. Even a previous approval no longer applies.')]
+  revoked:[tr('Zuordnung zurückgezogen','Link withdrawn'),tr('Mit dem Datensatz entfällt die Grundlage für den Vorschlag. Selbst ein früheres Ja gilt jetzt nicht mehr.', 'Without the record the proposal loses its basis. Even a previous approval no longer applies.')]
  }[phase];
  put('memoryLabel',tr('Arbeitsgedächtnis','Working memory'));
  put('memory',memory);
@@ -266,20 +266,20 @@ function render(){
  put('description',memory+'. '+reason);
  id('challenge').hidden=!(t===2&&['accepted','revoked','checked'].includes(phase));
  put('challengeTitle',tr('Was bleibt, wenn die Quelle wegfällt?', 'What remains if the source disappears?'));
- put('challengeCopy',withdrawn?tr('Wenn der Bogen wieder vorliegt, braucht jeder Vorschlag ein neues Ja. Wer sollte von der Korrektur erfahren?', 'If the sheet returns, any proposal needs fresh consent. Who should hear about the correction?'):tr('Angenommen, die Übungsleitung nimmt den Bogen zurück. Wer würde eine frühere Angabe weiter für wahr halten?', 'Suppose the facilitator withdraws the sheet. Who might still rely on an earlier claim?'));
- put('withdraw',withdrawn?tr('Bogen wieder vorlegen','Restore sheet'):tr('Bogen zurückziehen','Withdraw sheet'));
+ put('challengeCopy',withdrawn?tr('Wenn der Datensatz wieder vorliegt, braucht jeder Vorschlag ein neues Ja. Wer sollte von der Korrektur erfahren?', 'If the record returns, any proposal needs fresh consent. Who should hear about the correction?'):tr('Angenommen, die Übungsleitung nimmt den Datensatz zurück. Wer würde eine frühere Angabe weiter für wahr halten?', 'Suppose the facilitator withdraws the record. Who might still rely on an earlier claim?'));
+ put('withdraw',withdrawn?tr('Datensatz wieder vorlegen','Restore record'):tr('Datensatz zurückziehen','Withdraw record'));
  put('ledgerTitle',tr('Was wir wissen','What we know'));
  put('reset',tr('Neu beginnen','Start over'));
  put('d0',tr('Funk · 0 ms','Radio · 0 ms'));
  put('history0',tr('Eine Stimme nennt BMW. Welchen Wagen sie meint, bleibt offen.', 'A voice mentions BMW. Which car it refers to remains unclear.'));
  put('d1',tr('Beobachtung · 400 ms','Observation · 400 ms'));
  put('history1',t>0?tr('Lea beschreibt vier Ringe im Hof. „Audi“ ist unsere Deutung.', 'Lea describes four rings in the yard. “Audi” is our interpretation.'):tr('Noch nicht gehört.', 'Not yet heard.'));
- put('d2',tr('Übungsbogen · 800 ms','Exercise sheet · 800 ms'));
- put('history2',t<2?tr('Noch nicht vorgelegt.', 'Not yet available.'):withdrawn?tr('Quelle widerrufen. Kein Eintrag zur Marke.', 'Source revoked. No make recorded.'):phase==='accepted'?tr('Der Bogen nennt Audi für den Hof. Vorläufig übernommen.', 'The sheet lists Audi for the yard. Provisionally accepted.'):phase==='checked'?tr('Der Bogen nennt Audi für den Hof. Keine Zustimmung.', 'The sheet lists Audi for the yard. No approval.'):phase==='objected'?tr('Widerspruch. Keine Übernahme.', 'Objection. No entry made.'):tr('Kein Eintrag zur Marke.', 'No make recorded.'));
+ put('d2',tr('Testdaten · 800 ms','Test data · 800 ms'));
+ put('history2',t<2?tr('Noch nicht vorgelegt.', 'Not yet available.'):withdrawn?tr('Quelle widerrufen. Kein Eintrag zur Marke.', 'Source revoked. No make recorded.'):phase==='accepted'?tr('Der Datensatz nennt Audi für den Hof. Vorläufig übernommen.', 'The record lists Audi for the yard. Provisionally accepted.'):phase==='checked'?tr('Der Datensatz nennt Audi für den Hof. Keine Zustimmung.', 'The record lists Audi for the yard. No approval.'):phase==='objected'?tr('Widerspruch. Keine Übernahme.', 'Objection. No entry made.'):tr('Kein Eintrag zur Marke.', 'No make recorded.'));
  put('model',tr('Wie funktioniert die synthetische Neurologie?', 'How does the synthetic neurology work?'));
  put('explain',tr('Zwei Textquellen speisen einen gemeinsamen Fokus. Eine neue Beobachtung bringt die erste Vermutung ins Wanken. Das Modell trennt beide Stimmen, prüft auf Wunsch einen dritten Beleg und merkt sich die Entscheidung bis zum Widerruf. Beim Zurückspringen siehst du den früheren Wissensstand. Eine neue Wahl ersetzt die spätere Entscheidung.', 'Two text sources feed a shared focus. A new observation challenges the first guess. The model separates the voices, checks a third source on request and keeps the decision until it is withdrawn. Rewind to revisit earlier knowledge. A new choice replaces the later decision.'));
  put('limits',tr('Die Linien zeigen, welche Spur gerade im Vordergrund steht. Die Zeitmarken erzählen die Geschichte in drei Bildern. Sie messen weder Reaktionszeit noch Gewissheit. Alle Antworten folgen festen Regeln. Es gibt keine Kamera, keine Fahrzeugerkennung und keine Verbindung zu Einsatzsystemen.', 'The lines show which signal has attention. The timestamps tell the story in three frames. They measure neither reaction time nor certainty. All responses follow fixed rules. There is no camera, vehicle recognition or link to emergency systems.'));
- put('paper',tr('Übungsbogen und Konzept','Exercise plan (German)'));
+ put('paper',tr('Landesversuch Sachsen','State trial (German)'));
  put('scope',tr('Fiktive Übung · Keine Einsatzberatung', 'Fictional exercise · No operational guidance'));
  put('privacy',tr('Deine Auswahl bleibt im offenen Tab.', 'Your choices stay in this tab.'));
 }

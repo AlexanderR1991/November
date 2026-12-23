@@ -94,6 +94,17 @@ module.exports=async function pruefeLage(p,root){
       assert(await q('#cases button:focus').count());
       await q('#cases button').first().press('Enter');
       await enter('.intro .primary');
+      assert.equal(new URL(p.url()).hash,'#stimme');
+      const stories=q('.stimmen details');
+      assert.equal(await stories.count(),6);
+      for(let i=0;i<6;i++){
+        const story=stories.nth(i);
+        if(!await story.evaluate(d=>d.open))await story.locator('summary').press('Enter');
+        assert.equal(await q('.stimmen details[open]').count(),1);
+        assert.match(await story.locator('blockquote').innerText(),lang==='de'?/^„/:/^“/);
+        await fit(name+' Stimme '+i);
+      }
+      await enter('#stimme a[href="#lage"]');
       assert.equal(new URL(p.url()).hash,'#lage');
       await enter('#expand');assert(await q('#app.expanded').count());
       await p.keyboard.press('Escape');
@@ -136,7 +147,7 @@ module.exports=async function pruefeLage(p,root){
           assert(text.includes(lang==='de'?'frühere Fassung':'earlier version'));
           assert(!text.includes('NV–248'));
         }
-        await enter('summary');await fit(name+' Nachbesprechung');
+        await enter('#history summary');await fit(name+' Nachbesprechung');
       }
       await q('#cases button').first().press('Enter');
       assert.equal(await q('#log li').count(),17);

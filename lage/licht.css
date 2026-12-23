@@ -235,3 +235,12 @@ h2{letter-spacing:-.05em}
   .buchtext .read{justify-self:start;margin:-16px 0 4px}
   .ausgaben a{font-size:17px}
 }
+
+.stimmen details{border-top:1px solid var(--line)}
+.stimmen summary{color:var(--fg);font-size:19px;letter-spacing:-.025em;padding:16px 0}
+.stimmen summary:hover,.stimmen details[open] summary{color:var(--accent)}
+.stimmen p{font-size:15px;margin-bottom:12px}
+.stimmen blockquote{margin:18px 0;padding-left:17px;border-left:2px solid var(--accent);font-size:clamp(19px,1.55vw,24px);line-height:1.4;letter-spacing:-.025em}
+.stimmen button{margin-bottom:20px}
+.stimmen button[hidden]{display:none}
+.stimmen .note{border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}

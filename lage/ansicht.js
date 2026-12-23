@@ -285,3 +285,46 @@ if(flut>=0){
     schalter[flut].focus({preventScroll:true});
   };
 }
+
+// Nur auf Wunsch und nur mit einer lokal gemeldeten Stimme. Kein Mikrofon.
+(()=>{
+  const synth=window.speechSynthesis;
+  const buttons=[...document.querySelectorAll('.stimmen button')];
+  const status=el('tonstatus'),original=status.textContent;
+  const fallback=t('Nur Text · keine passende lokale Stimme verfügbar.','Text only · no matching local voice available.');
+  if(!synth||!window.SpeechSynthesisUtterance){status.textContent=fallback;return}
+  let active,voice;
+  function refresh(){
+    voice=synth.getVoices().find(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===t('de','en'));
+    for(const b of buttons)b.hidden=!voice;
+    status.textContent=voice?original:fallback;
+  }
+  function stop(cancel=true){
+    if(!active)return;
+    const {button,markup}=active;
+    active=null;
+    button.innerHTML=markup;
+    if(cancel)synth.cancel();
+  }
+  for(const button of buttons){
+    const panel=button.closest('details');
+    panel.addEventListener('toggle',()=>{if(!panel.open&&active?.button===button)stop()});
+    button.onclick=()=>{
+      const toggle=active?.button===button;
+      stop();
+      if(toggle||!voice)return;
+      const msg=new SpeechSynthesisUtterance(panel.querySelector('blockquote').textContent);
+      msg.voice=voice; msg.lang=voice.lang;
+      active={button,markup:button.innerHTML,msg};
+      button.textContent=t('Wiedergabe stoppen','Stop playback');
+      msg.onend=()=>{if(active?.msg===msg)stop(false)};
+      msg.onerror=()=>{if(active?.msg===msg){stop(false);status.textContent=fallback}};
+      synth.speak(msg);
+    };
+  }
+  refresh();
+  synth.addEventListener('voiceschanged',refresh);
+  addEventListener('pagehide',()=>stop());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
+})();

@@ -6,11 +6,11 @@ const md=readFileSync('FEUERWEHR.md','utf8').trim().replaceAll('\r','');
 const sections=[
  ['vorschlag','Vorschlag'],
  ['ablauf','Ablauf'],
- ['bogen','Prüfbogen'],
+ ['bogen','Auswertung'],
  ['rahmen','Verantwortung'],
  ['kosten','Kosten']
 ];
-const tables=['Informationen in Fall A','Beobachtung je Medium','Zuständigkeiten im Pilotversuch','Interner Planaufwand'];
+const tables=['Sechs Einsatzlagen','Messgrößen','Zuständigkeiten im Landesversuch','Budget des Landesversuchs'];
 const urls=new Map([['aufmerksamkeit/index.html','./aufmerksamkeit/'],['https://alexanderr1991.github.io/November/einsatz/','./einsatz/'],['https://alexanderr1991.github.io/November/ausbau/','./ausbau/'],['README.md','./']]);
 const inline=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
   .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
@@ -41,7 +41,7 @@ function render(block){
  const data=block.trim().split('\n');
  if(block.startsWith('[Übung')){
    return '<nav aria-label="Material">'+inline(block).replaceAll(' · ','')+
-     '<a class="pdf" href="./November-Entscheidungsvorlage.pdf">Kurzfassung als PDF</a></nav>';
+     '<a class="pdf" href="./November-Entscheidungsvorlage.pdf">Vorlage als PDF</a></nav>';
  }
  if(block.startsWith('#')){
    const level=block.match(/^#+/)[0].length;
@@ -62,7 +62,7 @@ const contents=sections.map(([key,label])=>'<a href="#'+key+'">'+label+'</a>').j
 const html=pages.map((page,i)=>{
  const [key,label]=sections[i];
  const blocks=page.trim().split(/\n\n+/);
- const head=i===0?render(blocks.splice(1,1)[0].replaceAll('**','')):'<p>November · Freiwillige Feuerwehr · Sachsen</p>';
+ const head=i===0?render(blocks.splice(1,1)[0].replaceAll('**','')):'<p>November · Landesversuch · Sachsen</p>';
  const marker='<div class="folio">'+head+'<span>0'+(i+1)+' / 05</span></div>';
  return '<section id="'+key+'" aria-label="'+label+'">'+marker+blocks.map(render).join('\n')+'</section>';
 }).join('\n');
@@ -72,8 +72,8 @@ writeFileSync('dist/feuerwehr.html',`<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b0c0e">
-<meta name="description" content="Positionspapier für Gemeinden in Sachsen. Zwei Feuerwehrübungen mit fiktiven Meldungen, Papiervergleich, Prüfbogen und Kostenbeispiel.">
-<title>Wer erfährt von der Korrektur? · November für die Feuerwehr</title>
+<meta name="description" content="Ein zweijähriger Landesversuch mit fünf Leitstellen und eigenem KI-Cluster in Sachsen.">
+<title>Die Stimme im Ohr · November für Sachsen</title>
 <style>
 *{box-sizing:border-box}
 :root{--accent:#ffa583;--ice:#bfdaf5;--ink:#f6f6f4;--line:#3a424c;--muted:#a9b5c3;--sheet:#12151a;color-scheme:dark}
@@ -118,9 +118,9 @@ table{width:100%;margin:1.7rem 0;border-collapse:collapse;font:inherit;font-size
 th,td{text-align:left;vertical-align:top;padding:.8rem .88rem;border-bottom:1px solid var(--line)}
 thead th{font-weight:600;background:var(--sheet);color:var(--ice);border-top:1px solid var(--line)}
 tbody th{font-weight:500;color:var(--ink)}
-#ablauf th:first-child{width:18%}
+#ablauf th:first-child{width:26%}
 #rahmen th:first-child{width:22%}
-#bogen th:first-child{width:60%}
+#bogen th:first-child{width:31%}
 #bogen td{border-left:1px solid var(--line)}
 #kosten th:first-child{width:53%}
 #kosten th:last-child{width:18%}
@@ -142,8 +142,7 @@ footer{color:var(--muted);font-size:.87rem;border-top:1px solid var(--line);bord
  tbody th,tbody td{border:0!important;padding:.58rem .7rem;text-align:left!important}
  tbody th{background:var(--sheet);font-weight:600}
  tbody td:before{display:block;content:attr(data-label);font-size:.8rem;color:var(--ice);font-weight:600}
- #bogen td,#kosten td{display:flex;justify-content:space-between;align-items:center;gap:.25rem;text-align:right!important}
- #bogen td:after{content:"";flex:0 1 36%;border-bottom:1px dotted var(--muted);height:1em}
+ #kosten td{display:flex;justify-content:space-between;align-items:center;gap:.25rem;text-align:right!important}
  #kosten td:empty{display:none}
 }
 @page{size:A4;margin:16mm 17mm 17mm}
@@ -169,10 +168,10 @@ footer{color:var(--muted);font-size:.87rem;border-top:1px solid var(--line);bord
  li{margin:2.4mm 0;padding-left:.1em}
  table{font:9.6pt/1.32 Arial,sans-serif;margin:4mm 0}
  th,td{padding:2.3mm;border:1px solid var(--line)}
- #bogen td{height:14mm}
+ #bogen td{height:auto}
  #rahmen{font-size:9.8pt}
  #rahmen table{font-size:9.2pt}
- #kosten table{font-size:10pt}
+ #kosten table{font-size:9.6pt}
  tr,li,blockquote{break-inside:avoid}
  a{color:inherit;text-decoration:underline;text-underline-offset:.08em}
  strong,th,tbody th{font-weight:bold}

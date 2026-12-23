@@ -4,25 +4,21 @@ const num=n=>n.toLocaleString(t('de-DE','en-GB'),{maximumFractionDigits:2});
 const money=n=>t(num(n)+' €','€'+num(n));
 const text=(id,value)=>{el(id).textContent=value};
 const explain={
- start:t('Zwei Stunden mit der Lagekarte auf einem vorhandenen PC. Kein Neukauf. Der Betrag bewertet die eigene Zeit.','Two hours with the incident map on an existing computer. No purchase. The estimate values staff time.'),
- lokal:t('Ein Arbeitstag am vorhandenen Laptop. Ein kleines KI-Modell prüft zehn fiktive Aussagen. Wir vergleichen seine Antworten mit den hinterlegten Quellen.','One day with an existing laptop. A small AI model checks ten fictional claims. We compare its answers to the reference sources.'),
- netz:t('Zwei Übungstablets, ein Router und ein vorhandener Rechner. Eine Korrektur muss auch nach dem Verbindungsabbruch ankommen.','Two training tablets, a router and an existing computer. Check delivery of a correction after a network outage.'),
- labor:t('Sechs Monate im isolierten Labor. Zwei Ansichten, simulierte Meldungen, unabhängige Auswertung und wiederholbare Fehlerfälle.','Six months in an isolated lab. Two views, simulated reports, independent evaluation and repeatable fault cases.'),
- stelle:t('Die erste Leitstelle trägt die gemeinsame Entwicklung. Ein Betreiber übernimmt die freigegebene Version an zwei Standorten.','The first centre bears the shared development cost. An operator runs the approved version at two sites.'),
- region:t('Mehrere Leitstellen teilen den technischen Betrieb. Jede verantwortet ihre Daten, Anbindung und Abnahme. Zwei Jahre Ausbau.','Centres share operations. Each is responsible for data, integration and acceptance. Two years of rollout.'),
- bund:t('Deutschland als Planungsfall. 16 Länder koordinieren die Einführung über sechs Jahre. Die Flotte ist eine erste Auswahl.','A scenario for Germany. Sixteen states coordinate deployment over six years. Vehicles represent an initial fleet.')
+ land:t('Sachsen als Beispiel. Fünf Leitstellen erproben die Assistenz zwei Jahre lang mit erfundenen Einsätzen in einem getrennten Netz. Teilnahme und Finanzierung sind offen.','Saxony as an example. Five centres would test the assistant on fictional incidents over two years on a separate network. Participation and funding are open.'),
+ region:t('Mehr Wachen und Fahrzeuge, eigene Abnahme je Leitstelle. Zwei Jahre Einführung, danach fünf volle Betriebsjahre.','More stations and vehicles with local acceptance. Two years of rollout followed by five full years of operation.'),
+ bund:t('Deutschland als Größenvergleich. Sechs Jahre Einführung und fünf volle Betriebsjahre. Die Stückzahlen sind Schätzungen.','Germany for scale. Six years of rollout and five full years of operation. Quantities are estimates.')
 };
 for(const a of document.querySelectorAll('a[href^="../"]:not([download])')){
   if(en)a.setAttribute('href',a.getAttribute('href').replace(/#|$/,m=>'?lang=en'+m));
 }
-const inputs=['zentren','wachen','wagen','satz','reserve','strom'];
+const inputs=['zentren','wachen','wagen','satz','reserve','strom','knoten','preis','leistung','stelle'];
 const selectors=[...document.querySelectorAll('[data-key]')];
 const esc=v=>'"'+String(v).replaceAll('"','""')+'"';
 let route,report;
 function read(){
   const p=vorgabe(route);
   for(const name of inputs)p[name]=el(name).valueAsNumber;
-  p.ki=el('kiOn').checked;p.dienst=el('dienst').checked;
+  p.dienst=el('dienst').checked;
   return p;
 }
 function url(){
@@ -43,34 +39,29 @@ function draw(){
     text('warning',t('Bitte Eingabe prüfen. ','Check this field. ')+i.parentElement.innerText.trim()+' ('+i.min+'–'+i.max+')');return;
   }
   const q=new URLSearchParams(en?'lang=en':'');
-  if(route!=='lokal')q.set('stufe',route);
+  if(route!=='land')q.set('stufe',route);
   const base=vorgabe(route);
-  for(const name of [...inputs,'ki','dienst'])if(p[name]!==base[name])q.set(name,String(+p[name]));
+  for(const name of [...inputs,'dienst'])if(p[name]!==base[name])q.set(name,String(+p[name]));
   if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(q.size?'?'+q:'')+location.hash);
   url();
   const c=kosten(p,lang);
-  const lines=c.year?[
+  const lines=[
     [t('Aufbau inkl. Reserve','Setup incl. reserve'),c.first],
     ...(c.ramp?[[t('Betrieb im Ausbau','Rollout operations'),c.ramp]]:[]),
-    [t('5 Jahre × ','5 years × ')+money(c.year),5*c.year]
-  ]:[[t('Arbeitszeit','Labour'),c.work],[t('Sachkosten','Non-labour costs'),c.build-c.work],...(c.margin?[[t('Reserve','Contingency'),c.margin]]:[])];
-  text('term',c.year?t('Aufbau und Betrieb bis Jahr 5 nach Vollausbau','Setup through year 5 after rollout'):t('Gesamter Versuch','Total trial cost'));
+    [c.years+t(' Jahre × ',' years × ')+money(c.year),c.years*c.year]
+  ];
+  text('term',route==='land'?t('Aufbau und 24 Monate Testbetrieb','Setup and 24 months of trial operations'):t('Aufbau, Einführung und 5 Betriebsjahre','Setup, rollout and 5 operating years'));
   text('total',money(c.total));
   el('parts').innerHTML=lines.map(([s,v])=>'<div><dt>'+s+'</dt><dd>'+money(v)+'</dd></div>').join('');
   el('strip').innerHTML=lines.map(([,v])=>'<span style="width:'+100*v/c.total+'%"></span>').join('');
-  text('extra',c.aiTotal?t('Davon entfallen auf die eigene KI ','Of this, local AI accounts for ')+money(c.aiTotal)+(c.year?t(' insgesamt. Pro Jahr im Vollbetrieb sind es ',' in total. Yearly at full scale, ')+money(c.aiYear):'')+'.':t('Diese Variante nutzt feste Regeln.','This option uses fixed rules.'));
-  const note=c.year?
-    t('Betriebsgruppen mit je bis zu fünf Leitstellen','Groups of up to five centres')+' · '+c.groups+'   /   '+t('Serverstandorte','Hosting sites')+' · '+2*c.groups+'   /   '+(p.ki?4*c.groups:0)+' GPUs. '+t('Pro Standort rechnen wir mit vorhandenen Räumen. Bei mehr als 30 Fahrzeugen je Leitstelle die Serverlast neu prüfen.','Existing facilities assumed. Reassess server load above 30 vehicles per centre.'):
-    t('Einzelversuch ohne laufenden Betrieb. Die Gemeindeübung für 1.854 € ist separat kalkuliert.','Standalone experiment with no ongoing operations. The €1,854 municipal exercise is separate.');
+  text('extra',t('Enthaltener KI-Anteil ','AI share included ')+money(c.aiTotal)+t(', davon Serverhardware ',', including server hardware of ')+money(c.hardware)+'.');
+  const note=c.groups+t(' Betriebsgruppen · ',' operating groups · ')+c.sites+t(' Standorte · ',' sites · ')+c.nodes+t(' KI-Server · ',' AI servers · ')+c.gpus+' GPUs · '+num(c.fte)+t(' Vollzeitstellen im Betrieb. Kapazität unter Spitzenlast nachweisen.',' operational FTEs. Peak capacity requires testing.');
   text('assumptions',note);
-  el('range').hidden=!c.year;
-  if(c.year){
-    const lower=kosten({...p,satz:80,reserve:15}).total;
-    const higher=kosten({...p,satz:125,reserve:40}).total;
-    text('range',t('Kostenvergleich bei gleicher Ausstattung. Mit 80 €/h und 15 % Reserve ergibt sich ','With the same equipment, €80/h and 15% contingency give ')+money(lower)+t(', mit 125 €/h und 40 % Reserve ','. At €125/h and 40% contingency the total is ')+money(higher)+t('. Diese Variation zeigt nur den Einfluss von Projektsatz und Reserve.','. Only the project rate and setup contingency vary.'));
-  }
+  const lower=kosten({...p,satz:80,reserve:15,preis:100000,stelle:110000}).total;
+  const higher=kosten({...p,satz:125,reserve:40,preis:200000,stelle:155000}).total;
+  text('range',t('Bei gleicher Stückzahl ergeben 80 €/h, 15 % Reserve, 100.000 € pro Server und 110.000 € je Stelle im Jahr ','At fixed quantities, €80/h, 15% contingency, €100,000 per server and €110,000 per annual FTE give ')+money(lower)+t('. Mit 125 €/h, 40 %, 200.000 € und 155.000 € sind es ','. At €125/h, 40%, €200,000 and €155,000 the total is ')+money(higher)+t('. Zwei Rechenbeispiele ohne Preisgarantie.','. These are scenarios. Prices may differ.'));
   const headings=[t('Leistung','Item'),t('Menge','Quantity'),t('Einzelpreis','Unit rate'),t('Betrag','Total')];
-  let out='',csv=[[t('Stufe','Scope'),p[lang]],[t('Mengen','Quantities'),note],[t('Preise','Prices'),t('EUR 2026 netto, Planwerte','2026 EUR excl. VAT, estimates')],[t('Aufbauzeit ab Labor (Monate)','Setup from lab (months)'),c.year?30:route==='labor'?6:0],[t('Ausbaujahre','Rollout years'),c.rampYears],[t('Reserve %','Contingency %'),c.margin?p.reserve:0],[]];
+  let out='',csv=[[t('Stufe','Scope'),p[lang]],[t('Mengen','Quantities'),note],[t('Preise','Prices'),t('EUR 2026 netto, Planwerte','2026 EUR excl. VAT, estimates')],[t('Volle Betriebsjahre','Full operating years'),c.years],[t('kW je Knoten','kW per server'),String(p.leistung).replace('.',en?'.':',')],['PUE',en?'1.4':'1,4'],[t('Ausbaujahre','Rollout years'),c.rampYears],[t('Reserve %','Contingency %'),p.reserve],[]];
   const val=v=>en?String(v):String(v).replace('.',',');
   for(const g of ['B','Y']){
     if(g==='Y'&&!c.year)continue;
@@ -86,31 +77,17 @@ function draw(){
     csv.push([label,sub],[]);
     out+='<tr><th scope="row">'+label+'</th><td colspan="3">'+money(sub)+'</td></tr></tbody></table>';
   }
-  csv.push([t('Reserve','Contingency'),c.margin],...lines,[t('Gesamt','Total'),c.total],[t('Davon eigene KI','Of which local AI'),c.aiTotal],[t('KI jährlich','Annual AI'),c.aiYear]);
+  csv.push([t('Reserve','Contingency'),c.margin],...lines,[t('Gesamt','Total'),c.total],[t('Davon eigene KI','Of which self-hosted AI'),c.aiTotal],[t('KI jährlich','Annual AI'),c.aiYear]);
   report='\ufeff'+csv.map(r=>r.map(esc).join(en?',':';')).join('\r\n')+'\r\n';
   el('rows').innerHTML=out;
 }
 function choose(id,custom){
   route=id;
   const p=vorgabe(id);
-  const prod=p.zentren>0;
-  const test=id==='labor'||prod;
   for(const b of selectors)b.setAttribute('aria-pressed',String(b.dataset.key===id));
-  for(const name of inputs){
-    const input=el(name);
-    if(name==='zentren'){
-      input.min=prod?(id==='bund'?'16':id==='region'?'2':'1'):'0';
-      input.max=id==='stelle'?'1':'400';
-      input.readOnly=id==='stelle';
-    }
-    input.value=p[name];
-    if(!input.validity.valid)input.value=p[name];
-  }
-  el('kiOn').checked=id==='lokal'||(id!=='start'&&custom?.get('ki')!=='0');
-  el('dienst').checked=prod&&custom?.get('dienst')==='1';
-  el('scope').hidden=el('duty-row').hidden=el('power-row').hidden=!prod;
-  el('reserve-row').hidden=!test;
-  el('opts').hidden=!test&&id!=='netz';
+  el('zentren').min=id==='bund'?'16':'2';
+  for(const name of inputs)el(name).value=p[name];
+  el('dienst').checked=custom?.get('dienst')==='1';
   if(custom)for(const name of inputs)if(custom.has(name)&&!el(name).readOnly&&!el(name).parentElement.closest('[hidden]')){
     el(name).value=custom.get(name);
     if(!el(name).validity.valid)el(name).value=p[name];
@@ -130,7 +107,7 @@ el('save').onclick=()=>{
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
 };
 const params=new URLSearchParams(location.search);
-choose(stufen.find(s=>s[0]===params.get('stufe'))?.[0]||'lokal',params);
+choose(stufen.find(s=>s[0]===params.get('stufe'))?.[0]||'land',params);
 addEventListener('hashchange',url);
 let opened=[];
 addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
