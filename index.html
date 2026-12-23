@@ -617,6 +617,11 @@ h2{letter-spacing:-.05em}
   .ausgaben a{font-size:17px}
 }
 
+.tonwahl{display:inline-flex;align-items:center;font-size:13px;gap:7px;min-height:40px;max-width:100%;min-width:0}
+.tonwahl select{color:var(--fg);border-bottom:1px solid var(--line);border-radius:0;font:inherit;max-width:min(13em,55vw);min-width:0;text-overflow:ellipsis;padding:7px 1px}
+.tonzeile button[data-spielt],.stimmen button[data-spielt]{color:var(--accent)}
+#stimmgruss{margin-bottom:10px}
+#brandTonInfo:empty{display:none}
 .stimmen details{border-top:1px solid var(--line)}
 .stimmen summary{color:var(--fg);font-size:19px;letter-spacing:-.025em;padding:16px 0}
 .stimmen summary:hover,.stimmen details[open] summary{color:var(--accent)}
@@ -1017,11 +1022,12 @@ h2{letter-spacing:-.05em}
       <div class="brandtext">
         <div aria-live="polite" aria-atomic="true" id="brandsatz">
           <div class="sprechrolle" id="sprechrolle"><span data-en="November · In your ear">November · Im Ohr</span></div>
-          <blockquote id="brandwort"><span data-en="“Your teammate saw someone at the window behind this wall eight seconds ago. Current location unknown.”">„Deine Kameradin hat vor acht Sekunden jemanden am Fenster hinter dieser Wand gesehen. Aktuelle Position unbekannt.“</span></blockquote>
+          <blockquote id="brandwort"><span data-en="“Your teammate saw someone at the window behind this wall eight seconds ago. I don’t know where they are now.”">„Deine Kameradin hat vor acht Sekunden jemanden am Fenster hinter dieser Wand gesehen. Wo die Person jetzt ist, weiß ich nicht.“</span></blockquote>
           <p id="sichtText"><span data-en="The raised hand is a symbol. I place it where the window would appear in your field of view. The outline does not track the person.">Die erhobene Hand ist ein Symbol. Ich blende sie dort ein, wo das Fenster in deinem Blickfeld läge. Die Linie folgt der Person nicht.</span></p>
         </div>
         <div class="tonzeile">
           <button type="button" id="brandTon" class="minor" hidden><svg aria-hidden="true" class="i"><use href="#nv-ton"/></svg> <span data-en="Listen">Anhören</span></button>
+          <label class="tonwahl" hidden><span data-en="Voice">Stimme</span> <select></select></label>
           <span id="brandTonInfo" role="status"></span>
         </div>
         <div class="bprobe" hidden>
@@ -1049,8 +1055,11 @@ h2{letter-spacing:-.05em}
   <div class="lernort">
     <div class="eyebrow"><span data-en="Six fictional incidents">Sechs fiktive Einsätze</span></div>
     <h2 id="stimmfrage"><span data-en="The voice in your ear">Die Stimme in deinem Ohr</span></h2>
-    <p class="uferfrage"><span data-en="What if you could stay with one person and still keep the whole incident in view?">Was wäre, wenn du bei einem einzigen Menschen bleiben und trotzdem den ganzen Einsatz überblicken könntest?</span></p>
-    <p><span data-en="At a fire, someone counts hotel guests. Dispatch takes a call from the night porter. The laundry staff have just changed shifts. What do we notice when we listen to all three?">Bei einem Brand zählt jemand die Hotelgäste. Die Leitstelle hört den Nachtportier. In der Wäscherei hat gerade die Schicht gewechselt. Was fällt erst auf, wenn wir alle drei hören?</span></p>
+    <p class="uferfrage" id="stimmgruss"><span data-en="“I’m November. Sometimes one person needs your undivided attention. That’s when I listen for you.”">„Ich bin November. Manchmal braucht ein Mensch deine ganze Aufmerksamkeit. Dann höre ich für dich mit.“</span></p>
+    <div class="tonzeile">
+      <button id="stimmprobe" type="button" class="minor" hidden><svg aria-hidden="true" class="i"><use href="#nv-ton"/></svg> <span data-en="Hear November">November anhören</span></button>
+      <label class="tonwahl" hidden><span data-en="Voice">Stimme</span> <select></select></label>
+    </div>
     <div class="actions">
       <a href="#lage" class="minor"><span data-en="Open incident map">Zur Lagekarte</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></a>
       <a href="#lernen" class="minor"><span data-en="What I want to learn">Was ich lernen möchte</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></a>
@@ -1061,45 +1070,45 @@ h2{letter-spacing:-.05em}
         <summary>01 &nbsp; <span data-en="Building fire">Gebäudebrand</span></summary>
         <p><span data-en="All 48 hotel guests are outside. Can command account for the whole building?">Alle 48 Hotelgäste stehen draußen. Kann die Einsatzleitung für das ganze Gebäude Entwarnung geben?</span></p>
         <p><span data-en="The night porter unlocked the laundry for the night shift just before the alarm.">Der Nachtportier hat kurz vor dem Alarm die Wäscherei für die Nachtschicht aufgeschlossen.</span></p>
-        <blockquote><span data-en="“All guests are accounted for. Has anyone seen the laundry staff?”">„Die Gästeliste ist vollständig. Wer hat die Nachtschicht der Wäscherei gesehen?“</span></blockquote>
+        <blockquote><span data-en="“All the guests are outside. One more question. Has anyone seen the night shift from the laundry?”">„Alle Gäste sind draußen. Eine Frage hab ich noch. Wer hat die Nachtschicht der Wäscherei gesehen?“</span></blockquote>
         <button class="line" hidden><svg aria-hidden="true" class="i"><use href="#nv-play"/></svg> <span data-en="Play message">Hinweis anhören</span></button>
       </details>
       <details name="einsatzstimmen">
         <summary>02 &nbsp; <span data-en="Police">Polizei</span></summary>
         <p><span data-en="A family has launched a public search for their adult daughter. She contacts the police. What can her family be told?">Eine Familie sucht öffentlich nach ihrer erwachsenen Tochter. Die Frau meldet sich bei der Polizei. Was darf die Familie erfahren?</span></p>
         <p><span data-en="She asks the officer to tell her family she is alive and to keep her address private.">Im Gespräch bittet sie um ein Lebenszeichen an ihre Familie. Ihre Adresse soll vertraulich bleiben.</span></p>
-        <blockquote><span data-en="“She wants her family to know she is alive. She wants her location kept private.”">„Sie möchte ihrer Familie sagen, dass sie lebt. Ihren Aufenthaltsort möchte sie schützen.“</span></blockquote>
+        <blockquote><span data-en="“She wants her family to know she’s alive. She’d like her address kept private.”">„Sie möchte, dass ihre Familie weiß, dass sie lebt. Ihre Adresse soll vertraulich bleiben.“</span></blockquote>
         <button class="line" hidden><svg aria-hidden="true" class="i"><use href="#nv-play"/></svg> <span data-en="Play message">Hinweis anhören</span></button>
       </details>
       <details name="einsatzstimmen">
         <summary>03 &nbsp; <span data-en="Technical relief · THW">THW</span></summary>
         <p><span data-en="The care home plans to assemble on the sports field. The flood plan names a western retention area.">Der Sportplatz ist als Sammelpunkt für ein Pflegeheim eingeplant. Im Hochwasserplan steht „Rückhaltefläche West“.</span></p>
         <p><span data-en="The two areas coincide when the maps are overlaid. Which plan is current?">Legt man beide Karten übereinander, decken sich die Flächen. Welche Planung gilt noch?</span></p>
-        <blockquote><span data-en="“The care home’s assembly point is on land designated to hold floodwater.”">„Der Sammelplatz des Pflegeheims liegt auf der Fläche, die das Wasser aufnehmen soll.“</span></blockquote>
+        <blockquote><span data-en="“I’ve compared the maps. The care home’s meeting point is right where the floodwater is meant to collect.”">„Ich habe beide Karten verglichen. Der Sammelplatz des Pflegeheims liegt mitten auf der Rückhaltefläche.“</span></blockquote>
         <button class="line" hidden><svg aria-hidden="true" class="i"><use href="#nv-play"/></svg> <span data-en="Play message">Hinweis anhören</span></button>
       </details>
       <details name="einsatzstimmen">
         <summary>04 &nbsp; <span data-en="Ambulance">Rettungswagen</span></summary>
         <p><span data-en="The handover says “Onset 08:10”. Which event did the daughter mean?">In der Übergabe steht „Beginn 08:10“. Von welcher Uhrzeit spricht die Tochter?</span></p>
         <p><span data-en="She walked in at ten past eight. Her father’s speech had already changed.">Um zehn nach acht kam sie zur Tür herein. Da sprach ihr Vater schon anders.</span></p>
-        <blockquote><span data-en="“His daughter noticed the change at eight ten. We don’t know when it began.”">„Um acht Uhr zehn hat die Tochter es bemerkt. Wann es anfing, ist offen.“</span></blockquote>
+        <blockquote><span data-en="“His daughter noticed the change at eight ten. We don’t yet know when it began.”">„Um acht Uhr zehn hat seine Tochter die Veränderung bemerkt. Wann sie begann, wissen wir noch nicht.“</span></blockquote>
         <button class="line" hidden><svg aria-hidden="true" class="i"><use href="#nv-play"/></svg> <span data-en="Play message">Hinweis anhören</span></button>
       </details>
       <details name="einsatzstimmen">
         <summary>05 &nbsp; <span data-en="Mountain rescue">Bergrettung</span></summary>
         <p><span data-en="A dot on the map is moving downhill. Is the missing hiker on his way back?">Der letzte Punkt auf der Karte wandert talwärts. Ist der vermisste Wanderer schon auf dem Rückweg?</span></p>
         <p><span data-en="His companion calls from the hut. He has both phones in his pack.">Sein Begleiter meldet sich von der Hütte. Er hat beide Telefone im Rucksack.</span></p>
-        <blockquote><span data-en="“The dot tracks the phone. His companion has it.”">„Der Punkt folgt dem Telefon. Das hat sein Begleiter bei sich.“</span></blockquote>
+        <blockquote><span data-en="“The dot you see tracks the phone. His companion has both phones with him.”">„Der Punkt, den du siehst, folgt dem Telefon. Sein Begleiter hat beide Handys bei sich.“</span></blockquote>
         <button class="line" hidden><svg aria-hidden="true" class="i"><use href="#nv-play"/></svg> <span data-en="Play message">Hinweis anhören</span></button>
       </details>
       <details name="einsatzstimmen">
         <summary>06 &nbsp; <span data-en="Sea rescue">Seenotrettung</span></summary>
         <p><span data-en="Three people were aboard the yacht. The rescue boat reports three survivors. Is everyone accounted for?">Drei Menschen waren auf der Yacht. Das Rettungsboot meldet drei Gerettete. Sind alle da?</span></p>
         <p><span data-en="One survivor says he swam over from a neighbouring boat to help.">Einer der Geretteten erzählt, er sei vom Nachbarboot zu Hilfe geschwommen.</span></p>
-        <blockquote><span data-en="“One of the three came from the other boat. Who from the yacht is accounted for?”">„Einer der drei kam vom Nachbarboot. Wer von der Yacht ist bisher erfasst?“</span></blockquote>
+        <blockquote><span data-en="“One of the three says he came from the other boat. Who have we accounted for from the yacht?”">„Einer der drei sagt, er kam vom Nachbarboot. Wen von der Yacht haben wir schon erfasst?“</span></blockquote>
         <button class="line" hidden><svg aria-hidden="true" class="i"><use href="#nv-play"/></svg> <span data-en="Play message">Hinweis anhören</span></button>
       </details>
-    <p class="note" id="tonstatus" role="status"><span data-en="Scripted examples. Listen if your device has a matching local voice.">Geschriebene Beispiele. Mit passender lokaler Gerätestimme auch hörbar.</span></p>
+    <p class="note" id="tonstatus" role="status"><span data-en="Fictional messages. Your device provides the voice.">Fiktive Meldungen. Die Stimme kommt von deinem Gerät.</span></p>
   </div>
   <div class="lernprobe">
     <blockquote><span data-en="Technology should grow with us.">Technologie soll an uns wachsen.</span></blockquote>
@@ -1937,52 +1946,120 @@ if(flut>=0){
   };
 }
 
-// Nur auf Wunsch und nur mit einer lokal gemeldeten Stimme. Kein Mikrofon.
+// Nur lokale Stimmen der Seitensprache, nur nach Tastendruck. Keine Aufnahme.
 (()=>{
   const synth=window.speechSynthesis;
-  const buttons=[...document.querySelectorAll('.stimmen button, #brandTon')];
-  const status=el('tonstatus'),original=status.textContent;
+  const buttons=[...document.querySelectorAll('#brandTon, #stimmprobe, .stimmen button')];
+  const selectors=[...document.querySelectorAll('.tonwahl select')];
+  const status=el('tonstatus'), original=status.textContent, fire=el('brandTonInfo');
   const fallback=t('Nur Text · keine passende lokale Stimme verfügbar.','Text only · no matching local voice available.');
-  const fireInfo=el('brandTonInfo');
+  const failed=t('Wiedergabe fehlgeschlagen. Der Text bleibt lesbar.','Playback failed. You can still read the text.');
   if(!synth||!window.SpeechSynthesisUtterance){status.textContent=fallback;return}
-  let active,voice;
-  function refresh(){
-    const next=synth.getVoices().find(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===t('de','en'));
-    if(!next)stop();
-    voice=next;
-    for(const b of buttons)b.hidden=!voice;
-    status.textContent=voice?original:fallback;
-    fireInfo.textContent='';
+
+  // Das Gerät liefert keine einheitlichen Stimmlabels. Namen sind nur ein Anhaltspunkt.
+  const preferred=t(
+    ['katja','petra','anna','helena','marlene','vicki','hedda','sandra','marie'],
+    ['aria','jenny','samantha','ava','sonia','susan','serena','zira','hazel','karen','moira','nicky']
+  );
+  const locale=t('de-DE','en-US');
+  const lang=v=>v.lang.replaceAll('_','-').toLowerCase();
+  const key=v=>JSON.stringify([lang(v),v.voiceURI||v.name]);
+  function score(v){
+    const words=(v.name||'').toLowerCase().split(/[^a-z]+/);
+    const rank=preferred.findIndex(name=>words.includes(name));
+    const named=rank>=0?100-rank:words.includes('female')?85:0;
+    const quality=words.some(w=>['natural','premium','enhanced','erweitert'].includes(w))?15:0;
+    return named+quality+(lang(v)===locale.toLowerCase()?10:0)+(v.default?2:0);
   }
-  function stop(cancel=true){
+
+  let voices=[], choice='', active=null;
+  function refresh(){
+    const local=synth.getVoices().filter(v=>v.localService===true&&v.lang&&lang(v).split('-')[0]===t('de','en'));
+    voices=[...new Map(local.map(v=>[key(v),v])).values()].sort((a,b)=>score(b)-score(a));
+    const available=id=>voices.some(v=>key(v)===id);
+    if(active&&!available(key(active.voice)))stop();
+    if(choice&&!available(choice))choice='';
+    for(const select of selectors){
+      select.replaceChildren(new Option(t('Automatisch','Automatic'),''));
+      for(const v of voices)select.add(new Option(v.name||v.lang,key(v)));
+      select.value=choice;
+      select.closest('label').hidden=voices.length<2;
+    }
+    for(const button of buttons)button.hidden=!voices.length;
+    status.textContent=voices.length?original:fallback;
+    fire.textContent='';
+  }
+  function stop(){
     if(!active)return;
-    const {button,markup}=active;
+    const {button,markup,timer,msg}=active;
     active=null;
+    clearTimeout(timer);
     button.innerHTML=markup;
     delete button.dataset.spielt;
-    if(cancel)synth.cancel();
+    if(msg)synth.cancel();
+  }
+  for(const select of selectors)select.onchange=()=>{
+    stop();
+    choice=select.value;
+    for(const other of selectors)other.value=choice;
+  };
+
+  // Erst wenn ein Satz zu Ende ist, folgt die Denkpause. Kein zweiter Satz
+  // liegt bei einer Korrektur schon in der Warteschlange des Betriebssystems.
+  function speak(run,index){
+    if(active!==run)return;
+    const {parts,voice,role}=run;
+    const last=index===parts.length-1, question=parts[index].endsWith('?');
+    const msg=new SpeechSynthesisUtterance(parts[index]);
+    run.msg=msg;
+    msg.voice=voice;
+    msg.lang=voice.lang;
+    if(role==='radio'){
+      msg.rate=1;msg.pitch=1;
+    }else if(role==='hello'){
+      msg.rate=last ? 0.91 : 0.95;msg.pitch=last ? 0.96 : 1.02;
+    }else{
+      msg.rate=last ? 0.94 : 0.99;msg.pitch=question ? 1.03 : last ? 0.96 : 1;
+    }
+    function finish(error){
+      if(active!==run||run.msg!==msg)return;
+      run.msg=null;
+      if(error||last){
+        stop();
+        if(error)run.info.textContent=failed;
+        return;
+      }
+      const pause=role==='radio'?95:role==='hello'?260:parts[index+1].endsWith('?')?230:165;
+      run.timer=setTimeout(()=>speak(run,index+1),pause);
+    }
+    msg.onend=()=>finish(false);
+    msg.onerror=()=>finish(true);
+    try{synth.speak(msg)}catch{finish(true)}
   }
   for(const button of buttons){
-    const panel=button.closest('details');
+    const panel=button.closest('details'), visor=button.id==='brandTon';
     panel?.addEventListener('toggle',()=>{if(!panel.open&&active?.button===button)stop()});
     button.onclick=()=>{
       const toggle=active?.button===button;
       stop();
-      if(toggle||!voice)return;
-      const msg=new SpeechSynthesisUtterance((panel?panel.querySelector('blockquote'):el('brandwort')).textContent);
+      if(toggle||!voices.length)return;
+      const voice=voices.find(v=>key(v)===choice)||voices[0];
+      const quote=panel?panel.querySelector('blockquote'):el(visor?'brandwort':'stimmgruss');
+      const text=quote.textContent.trim().replace(/^[„“]|[“”]$/gu,'');
+      const parts=text.match(/[^.!?]+[.!?]?/gu).map(s=>s.trim());
+      const role=button.id==='stimmprobe'?'hello':visor&&el('brand').dataset.bild!=='2'?'radio':'november';
+      const info=visor?fire:status;
+      info.textContent=visor?'':original;
+      active={button,voice,role,parts,info,markup:button.innerHTML,timer:null,msg:null};
       button.dataset.spielt='ja';
-      msg.voice=voice; msg.lang=voice.lang;
-      active={button,markup:button.innerHTML,msg};
       button.textContent=t('Wiedergabe stoppen','Stop playback');
-      msg.onend=()=>{if(active?.msg===msg)stop(false)};
-      msg.onerror=()=>{if(active?.msg===msg){stop(false);(panel?status:fireInfo).textContent=fallback}};
-      synth.speak(msg);
+      speak(active,0);
     };
   }
   refresh();
   synth.addEventListener('voiceschanged',refresh);
-  document.addEventListener('november-stille',()=>stop());
-  addEventListener('pagehide',()=>stop());
+  document.addEventListener('november-stille',stop);
+  addEventListener('pagehide',stop);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
 })();
