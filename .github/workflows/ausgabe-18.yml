@@ -1,0 +1,45 @@
+name: November 18 · geprüfte Pages-Dateien bereitstellen
+on:
+  push:
+    branches: ['release/november-18-20261223']
+    paths: ['.github/workflows/ausgabe-18.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  prepare:
+    if: github.repository == 'AlexanderR1991/November' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Geprüftes Archiv aus Lauf 51456133163 verifizieren und ausschließlich Dateiobjekte bereitstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api repos/AlexanderR1991/November/actions/artifacts/17713509285/zip > "$RUNNER_TEMP/November.zip"
+          cd "$RUNNER_TEMP"
+          echo '64a111cf3e292375e61a55aab8a05cc84d0122ab505d34b3676ebf5e5b82c6d0  November.zip' | sha256sum --check
+          python3 - <<'PY'
+          # Only the approved public pages. No checkout, no execution of archive
+          # files, no branch updates and no deployment by the workflow.
+          from base64 import b64encode
+          from hashlib import sha256, sha1
+          from subprocess import check_output
+          from zipfile import ZipFile
+          from json import dumps, loads
+          files = [".nojekyll","November-Entscheidungsvorlage.pdf","November-Halt-finden-Eilenburg.pdf","November-Quellcode.zip","November-Soforthilfe-Deutschland.pdf","November-Soforthilfe-Eilenburg.pdf","November-Vision.pdf","November-Visionspapier.pdf","November.html","angebot/index.html","aufmerksamkeit/index.html","ausbau/index.html","einsatz/index.html","feuerwehr.html","forschung/index.html","fragen.en.tsv","fragen.tsv","index.html","labor.html","medizin/index.html","militaer/index.html","schrift/cormorant-garamond.txt","schrift/inter.txt","soforthilfe/index.html","teilen.png","vision/index.html","wache/LICENSE"]
+          old = {".nojekyll":"8b137891791fe96927ad78e64b0aad7bded08bdc","November-Entscheidungsvorlage.pdf":"c7620f4c8c680766d041c63ccdf8c5dd76af511f","November-Halt-finden-Eilenburg.pdf":"f66c48a2bede5a52a6476e113523fe3a8d752bfd","November-Quellcode.zip":"b7dde126414ffa84eef99f5d6e656a3cae9964f2","November-Soforthilfe-Deutschland.pdf":"2c749e8388a59e68fd3842432f850d44ea0b03da","November-Soforthilfe-Eilenburg.pdf":"ea35c6fd5af0c8befa8a43cbd0c1f69f1e34d408","November-Vision.pdf":"1dc559e2cb4bd0a8de266260184a4d534e4f6ec8","November-Visionspapier.pdf":"d4b48ab9945efb86bff9c1a966878a9290938075","November.html":"b7f99eeab3fe2b3fa22d4bdf2b13a51d8fb170f6","angebot/index.html":"27c648319369922c509aabdf347683ff32aa5f7c","aufmerksamkeit/index.html":"397f4bc0d674743aaf94f4df9e1ae95e57df5701","ausbau/index.html":"d00815f5337dc875019283ed1dbbb896724704e3","einsatz/index.html":"3c784a6b5d249b21d61f416b3f92b8baeed5bf2c","feuerwehr.html":"5561895abf52f7416ae903b7b4a7300e8c4224e5","forschung/index.html":"5c7ed1e3339c8dd6306266fac293e3b874728434","fragen.en.tsv":"2f2b73315e98085581b8692f21543db33f1b08f3","fragen.tsv":"4facf23f68c9c05674eb662ea6fd92b0d07ec24f","index.html":"8110fec0e43eda9d878eca66feb77b8e3d87859d","labor.html":"7f920462ddfedb666da90efff54351def5323522","medizin/index.html":"c21e84fde06198cd89e043768756d52990f8f8c2","militaer/index.html":"071a9a2785e5924488282c63f50b81f9f0ffd933","schrift/cormorant-garamond.txt":"507d70f4565352dbfcf2dfc9b42eb092b57c0be8","schrift/inter.txt":"21f6aff961064c2e429f570995e446bcdd555422","soforthilfe/index.html":"139c6bf4e5aeee18d1a05cb825f70501c0a1cafb","teilen.png":"7bec1c56020015479b307611208c7fd7d8d01acb","vision/index.html":"32d7b214c187fa961d9fde35a4e13238a2a6c7c4","wache/LICENSE":"a3bc09d0c76363dee8781647c7479b21b23027f6"}
+          with ZipFile('November.zip') as archive:
+              hashes = {p: d for d,p in (s.split('  ',1) for s in archive.read('SHA256SUMS').decode().splitlines())}
+              for path in files:
+                  filename = 'November/' + path
+                  data = archive.read(filename)
+                  assert sha256(data).hexdigest() == hashes[filename]
+                  oid = sha1(b'blob %d\0'%len(data) + data).hexdigest()
+                  if oid != old[path]:
+                      obj = dumps(dict(content=b64encode(data).decode(),encoding='base64')).encode()
+                      uploaded = loads(check_output(['gh','api','repos/AlexanderR1991/November/git/blobs','--input','-'], input=obj))
+                      assert oid == uploaded['sha']
+                  print('PAGES18',oid,len(data),path,flush=True)
+          PY
