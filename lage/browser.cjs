@@ -61,6 +61,27 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await q('#cases button').count(),4);
       assert.equal(await q('nav a:last-child').getAttribute('href'),'./militaer/'+suffix);
       assert.equal(await q('#vision').getAttribute('href'),'./vision/'+suffix);
+      const docs = q('#halt-finden a[download]');
+      const pdfs = ["November-Soforthilfe-Eilenburg.pdf", "November-Halt-finden-Eilenburg.pdf"];
+      assert.deepEqual(await docs.evaluateAll(a=>a.map(x=>x.getAttribute('href'))),pdfs.map(f=>'./'+f));
+      assert.equal(await q('#halt-finden .read').getAttribute('href'),'soforthilfe/');
+      assert.equal(await q('#halt-finden .buch img').evaluate(img=>img.naturalWidth>300),true);
+      if(width===390){
+        for(const [i,file] of pdfs.entries()){
+          const [download]=await Promise.all([p.waitForEvent('download'),docs.nth(i).press('Enter')]);
+          assert.equal(download.suggestedFilename(),file);
+          assert.deepEqual(readFileSync(await download.path()),readFileSync(require('node:path').join(__dirname,'..',file)));
+        }
+      }
+      if(lang==='de'){
+        await Promise.all([p.waitForURL(root+'soforthilfe/'),enter('#halt-finden .read')]);
+        await fit('Soforthilfe '+width);
+        assert.equal(await q('nav a').count(),7);
+        await enter('nav a[href="#blatt-4"]');
+        assert.equal(new URL(p.url()).hash,'#blatt-4');
+        assert.match(await q('#blatt-4').innerText(),/03423.685594/);
+        await Promise.all([p.waitForURL(root+'#halt-finden'),enter('header a')]);
+      }
       await enter('.intro a[href="#lernen"]');
       assert.equal(new URL(p.url()).hash,'#lernen');
       assert.equal(await q('#lernfrage').innerText(),lang==='de'?'Was ich lernen möchte':'What I want to learn');

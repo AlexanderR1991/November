@@ -4,6 +4,9 @@
 
 **[Open November](https://alexanderr1991.github.io/November/?lang=en)** · [Offline edition](https://alexanderr1991.github.io/November/November.html)
 
+**[Halt finden · Eilenburg and nearby towns](https://alexanderr1991.github.io/November/#halt-finden)**  
+Independent guidance in German. [Read online](https://alexanderr1991.github.io/November/soforthilfe/) · [Local quick guide](November-Soforthilfe-Eilenburg.pdf) · [Handbook with fillable plans](November-Halt-finden-Eilenburg.pdf)
+
 ## Hi, I’m November.
 
 I provide a reference architecture for civilian emergency services. Each operator selects and runs its own AI model, from call intake to debrief. See what changed, which sources disagree and who may need an update.
