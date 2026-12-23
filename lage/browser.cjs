@@ -82,7 +82,7 @@ module.exports=async function pruefeLage(p,root){
         assert.match(await q('#blatt-4').innerText(),/03423.685594/);
         await Promise.all([p.waitForURL(root+'#halt-finden'),enter('header a')]);
       }
-      await enter('.intro a[href="#lernen"]');
+      await enter('#stimme a[href="#lernen"]');
       assert.equal(new URL(p.url()).hash,'#lernen');
       assert.equal(await q('#lernfrage').innerText(),lang==='de'?'Was ich lernen möchte':'What I want to learn');
       assert.match(await q('#lernen').innerText(),/Hainichen/);
@@ -94,6 +94,52 @@ module.exports=async function pruefeLage(p,root){
       assert(await q('#cases button:focus').count());
       await q('#cases button').first().press('Enter');
       await enter('.intro .primary');
+      assert.equal(new URL(p.url()).hash,'#brand');
+      const outline=q('#bKontur');
+      const frame=async (i,sec,scene)=>{
+        assert.equal(await q('#zeitbild').textContent(),'00:'+sec);
+        assert.equal(await q('#brand [aria-pressed=true][data-akt]').getAttribute('data-akt'),String(i));
+        assert.deepEqual(await q('#brand [data-szene]').evaluateAll(els=>els.filter(e=>getComputedStyle(e).display!=='none').map(e=>e.dataset.szene)),[scene]);
+        assert.equal(await outline.isVisible(),i===2);
+        await fit(name+' Brand '+i);
+      };
+      assert.equal(await q('#brandTitel').innerText(),lang==='de'?'Wir erweitern die Sinne des Menschen.':'We extend the human senses.');
+      await frame(2,'08','flur');
+      assert.equal(await q('#zweiBrand').innerText(),lang==='de'?'Empfangen':'Received');
+      assert.match(await q('#brandwort').innerText(),lang==='de'?/acht Sekunden/:/eight seconds/);
+      await enter('#gegenprobeBrand');
+      assert(await outline.isHidden());
+      assert.match(await q('#sichtText').innerText(),/214/);
+      await enter('#gegenprobeBrand');
+      assert(await outline.isVisible());
+      assert.match(await q('#sichtText').innerText(),lang==='de'?/Symbol/:/symbol/);
+      await enter('#weiterBrand');
+      await frame(3,'12','flur');
+      assert(await q('#gegenprobeBrand').isHidden());
+      assert.match(await q('#sichtText').innerText(),/offline/);
+      assert.match(await q('#zweiBrand').innerText(),/Offline/);
+      assert.equal(await q('#einsBrand').innerText(),lang==='de'?'Empfangen':'Received');
+      await enter('#weiterBrand');
+      await frame(0,'00','hof');
+      await q('[data-akt="0"]').press('ArrowRight');
+      await frame(1,'03','dach');
+      await enter('[data-akt="2"]');
+      await frame(2,'08','flur');
+      await enter('#brandTechnik summary');
+      assert.equal(await q('#brandTechnik h3:visible').count(),3);
+      await fit(name+' Technik');
+      await enter('#brandTechnik summary');
+      await enter('#ablaufBrand');
+      await p.keyboard.press('Escape');
+      assert.equal(await q('#brand').getAttribute('data-bild'),'0');
+      assert.notEqual(await q('#ablaufBrand').getAttribute('aria-label'),'Pause');
+      if(width===390 && lang==='de'){
+        await enter('#ablaufBrand');
+        await p.waitForFunction(()=>document.querySelector('#brand').dataset.bild==='2',null,{timeout:15000});
+        await frame(2,'08','flur');
+        assert.equal(await q('#ablaufBrand').getAttribute('aria-label'),'Bis zum Visier abspielen');
+      }
+      await enter('.intro a[href="#stimme"]');
       assert.equal(new URL(p.url()).hash,'#stimme');
       const stories=q('.stimmen details');
       assert.equal(await stories.count(),6);
@@ -184,6 +230,15 @@ module.exports=async function pruefeLage(p,root){
       console.log(name,'· 4 Fälle, Fassung, Rolle, Übersicht und Rückwege geprüft');
     }
   }
+  // Auch ohne Skript bleiben die Szene und die Erklärung zugänglich.
+  const staticPage=await p.context().browser().newPage({javaScriptEnabled:false,viewport:{width:320,height:640}});
+  try{
+    await staticPage.goto(root+'#brand');
+    assert(await staticPage.locator('#bKontur').isVisible());
+    assert(await staticPage.locator('#brand button:visible').count()===0);
+    await staticPage.locator('#brandTechnik summary').press('Enter');
+    assert.equal(await staticPage.locator('#brandTechnik h3:visible').count(),3);
+  }finally{await staticPage.close()}
   // Ausschließlich Teststimmen. Keine echte Audioausgabe im Prüflauf.
   const audio=await p.context().browser().newPage({reducedMotion:'reduce'});
   audio.setDefaultTimeout(5000);
@@ -205,6 +260,8 @@ module.exports=async function pruefeLage(p,root){
     for(const lang of ['de-DE','en-US']){
       await audio.goto(root+'?lang='+lang.slice(0,2)+'#stimme');
       const b=audio.locator('.stimmen button').first();
+      const visor=audio.locator('#brandTon');
+      assert(await visor.isHidden());
       assert(await b.isHidden());
       await audio.evaluate(l=>window.localVoice(l),lang);
       assert(await b.isVisible());
@@ -217,6 +274,11 @@ module.exports=async function pruefeLage(p,root){
       await audio.locator('.stimmen summary').nth(1).press('Enter');
       await audio.waitForFunction(()=>window.calls.length===4,null,{timeout:3000});
       assert.deepEqual(await audio.evaluate(()=>window.calls.slice(2)),[[true,lang,quote],'stop']);
+      await visor.scrollIntoViewIfNeeded();
+      const lastSeen=await audio.locator('#brandwort').textContent();
+      await visor.press('Enter');
+      await audio.locator('#weiterBrand').press('Enter');
+      assert.deepEqual(await audio.evaluate(()=>window.calls.slice(4)),[[true,lang,lastSeen],'stop']);
     }
   }finally{await audio.close()}
   await p.goto(root+'?lang=en#N435').catch(e=>{if(!e.message.includes('ERR_ABORTED'))throw e});

@@ -17,6 +17,8 @@ Du kniest neben einem Verletzten. Während du bei ihm bleibst, könnte ich verfo
 
 November ist eine öffentlich einsehbare Referenzarchitektur für zivile KI-Assistenz. Die Idee reicht vom Gebäudebrand über Polizei, THW und Rettungsdienst bis zur Berg- und Seenotrettung. Der Mensch entscheidet, wer was hören darf. Jede Einsatzkraft kann die Stimme abschalten.
 
+**Wir erweitern die Sinne des Menschen.** Im verrauchten Flur siehst du eine Wand. Deine Kameradin im Hof sieht eine Hand am Fenster. In der [Vorschau der Feuerwehrszene](brand/visier.jpg) markiert eine gestrichelte Kontur die letzte Sichtung. Auf der Startseite kannst du die Kontur ausblenden und eine Korrektur einspielen. Dein Trupp erhält sie. Beim zweiten Trupp bricht die Verbindung ab.
+
 **[Sechs fiktive Einsätze](https://alexanderr1991.github.io/November/#stimme)** · Geschriebene Hinweise, auf Wunsch mit passender lokaler Gerätestimme. Die KI im Rechenzentrum ist ein Entwurf.
 
 **[Lagekarte ausprobieren](https://alexanderr1991.github.io/November/#lage)** · [Visionspapier in zwölf Kapiteln](https://alexanderr1991.github.io/November/vision/) · [Pilotprojekt](https://alexanderr1991.github.io/November/#pilot)
