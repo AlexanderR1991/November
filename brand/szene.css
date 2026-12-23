@@ -1,8 +1,8 @@
-/* Gleiche Schrift und Ränder wie im hellen November. Nur die Einsatzbilder liegen im Dunkeln. */
-.brandfall{background:#f6f7f5;border-block:1px solid var(--line);padding-block:clamp(36px,4.5vw,76px)}
+/* Die zivile Startseite wechselt hier vom Porträt in die Maskenperspektive. */
+.brandfall{padding-block:clamp(36px,4.5vw,76px)}
 .brandfall h2{margin:18px 0 14px;font-size:clamp(34px,4.1vw,76px);line-height:1.04;text-wrap:balance}
 .buehne{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4.5vw,88px)}
-.bildfolge{min-width:0;background:#111719;color:#fff}
+.bildfolge{min-width:0;background:transparent;color:#fff}
 .sicht{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:5/3;container-type:inline-size}
 .sicht>svg{display:block;width:100%;height:100%}
 .glas{position:absolute;inset-inline:4%;display:flex;align-items:center;justify-content:space-between;font:500 clamp(10px,1.55cqw,17px)/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase;text-shadow:0 1px 5px #000}
@@ -21,12 +21,12 @@
 .filmtasten button:focus-visible{outline:2px solid #ff9367;outline-offset:-3px}
 .filmtasten .abspielen{display:grid;place-items:center;padding:0}
 .abspielen .i{height:22px;width:22px}
-.brandteam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:16px 0 0;background:#f6f7f5;color:var(--fg)}
+.brandteam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:16px 0 0;color:var(--fg)}
 .brandteam dt{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:clamp(12px,1vw,15px)}
-.brandteam dt:before{content:'';background:#3a4244;width:7px;height:7px;border-radius:50%;flex:none}
+.brandteam dt:before{content:'';background:#d7e1e4;width:7px;height:7px;border-radius:50%;flex:none}
 .brandteam div:not(:last-child) dt:after{content:'';flex:1;height:1px;background:var(--line)}
 .brandteam dd{margin:2px 0 0 15px;font-size:clamp(14px,1.1vw,18px);letter-spacing:-.02em}
-:is([data-bild="0"],[data-bild="1"]) .brandteam div+div dt:before{background:#f6f7f5;box-shadow:inset 0 0 0 1px #50595b}
+:is([data-bild="0"],[data-bild="1"]) .brandteam div+div dt:before{background:transparent;box-shadow:inset 0 0 0 1px #98a2a7}
 [data-bild="3"] .brandteam div:last-child dd{color:var(--accent)}
 [data-bild="3"] .brandteam div:last-child dt:before{background:var(--signal)}
 @media(max-width:520px){
@@ -80,3 +80,53 @@
   .bprobe{gap:4px 12px}.bprobe .minor{font-size:13px}
 }
 .brandvorspann{font-size:clamp(16px,1.35vw,22px);line-height:1.5;letter-spacing:-.02em;margin-bottom:clamp(20px,2.1vw,36px)}
+
+/* Einsatzansicht und vergrößerte Darstellung nutzen dieselbe Bühne. */
+.brandfall{--fg:#f4f6f5;--muted:#bcc4c8;--line:#40484c;--accent:#ff915d;--signal:#ff6833;
+  color-scheme:dark;background:#101517;color:var(--fg);border:0}
+.brandfall :focus-visible{outline-color:#ffad84}
+.brandfall h2{font-weight:600;letter-spacing:-.043em}
+.brandfall .eyebrow{color:#d5dcdf}
+.brandkopf{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brandkopf .minor{font:12px var(--mono);gap:10px;min-height:44px}
+.brandkopf .minor .i{width:18px;height:18px}
+.sicht{background:#050809}
+.filmtasten{border-bottom:1px solid var(--line);background:#171d20}
+.filmtasten button[aria-pressed=true]{background:#293236}
+.brandtext blockquote{margin:.65em 0;letter-spacing:-.036em}
+.brandtext .tonzeile{margin-block:12px 19px}
+.brandtext #brandTon{font-weight:600;color:#fff}
+.brandtext #brandTon:hover,.brandtext #brandTon[data-spielt],.brandtext #brandTon .i{color:var(--accent)}
+.brandtext .bprobe{padding-top:18px;gap:8px 16px}
+#gegenprobeBrand{border:1px solid #829096;border-radius:0;padding-inline:12px}
+#weiterBrand .i{color:var(--accent)}
+#brandTechnik summary{padding-inline:0}
+#visierRahmen{background:#090d0f;color:var(--fg);width:100vw;max-width:none;height:100vh;height:100dvh;
+  max-height:none;margin:0;border:0;padding:0 0 24px;overscroll-behavior:contain}
+#visierRahmen::backdrop{background:#090d0f}
+html:has(#visierRahmen[open]){overflow:hidden}
+#visierRahmen .brandkopf{background:#090d0f;position:sticky;top:0;z-index:2;min-height:48px;padding-inline:clamp(14px,3vw,56px)}
+#visierRahmen .buehne{display:block;width:min(100%,max(620px,calc((100dvh - 128px)*5/3)));margin:auto}
+#visierRahmen .bildfolge{margin:0}
+#visierRahmen .sicht{aspect-ratio:5/3}
+#visierRahmen .brandteam,#visierRahmen .brandtext{padding:18px clamp(14px,3vw,44px) 0}
+#visierRahmen .brandtext{max-width:none}
+#visierRahmen .brandtext blockquote{font-size:clamp(22px,2.3vw,36px);margin:10px 0}
+#visierRahmen .brandtext p{max-width:74ch}
+@media(max-width:520px){
+  .brandkopf .minor{gap:6px;font-size:11px}
+  .brandkopf .eyebrow{font-size:10px;letter-spacing:.045em}
+  .brandkopf .minor .i{width:16px;height:16px}
+  .brandfall h2{margin-top:12px}
+  .brandfall .bprobe{gap:8px 12px}
+  #visierRahmen .brandteam{gap:5px}
+}
+@media(max-width:355px){
+  .brandkopf .eyebrow{font-size:9px;gap:6px}
+  .brandkopf .minor{font-size:10px}
+  .brandfall .bprobe button{font-size:12px}
+}
+
+@media(max-width:600px) and (orientation:portrait){
+  #visierRahmen .sicht{aspect-ratio:1.25}
+}

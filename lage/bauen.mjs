@@ -56,6 +56,7 @@ function html(mil) {
   const content=read(mil?'militaer.html':'zivil.html')
     .replace('<!--BRAND-->',()=>read('../brand/szene.html').replace('<!--ZEICHNUNG-->',brandbild))
     .replaceAll(/@zitat:([a-z]+)@/g,(_,id)=>both('„'+texte[id].de+'“','“'+texte[id].en+'”'))
+    .replace('@helm@',()=>file('helm.jpg').toString('base64'))
     .replace('@handbuch@',()=>file('handbuch.png').toString('base64'))
     .replace('<!--AVATAR-->',`<figure class="avatar">
       <canvas id="avatar" role="img" width="1" height="1"></canvas>

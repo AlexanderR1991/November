@@ -56,6 +56,11 @@ module.exports=async function pruefeLage(p,root){
       assert(await q('header .pilot-link').isVisible());
       assert.equal(await q('header .pilot-link').getAttribute('href'),'./ausbau/'+suffix);
       assert.equal(await q('#vision h2').innerText(),lang==='de'?'Wer fehlt im Lagebild?':'Who’s missing from the picture?');
+      assert(await q('.helm img').evaluate(async img=>{
+        await img.decode();
+        return img.naturalWidth>=1200 && img.getBoundingClientRect().width>260;
+      }));
+      assert(await q('#stimme #avatar').isVisible());
       await avatar(lang);
       assert.equal(await q('html').getAttribute('lang'),lang);
       assert.equal(await q('#cases button').count(),4);
@@ -120,6 +125,29 @@ module.exports=async function pruefeLage(p,root){
         await fit(name+' Brand '+i);
       };
       assert.equal(await q('#brandTitel').innerText(),lang==='de'?'Wir erweitern die Sinne des Menschen.':'We extend the human senses.');
+      await frame(2,'08','flur');
+      // Bereits im Moment der Fokusrückgabe muss das aktive Bild wieder auf der Seite sein.
+      await q('#bildGross').evaluate(button=>{
+        button.addEventListener('focus',()=>{
+          if(document.querySelector('#visierRahmen .buehne'))button.dataset.zuFrueh='true';
+        });
+      });
+      await enter('#bildGross');
+      assert(await q('#visierRahmen[open] .sicht').isVisible());
+      await frame(2,'08','flur');
+      await enter('#gegenprobeBrand');
+      assert(await outline.isHidden());
+      await enter('#weiterBrand');
+      await frame(3,'12','flur');
+      await p.keyboard.press('Escape');
+      await p.waitForSelector('#bildGross:focus');
+      assert(await q('#visierRahmen').isHidden());
+      await frame(3,'12','flur');
+      await enter('#bildGross');
+      await enter('[data-akt="2"]');
+      await enter('#bildKlein');
+      await p.waitForSelector('#bildGross:focus');
+      assert.equal(await q('#bildGross').getAttribute('data-zu-frueh'),null);
       await frame(2,'08','flur');
       assert.equal(await q('#zweiBrand').innerText(),lang==='de'?'Empfangen':'Received');
       assert.match(await q('#brandwort').innerText(),lang==='de'?/acht Sekunden/:/eight seconds/);

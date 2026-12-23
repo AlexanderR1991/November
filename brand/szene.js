@@ -90,12 +90,33 @@
   });
   hide.onclick=()=>outline(!root.classList.contains('ohne'));
   next.onclick=()=>select((shot+1)%4);
+  // Bild, Sprecher und Zeitpunkt bleiben beim Wechsel in die Großansicht erhalten.
+  const gross=el('bildGross'), rahmen=el('visierRahmen'), buehne=root.querySelector('.buehne');
+  if(typeof rahmen.showModal==='function'){
+    gross.hidden=false;
+    gross.onclick=()=>{
+      rahmen.append(buehne);
+      rahmen.showModal();
+      rahmen.scrollTop=0;
+    };
+    function schliessen(){
+      if(!rahmen.open)return;
+      stop();
+      document.dispatchEvent(new Event('november-stille'));
+      // close() gibt den Fokus sofort zurück. Das close-Ereignis käme erst später.
+      rahmen.before(buehne);
+      rahmen.close();
+      gross.focus({preventScroll:true});
+    }
+    el('bildKlein').onclick=schliessen;
+    rahmen.addEventListener('cancel',e=>{e.preventDefault();schliessen()});
+  }
   el('brandTon').addEventListener('click',stop);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   addEventListener('pagehide',stop);
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
-    if(!entry.isIntersecting){
+    if(!entry.isIntersecting&&!rahmen.open){
       stop();
       if(el('brandTon').dataset.spielt)document.dispatchEvent(new Event('november-stille'));
     }
