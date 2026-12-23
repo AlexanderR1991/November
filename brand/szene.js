@@ -2,19 +2,20 @@
 (()=>{
   const root=el('brand'), play=el('ablaufBrand'), next=el('weiterBrand'), hide=el('gegenprobeBrand');
   const keys=[...root.querySelectorAll('[data-akt]')];
+  const zitat=id=>t('„','“')+funk[id].text+t('“','”');
   const frames=[
     [0,t('Hof · Außen','Courtyard · Outside'),t('Sichtkontakt · 2. OG','Visual contact · Floor 02'),
      t('Kameradin · Im Hof','Teammate · Courtyard'),
-     t('„Ich sehe jemanden am offenen Fenster. Zweites Obergeschoss, Mitte. Eine Hand ist oben.“','“I can see someone at the open window. Middle window, two floors up. One hand raised.”'),
+     zitat('hof'),
      t('Deine Kameradin sieht die Person. Im Flur siehst du nur die Wand. Ich würde festhalten, wer die Person wann und wo gesehen hat.','Your teammate can see the person. Inside the corridor, you see only the wall. I would keep a record of who saw the person, when and where.')],
     [3,t('Drohne · Fassade','Drone · Façade'),t('Sichtkontakt verloren','Visual contact lost'),
      t('Einsatzleitung · Zuordnung','Command · Matching the window'),
-     t('„Das mittlere Fenster ist B. Die Person sehe ich auf dem Drohnenbild nicht.“','“The middle window is B. I can’t see the person in the aerial image.”'),
+     zitat('drohne'),
      t('Rauch verdeckt die Sicht vom Hof. Die Drohne hilft mir, das Fenster im Plan zu finden. Die Einsatzleitung prüft die Zuordnung, bevor sie die Meldung für beide Trupps freigibt.','Smoke obscures the view from the courtyard. The drone helps me match the window to the plan. Command checks the match before releasing the report to both crews.')],
     [8,...['blick','beleg','sprechrolle','brandwort','sichtText'].map(id=>el(id).textContent)],
     [12,t('Visier · Innen','Visor · Inside'),t('Fenster unklar','Window uncertain'),
      t('Kameradin · Korrektur','Teammate · Correction'),
-     t('„Moment. Ich bin mir nicht mehr sicher, welches Fenster es war.“','“Wait. I’m no longer sure which window it was.”'),
+     zitat('korrektur'),
      t('Die Sichtung bleibt im Bericht. Dein Visier hat die Korrektur empfangen. Die Kontur verschwindet. Der zweite Trupp ist offline. Ob er die Korrektur erhalten hat, bleibt offen.','The sighting stays in the report. Your visor received the correction and cleared the outline. The second crew is offline. We don’t know whether they received the correction.')]
   ];
   const distribution=[

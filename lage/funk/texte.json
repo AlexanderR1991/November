@@ -1,0 +1,46 @@
+{
+  "gruss": {
+    "de": "Ich bin November. Manchmal braucht ein Mensch deine ganze Aufmerksamkeit. Dann höre ich für dich mit.",
+    "en": "I’m November. Sometimes one person needs your undivided attention. That’s when I listen for you."
+  },
+  "hof": {
+    "de": "Ich sehe jemanden! Zweiter Stock, mittleres Fenster. Eine Hand ist oben.",
+    "en": "I see someone! Two floors up, middle window. One hand raised."
+  },
+  "drohne": {
+    "de": "Fenster B. Auf dem Drohnenbild sehe ich niemanden.",
+    "en": "Window B. I can’t see anyone in the drone image."
+  },
+  "visier": {
+    "de": "Fenster B. Person vor acht Sekunden gesehen. Position unklar.",
+    "en": "Window B. Last seen eight seconds ago. Current position unknown."
+  },
+  "korrektur": {
+    "de": "Moment. Ich bin mir beim Fenster nicht mehr sicher.",
+    "en": "Correction. I’m no longer sure which window it was."
+  },
+  "brand": {
+    "de": "Alle Gäste draußen. Wer hat die Nachtschicht der Wäscherei gesehen?",
+    "en": "All guests are outside. Has anyone seen the laundry night crew?"
+  },
+  "polizei": {
+    "de": "Ihre Familie soll wissen, dass sie lebt. Ihre Adresse möchte sie für sich behalten.",
+    "en": "She’s alive. She wants her family to know. She wants her address kept private."
+  },
+  "thw": {
+    "de": "Der Sammelplatz liegt laut Hochwasserplan auf einer Rückhaltefläche.",
+    "en": "The flood plan puts the meeting point in a flood storage area."
+  },
+  "rettung": {
+    "de": "Acht Uhr zehn. Da hat seine Tochter es bemerkt. Beginn unklar.",
+    "en": "Eight ten. That’s when his daughter noticed. Onset unknown."
+  },
+  "berg": {
+    "de": "Das ist sein Handy. Sein Begleiter sagt, er hat beide Telefone bei sich.",
+    "en": "That dot is his phone. His companion says he’s carrying both phones."
+  },
+  "see": {
+    "de": "Drei gerettet. Einer sagt, er kam vom Nachbarboot. Sind alle von der Yacht erfasst?",
+    "en": "Three rescued. One says he came from the other boat. Is everyone from the yacht accounted for?"
+  }
+}
