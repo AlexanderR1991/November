@@ -7,16 +7,16 @@
     [0,t('Hof · Außen','Courtyard · Outside'),t('Sichtkontakt · 2. OG','Visual contact · Floor 02'),
      t('Kameradin · Im Hof','Teammate · Courtyard'),
      zitat('hof'),
-     t('Deine Kameradin sieht die Person. Im Flur siehst du nur die Wand. Ich würde festhalten, wer die Person wann und wo gesehen hat.','Your teammate can see the person. Inside the corridor, you see only the wall. I would keep a record of who saw the person, when and where.')],
+     t('Eine Hand hält sich am Sims fest. Die andere hebt sich aus dem Rauch. Deine Kameradin funkt, was sie sieht. Mit dieser Sichtung beginnt die Zeitangabe im Visier.','One hand grips the sill. The other rises through the smoke. Your teammate radios what she sees. The visor measures time from this sighting.')],
     [3,t('Drohne · Fassade','Drone · Façade'),t('Sichtkontakt verloren','Visual contact lost'),
      t('Einsatzleitung · Zuordnung','Command · Matching the window'),
      zitat('drohne'),
-     t('Rauch verdeckt die Sicht vom Hof. Die Drohne hilft mir, das Fenster im Plan zu finden. Die Einsatzleitung prüft die Zuordnung, bevor sie die Meldung für beide Trupps freigibt.','Smoke obscures the view from the courtyard. The drone helps me match the window to the plan. Command checks the match before releasing the report to both crews.')],
+     t('Rauch zieht vor das mittlere Fenster. Die Einsatzleitung gleicht das Drohnenbild mit dem Gebäudeplan ab. Eine zweite Sichtung der Person gibt es nicht.','Smoke drifts across the middle window. Command matches the drone image to the building plan. Nobody has seen the person a second time.')],
     [8,...['blick','beleg','sprechrolle','brandwort','sichtText'].map(id=>el(id).textContent)],
     [12,t('Visier · Innen','Visor · Inside'),t('Fenster unklar','Window uncertain'),
      t('Kameradin · Korrektur','Teammate · Correction'),
      zitat('korrektur'),
-     t('Die Sichtung bleibt im Bericht. Dein Visier hat die Korrektur empfangen. Die Kontur verschwindet. Der zweite Trupp ist offline. Ob er die Korrektur erhalten hat, bleibt offen.','The sighting stays in the report. Your visor received the correction and cleared the outline. The second crew is offline. We don’t know whether they received the correction.')]
+     t('Die Kontur verschwindet. Die Meldung über die Hand bleibt im Bericht, die Zuordnung zu Fenster B ist zurückgezogen. Trupp 2 ist offline. Ob die Korrektur dort ankam, ist offen.','The outline disappears. The report of a raised hand remains on record, but the link to window B has been withdrawn. Crew 2 is offline. We don’t know if they received the correction.')]
   ];
   const distribution=[
     t(['Meldung','Wartet','Wartet'],['Report','Waiting','Waiting']),

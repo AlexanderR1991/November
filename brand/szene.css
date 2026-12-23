@@ -1,15 +1,17 @@
-/* Gleiche Schrift und Ränder wie im hellen November. Nur die Zeichnung liegt im Dunkeln. */
+/* Gleiche Schrift und Ränder wie im hellen November. Nur die Einsatzbilder liegen im Dunkeln. */
 .brandfall{background:#f6f7f5;border-block:1px solid var(--line);padding-block:clamp(36px,4.5vw,76px)}
 .brandfall h2{margin:18px 0 14px;font-size:clamp(34px,4.1vw,76px);line-height:1.04;text-wrap:balance}
 .buehne{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4.5vw,88px)}
 .bildfolge{min-width:0;background:#111719;color:#fff}
 .sicht{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:5/3;container-type:inline-size}
 .sicht>svg{display:block;width:100%;height:100%}
-.glas{position:absolute;inset-inline:4%;display:flex;align-items:center;justify-content:space-between;font:500 clamp(10px,1.36cqw,17px)/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase;text-shadow:0 1px 5px #000}
+.glas{position:absolute;inset-inline:4%;display:flex;align-items:center;justify-content:space-between;font:500 clamp(10px,1.55cqw,17px)/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase;text-shadow:0 1px 5px #000}
 .glas.oben{top:5.7%}.glas.unten{bottom:5.5%}
 #zeitbild{font-size:1.24em;letter-spacing:.025em}
 #blick:before{content:'';display:inline-block;width:.58em;height:.58em;margin-right:.8em;background:#fa7340}
-#beleg{color:#ffd2af}
+#beleg{color:#ffdcaf}
+[data-bild="3"] #beleg{background:#ffb174;color:#171514;text-shadow:none;padding:3px 7px;font-weight:650}
+.sicht .glas{pointer-events:none;text-shadow:0 1px 3px #000,0 0 10px #000}
 .filmtasten{display:grid;grid-template-columns:.6fr repeat(4,1fr);border-top:1px solid #394144;align-items:stretch}
 .filmtasten button{position:relative;text-align:left;color:#c6cdcf;font-size:clamp(13px,1.12vw,18px);letter-spacing:-.02em;padding:13px 0 15px 10%;min-height:54px}
 .filmtasten b{display:block;font:11px/1.6 var(--mono);color:#a6b0b4}
@@ -70,7 +72,7 @@
 @media(max-width:520px){
   .brandfall .bildfolge{margin-inline:calc(-1 * var(--pad))}
   .brandfall h2{font-size:clamp(30px,8.5vw,40px)}
-  .sicht{aspect-ratio:1.29}
+  .sicht{aspect-ratio:1.52}
   .glas{letter-spacing:.045em;font-size:10px;inset-inline:5%}
   .filmtasten{grid-template-columns:44px repeat(4,minmax(0,1fr))}
   .filmtasten button{padding:10px 0 12px;text-align:center;font-size:clamp(11px,3vw,14px)}

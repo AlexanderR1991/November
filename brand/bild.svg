@@ -1,252 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
-<defs>
-  <linearGradient id="bBeton" x2=".95" y2=".24">
-    <stop stop-color="#343937"/><stop offset=".37" stop-color="#606665"/><stop offset=".72" stop-color="#353c3e"/><stop offset="1" stop-color="#1b2227"/>
-  </linearGradient>
-  <linearGradient id="bBoden" x2="0" y2="1">
-    <stop stop-color="#8f7664"/><stop offset=".35" stop-color="#464b4b"/><stop offset="1" stop-color="#161b1f"/>
-  </linearGradient>
-  <linearGradient id="bStahl" x2=".95" y2=".12">
-    <stop stop-color="#080f11"/><stop offset=".22" stop-color="#7c8179"/><stop offset=".28" stop-color="#303735"/><stop offset=".86" stop-color="#14191a"/><stop offset="1" stop-color="#737768"/>
-  </linearGradient>
-  <linearGradient id="bOrange" x2=".2" y2="1">
-    <stop stop-color="#321c1b"/><stop offset=".39" stop-color="#aa4224"/><stop offset=".7" stop-color="#ff7734"/><stop offset="1" stop-color="#ffdf95"/>
-  </linearGradient>
-  <linearGradient id="bFenster" x2=".38" y2="1">
-    <stop stop-color="#090e11"/><stop offset=".28" stop-color="#171f24"/><stop offset=".8" stop-color="#49575a"/><stop offset="1" stop-color="#262e33"/>
-  </linearGradient>
-  <linearGradient id="bHorizont" x2="0" y2="1">
-    <stop stop-color="#172125"/><stop offset=".5" stop-color="#485256"/><stop offset="1" stop-color="#11191e"/>
-  </linearGradient>
-  <radialGradient id="bSchein">
-    <stop stop-color="#ffdca3" stop-opacity=".96"/><stop offset=".24" stop-color="#ff8d42" stop-opacity=".72"/>
-    <stop offset=".6" stop-color="#ef5319" stop-opacity=".34"/><stop offset="1" stop-color="#df4016" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="bLicht">
-    <stop stop-color="#f6f7ee" stop-opacity=".9"/><stop offset=".42" stop-color="#e7f2ef" stop-opacity=".24"/><stop offset="1" stop-color="#d0ecef" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="bRand" r=".7">
-    <stop offset=".35" stop-color="#01060a" stop-opacity="0"/><stop offset=".72" stop-color="#060b0f" stop-opacity=".43"/><stop offset="1" stop-color="#030609" stop-opacity=".96"/>
-  </radialGradient>
-  <linearGradient id="bVerlauf" x2="0" y2="1">
-    <stop stop-color="#070d10" stop-opacity=".91"/><stop offset=".19" stop-color="#070d10" stop-opacity="0"/>
-    <stop offset=".8" stop-color="#070d10" stop-opacity="0"/><stop offset="1" stop-color="#070d10" stop-opacity=".96"/>
-  </linearGradient>
-  <filter id="bRauch" x="-25%" y="-50%" width="150%" height="200%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency=".009 .014" numOctaves="5" seed="23" result="luft"/>
-    <feDisplacementMap in="SourceGraphic" in2="luft" scale="205" xChannelSelector="R" yChannelSelector="G" result="dunst"/>
-    <feColorMatrix in="luft" result="luftMaske" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.5 0 0 0 -.72"/>
-    <feComposite in="dunst" operator="in" in2="luftMaske" result="wolkig"/>
-  </filter>
-  <filter id="bKorn" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" seed="11"/>
-    <feColorMatrix type="saturate" values="0"/>
-  </filter>
-  <filter id="bLeuchten" x="-30%" y="-30%" width="160%" height="160%">
-    <feGaussianBlur stdDeviation="4" result="g"/>
-    <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-  <pattern id="bFugen" patternUnits="userSpaceOnUse" width="160" height="68">
-    <path d="M0 0H160M0 34H160M80 0V34M0 34V68" stroke="#1b2022" opacity=".58" fill="none"/>
-    <path d="M0 1H160M0 35H160" stroke="#c1b6ab" opacity=".34"/>
-  </pattern>
-  <pattern id="bRaster" patternUnits="userSpaceOnUse" width="50" height="25">
-    <path d="M0 0L50 25M50 0L0 25" stroke="#bdcaca" stroke-width=".65" opacity=".35"/>
-  </pattern>
-  <!-- Eigenständige schematische Figur. Ursprung ist die Unterkante des Fensters. -->
-  <path id="bHand" d="M-65 -3Q-63 -16 -53 -26L-47 -78Q-47 -94 -31 -100L-17 -105 -15 -114Q-24 -121 -25 -136Q-29 -153 -18 -164Q-6 -175 9 -169Q25 -165 24 -143L22 -129Q20 -119 14 -115L16 -106L32 -99L48 -118L52 -156L48 -168L41 -179Q39 -184 43 -184L52 -177L49 -196Q49 -201 53 -199L58 -186L59 -206Q62 -211 64 -206L65 -186L70 -203Q74 -206 74 -200L71 -183L78 -193Q83 -196 81 -190L76 -175Q76 -167 69 -158L68 -121Q68 -107 58 -96L39 -71L47 -8L58 -4L56 1H-65Z"/>
-  <g id="bGlas">
-    <rect x="-93" y="-234" width="186" height="234" fill="#121619" stroke="#b4b3a5" stroke-width="2"/>
-    <rect x="-82" y="-224" width="164" height="212" fill="url(#bFenster)" stroke="#596260" stroke-width="6"/>
-    <path d="M0 -225V-15M-80 -161H80" stroke="#161c1e" stroke-width="10"/>
-    <path d="M4 -225V-15M-80 -155H80" stroke="#919694" stroke-width="2"/>
-    <path d="M-102 0H103V10H-102Z" fill="#858681"/><path d="M-98 10H99V24L-105 14Z" fill="#20282b"/>
-  </g>
-  <g id="bAsche" fill="#ffc88a">
-    <path d="M62 174l5 -9 -3 9M92 342l8 -13 -6 15M228 399l4 -6 -2 6M182 145l11 -14 -8 14M164 394l5 -9 -3 9M321 264l8 -14 -6 15M341 123l4 -7 -2 7M363 367l7 -15 -5 16M420 310l3 -4 -1 4M514 250l4 -5 -2 5M256 475l4 -13 -2 14M124 328l5 -5 -3 5M334 209l6 -6 -4 6"/>
-    <circle cx="70" cy="320" r="2"/><circle cx="112" cy="190" r="1.5"/><circle cx="310" cy="337" r="2"/>
-  </g>
-</defs>
-<!-- Blick vom Hof. -->
-<g data-szene="hof">
-  <rect width="1000" height="600" fill="url(#bBeton)"/>
-  <g transform="translate(0 60) skewY(-6)">
-    <path d="M0 -100H1000V700H0Z" fill="url(#bFugen)"/>
-    <path d="M0 96H1000M0 451H1000" stroke="#121a1d" stroke-width="21"/>
-    <path d="M0 84H1000M0 440H1000" stroke="#c4bdaa" stroke-width="7"/>
-    <path d="M69 -20V665M938 -20V665" stroke="#161d20" stroke-width="21"/>
-    <path d="M76 -20V665M945 -20V665" stroke="#878c84" stroke-width="4"/>
-    <use href="#bGlas" x="235" y="392"/><use href="#bGlas" x="785" y="392"/>
-    <use href="#bGlas" x="235" y="737"/><use href="#bGlas" x="510" y="737"/><use href="#bGlas" x="785" y="737"/>
-    <path d="M155 168H224V225H155ZM155 238H225V379H155ZM245 238H313V379H245Z" fill="url(#bOrange)"/>
-    <path d="M159 376Q117 317 191 235Q176 294 202 298Q231 230 265 196Q238 251 298 307L293 378Z" fill="#ffb553" filter="url(#bRauch)"/>
-    <ellipse cx="227" cy="317" rx="340" ry="250" fill="url(#bSchein)" opacity=".8"/>
-    <g transform="translate(510 392)">
-      <rect x="-110" y="-265" width="220" height="265" fill="#242425" stroke="#868a84" stroke-width="8"/>
-      <rect x="-96" y="-251" width="192" height="246" fill="url(#bOrange)"/>
-      <path d="M-98 -228L-142 -195V-5L-98 -23Z" fill="#282b2a" stroke="#a8a79a" stroke-width="6"/>
-      <path d="M98 -241L149 -214V4L98 -6Z" fill="#192128" stroke="#90958b" stroke-width="6"/>
-      <ellipse cx="-5" cy="-106" rx="203" ry="195" fill="url(#bSchein)"/>
-      <use href="#bHand" fill="#211e1d" stroke="#ffc28b" stroke-width="1.8"/>
-      <path d="M-45 -48L-34 -73L-32 -32L-46 -10M22 -133Q14 -140 12 -151Q9 -155 -10 -151L-14 -141" fill="#b0562f" opacity=".65"/>
-      <path d="M-124 0H124V13H-124Z" fill="#beb29b"/><path d="M-124 13H124L102 27H-124Z" fill="#181e20"/>
-      <path d="M-128 -238V-280H-92M128 -238V-280H92M-128 -19V24H-92M128 -19V24H92" fill="none" stroke="#ffe0bd" stroke-width="2"/>
-    </g>
-  </g>
-  <path d="M-130 -10Q180 17 371 107T722 54L717 167Q510 144 284 205T-90 394Z" fill="#161c1f" opacity=".94" filter="url(#bRauch)"/>
-  <path d="M15 449Q254 372 489 437T1041 220L1058 348Q572 576 340 522T-56 541Z" fill="#aeaba1" opacity=".62" filter="url(#bRauch)"/>
-  <use href="#bAsche"/>
-  <!-- Helm mit Nackenschutz und Atemluftflasche, Vordergrund links. -->
-  <g transform="translate(165 389) rotate(-12)">
-    <path d="M-183 293L-154 118Q-143 77 -74 61L63 47L155 100Q186 117 210 235Z" fill="#141b1d"/>
-    <path d="M-75 61Q-92 -61 19 -50L105 0L89 59L147 101L73 88L12 122Z" fill="#171c1e" stroke="#686052" stroke-width="4"/>
-    <path d="M-94 0Q-93 -99 -33 -112Q54 -136 93 -76L118 -31L144 -17Q165 -1 145 6L68 16L-90 51L-118 42Z" fill="#c6c2a8" stroke="#f4d5a7" stroke-width="4"/>
-    <path d="M-90 -5L-36 -14L-40 -86L-26 -97L-15 -19L76 -35L58 -91L76 -82L96 -28L129 -28L143 -18L-101 20Z" fill="#3c423f"/>
-    <path d="M-80 -16L-46 -22L-51 -65L-80 -54ZM-16 -46L55 -57L46 -82L-17 -71Z" fill="#e1af55"/>
-    <path d="M-106 36L140 -4M-68 113L-38 104L-9 204M110 100L158 118L193 181" fill="none" stroke="#a69e7e" stroke-width="7"/>
-    <path d="M-116 287V163Q-104 114 -60 119Q-21 118 -6 160V266Z" fill="url(#bStahl)" stroke="#111719" stroke-width="9"/>
-    <path d="M-114 182H-5" stroke="#c3b9a2" stroke-width="15"/>
-    <path d="M64 74L81 109L84 208M-140 121L-75 84" stroke="#060a0c" stroke-width="22" fill="none"/>
-    <ellipse cx="98" cy="7" rx="20" ry="26" fill="#282d2e" stroke="#86887c" stroke-width="5"/>
-  </g>
-</g>
-<!-- Die Drohne ordnet die Fassade zu. Sie sieht keine Person. -->
-<g data-szene="dach">
   <defs>
-    <g id="bGeschoss" fill="#192126" stroke="#92a29f" stroke-width="1.25">
-      <path d="M0 0H568V112H0Z" fill="#384446"/>
-      <path d="M0 6H568M0 101H568M190 6V100M378 6V100" fill="none" stroke="#687576"/>
-      <path d="M55 16H137V92H55ZM244 16H326V92H244ZM433 16H515V92H433Z"/>
-      <path d="M96 16V92M474 16V92M55 41H137M433 41H515M49 92H144M238 92H332M427 92H521" stroke-width="3"/>
-      <path d="M59 21V87M248 21V87M437 21V87" stroke="#656f72" stroke-width="3"/>
-    </g>
-    <g id="bRotor">
-      <ellipse rx="39" ry="9" stroke="#d7dddb" stroke-width="1.2" fill="#c5d4d8" fill-opacity=".09"/>
-      <path d="M-9 13V-1H9V13L3 17H-3Z" fill="url(#bStahl)" stroke="#c0cac5"/>
-      <path d="M-39 -2L-32 -5 0 -3 39 2 32 5 0 3Z" fill="#ccd6d2"/>
-    </g>
-  </defs>
-  <rect width="1000" height="600" fill="url(#bHorizont)"/>
-  <rect y="136" width="1000" height="464" fill="url(#bRaster)" opacity=".68"/>
-  <path d="M30 403L599 595L966 374M91 422L80 433L531 595" fill="none" stroke="#8c9b9b" stroke-width="2"/>
-  <path d="M148 86L587 236" fill="none" stroke="#bbcdcc" opacity=".46" stroke-dasharray="5 6"/>
-  <g transform="matrix(.89 .304 0 1 207 159)">
-    <use href="#bGeschoss"/><use href="#bGeschoss" y="112"/><use href="#bGeschoss" y="224"/>
-    <path d="M55 16H137V92H55Z" fill="url(#bOrange)"/>
-    <path d="M55 56H137M96 16V92" stroke="#763823" stroke-width="4"/>
-    <path d="M244 16H326V92H244Z" fill="#ff804a" fill-opacity=".16" stroke="#ff9662" stroke-width="3"/>
-    <path d="M242 12H258M242 12V28M330 12H314M330 12V28M242 96H258M242 96V80M330 96H314M330 96V80" stroke="#ffce96" stroke-width="3" fill="none"/>
-  </g>
-  <g transform="matrix(1 -.55 0 1 712.5 331.6)">
-    <path d="M0 0H234V336H0Z" fill="#1e282d" stroke="#85928f"/>
-    <path d="M0 112H234M0 224H234M25 0V336M212 0V336" stroke="#607072" stroke-width="2"/>
-    <path d="M78 15H149V101H78ZM78 128H149V214H78ZM78 240H149V326H78Z" fill="#0f191d" stroke="#607072"/>
-  </g>
-  <path d="M207 159L441 30.3L946.5 202.9L712.5 331.6Z" fill="#626f70" stroke="#adb9b8" stroke-width="1.8"/>
-  <path d="M222 157L443 40L929 205L711 321Z" fill="url(#bRaster)" stroke="#2b3738" stroke-width="5"/>
-  <g fill="#283638" stroke="#98a5a4" stroke-width="1.3">
-    <path d="M559 141L617 108L733 147V181L673 214L559 175Z"/>
-    <path d="M559 141L617 108L733 147L673 180Z" fill="#899493"/>
-    <path d="M673 180V214M565 151L661 184M565 156L661 189M565 161L661 194"/>
-    <path d="M459 102L489 86L519 96V143L489 160L459 150Z"/>
-    <path d="M459 102L489 86L519 96L489 113Z" fill="#a2afaa"/>
-  </g>
-  <ellipse cx="288" cy="228" rx="162" ry="133" opacity=".69" fill="url(#bSchein)"/>
-  <path d="M258 276Q224 150 95 120L62 -75L449 -72Q345 74 365 188L322 255Z" fill="#262b2c" filter="url(#bRauch)"/>
-  <path d="M238 448L424 249L497 274L497 350L424 325Z" fill="#ff8849" opacity=".1"/>
-  <path d="M424 249L238 448L497 350M424 325L238 448L497 274" fill="none" stroke="#ffb182" stroke-width="1.8" stroke-dasharray="6 6"/>
-  <g transform="translate(238 411)">
-    <path d="M-80 -28L8 4L82 -23M-72 13L2 -5L84 19" fill="none" stroke="#c6cecb" stroke-width="10"/>
-    <path d="M-80 -28L8 4L82 -23M-72 13L2 -5L84 19" fill="none" stroke="#091619" stroke-width="6"/>
-    <use href="#bRotor" x="-80" y="-40"/><use href="#bRotor" x="82" y="-35"/>
-    <use href="#bRotor" x="-72" y="1"/><use href="#bRotor" x="84" y="7"/>
-    <path d="M-40 56L-30 3H31L41 56M-48 54H-28M32 54H54" fill="none" stroke="#b3bfbc" stroke-width="5"/>
-    <path d="M-41 -11L-12 -27H27L47 -8L24 15L-15 18Z" fill="#c2cbc7" stroke="#263136" stroke-width="2"/>
-    <path d="M-41 -11L-6 2L47 -8L24 15L-15 18Z" fill="#354447"/>
-    <circle cy="33" r="15" fill="#192226" stroke="#b9c9c4" stroke-width="3"/>
-    <circle cx="7" cy="30" r="6" fill="#b3c5c6"/>
-  </g>
-  <g stroke="#ffbe92" stroke-width="1.8" fill="none">
-    <path d="M500 279L559 244H688"/>
-    <circle cx="500" cy="279" r="3" fill="#ffbe92"/>
-  </g>
-  <rect x="559" y="201" width="130" height="42" fill="#121b20" opacity=".95"/>
-  <text x="576" y="230" font-size="24" font-family="monospace" fill="#ffd7b4">02 / B</text>
-</g>
-<!-- Die Wand im Flur bleibt in beiden Varianten vollständig erhalten. -->
-<g data-szene="flur">
-  <defs>
-    <linearGradient id="bFlur" x2="1" y2=".08">
-      <stop stop-color="#b66c45"/><stop offset=".15" stop-color="#80766c"/>
-      <stop offset=".39" stop-color="#4f5656"/><stop offset=".85" stop-color="#283035"/><stop offset="1" stop-color="#182126"/>
+    <!-- Die beiden Außenansichten teilen sich eine Datei. Etwas Beschnitt hält die Bildkante aus dem Blickfeld. -->
+    <image id="bAussen" href="aussen.jpg" x="-4" width="1008" height="1209.6"/>
+    <linearGradient id="bRand" x2="0" y2="1">
+      <stop stop-color="#06090a" stop-opacity=".85"/>
+      <stop offset=".19" stop-color="#06090a" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#06090a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#06090a" stop-opacity=".95"/>
     </linearGradient>
-    <pattern id="bWand" patternUnits="userSpaceOnUse" width="72" height="86">
-      <path d="M0 0V86M71 0V86" stroke="#9ca098" stroke-width=".8" opacity=".12"/>
-      <circle cx="7" cy="13" r="1.6" fill="#141d20"/>
-      <circle cx="7" cy="15" r="1.3" fill="#cdd4ce" opacity=".3"/>
-    </pattern>
-    <pattern id="bRillen" patternUnits="userSpaceOnUse" width="46" height="6"><path d="M0 0H46" stroke="#0a1116" stroke-width="3"/></pattern>
+    <g id="bKennung">
+      <rect width="102" height="37" rx="2" fill="#121619" fill-opacity=".92"/>
+      <path d="M1 0V37" stroke="#ff9d59" stroke-width="3"/>
+      <text x="52" y="26" text-anchor="middle" fill="#ffdfb4" font-family="monospace" font-size="21" font-weight="600">02 / B</text>
+    </g>
+    <!-- Frei gezeichnetes Symbol der Beobachtung vom Hof. -->
+    <path id="bHand" d="M-59 0Q-61 -17 -70 -42L-78 -92Q-80 -109 -71 -133L-66 -152
+      L-67 -166L-71 -180Q-71 -186 -67 -183L-60 -170L-58 -193Q-56 -198 -53 -193L-52 -171
+      L-46 -196Q-42 -202 -40 -194L-44 -170L-33 -189Q-29 -192 -28 -186L-36 -163
+      L-22 -169Q-16 -169 -20 -163L-37 -149L-49 -143L-51 -129L-53 -95L-42 -67
+      Q-29 -60 -16 -62L-12 -70Q-24 -83 -21 -101Q-20 -123 4 -124Q30 -124 30 -99
+      Q32 -83 20 -70L24 -60L49 -52Q67 -46 65 -21L61 0Z"/>
   </defs>
-  <rect width="1000" height="600" fill="#303c40"/>
-  <path d="M0 0H1000L235 288L0 122Z" fill="url(#bBeton)"/>
-  <path d="M211 276L1000 0M180 268L749 0M149 254L490 0M113 237L201 0" fill="none" stroke="#1b2225" stroke-width="13"/>
-  <path d="M0 50L148 248V398L0 531Z" fill="#171c1e"/>
-  <path d="M-5 80L146 246M-4 400L155 359M-4 455L155 367" stroke="#717873" stroke-width="4"/>
-  <path d="M142 245L244 242L252 392L128 398Z" fill="url(#bOrange)"/>
-  <path d="M146 391Q139 369 159 323Q156 345 177 358Q185 346 172 279Q232 322 232 387Z" fill="#ffc16c" filter="url(#bRauch)"/>
-  <path d="M106 389L253 371L1000 532V600H0V473Z" fill="url(#bBoden)"/>
-  <path d="M166 365L123 600M207 367L401 600M230 367L776 600M0 560L867 536M64 473L723 463M99 422H469" stroke="#151b1c" stroke-width="2" fill="none"/>
-  <path d="M228 242L997 -65L1005 607L228 379Z" fill="url(#bFlur)"/>
-  <path d="M228 242L997 -65L1005 607L228 379Z" fill="url(#bWand)"/>
-  <path d="M225 245L1000 -42M225 375L1000 567M226 385L1000 610" stroke="#1f2526" stroke-width="14" fill="none"/>
-  <path d="M229 378L1000 579M231 255L1000 -22" stroke="#9faa9d" stroke-width="2" opacity=".65"/>
-  <path d="M228 357L1000 512L1000 480L228 351Z" fill="#2a2d2b" opacity=".55"/>
-  <g stroke="#1a2122" stroke-width="8" fill="#282d2b">
-    <path d="M257 389V265L291 254V396Z"/>
-    <path d="M337 404V239L406 217V421Z"/>
-    <path d="M744 514V110L980 40V574Z" stroke-width="20"/>
+
+  <g data-szene="hof">
+    <use href="#bAussen" y="-2"/>
   </g>
-  <path d="M292 397V250M407 424V214M735 514V101L960 34" fill="none" stroke="#bcb8a4" stroke-width="3"/>
-  <path d="M761 509V128L963 69V557Z" fill="url(#bFenster)"/>
-  <path d="M770 501V442L952 471V548Z" fill="url(#bRillen)"/>
-  <path d="M803 159L881 141V288H803Z" fill="#0a1519" stroke="#696f6b" stroke-width="7"/>
-  <path d="M811 165L870 152L811 239Z" fill="#5a6364" opacity=".5"/>
-  <rect x="778" y="326" width="13" height="69" rx="4" fill="url(#bStahl)"/>
-  <path d="M782 344L836 346" stroke="#b9b7a5" stroke-width="8" stroke-linecap="round"/>
-  <path d="M670 239L715 234V267L670 269Z" fill="#151a1b" stroke="#aaa390" stroke-width="1.3"/>
-  <text x="678" y="259" font-family="monospace" font-size="19" fill="#bdbba9">214</text>
-  <path d="M494 146V439M660 94V480" stroke="#1c2528" stroke-width="2" opacity=".54"/>
-  <path d="M168 230L194 200L210 204L183 232ZM243 149L340 49L385 61L275 155Z" fill="#fff3d4" filter="url(#bLeuchten)"/>
-  <path d="M243 149L340 49L385 61L275 155Z" fill="#f3f5e9"/>
-  <ellipse cx="297" cy="142" rx="261" ry="162" fill="url(#bLicht)" opacity=".66"/>
-  <ellipse cx="161" cy="340" rx="258" ry="241" fill="url(#bSchein)"/>
-  <ellipse cx="139" cy="495" rx="115" ry="156" fill="url(#bSchein)" opacity=".64"/>
-  <path d="M0 370H280L820 597L0 574Z" fill="url(#bSchein)" opacity=".27"/>
-  <path d="M-10 87Q193 29 360 127Q550 221 1065 48L1035 155Q585 347 337 204Q176 93 -10 315Z" fill="#0f191b" filter="url(#bRauch)" opacity=".95"/>
-  <path d="M-77 370Q88 247 416 254T1028 169L1038 240Q760 304 479 302T-17 444Z" fill="#d2c8b7" filter="url(#bRauch)" opacity=".76"/>
-  <path d="M-120 115Q357 42 1007 115L1001 306Q487 153 89 218Z" fill="#646861" filter="url(#bRauch)" opacity=".79"/>
-  <path d="M50 350Q170 357 417 393T1090 330L1090 467Q538 518 23 377Z" fill="#b6c0b9" filter="url(#bRauch)" opacity=".58"/>
-  <path d="M25 423Q171 365 413 482T873 504L867 558L133 514Z" fill="#293434" filter="url(#bRauch)" opacity=".87"/>
-  <use href="#bAsche" opacity=".64"/>
-  <!-- Innenrand des Visiers und Atemanschluss. -->
-  <path d="M-5 9Q56 90 60 292Q67 469 231 530L349 600H-5ZM1005 12Q961 45 958 230T827 506L673 608H1005Z" fill="#071013" opacity=".87"/>
-  <path d="M-3 25Q29 90 37 301T210 541M1000 72Q977 128 975 249T896 484" stroke="#6b7473" stroke-width="9" fill="none"/>
-  <path d="M221 612L316 564L404 511L581 510L698 576L774 612" fill="#0e1618" stroke="#404a49" stroke-width="10"/>
-  <path d="M361 613L397 543L592 542L632 613" fill="url(#bRillen)" stroke="#262f31" stroke-width="18"/>
-  <path d="M103 182L118 170M110 204L119 197M900 182L885 170M893 204L884 197M73 392L99 408M927 392L901 408" stroke="#c5d7d7" opacity=".48" stroke-width="2"/>
-</g>
-<rect width="1000" height="600" filter="url(#bKorn)" opacity=".145"/>
-<rect width="1000" height="600" fill="url(#bRand)"/>
-<rect width="1000" height="600" fill="url(#bVerlauf)"/>
-<g id="bKontur">
-  <g transform="translate(532 424) scale(1.05)">
-    <path d="M-103 0H105M-103 -4V-230H105V-4" stroke="#ffe8ce" stroke-width="1.5" stroke-dasharray="2 8" fill="none" opacity=".63"/>
-    <path d="M-104 -206V-230H-78M104 -206V-230H78M-104 -24V1H-78M104 -24V1H78" stroke="#ffb279" stroke-width="2.2" fill="none"/>
-    <use href="#bHand" fill="#f97938" fill-opacity=".105" stroke="#ff8b45" stroke-width="5" stroke-dasharray="9 7" opacity=".55" filter="url(#bLeuchten)"/>
-    <use href="#bHand" fill="none" stroke="#fff0d6" stroke-width="2.5" stroke-dasharray="9 7"/>
-    <path d="M-104 -230L-144 -267H-245" stroke="#ffb279" stroke-width="2" fill="none"/>
-    <rect x="-245" y="-302" width="102" height="34" fill="#171d1e"/>
-    <text x="-235" y="-278" fill="#ffc697" font-family="monospace" font-size="19">02 / B</text>
+  <g data-szene="dach">
+    <use href="#bAussen" y="-607.6"/>
+    <path d="M428 290L426 263L452 262M544 258L576 257L576 283M434 418L435 447L463 446M546 441L575 440L575 412"
+          fill="none" stroke="#ffc98d" stroke-width="3"/>
+    <use href="#bKennung" x="449" y="207"/>
   </g>
-</g>
+  <!-- Ab 00:08 ein und dasselbe Bild, auch nach Rücknahme der Zuordnung. -->
+  <g data-szene="flur">
+    <image href="visier.jpg" width="1000" height="600" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <rect width="1000" height="600" fill="url(#bRand)"/>
+
+  <g id="bKontur" transform="translate(533 409)">
+    <path d="M-103 -194V-222H-76M76 -222H103V-194M-103 -24V1H-76M76 1H103V-24"
+          stroke="#ffc68a" stroke-width="3" fill="none"/>
+    <path d="M-75 1H75" stroke="#ffdfb9" stroke-width="2" stroke-dasharray="2 7"/>
+    <use href="#bHand" fill="#1a1007" fill-opacity=".13" stroke="#301e10" stroke-opacity=".72" stroke-width="5.6" stroke-linejoin="round" stroke-dasharray="10 6"/>
+    <use href="#bHand" fill="none" stroke="#ffe2b6" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 6"/>
+    <use href="#bKennung" x="-51" y="-271"/>
+  </g>
 </svg>

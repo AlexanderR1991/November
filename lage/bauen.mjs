@@ -37,6 +37,11 @@ function hoerproben(lang){
     return [id,{text:paar[lang],mp3:file('funk/'+lang+'-'+id+'.mp3').toString('base64')}];
   }));
 }
+// Beide Fotos bleiben auch in der heruntergeladenen Seite verfügbar.
+function brandbild(){
+  return read('../brand/bild.svg').replace(/href="(aussen|visier)\.jpg"/g,(_,name)=>
+    'href="data:image/jpeg;base64,'+file('../brand/'+name+'.jpg').toString('base64')+'"');
+}
 function html(mil) {
   // Auf der Startseite hat jeder Text nur einen Platz. So bleibt die Auswahl
   // auch in Vorschauen mit eigener Dokumentsprache oder ohne CSS eindeutig.
@@ -49,7 +54,7 @@ function html(mil) {
   const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'Wir erweitern die Sinne des Menschen. Ein fiktiver Gebäudebrand zeigt, wie die Beobachtung einer Feuerwehrfrau ins Visier ihres Teams gelangen könnte.';
   const nav=(href,de,en,selected)=>`<a href="${href}" ${selected?'aria-current="page"':''}>${both(de,en)}</a>`;
   const content=read(mil?'militaer.html':'zivil.html')
-    .replace('<!--BRAND-->',()=>read('../brand/szene.html').replace('<!--ZEICHNUNG-->',()=>read('../brand/bild.svg')))
+    .replace('<!--BRAND-->',()=>read('../brand/szene.html').replace('<!--ZEICHNUNG-->',brandbild))
     .replaceAll(/@zitat:([a-z]+)@/g,(_,id)=>both('„'+texte[id].de+'“','“'+texte[id].en+'”'))
     .replace('@handbuch@',()=>file('handbuch.png').toString('base64'))
     .replace('<!--AVATAR-->',`<figure class="avatar">
