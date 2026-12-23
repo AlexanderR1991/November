@@ -37,20 +37,23 @@
   }
   function outline(off){
     root.classList.toggle('ohne',off);
-    hide.setAttribute('aria-pressed',String(off));
+    zeige('sichtText',off?t(
+      'Du siehst die Tür zu Zimmer 214. Wo das Fenster hinter der Wand liegt, kannst du von hier aus nicht erkennen.',
+      'You can see the door to room 214. From here you cannot tell where the window is behind the wall.'
+    ):frames[shot][5]);
     hide.textContent=off?t('Kontur einblenden','Show outline'):t('Kontur ausblenden','Hide outline');
     zeige('beleg',off?t('Einblendung aus','Overlay off'):frames[shot][2]);
   }
   function show(i){
     document.dispatchEvent(new Event('november-stille'));
     shot=i;
-    const [sec,view,,role,quote,copy]=frames[i];
+    const [sec,view,,role,quote]=frames[i];
     root.dataset.bild=String(i);
     const [command,own,other]=distribution[i];
     zeige('leitungBrand',command);zeige('einsBrand',own);zeige('zweiBrand',other);
     for(const key of keys)key.setAttribute('aria-pressed',String(+key.dataset.akt===i));
     zeige('zeitbild',time(sec*1000));zeige('blick',view);zeige('sprechrolle',role);
-    zeige('brandwort',quote);zeige('sichtText',copy);
+    zeige('brandwort',quote);
     hide.hidden=i!==2;
     outline(false);
     next.textContent=t(['Zum Drohnenbild','Ins Visier','Korrektur einspielen','Zur ersten Sichtung'],

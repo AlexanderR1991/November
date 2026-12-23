@@ -109,8 +109,10 @@ module.exports=async function pruefeLage(p,root){
       assert.match(await q('#brandwort').innerText(),lang==='de'?/acht Sekunden/:/eight seconds/);
       await enter('#gegenprobeBrand');
       assert(await outline.isHidden());
+      assert.match(await q('#sichtText').innerText(),/214/);
       await enter('#gegenprobeBrand');
       assert(await outline.isVisible());
+      assert.match(await q('#sichtText').innerText(),lang==='de'?/Symbol/:/symbol/);
       await enter('#weiterBrand');
       await frame(3,'12','flur');
       assert(await q('#gegenprobeBrand').isHidden());

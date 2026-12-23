@@ -15,7 +15,7 @@ You kneel beside someone who is hurt. While you stay with them, I could keep tra
 
 November is a public reference architecture for civilian AI assistance across fire, police, technical relief, ambulance, mountain and sea rescue services. People decide what to share and with whom. Each responder can mute the voice.
 
-**We extend the human senses.** In the smoky corridor you see a wall. Outside, your teammate sees a hand at the window. In the [fictional scene](brand/szene.html) on the home page you can hide the dashed outline in your visor and look at the same wall again. The outline marks her earlier sighting. It disappears when the window can no longer be identified reliably.
+**We extend the human senses.** In the smoky corridor you see a wall. Outside, your teammate sees a hand at the window. In the [fire scene preview (German)](brand/visier.jpg), a dashed outline marks the last sighting. On the home page you can hide the outline and play a correction. Your crew receives it. The second crew loses its connection.
 
 **[Six fictional incidents](https://alexanderr1991.github.io/November/?lang=en#stimme)** · Scripted messages with optional local speech playback. The data centre AI is a proposal.
 
