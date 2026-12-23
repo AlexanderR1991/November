@@ -126,6 +126,12 @@ module.exports=async function pruefeLage(p,root){
       };
       assert.equal(await q('#brandTitel').innerText(),lang==='de'?'Wir erweitern die Sinne des Menschen.':'We extend the human senses.');
       await frame(2,'08','flur');
+      // Bereits im Moment der Fokusrückgabe muss das aktive Bild wieder auf der Seite sein.
+      await q('#bildGross').evaluate(button=>{
+        button.addEventListener('focus',()=>{
+          if(document.querySelector('#visierRahmen .buehne'))button.dataset.zuFrueh='true';
+        });
+      });
       await enter('#bildGross');
       assert(await q('#visierRahmen[open] .sicht').isVisible());
       await frame(2,'08','flur');
@@ -141,6 +147,7 @@ module.exports=async function pruefeLage(p,root){
       await enter('[data-akt="2"]');
       await enter('#bildKlein');
       await p.waitForSelector('#bildGross:focus');
+      assert.equal(await q('#bildGross').getAttribute('data-zu-frueh'),null);
       await frame(2,'08','flur');
       assert.equal(await q('#zweiBrand').innerText(),lang==='de'?'Empfangen':'Received');
       assert.match(await q('#brandwort').innerText(),lang==='de'?/acht Sekunden/:/eight seconds/);

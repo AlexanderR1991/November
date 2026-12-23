@@ -99,13 +99,17 @@
       rahmen.showModal();
       rahmen.scrollTop=0;
     };
-    el('bildKlein').onclick=()=>rahmen.close();
-    rahmen.addEventListener('close',()=>{
+    function schliessen(){
+      if(!rahmen.open)return;
       stop();
       document.dispatchEvent(new Event('november-stille'));
+      // close() gibt den Fokus sofort zurück. Das close-Ereignis käme erst später.
       rahmen.before(buehne);
+      rahmen.close();
       gross.focus({preventScroll:true});
-    });
+    }
+    el('bildKlein').onclick=schliessen;
+    rahmen.addEventListener('cancel',e=>{e.preventDefault();schliessen()});
   }
   el('brandTon').addEventListener('click',stop);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
