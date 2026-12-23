@@ -1,4 +1,4 @@
-name: November · Stimmen für die Visiermeldung vergleichen
+name: November · Sprechtempo und Artikulation vergleichen
 on:
   push:
     branches: ['release/november-stimme-18-20261223']
@@ -10,13 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Stimmen für die Visiermeldung vergleichen
+      - name: Sprechtempo und Artikulation vergleichen
         run: |
           set -eu
           cd "$RUNNER_TEMP"
           python3 -m venv ./env
           source ./env/bin/activate
-          pip -q install --disable-pip-version-check --only-binary=:all: 'piper-tts>=1.5,<2'
+          pip -q install --disable-pip-version-check 'kokoro-onnx>=0.4.9,<0.7'
           pip freeze | grep -E 'piper|kokoro|numpy|onnxruntime|lameenc'
           
           python -u - <<'PY'
@@ -48,30 +48,29 @@ jobs:
               active=np.where(abs(x)>0.006)[0]
               return x[max(0,active[0]-int(sr*.035)):active[-1]+int(sr*.065)]
           
-          def piper(locale,name,level,sha,revision="0ca208afc2a2ee102b1e961e72e0a7e4907be3d0"):
-              try: from piper_tts import PiperVoice,SynthesisConfig
-              except ImportError: from piper import PiperVoice,SynthesisConfig
-              model=f"{locale}-{name}-{level}.onnx"
-              url=f"https://huggingface.co/rhasspy/piper-voices/resolve/{revision}/{locale[:2]}/{locale}/{name}/{level}/"
-              fetch(url+"MODEL_CARD",model+".md")
-              print(Path(model+".md").read_text()[:1000])
-              fetch(url+model,model,sha)
-              fetch(url+model+".json",model+".json")
-              v=PiperVoice.load(model)
-              def speak(text,speed=1,noise=.5,prosody=.33):
-                  settings=SynthesisConfig(length_scale=1/speed,noise_scale=noise,noise_w_scale=prosody)
-                  return np.concatenate([ch.audio_float_array.ravel() for ch in v.synthesize(text,syn_config=settings)])
-              return speak,v.config.sample_rate
           
-          K=('de_DE','kerstin','medium','c56d70475fb99248a20e60dafbcd107475e60d7e01deec18ba65201d288d015d')
-          A=('en_US','kathleen','medium','173115e17ff8efb7aa895a4957fb0bccf7c6d9048d82f8c5821902a68f959cc3')
-          for code,spec in [('kerstin',K),('kathleen',A),('klein',('de_DE','kerstin','low','d352a7641892cebf2903859af94e9ba81a141110215fe3943bcda7f7da401b7a','2f8dbe0bb0dde986411632bf014a13cdbe6596e7'))]:
+          def kokoro():
+              from kokoro_onnx import Kokoro
+              base="https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+              for name in ['kokoro-v1.0.onnx','voices-v1.0.bin']:
+                  fetch(base+name,name)
+              return Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin')
+          
+          def kvoice():
+              fetch("https://huggingface.co/cryptomilk/kokoro-german-kerstin/resolve/main/voices/df_kerstin.bin","Kerstin.bin")
+              return np.fromfile("Kerstin.bin",dtype="<f4").reshape(-1,1,256)
+          
+          model=kokoro()
+          for name in ['af_heart','af_bella','df_kerstin']:
               try:
-                  sp,hz=piper(*spec)
-                  lines=['Fenster B.','Deine Kameradin sah dort vor acht Sekunden jemanden.','Position unklar.'] if spec[0]=='de_DE' else ['Window B.','Your teammate saw someone there eight seconds ago.','Current location unknown.']
-                  parts=[trim(sp(t,1.05),hz) for t in lines]
-                  x=np.concatenate([np.r_[p,np.zeros(int(hz*.09))] for p in parts])
-                  listen(code,x,hz)
+                  g=name.startswith('df')
+                  voice=kvoice() if g else name
+                  lines=['Fenster B.','Person vor acht Sekunden gesehen.','Position unklar.','Ich bin November.','Ich höre für dich mit.'] if g else ['Window B.','Someone was seen there eight seconds ago.','Location unknown.','I’m November.','I’ll listen for you.']
+                  parts=[]
+                  for t in lines:
+                      x,hz=model.create(t,voice=voice,speed=1.065,lang='de' if g else 'en-us')
+                      parts.append(np.r_[trim(x,hz),np.zeros(int(hz*.09))])
+                  listen(name,np.concatenate(parts),hz)
               except Exception as e:
-                  print("ISSUE",code,repr(e))
+                  print("ISSUE",name,repr(e))
           PY
