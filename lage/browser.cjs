@@ -185,7 +185,8 @@ module.exports=async function pruefeLage(p,root){
     }
   }
   // Ausschließlich Teststimmen. Keine echte Audioausgabe im Prüflauf.
-  const audio=await p.context().newPage();
+  const audio=await p.context().browser().newPage({reducedMotion:'reduce'});
+  audio.setDefaultTimeout(5000);
   try{
     await audio.addInitScript(()=>{
       let voices=[{lang:'de-DE',localService:false},{lang:'en-US',localService:false}];
