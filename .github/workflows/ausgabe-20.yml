@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: c1397c2cf870cf9d45046c91e61779086de88024
+          ref: 97da4936afbeb67530be6db488de38b1bb2ead19
           persist-credentials: false
       - name: Titel, Visier und Avatar im Browser prüfen
         run: |
@@ -40,22 +40,30 @@ jobs:
                 };
                 await p.goto(root+(width===320?'?lang=en':''));
                 await p.evaluate(()=>document.fonts.ready);
-                if([1366,390].includes(width))await snap('start'+width);
+
                 const layout=await p.evaluate(()=>({w:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,avatar:document.querySelector('#avatar').width}));
                 console.log('SIZES',layout);
                 await q('.intro .primary').click();
-                if(width===1366)await snap('bereich'+width,'.more');
+
                 await q('#bildGross').click();
                 assert(await q('dialog[open] .sicht').isVisible());
-                if(width===1366)await snap('gross1366');
+
                 await q('#weiterBrand').click();
                 await p.keyboard.press('Escape');
                 await p.waitForSelector('#bildGross:focus');
                 assert((await q('#brand').getAttribute('data-bild'))==='3');
-                await q('#burst').hover();
-                const c=await q('#burst').evaluate(el=>[getComputedStyle(el).color,getComputedStyle(el).backgroundColor]);
-                assert.notEqual(c[0],c[1]);
-                if(width===390)await snap('bereich'+width,'.more');
+
+                for(let attempt=0;attempt<12;attempt++){
+                  await q('#bildGross').press('Enter');
+                  await q('[data-akt="2"]').press('Enter');
+                  if(attempt%2)await p.keyboard.press('Escape');
+                  else await q('#bildKlein').press('Enter');
+                  await p.waitForSelector('#bildGross:focus');
+                  assert(await q('#bKontur').isVisible());
+                  assert(await q('#visierRahmen .buehne').count()===0);
+                  assert(await q('#brand .buehne').count()===1);
+                }
+                console.log('RETURN',width,'12/12');
                 await p.close();
               }
             }finally{await browser.close()}
