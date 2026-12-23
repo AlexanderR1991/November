@@ -80,7 +80,7 @@ h1{font-size:clamp(66px,7.65vw,136px);letter-spacing:-.048em;line-height:1.04;ma
 #zur-flut{gap:11px}
 .links>*,.needs>div{border-color:var(--line)}
 #burst{border:1px solid #82898b;color:var(--fg);border-radius:1px}
-#burst:hover{background:#fff}
+#burst:hover{background:#f4f6f7;color:#12171a;border-color:#f4f6f7}
 .note{color:#475055}
 h2{letter-spacing:-.05em}
 #cases button{color:var(--fg);border-radius:2px}
@@ -238,7 +238,7 @@ nav a,.tools a{font-weight:500}
 .intro{min-height:clamp(498px,48.8vw,930px)}
 .intro .text{width:53%;padding-block:clamp(46px,5vw,110px)}
 .intro .eyebrow{font-size:clamp(11px,.88vw,14px);letter-spacing:.075em}
-.intro h1{font-size:clamp(56px,8.35vw,145px);line-height:1;font-weight:700;letter-spacing:-.067em;color:#0c1012}
+.intro h1{font-size:clamp(56px,8.35vw,145px);line-height:1;font-weight:700;letter-spacing:-.045em;color:#0c1012}
 .intro .gruss{font-size:.46em;line-height:1.13;font-weight:400;letter-spacing:-.04em;margin:0 0 .16em .08em}
 .text .mission{font-size:clamp(18px,1.58vw,26px);max-width:22em;letter-spacing:-.024em;color:#262d32}
 .text .primary,.text .minor{font-weight:600;letter-spacing:-.02em}
@@ -269,7 +269,7 @@ nav a,.tools a{font-weight:500}
 .stimmen details[open]{border-color:#12191d}
 .stimmen details[open] summary{color:#aa350d}
 .stimmen .line{border-radius:0}
-#stimme h2,#lernen h2,.demo h2,.columns h2,.pilot h2,.paper h2{font-weight:600;letter-spacing:-.052em}
+#stimme h2,#lernen h2,.demo h2,.columns h2,.pilot h2,.paper h2{font-weight:600;letter-spacing:-.042em}
 .more{--fg:#fafbfc;--line:#3a4247;--muted:#c0c9cd;--accent:#ff8c56;background:#141a1e;color:var(--fg)}
 .more .eyebrow,.more .links>*>span,.more .links .i{color:#ff9b70}
 .more :focus-visible{outline-color:#ff9b70}
@@ -317,7 +317,7 @@ footer{background:#11171a;color:white;border:0}
   .intro .actions{gap:4px 12px}
 }
 @media(max-width:355px){
-  .intro .eyebrow{letter-spacing:0;font-size:8.6px}
+  .intro .eyebrow{letter-spacing:0;font-size:9px}
   .intro .actions{flex-direction:row;align-items:center;gap:8px}
   .intro .text .primary,.intro .text .minor{font-size:12px;gap:4px;min-height:44px}
   .intro .text .minor .i{display:none}

@@ -85,7 +85,7 @@
 .brandfall{--fg:#f4f6f5;--muted:#bcc4c8;--line:#40484c;--accent:#ff915d;--signal:#ff6833;
   color-scheme:dark;background:#101517;color:var(--fg);border:0}
 .brandfall :focus-visible{outline-color:#ffad84}
-.brandfall h2{font-weight:600;letter-spacing:-.055em}
+.brandfall h2{font-weight:600;letter-spacing:-.043em}
 .brandfall .eyebrow{color:#d5dcdf}
 .brandkopf{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brandkopf .minor{font:12px var(--mono);gap:10px;min-height:44px}
