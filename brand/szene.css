@@ -19,6 +19,20 @@
 .filmtasten button:focus-visible{outline:2px solid #ff9367;outline-offset:-3px}
 .filmtasten .abspielen{display:grid;place-items:center;padding:0}
 .abspielen .i{height:22px;width:22px}
+.brandteam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:16px 0 0;background:#f6f7f5;color:var(--fg)}
+.brandteam dt{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:clamp(12px,1vw,15px)}
+.brandteam dt:before{content:'';background:#3a4244;width:7px;height:7px;border-radius:50%;flex:none}
+.brandteam div:not(:last-child) dt:after{content:'';flex:1;height:1px;background:var(--line)}
+.brandteam dd{margin:2px 0 0 15px;font-size:clamp(14px,1.1vw,18px);letter-spacing:-.02em}
+:is([data-bild="0"],[data-bild="1"]) .brandteam div+div dt:before{background:#f6f7f5;box-shadow:inset 0 0 0 1px #50595b}
+[data-bild="3"] .brandteam div:last-child dd{color:var(--accent)}
+[data-bild="3"] .brandteam div:last-child dt:before{background:var(--signal)}
+@media(max-width:520px){
+  .brandteam{padding:14px var(--pad) 0}
+  .brandteam dt{font-size:clamp(10px,2.9vw,13px);gap:4px}
+  .brandteam dd{font-size:clamp(11px,3.2vw,14px);margin-left:11px}
+  .filmtasten button[data-akt]{letter-spacing:-.03em}
+}
 .brandtext{padding-right:clamp(0px,1.5vw,30px)}
 .sprechrolle{color:var(--accent);font:500 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
 .brandtext blockquote{margin:.65em 0;font-size:clamp(23px,2.05vw,38px);letter-spacing:-.04em;line-height:1.23;text-wrap:pretty}
@@ -56,7 +70,7 @@
 @media(max-width:520px){
   .brandfall .bildfolge{margin-inline:calc(-1 * var(--pad))}
   .brandfall h2{font-size:clamp(30px,8.5vw,40px)}
-  .sicht{aspect-ratio:1.14}
+  .sicht{aspect-ratio:1.29}
   .glas{letter-spacing:.045em;font-size:10px;inset-inline:5%}
   .filmtasten{grid-template-columns:44px repeat(4,minmax(0,1fr))}
   .filmtasten button{padding:10px 0 12px;text-align:center;font-size:clamp(11px,3vw,14px)}

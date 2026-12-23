@@ -3,25 +3,31 @@
   const root=el('brand'), play=el('ablaufBrand'), next=el('weiterBrand'), hide=el('gegenprobeBrand');
   const keys=[...root.querySelectorAll('[data-akt]')];
   const frames=[
-    [0,t('Hof · Außen','Courtyard · Outside'),t('Sichtkontakt · Fenster B','Visual contact · Window B'),
+    [0,t('Hof · Außen','Courtyard · Outside'),t('Sichtkontakt · 2. OG','Visual contact · Floor 02'),
      t('Kameradin · Im Hof','Teammate · Courtyard'),
      t('„Ich sehe jemanden am offenen Fenster. Zweites Obergeschoss, Mitte. Eine Hand ist oben.“','“I can see someone at the open window. Middle window, two floors up. One hand raised.”'),
-     t('Das ist die einzige Sichtung. Ich würde sie mit Ort, Quelle und Zeitpunkt festhalten. Der Trupp im Flur kann das Fenster von innen nicht sehen.','This is the only sighting. I would record the source, place and time. The crew in the corridor cannot see the window.')],
+     t('Deine Kameradin sieht die Person. Im Flur siehst du nur die Wand. Ich würde festhalten, wer die Person wann und wo gesehen hat.','Your teammate can see the person. Inside the corridor, you see only the wall. I would keep a record of who saw the person, when and where.')],
     [3,t('Drohne · Fassade','Drone · Façade'),t('Sichtkontakt verloren','Visual contact lost'),
      t('Einsatzleitung · Zuordnung','Command · Matching the window'),
      t('„Das mittlere Fenster ist B. Die Person sehe ich auf dem Drohnenbild nicht.“','“The middle window is B. I can’t see the person in the aerial image.”'),
-     t('Der Rauch verdeckt die Sicht vom Hof. Die Drohne hilft, das Fenster im Plan zu finden. Die Leitung prüft die Meldung und gibt sie für den Trupp im Flur frei.','Smoke blocks the view from the yard. The drone helps identify the window on the plan. Command checks the report and approves it for the crew inside.')],
+     t('Rauch verdeckt die Sicht vom Hof. Die Drohne hilft mir, das Fenster im Plan zu finden. Die Einsatzleitung prüft die Zuordnung, bevor sie die Meldung für beide Trupps freigibt.','Smoke obscures the view from the courtyard. The drone helps me match the window to the plan. Command checks the match before releasing the report to both crews.')],
     [8,...['blick','beleg','sprechrolle','brandwort','sichtText'].map(id=>el(id).textContent)],
     [12,t('Visier · Innen','Visor · Inside'),t('Fenster unklar','Window uncertain'),
      t('Kameradin · Korrektur','Teammate · Correction'),
-     t('„Moment. Vom Hof aus kann ich die beiden Fenster nicht sicher unterscheiden.“','“Wait. I can’t tell the two windows apart from here.”'),
-     t('Die Sichtung bleibt. Die Zuordnung zu B fällt weg. In deinem Visier verschwindet die Kontur. Ein zweiter Trupp ist offline. Ob ihn die Korrektur erreicht hat, bleibt offen.','The sighting stands. The match to B does not. Your visor clears the outline. Another crew is offline. We don’t know whether they received the correction.')]
+     t('„Moment. Ich bin mir nicht mehr sicher, welches Fenster es war.“','“Wait. I’m no longer sure which window it was.”'),
+     t('Die Sichtung bleibt im Bericht. Dein Visier hat die Korrektur empfangen. Die Kontur verschwindet. Der zweite Trupp ist offline. Ob er die Korrektur erhalten hat, bleibt offen.','The sighting stays in the report. Your visor received the correction and cleared the outline. The second crew is offline. We don’t know whether they received the correction.')]
+  ];
+  const distribution=[
+    t(['Meldung','Wartet','Wartet'],['Report','Waiting','Waiting']),
+    t(['Prüft Ort','Wartet','Wartet'],['Checking','Waiting','Waiting']),
+    ['leitungBrand','einsBrand','zweiBrand'].map(id=>el(id).textContent),
+    t(['Korrigiert','Empfangen','Offline · offen'],['Corrected','Received','Offline · unclear'])
   ];
   let shot=2, timer=null, elapsed=8000, start=0;
   const time=ms=>'00:'+String(Math.floor(ms/1000)).padStart(2,'0');
   function button(){
     const running=timer!==null;
-    const label=running?t('Pause','Pause'):elapsed>0&&elapsed<8000?t('Fortsetzen','Resume'):t('Acht Sekunden abspielen','Play eight seconds');
+    const label=running?t('Pause','Pause'):elapsed>0&&elapsed<8000?t('Fortsetzen','Resume'):t('Bis zum Visier abspielen','Play to visor view');
     play.title=label;play.setAttribute('aria-label',label);
     play.innerHTML=icon(running?'pause':'play');
   }
@@ -38,8 +44,10 @@
   function show(i){
     document.dispatchEvent(new Event('november-stille'));
     shot=i;
-    const [sec,view,note,role,quote,copy]=frames[i];
+    const [sec,view,,role,quote,copy]=frames[i];
     root.dataset.bild=String(i);
+    const [command,own,other]=distribution[i];
+    zeige('leitungBrand',command);zeige('einsBrand',own);zeige('zweiBrand',other);
     for(const key of keys)key.setAttribute('aria-pressed',String(+key.dataset.akt===i));
     zeige('zeitbild',time(sec*1000));zeige('blick',view);zeige('sprechrolle',role);
     zeige('brandwort',quote);zeige('sichtText',copy);

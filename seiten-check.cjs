@@ -38,14 +38,15 @@ const server=createServer((req,res)=>{
   await p.goto(root+'#brand');
   await p.evaluate(()=>document.fonts.ready);
   await proof('desktop','#brand');
-  for(const [i,n] of ['hof','dach'].entries()){
-    await enter('[data-akt="'+i+'"]');
-    await proof(n,'.sicht');
-  }
+  await enter('#weiterBrand');
+  await proof('nachher','#brand');
+  await p.setViewportSize({width:320,height:760});
+  await p.goto(root+'?lang=en#brand');
+  await enter('[data-akt="1"]');
+  await proof('mobileEN','#brand');
   await p.setViewportSize({width:390,height:844});
-  await enter('[data-akt="2"]');
+  await p.goto(root+'#brand');
   await proof('handy','#brand');
-  await proof('start','#start');
   const fit=async name=>{
     await p.evaluate(()=>document.fonts.ready);
     const bad=await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open],#wege,.wegeListe')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>[e.id,e.scrollWidth,e.clientWidth]));

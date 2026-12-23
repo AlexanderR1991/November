@@ -105,6 +105,7 @@ module.exports=async function pruefeLage(p,root){
       };
       assert.equal(await q('#brandTitel').innerText(),lang==='de'?'Wir erweitern die Sinne des Menschen.':'We extend the human senses.');
       await frame(2,'08','flur');
+      assert.equal(await q('#zweiBrand').innerText(),lang==='de'?'Empfangen':'Received');
       assert.match(await q('#brandwort').innerText(),lang==='de'?/acht Sekunden/:/eight seconds/);
       await enter('#gegenprobeBrand');
       assert(await outline.isHidden());
@@ -114,6 +115,8 @@ module.exports=async function pruefeLage(p,root){
       await frame(3,'12','flur');
       assert(await q('#gegenprobeBrand').isHidden());
       assert.match(await q('#sichtText').innerText(),/offline/);
+      assert.match(await q('#zweiBrand').innerText(),/Offline/);
+      assert.equal(await q('#einsBrand').innerText(),lang==='de'?'Empfangen':'Received');
       await enter('#weiterBrand');
       await frame(0,'00','hof');
       await q('[data-akt="0"]').press('ArrowRight');
@@ -128,6 +131,12 @@ module.exports=async function pruefeLage(p,root){
       await p.keyboard.press('Escape');
       assert.equal(await q('#brand').getAttribute('data-bild'),'0');
       assert.notEqual(await q('#ablaufBrand').getAttribute('aria-label'),'Pause');
+      if(width===390 && lang==='de'){
+        await enter('#ablaufBrand');
+        await p.waitForFunction(()=>document.querySelector('#brand').dataset.bild==='2',null,{timeout:15000});
+        await frame(2,'08','flur');
+        assert.equal(await q('#ablaufBrand').getAttribute('aria-label'),'Bis zum Visier abspielen');
+      }
       await enter('.intro a[href="#stimme"]');
       assert.equal(new URL(p.url()).hash,'#stimme');
       const stories=q('.stimmen details');
@@ -219,6 +228,15 @@ module.exports=async function pruefeLage(p,root){
       console.log(name,'· 4 Fälle, Fassung, Rolle, Übersicht und Rückwege geprüft');
     }
   }
+  // Auch ohne Skript bleiben die Szene und die Erklärung zugänglich.
+  const staticPage=await p.context().browser().newPage({javaScriptEnabled:false,viewport:{width:320,height:640}});
+  try{
+    await staticPage.goto(root+'#brand');
+    assert(await staticPage.locator('#bKontur').isVisible());
+    assert(await staticPage.locator('#brand button:visible').count()===0);
+    await staticPage.locator('#brandTechnik summary').press('Enter');
+    assert.equal(await staticPage.locator('#brandTechnik h3:visible').count(),3);
+  }finally{await staticPage.close()}
   // Ausschließlich Teststimmen. Keine echte Audioausgabe im Prüflauf.
   const audio=await p.context().browser().newPage({reducedMotion:'reduce'});
   audio.setDefaultTimeout(5000);
