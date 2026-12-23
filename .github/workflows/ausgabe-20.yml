@@ -1,69 +1,138 @@
-name: November 20 · Vorschau der Startseite
+name: November 20 · Liveprüfung Rettungshelm und Großansicht
 on:
   push:
     branches: ['release/november-20-20261224']
     paths: ['.github/workflows/ausgabe-20.yml']
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  preview:
+  compare:
     if: github.repository == 'AlexanderR1991/November' && !github.event.deleted
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: 97da4936afbeb67530be6db488de38b1bb2ead19
-          persist-credentials: false
-      - name: Titel, Visier und Avatar im Browser prüfen
+      - name: Öffentliche Seiten und Downloads prüfen
+        run: |
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          const {createHash}=require('node:crypto');
+          const root='https://alexanderr1991.github.io/November/';
+          const expected={".nojekyll":{"sha":"8b137891791fe96927ad78e64b0aad7bded08bdc","size":1},"November-Entscheidungsvorlage.pdf":{"sha":"cd2064f3907fcb0908b09fd4e92388012eb688ad","size":124867},"November-Halt-finden-Eilenburg.pdf":{"sha":"f66c48a2bede5a52a6476e113523fe3a8d752bfd","size":1179486},"November-Quellcode.zip":{"sha":"32986bf2ef5e1cfd40a22c25fd38045b86eb8269","size":5482520},"November-Soforthilfe-Deutschland.pdf":{"sha":"2c749e8388a59e68fd3842432f850d44ea0b03da","size":65074},"November-Soforthilfe-Eilenburg.pdf":{"sha":"ea35c6fd5af0c8befa8a43cbd0c1f69f1e34d408","size":65693},"November-Vision.pdf":{"sha":"78d3c6695d3ebe423957ca824bbdb69f173721d3","size":253937},"November-Visionspapier.pdf":{"sha":"ad2cf215b36457057ef9c54f829c869e329c92e5","size":276707},"November.html":{"sha":"b7f99eeab3fe2b3fa22d4bdf2b13a51d8fb170f6","size":592568},"angebot/index.html":{"sha":"27c648319369922c509aabdf347683ff32aa5f7c","size":36194},"aufmerksamkeit/index.html":{"sha":"397f4bc0d674743aaf94f4df9e1ae95e57df5701","size":20686},"ausbau/index.html":{"sha":"d00815f5337dc875019283ed1dbbb896724704e3","size":123922},"einsatz/index.html":{"sha":"3c784a6b5d249b21d61f416b3f92b8baeed5bf2c","size":95369},"feuerwehr.html":{"sha":"5561895abf52f7416ae903b7b4a7300e8c4224e5","size":19332},"forschung/index.html":{"sha":"5c7ed1e3339c8dd6306266fac293e3b874728434","size":34701},"fragen.en.tsv":{"sha":"2f2b73315e98085581b8692f21543db33f1b08f3","size":81704},"fragen.tsv":{"sha":"4facf23f68c9c05674eb662ea6fd92b0d07ec24f","size":91490},"index.html":{"sha":"73cdfca06ea1f6525af6e4ea9f130371c771eeac","size":3079709},"labor.html":{"sha":"7f920462ddfedb666da90efff54351def5323522","size":641855},"medizin/index.html":{"sha":"c21e84fde06198cd89e043768756d52990f8f8c2","size":75706},"militaer/index.html":{"sha":"c6541e173076680bb11724dae5282684cb53ce8c","size":78489},"schrift/cormorant-garamond.txt":{"sha":"507d70f4565352dbfcf2dfc9b42eb092b57c0be8","size":4387},"schrift/inter.txt":{"sha":"21f6aff961064c2e429f570995e446bcdd555422","size":4377},"soforthilfe/index.html":{"sha":"139c6bf4e5aeee18d1a05cb825f70501c0a1cafb","size":20612},"teilen.png":{"sha":"7bec1c56020015479b307611208c7fd7d8d01acb","size":405717},"vision/index.html":{"sha":"32d7b214c187fa961d9fde35a4e13238a2a6c7c4","size":140170},"wache/LICENSE":{"sha":"a3bc09d0c76363dee8781647c7479b21b23027f6","size":1071}};
+          const queue=Object.keys(expected).filter(p=>p!=='.nojekyll');
+          async function work(){
+            while(queue.length){
+              const path=queue.shift(), info=expected[path];
+              const url=root+path.replace(/index\.html$/,'');
+              for(let i=0;i<4;i++){
+                try{
+                  const r=await fetch(url+(i?'?release=d5b0ae7a':''),{cache:'no-store',signal:AbortSignal.timeout(20000)});
+                  assert.equal(r.status,200);
+                  const bytes=Buffer.from(await r.arrayBuffer());
+                  assert.equal(bytes.length,info.size);
+                  assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),info.sha);
+                  console.log('LIVE',path,r.status,bytes.length,'OK');
+                  break;
+                }catch(e){if(i===3)throw e;await new Promise(r=>setTimeout(r,6000))}
+              }
+            }
+          }
+          Promise.all(Array.from({length:4},work)).catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Alle vier Ansichten in Chrome aufrufen und Korrektur testen
         run: |
           set -eu
-          node lage/bauen.mjs
           npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
           export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
           export CHROMIUM="$(command -v google-chrome)"
           node <<'JS'
           const assert=require('node:assert/strict');
           const {chromium}=require('playwright');
-          const root=require('node:url').pathToFileURL(process.cwd()+'/dist/index.html').href;
+          const root='https://alexanderr1991.github.io/November/';
           (async()=>{
             const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
             try{
-              for(const width of [1366,390,320,768,1024,1920]){
-                const p=await browser.newPage({viewport:{width,height:width===390?845:920},reducedMotion:'reduce'});
-                p.setDefaultTimeout(7500);
+              for(const width of [390,1366])for(const lang of ['de','en']){
+                const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+                const errors=[];
+                p.on('pageerror',e=>errors.push(e.message));
+                p.setDefaultTimeout(13000);
                 const q=s=>p.locator(s);
-                const snap=async(label,selector)=>{
-                  const target=selector?q(selector):p;
-                  const b=await target.screenshot({type:'jpeg',quality:68,animations:'disabled'});
+                const go=s=>q(s).press('Enter');
+                // Der Screenshot enthält auch darüberliegende Geschwister. Uhr und Status wechseln absichtlich.
+                const raw=()=>q('.sicht').screenshot({animations:'disabled',style:'.sicht .glas { visibility:hidden !important }'});
+                const snapshot=async(label,selector='.sicht')=>{
+                  const b=await q(selector).screenshot({type:'jpeg',quality:76,animations:'disabled'});
                   for(const part of b.toString('base64').match(/.{1,4096}/g))console.log('PLATE_'+label+' '+part);
                 };
-                await p.goto(root+(width===320?'?lang=en':''));
+                const response=await p.goto(root+(lang==='en'?'?lang=en':''),{waitUntil:'load'});
+                assert.equal(response.status(),200);
+                assert.equal(await q('html').getAttribute('lang'),lang);
+                assert.match(await q('.brandvorspann').innerText(),/214/);
                 await p.evaluate(()=>document.fonts.ready);
-
-                const layout=await p.evaluate(()=>({w:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,avatar:document.querySelector('#avatar').width}));
-                console.log('SIZES',layout);
-                await q('.intro .primary').click();
-
-                await q('#bildGross').click();
-                assert(await q('dialog[open] .sicht').isVisible());
-
-                await q('#weiterBrand').click();
+                const frame=async(i,time,view)=>{
+                  assert.equal(await q('#zeitbild').textContent(),'00:'+time);
+                  assert.equal(await q('#brand').getAttribute('data-bild'),String(i));
+                  assert.equal(await q('#brand [data-szene]:visible').getAttribute('data-szene'),view);
+                  assert.equal(await q('#bKontur').isVisible(),i===2);
+                  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                };
+                const image=q('.helm img');
+                assert(await image.evaluate(async i=>{await i.decode();return i.naturalWidth===1402&&i.naturalHeight===1122}));
+                assert(await q('#stimme #avatar').isVisible());
+                if(lang==='de')await snapshot('helm'+width,'#start');
+                await go('.intro .primary');
+                assert.equal(new URL(p.url()).hash,'#brand');
+                await frame(2,'08','flur');
+                await go('#bildGross');
+                assert(await q('#visierRahmen[open] .buehne').isVisible());
+                assert((await q('#visierRahmen').evaluate(e=>e.scrollWidth-e.clientWidth))<2);
+                await go('#weiterBrand');
+                await frame(3,'12','flur');
                 await p.keyboard.press('Escape');
                 await p.waitForSelector('#bildGross:focus');
-                assert((await q('#brand').getAttribute('data-bild'))==='3');
-
-                for(let attempt=0;attempt<12;attempt++){
-                  await q('#bildGross').press('Enter');
-                  await q('[data-akt="2"]').press('Enter');
-                  if(attempt%2)await p.keyboard.press('Escape');
-                  else await q('#bildKlein').press('Enter');
-                  await p.waitForSelector('#bildGross:focus');
-                  assert(await q('#bKontur').isVisible());
-                  assert(await q('#visierRahmen .buehne').count()===0);
-                  assert(await q('#brand .buehne').count()===1);
-                }
-                console.log('RETURN',width,'12/12');
+                await frame(3,'12','flur');
+                await go('#bildGross');
+                await go('[data-akt="2"]');
+                await go('#bildKlein');
+                await p.waitForSelector('#bildGross:focus');
+                await frame(2,'08','flur');
+                console.log('HELM',width,lang,'Bild, Großansicht, Rückkehr und Korrektur OK');
+                if(lang==='de')await snapshot('visor'+width,width===390?'.bildfolge':'#brand .buehne');
+                const visor=await raw();
+                await go('#gegenprobeBrand');
+                assert(await q('#bKontur').isHidden());
+                assert.match(await q('#sichtText').innerText(),/214/);
+                const plain=await raw();
+                assert(!plain.equals(visor));
+                await go('#gegenprobeBrand');
+                assert(await q('#bKontur').isVisible());
+                await q('#brandTon').scrollIntoViewIfNeeded();
+                await go('#brandTon');
+                await p.waitForFunction(()=>document.querySelector('#brandTon').hasAttribute('data-spielt'));
+                await go('#weiterBrand');
+                await frame(3,'12','flur');
+                assert.equal(await q('#brandTon').getAttribute('data-spielt'),null);
+                assert.match(await q('#zweiBrand').innerText(),/Offline/);
+                assert.equal(await q('#einsBrand').innerText(),lang==='en'?'Received':'Empfangen');
+                if(lang==='de'&&width===390)await snapshot('korrektur');
+                assert(plain.equals(await raw()),'Gleiche Wand nach Korrektur erwartet');
+                await go('[data-akt="0"]');
+                await frame(0,'00','hof');
+                const hof=await raw();
+                if(lang==='de'&&width===390)await snapshot('hof');
+                await q('[data-akt="0"]').press('ArrowRight');
+                await frame(1,'03','dach');
+                assert(!hof.equals(await raw()));
+                if(lang==='de'&&width===390)await snapshot('drohne');
+                await go('[data-akt="2"]');
+                await frame(2,'08','flur');
+                await go('.intro a[href="#stimme"]');
+                await q('#bewegung').scrollIntoViewIfNeeded();
+                assert(await q('#avatar').evaluate(canvas=>canvas.width>200));
+                await go('#bewegung');
+                assert.match(await q('#bewegung').getAttribute('aria-label'),/pausieren|Pause/);
+                await go('#bewegung');
+                assert.deepEqual(errors,[]);
+                console.log('VISIER',width,lang,'Hof, Drohne, Visier, Zimmer 214, Abbruch, Korrektur, Bildvergleich OK');
                 await p.close();
               }
             }finally{await browser.close()}
