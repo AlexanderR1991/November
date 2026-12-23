@@ -1,0 +1,58 @@
+name: November 22 · Startseite mit Helmkamera prüfen
+on:
+  push:
+    branches: ['release/november-22-20261224']
+    paths: ['.github/workflows/ausgabe-22.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: b11a004f66c3422a38a5b0d5dc43addfb3e268b9
+          persist-credentials: false
+      - name: Ansichten vergleichen
+        run: |
+          set -eu
+          node lage/bauen.mjs
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          export CHROMIUM="$(command -v google-chrome)"
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const root=require('node:url').pathToFileURL(process.cwd()+'/dist/index.html').href;
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
+            try{
+              for(const width of [1366,390,320,768,1024,4500,690,941,980,1121,1720,1920]){
+                const p=await browser.newPage({viewport:{width,height:width===390?845:980},deviceScaleFactor:width>2000?.36:width===1366?.87:1,reducedMotion:'reduce'});
+                p.setDefaultTimeout(7500);
+                const q=s=>p.locator(s);
+                const snap=async(label,selector,fullPage=false)=>{
+                  const target=selector?q(selector):p;
+                  const b=await target.screenshot({fullPage,type:'jpeg',quality:74,animations:'disabled'});
+                  for(const part of b.toString('base64').match(/.{1,4096}/g))console.log('PLATE_'+label+' '+part);
+                };
+                await p.goto(root+(width===320||width===1024?'?lang=en':''));
+                await p.evaluate(()=>document.fonts.ready);
+                console.log('SIZES',width,JSON.stringify(await p.evaluate(()=>['.intro','#halt-finden','.helm','#brand','#vision','#lernen','.demo','.more','#pilot'].map(s=>{
+                  const b=document.querySelector(s).getBoundingClientRect();return [s,b.x|0,b.y|0,b.width|0,b.height|0]
+                }))));
+                console.log('OVERFLOW',width,JSON.stringify(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('button:not(.unit),h1,h2,.paper,.side,nav,summary,.ausgaben a')].filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.id||n.tagName,n.scrollWidth,n.clientWidth]))));
+                if([1366,390,320,768,1024].includes(width))await snap('start'+width);
+                if([1366,390,768].includes(width))await snap('brand'+width,'#brand');
+                if(width===4500)await snap('wide',null,true);
+                if(width===390)await snap('paper','#vision');
+                if(width===1366){
+                  await q('#stimme > summary').click();
+                  await snap('stories','#stimme');
+                }
+                await p.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
