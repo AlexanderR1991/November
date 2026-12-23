@@ -6,6 +6,9 @@
 
 **[November öffnen](https://alexanderr1991.github.io/November/)** · [English edition](https://alexanderr1991.github.io/November/?lang=en) · [Offline-Ausgabe](https://alexanderr1991.github.io/November/November.html)
 
+**[Halt finden · Eilenburg und Umgebung](https://alexanderr1991.github.io/November/#halt-finden)**  
+Unabhängige Orientierung für die Bevölkerung. [Direkt lesen](https://alexanderr1991.github.io/November/soforthilfe/) · [Soforthilfe](November-Soforthilfe-Eilenburg.pdf) · [Notfallhandbuch mit ausfüllbaren Plänen](November-Halt-finden-Eilenburg.pdf) · [Soforthilfe für Deutschland](November-Soforthilfe-Deutschland.pdf)
+
 ## Hi, ich bin November.
 
 Ich bin eine Referenzarchitektur für zivile KI-Einsatzassistenz. Jede Organisation wählt und betreibt ihr eigenes Modell. Vom ersten Notruf bis zur Nachbesprechung siehst du, was sich ändert, welche Quellen sich widersprechen und wem du eine Korrektur anbieten kannst.

@@ -13,7 +13,7 @@ const server=createServer((req,res)=>{
   if(!/^[a-zA-Z0-9._/-]+$/.test(part)||part.includes('..'))return res.writeHead(400).end();
   try{
     const body=readFileSync(join(__dirname,'dist',part));
-    res.writeHead(200,{'Content-Type':part.endsWith('.html')?'text/html; charset=utf-8':part.endsWith('.zip')?'application/zip':'text/plain; charset=utf-8'}).end(body);
+    res.writeHead(200,{'Content-Type':part.endsWith('.html')?'text/html; charset=utf-8':part.endsWith('.pdf')?'application/pdf':part.endsWith('.zip')?'application/zip':'text/plain; charset=utf-8'}).end(body);
   }catch{res.writeHead(404).end()}
 });
 (async()=>{

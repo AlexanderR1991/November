@@ -40,6 +40,7 @@ function html(mil) {
   const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'Ein Einsatz vom Notruf bis zur Nachbesprechung. Vier interaktive Übungen für Leitstelle, Feuerwehr und Rettungskräfte.';
   const nav=(href,de,en,selected)=>`<a href="${href}" ${selected?'aria-current="page"':''}>${both(de,en)}</a>`;
   const content=read(mil?'militaer.html':'zivil.html')
+    .replace('@handbuch@',()=>file('handbuch.png').toString('base64'))
     .replace('<!--AVATAR-->',`<figure class="avatar">
       <canvas id="avatar" role="img" width="1" height="1"></canvas>
       ${mil?'':'<span class="marken" aria-hidden="true"></span>'}
