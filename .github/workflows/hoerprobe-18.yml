@@ -1,4 +1,4 @@
-name: November · Sprechtempo und Artikulation vergleichen
+name: November · Sprechfassungen für die Website abmischen
 on:
   push:
     branches: ['release/november-stimme-18-20261223']
@@ -6,17 +6,23 @@ on:
 permissions: {}
 jobs:
   studio:
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [de, en]
+    env:
+      VOICE_LANG: ${{ matrix.lang }}
     if: github.repository == 'AlexanderR1991/November' && !github.event.deleted
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Sprechtempo und Artikulation vergleichen
+      - name: Sprechfassungen für die Website abmischen
         run: |
           set -eu
           cd "$RUNNER_TEMP"
           python3 -m venv ./env
           source ./env/bin/activate
-          pip -q install --disable-pip-version-check 'kokoro-onnx==0.6.1'
+          pip -q install --disable-pip-version-check 'piper-tts==1.9.2' 'kokoro-onnx==0.6.1' 'scipy' 'imageio-ffmpeg'
           pip freeze | grep -E 'piper|kokoro|numpy|onnxruntime|lameenc'
           
           python -u - <<'PY'
@@ -48,29 +54,117 @@ jobs:
               active=np.where(abs(x)>0.006)[0]
               return x[max(0,active[0]-int(sr*.035)):active[-1]+int(sr*.065)]
           
+          def piper(locale,name,level,sha,revision="0ca208afc2a2ee102b1e961e72e0a7e4907be3d0"):
+              try: from piper_tts import PiperVoice,SynthesisConfig
+              except ImportError: from piper import PiperVoice,SynthesisConfig
+              model=f"{locale}-{name}-{level}.onnx"
+              url=f"https://huggingface.co/rhasspy/piper-voices/resolve/{revision}/{locale[:2]}/{locale}/{name}/{level}/"
+              fetch(url+"MODEL_CARD",model+".md")
+              print(Path(model+".md").read_text()[:1000])
+              fetch(url+model,model,sha)
+              fetch(url+model+".json",model+".json")
+              v=PiperVoice.load(model)
+              def speak(text,speed=1,noise=.5,prosody=.33):
+                  settings=SynthesisConfig(length_scale=1/speed,noise_scale=noise,noise_w_scale=prosody)
+                  return np.concatenate([ch.audio_float_array.ravel() for ch in v.synthesize(text,syn_config=settings)])
+              return speak,v.config.sample_rate
+          
+          K=('de_DE','kerstin','medium','c56d70475fb99248a20e60dafbcd107475e60d7e01deec18ba65201d288d015d')
+          A=('en_US','kathleen','medium','173115e17ff8efb7aa895a4957fb0bccf7c6d9048d82f8c5821902a68f959cc3')
           
           def kokoro():
               from kokoro_onnx import Kokoro
               base="https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
               for name in ['kokoro-v1.0.onnx','voices-v1.0.bin']:
-                  fetch(base+name,name)
+                  fetch(base+name,name,'7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5' if 'onnx' in name else 'bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d')
               return Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin')
           
-          def kvoice():
-              fetch("https://huggingface.co/cryptomilk/kokoro-german-kerstin/resolve/main/voices/df_kerstin.bin","Kerstin.bin")
-              return np.fromfile("Kerstin.bin",dtype="<f4").reshape(-1,1,256)
           
-          model=kokoro()
-          for name in ['af_heart','af_bella','df_kerstin']:
-              try:
-                  g=name.startswith('df')
-                  voice=kvoice() if g else name
-                  lines=['Fenster B.','Person vor acht Sekunden gesehen.','Position unklar.','Ich bin November.','Ich höre für dich mit.'] if g else ['Window B.','Someone was seen there eight seconds ago.','Location unknown.','I’m November.','I’ll listen for you.']
-                  parts=[]
-                  for t in lines:
-                      x,hz=model.create(t,voice=voice,speed=1.065,lang='de' if g else 'en-us')
-                      parts.append(np.r_[trim(x,hz),np.zeros(int(hz*.09))])
-                  listen(name,np.concatenate(parts),hz)
-              except Exception as e:
-                  print("ISSUE",name,repr(e))
+          import scipy.signal as sig
+          from scipy.ndimage import uniform_filter1d
+          from fractions import Fraction
+          import imageio_ffmpeg as ff
+          import re
+          SR=24000
+          
+          def convert(a,source,rate):
+              r=Fraction(rate/source).limit_denominator(600)
+              return sig.resample_poly(a,r.numerator,r.denominator)
+          
+          def level(a):
+              flat=abs(a.ravel())
+              return np.sqrt(np.mean(flat[flat>max(.004,.045*flat.max())]**2))
+          
+          def fit(a,n):
+              return np.pad(a[:n],(0,max(n-len(a),0)))
+          
+          def band(x,lo,hi):
+              return sig.sosfilt(sig.butter(2,[lo,hi],'bandpass',fs=SR,output='sos'),x)
+          
+          def finish(parts,hz,role,shift=1):
+              radio=role in ['hof','drohne','korrektur']
+              grace=role=='gruss'
+              chunks=[np.zeros(480)]
+              for i,part in enumerate(parts):
+                  x=convert(trim(part,hz),hz,round(SR/shift))
+                  x=band(x,95,9600)
+                  x[:120]*=np.linspace(0,1,120)
+                  x[-480:]*=np.linspace(1,0,480)
+                  x=x*(.16/level(x))
+                  gap=300 if grace else 110 if radio else 115 if i==0 else 145
+                  chunks.extend([x,np.zeros(int(SR*gap/1000))])
+              dry=np.r_[np.concatenate(chunks),np.zeros(1200)]
+              dry=band(dry,240,4700) if radio else dry+.18*band(dry,1750,4600)+.07*band(dry,160,370)
+              env=np.sqrt(np.maximum(0,uniform_filter1d(dry*dry,1080)))
+              dry=dry*(.23/np.maximum(.17,env))**.45
+              if radio:
+                  y=np.tanh(2.2*dry)/2.2
+                  result=np.column_stack([y,y])
+              else:
+                  n=len(dry)
+                  air=band(dry,380,6600)
+                  def shade(ratio,dt):
+                      return fit(np.r_[np.zeros(round(dt*SR)),convert(air,SR,round(SR/ratio))],n)
+                  depth=.092 if grace else .115
+                  result=np.column_stack([dry+depth*shade(.997,.012)+.042*shade(1.004,.054),
+                                          dry+depth*shade(1.003,.018)+.042*shade(.996,.063)])
+              result*=.17/level(result)
+              return .92*np.tanh(result/.92)
+          
+          def encode(key,a,review=True):
+              exe=ff.get_ffmpeg_exe()
+              data=subprocess.check_output([exe,'-loglevel','error','-f','f32le','-ac','2','-ar',str(SR),'-i','pipe:0','-c:a','libmp3lame','-b:a','96k','-write_xing','0','-map_metadata','-1','-f','mp3','pipe:1'],input=a.astype('<f4').tobytes())
+              mono=np.frombuffer(subprocess.check_output([exe,'-loglevel','error','-i','pipe:0','-ac','1','-ar','16000','-f','f32le','pipe:1'],input=data),dtype='<f4')
+              print("MIX",key,round(len(mono)/16000,2),round(abs(mono).max(),3),round(level(mono),3),len(data))
+              assert abs(mono).max()<1 and level(mono)>.06 and abs(len(mono)/16000-len(a)/SR)<.22
+              output('mp'+key,data)
+              if review: listen(key,mono,16000)
+          
+          texts={"gruss":["Ich bin November. Manchmal braucht ein Mensch deine ganze Aufmerksamkeit. Dann höre ich für dich mit.","I’m November. Sometimes one person needs your undivided attention. That’s when I listen for you."],"hof":["Ich sehe jemanden! Zweiter Stock, mittleres Fenster. Eine Hand ist oben.","I see someone! Two floors up, middle window. One hand raised."],"drohne":["Fenster B. Auf dem Drohnenbild sehe ich niemanden.","Window B. I can’t see anyone in the drone image."],"visier":["Fenster B. Person vor acht Sekunden gesehen. Position unklar.","Window B. Someone was seen there eight seconds ago. Location unknown."],"korrektur":["Korrektur. Ich bin mir beim Fenster nicht mehr sicher.","Correction. I’m no longer sure which window it was."],"brand":["Alle Gäste draußen. Wer hat die Nachtschicht der Wäscherei gesehen?","All guests are outside. Has anyone seen the laundry night crew?"],"polizei":["Sie lebt. Das soll ihre Familie wissen. Ihre Adresse soll vertraulich bleiben.","She’s alive. She wants her family to know. She wants her address kept private."],"thw":["Der Sammelplatz liegt laut Hochwasserplan auf einer Rückhaltefläche.","The flood plan puts the meeting point in a flood storage area."],"rettung":["Acht Uhr zehn. Da hat seine Tochter es bemerkt. Beginn unklar.","Eight ten. That’s when his daughter noticed. Onset unknown."],"berg":["Der Punkt folgt dem Handy. Der Begleiter sagt, er hat beide.","The dot tracks the phone. His companion says he has both."],"see":["Drei gerettet. Einer kam vom Nachbarboot. Sind alle von der Yacht erfasst?","Three rescued. One came from the other boat. Is everyone from the yacht accounted for?"]}
+          
+          lang=os.environ['VOICE_LANG']
+          if lang=='de':
+              sp,hz=piper(*K)
+          else:
+              model=kokoro()
+              hz=24000
+          for key,pair in texts.items():
+              text=pair[lang=='en']
+              if not text: continue
+              stage=key.split('_')[0]
+              radio=stage in ('hof','drohne','korrektur')
+              greet=stage=='gruss'
+              parts=[]
+              for i,words in enumerate(re.split(r'(?<=[.!?])\s+',text)):
+                  if lang=='de':
+                      speed=.96 if greet else 1.035 if radio else 1.015
+                      if stage=='visier' and i==0: speed=.98
+                      parts.append(sp(words,speed,.54,.39))
+                  else:
+                      voice='af_bella' if stage in ('hof','korrektur') else 'bf_emma' if stage=='drohne' else 'af_heart'
+                      x,hz=model.create(words,voice=voice,speed=1.00 if greet else 1.075,lang='en-us' if voice!='bf_emma' else 'en-gb')
+                      parts.append(x)
+              shift=(.952 if stage=='drohne' else 1.012 if radio else 1.046) if lang=='de' else (1 if radio else .969)
+              a=finish(parts,hz,stage,shift)
+              encode(lang+key,a)
           PY
