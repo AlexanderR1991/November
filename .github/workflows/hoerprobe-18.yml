@@ -51,8 +51,8 @@ jobs:
           
           def trim(x,sr):
               x=np.ravel(x)
-              active=np.where(abs(x)>0.006)[0]
-              return x[max(0,active[0]-int(sr*.035)):active[-1]+int(sr*.065)]
+              active=np.where(abs(x)>0.043)[0]
+              return x[max(0,active[0]-int(sr*.065)):active[-1]+int(sr*.095)]
           
           def piper(locale,name,level,sha,revision="0ca208afc2a2ee102b1e961e72e0a7e4907be3d0"):
               try: from piper_tts import PiperVoice,SynthesisConfig
@@ -111,7 +111,7 @@ jobs:
                   x[:120]*=np.linspace(0,1,120)
                   x[-480:]*=np.linspace(1,0,480)
                   x=x*(.16/level(x))
-                  gap=300 if grace else 110 if radio else 115 if i==0 else 145
+                  gap=255 if grace else 85 if radio else 80 if i==0 else 100
                   chunks.extend([x,np.zeros(int(SR*gap/1000))])
               dry=np.r_[np.concatenate(chunks),np.zeros(1200)]
               dry=band(dry,240,4700) if radio else dry+.18*band(dry,1750,4600)+.07*band(dry,160,370)
@@ -140,7 +140,7 @@ jobs:
               output('mp'+key,data)
               if review: listen(key,mono,16000)
           
-          texts={"gruss":["Ich bin November. Manchmal braucht ein Mensch deine ganze Aufmerksamkeit. Dann höre ich für dich mit.","I’m November. Sometimes one person needs your undivided attention. That’s when I listen for you."],"hof":["Ich sehe jemanden! Zweiter Stock, mittleres Fenster. Eine Hand ist oben.","I see someone! Two floors up, middle window. One hand raised."],"drohne":["Fenster B. Auf dem Drohnenbild sehe ich niemanden.","Window B. I can’t see anyone in the drone image."],"visier":["Fenster B. Person vor acht Sekunden gesehen. Position unklar.","Window B. Someone was seen there eight seconds ago. Location unknown."],"korrektur":["Korrektur. Ich bin mir beim Fenster nicht mehr sicher.","Correction. I’m no longer sure which window it was."],"brand":["Alle Gäste draußen. Wer hat die Nachtschicht der Wäscherei gesehen?","All guests are outside. Has anyone seen the laundry night crew?"],"polizei":["Sie lebt. Das soll ihre Familie wissen. Ihre Adresse soll vertraulich bleiben.","She’s alive. She wants her family to know. She wants her address kept private."],"thw":["Der Sammelplatz liegt laut Hochwasserplan auf einer Rückhaltefläche.","The flood plan puts the meeting point in a flood storage area."],"rettung":["Acht Uhr zehn. Da hat seine Tochter es bemerkt. Beginn unklar.","Eight ten. That’s when his daughter noticed. Onset unknown."],"berg":["Der Punkt folgt dem Handy. Der Begleiter sagt, er hat beide.","The dot tracks the phone. His companion says he has both."],"see":["Drei gerettet. Einer kam vom Nachbarboot. Sind alle von der Yacht erfasst?","Three rescued. One came from the other boat. Is everyone from the yacht accounted for?"]}
+          texts={"gruss_a":["Ich bin November. Du bist bei ihr. Ich höre für dich mit.","I’m November. You’re with her. I’ll listen for you."],"gruss_b":["Ich bin November. Manchmal braucht ein Mensch deine ganze Aufmerksamkeit. Dann höre ich für dich mit.",""],"visier_a":["Fenster B. Vor acht Sekunden war da jemand. Jetzt fehlt der Sichtkontakt.","Window B. Last sighting, eight seconds ago. No visual now."],"visier_b":["Fenster B. Person vor acht Sekunden gesehen. Position unklar.",""],"visier_c":["Fenster B. Letzte Sichtung vor acht Sekunden. Position unklar.","Window B. Last seen eight seconds ago. Current position unknown."],"hof_a":["Ich sehe jemanden! Zweiter Stock, mittleres Fenster. Eine Hand ist oben.",""],"korrektur_a":["Moment. Ich bin mir beim Fenster nicht mehr sicher.",""],"drohne_a":["Fenster B. Auf dem Drohnenbild sehe ich niemanden.",""],"polizei_a":["Sie möchte ihrer Familie sagen, dass sie lebt. Ihre Adresse bleibt vertraulich.",""],"polizei_b":["Ihre Familie soll wissen, dass sie lebt. Ihre Adresse möchte sie für sich behalten.",""],"see_a":["Drei gerettet. Einer sagt, er kam vom Nachbarboot. Sind alle von der Yacht erfasst?","Three rescued. One says he came from the other boat. Is everyone from the yacht accounted for?"],"berg_a":["Das ist sein Handy. Sein Begleiter sagt, er hat beide Telefone bei sich.","That dot is his phone. His companion says he’s carrying both phones."],"thw_a":["Der Sammelplatz liegt genau da, wo der Hochwasserplan Wasser zurückhalten soll.",""]}
           
           lang=os.environ['VOICE_LANG']
           if lang=='de':
@@ -157,14 +157,14 @@ jobs:
               parts=[]
               for i,words in enumerate(re.split(r'(?<=[.!?])\s+',text)):
                   if lang=='de':
-                      speed=.96 if greet else 1.035 if radio else 1.015
-                      if stage=='visier' and i==0: speed=.98
-                      parts.append(sp(words,speed,.54,.39))
+                      speed=.96 if greet else 1.035 if radio else 1.05
+                      if stage=='visier' and i==0: speed=1.02
+                      parts.append(sp(words,speed,.50,.30))
                   else:
                       voice='af_bella' if stage in ('hof','korrektur') else 'bf_emma' if stage=='drohne' else 'af_heart'
                       x,hz=model.create(words,voice=voice,speed=1.00 if greet else 1.075,lang='en-us' if voice!='bf_emma' else 'en-gb')
                       parts.append(x)
-              shift=(.952 if stage=='drohne' else 1.012 if radio else 1.046) if lang=='de' else (1 if radio else .969)
+              shift=(.952 if stage=='drohne' else 1.012 if radio else 1.061) if lang=='de' else (1 if radio else .969)
               a=finish(parts,hz,stage,shift)
               encode(lang+key,a)
           PY
