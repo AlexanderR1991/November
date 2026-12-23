@@ -1,0 +1,94 @@
+// Vier feste Schlüsselszenen desselben fiktiven Vorgangs. Keine Messdaten.
+(()=>{
+  const root=el('brand'), play=el('ablaufBrand'), next=el('weiterBrand'), hide=el('gegenprobeBrand');
+  const keys=[...root.querySelectorAll('[data-akt]')];
+  const frames=[
+    [0,t('Hof · Außen','Courtyard · Outside'),t('Sichtkontakt · Fenster B','Visual contact · Window B'),
+     t('Kameradin · Im Hof','Teammate · Courtyard'),
+     t('„Ich sehe jemanden am offenen Fenster. Zweites Obergeschoss, Mitte. Eine Hand ist oben.“','“I can see someone at the open window. Middle window, two floors up. One hand raised.”'),
+     t('Das ist die einzige Sichtung. Ich würde sie mit Ort, Quelle und Zeitpunkt festhalten. Der Trupp im Flur kann das Fenster von innen nicht sehen.','This is the only sighting. I would record the source, place and time. The crew in the corridor cannot see the window.')],
+    [3,t('Drohne · Fassade','Drone · Façade'),t('Sichtkontakt verloren','Visual contact lost'),
+     t('Einsatzleitung · Zuordnung','Command · Matching the window'),
+     t('„Das mittlere Fenster ist B. Die Person sehe ich auf dem Drohnenbild nicht.“','“The middle window is B. I can’t see the person in the aerial image.”'),
+     t('Der Rauch verdeckt die Sicht vom Hof. Die Drohne hilft, das Fenster im Plan zu finden. Die Leitung prüft die Meldung und gibt sie für den Trupp im Flur frei.','Smoke blocks the view from the yard. The drone helps identify the window on the plan. Command checks the report and approves it for the crew inside.')],
+    [8,...['blick','beleg','sprechrolle','brandwort','sichtText'].map(id=>el(id).textContent)],
+    [12,t('Visier · Innen','Visor · Inside'),t('Fenster unklar','Window uncertain'),
+     t('Kameradin · Korrektur','Teammate · Correction'),
+     t('„Moment. Vom Hof aus kann ich die beiden Fenster nicht sicher unterscheiden.“','“Wait. I can’t tell the two windows apart from here.”'),
+     t('Die Sichtung bleibt. Die Zuordnung zu B fällt weg. In deinem Visier verschwindet die Kontur. Ein zweiter Trupp ist offline. Ob ihn die Korrektur erreicht hat, bleibt offen.','The sighting stands. The match to B does not. Your visor clears the outline. Another crew is offline. We don’t know whether they received the correction.')]
+  ];
+  let shot=2, timer=null, elapsed=8000, start=0;
+  const time=ms=>'00:'+String(Math.floor(ms/1000)).padStart(2,'0');
+  function button(){
+    const running=timer!==null;
+    const label=running?t('Pause','Pause'):elapsed>0&&elapsed<8000?t('Fortsetzen','Resume'):t('Acht Sekunden abspielen','Play eight seconds');
+    play.title=label;play.setAttribute('aria-label',label);
+    play.innerHTML=icon(running?'pause':'play');
+  }
+  function stop(){
+    if(timer!==null)clearInterval(timer);
+    timer=null;button();
+  }
+  function outline(off){
+    root.classList.toggle('ohne',off);
+    hide.setAttribute('aria-pressed',String(off));
+    hide.textContent=off?t('Kontur einblenden','Show outline'):t('Kontur ausblenden','Hide outline');
+    zeige('beleg',off?t('Einblendung aus','Overlay off'):frames[shot][2]);
+  }
+  function show(i){
+    document.dispatchEvent(new Event('november-stille'));
+    shot=i;
+    const [sec,view,note,role,quote,copy]=frames[i];
+    root.dataset.bild=String(i);
+    for(const key of keys)key.setAttribute('aria-pressed',String(+key.dataset.akt===i));
+    zeige('zeitbild',time(sec*1000));zeige('blick',view);zeige('sprechrolle',role);
+    zeige('brandwort',quote);zeige('sichtText',copy);
+    hide.hidden=i!==2;
+    outline(false);
+    next.textContent=t(['Zum Drohnenbild','Ins Visier','Korrektur einspielen','Zur ersten Sichtung'],
+      ['See aerial view','See visor','Show correction','First sighting'])[i];
+    next.insertAdjacentHTML('beforeend',icon(i===3?'zuruecksetzen':'pfeil'));
+  }
+  function select(i){
+    stop();elapsed=frames[i][0]*1000;show(i);button();
+  }
+  function tick(){
+    elapsed=Math.min(8000,performance.now()-start);
+    const i=elapsed>=8000?2:elapsed>=3000?1:0;
+    if(i!==shot)show(i);
+    const clock=time(elapsed);
+    if(el('zeitbild').textContent!==clock)zeige('zeitbild',clock);
+    if(elapsed>=8000)stop();
+  }
+  play.onclick=()=>{
+    if(timer!==null){stop();return}
+    if(elapsed>=8000)select(0);
+    document.dispatchEvent(new Event('november-stille'));
+    start=performance.now()-elapsed;
+    timer=setInterval(tick,80);button();
+  };
+  keys.forEach((key,i)=>{
+    key.onclick=()=>select(i);
+    key.onkeydown=e=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      const j=e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowRight'?1:3))%4;
+      select(j);keys[j].focus();
+    };
+  });
+  hide.onclick=()=>outline(!root.classList.contains('ohne'));
+  next.onclick=()=>select((shot+1)%4);
+  el('brandTon').addEventListener('click',stop);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  addEventListener('pagehide',stop);
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting){
+      stop();
+      if(el('brandTon').dataset.spielt)document.dispatchEvent(new Event('november-stille'));
+    }
+  }).observe(root);
+  root.querySelector('.filmtasten').hidden=false;
+  root.querySelector('.bprobe').hidden=false;
+  select(2);
+})();

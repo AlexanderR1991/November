@@ -1,0 +1,66 @@
+/* Gleiche Schrift und Ränder wie im hellen November. Nur die Zeichnung liegt im Dunkeln. */
+.brandfall{background:#f6f7f5;border-block:1px solid var(--line);padding-block:clamp(36px,4.5vw,76px)}
+.brandfall h2{margin:18px 0 14px;font-size:clamp(34px,4.1vw,76px);line-height:1.04;text-wrap:balance}
+.buehne{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4.5vw,88px)}
+.bildfolge{min-width:0;background:#111719;color:#fff}
+.sicht{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:5/3;container-type:inline-size}
+.sicht>svg{display:block;width:100%;height:100%}
+.glas{position:absolute;inset-inline:4%;display:flex;align-items:center;justify-content:space-between;font:500 clamp(10px,1.36cqw,17px)/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase;text-shadow:0 1px 5px #000}
+.glas.oben{top:5.7%}.glas.unten{bottom:5.5%}
+#zeitbild{font-size:1.24em;letter-spacing:.025em}
+#blick:before{content:'';display:inline-block;width:.58em;height:.58em;margin-right:.8em;background:#fa7340}
+#beleg{color:#ffd2af}
+.filmtasten{display:grid;grid-template-columns:.6fr repeat(4,1fr);border-top:1px solid #394144;align-items:stretch}
+.filmtasten button{position:relative;text-align:left;color:#c6cdcf;font-size:clamp(13px,1.12vw,18px);letter-spacing:-.02em;padding:13px 0 15px 10%;min-height:54px}
+.filmtasten b{display:block;font:11px/1.6 var(--mono);color:#a6b0b4}
+.filmtasten button[aria-pressed=true]:before{content:'';position:absolute;inset:0 0 auto;height:2px;background:#ff7849}
+.filmtasten button[aria-pressed=true]{color:white;background:#20282b}
+.filmtasten button[aria-pressed=true] b,.filmtasten button:enabled:hover{color:#ff9367}
+.filmtasten button:focus-visible{outline:2px solid #ff9367;outline-offset:-3px}
+.filmtasten .abspielen{display:grid;place-items:center;padding:0}
+.abspielen .i{height:22px;width:22px}
+.brandtext{padding-right:clamp(0px,1.5vw,30px)}
+.sprechrolle{color:var(--accent);font:500 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.brandtext blockquote{margin:.65em 0;font-size:clamp(23px,2.05vw,38px);letter-spacing:-.04em;line-height:1.23;text-wrap:pretty}
+.brandtext p{font-size:clamp(15px,1.15vw,19px);line-height:1.58}
+.tonzeile,.bprobe{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.tonzeile{font-size:13px;color:var(--muted);margin:10px 0}
+.bprobe{border-top:1px solid var(--line);padding-top:12px}
+.bprobe .line{border-color:#969e9f;border-radius:1px;min-height:40px}
+.bprobe .minor,.tonzeile .minor{font-size:14px;min-height:40px;gap:8px}
+.bildlegende{margin-top:19px}
+.bildlegende>p,.quellenBrand{font-size:13px}
+#brandTechnik{margin-top:18px;border-top:1px solid var(--line)}
+#brandTechnik summary{list-style:none;padding:20px 0 0;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--fg);font-size:clamp(17px,1.4vw,22px);letter-spacing:-.035em}
+#brandTechnik summary::-webkit-details-marker{display:none}
+#brandTechnik summary:hover,.quellenBrand a:hover{color:var(--accent)}
+#brandTechnik summary:after{content:'+';font:22px var(--mono)}
+#brandTechnik[open] summary:after{content:'−'}
+.erklaert{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;margin:32px 0}
+.erklaert h3{margin-bottom:10px;font-size:19px}
+.erklaert p{font-size:15px}
+.quellenBrand{max-width:95ch}.quellenBrand a{text-decoration:underline;text-underline-offset:3px}
+.brandfall [data-szene]{display:none}
+[data-bild="0"] [data-szene="hof"],[data-bild="1"] [data-szene="dach"],[data-bild="2"] [data-szene="flur"],[data-bild="3"] [data-szene="flur"]{display:inline}
+.brandfall:not([data-bild="2"]) #bKontur,.brandfall.ohne #bKontur{display:none}
+@media(min-width:941px) and (max-width:1120px){
+  .buehne{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:30px}
+  .brandtext{padding:0}.brandtext blockquote{font-size:21px}
+}
+@media(max-width:940px){
+  .buehne{grid-template-columns:minmax(0,1fr);gap:24px}
+  .brandtext{padding:0;max-width:68ch}
+  .brandtext blockquote{font-size:clamp(21px,4vw,30px)}
+  .erklaert{grid-template-columns:1fr;gap:23px;margin:24px 0}
+}
+@media(max-width:520px){
+  .brandfall .bildfolge{margin-inline:calc(-1 * var(--pad))}
+  .brandfall h2{font-size:clamp(30px,8.5vw,40px)}
+  .sicht{aspect-ratio:1.14}
+  .glas{letter-spacing:.045em;font-size:10px;inset-inline:5%}
+  .filmtasten{grid-template-columns:44px repeat(4,minmax(0,1fr))}
+  .filmtasten button{padding:10px 0 12px;text-align:center;font-size:clamp(11px,3vw,14px)}
+  .filmtasten b{font-size:10px}.sprechrolle{font-size:11px}
+  .bprobe{gap:4px 12px}.bprobe .minor{font-size:13px}
+}
+.brandvorspann{font-size:clamp(16px,1.35vw,22px);line-height:1.5;letter-spacing:-.02em;margin-bottom:clamp(20px,2.1vw,36px)}

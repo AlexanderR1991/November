@@ -289,9 +289,10 @@ if(flut>=0){
 // Nur auf Wunsch und nur mit einer lokal gemeldeten Stimme. Kein Mikrofon.
 (()=>{
   const synth=window.speechSynthesis;
-  const buttons=[...document.querySelectorAll('.stimmen button')];
+  const buttons=[...document.querySelectorAll('.stimmen button, #brandTon')];
   const status=el('tonstatus'),original=status.textContent;
   const fallback=t('Nur Text · keine passende lokale Stimme verfügbar.','Text only · no matching local voice available.');
+  const fireInfo=el('brandTonInfo');
   if(!synth||!window.SpeechSynthesisUtterance){status.textContent=fallback;return}
   let active,voice;
   function refresh(){
@@ -300,32 +301,36 @@ if(flut>=0){
     voice=next;
     for(const b of buttons)b.hidden=!voice;
     status.textContent=voice?original:fallback;
+    fireInfo.textContent='';
   }
   function stop(cancel=true){
     if(!active)return;
     const {button,markup}=active;
     active=null;
     button.innerHTML=markup;
+    delete button.dataset.spielt;
     if(cancel)synth.cancel();
   }
   for(const button of buttons){
     const panel=button.closest('details');
-    panel.addEventListener('toggle',()=>{if(!panel.open&&active?.button===button)stop()});
+    panel?.addEventListener('toggle',()=>{if(!panel.open&&active?.button===button)stop()});
     button.onclick=()=>{
       const toggle=active?.button===button;
       stop();
       if(toggle||!voice)return;
-      const msg=new SpeechSynthesisUtterance(panel.querySelector('blockquote').textContent);
+      const msg=new SpeechSynthesisUtterance((panel?panel.querySelector('blockquote'):el('brandwort')).textContent);
+      button.dataset.spielt='ja';
       msg.voice=voice; msg.lang=voice.lang;
       active={button,markup:button.innerHTML,msg};
       button.textContent=t('Wiedergabe stoppen','Stop playback');
       msg.onend=()=>{if(active?.msg===msg)stop(false)};
-      msg.onerror=()=>{if(active?.msg===msg){stop(false);status.textContent=fallback}};
+      msg.onerror=()=>{if(active?.msg===msg){stop(false);(panel?status:fireInfo).textContent=fallback}};
       synth.speak(msg);
     };
   }
   refresh();
   synth.addEventListener('voiceschanged',refresh);
+  document.addEventListener('november-stille',()=>stop());
   addEventListener('pagehide',()=>stop());
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});

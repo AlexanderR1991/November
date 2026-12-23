@@ -340,10 +340,6 @@ footer{border-top:1px solid var(--line)}
 #result:not(:empty){border-left:2px solid var(--accent);padding-left:17px;margin-top:24px}
 #result ul{list-style:none;padding:0;display:grid;gap:8px;font-size:14px}
 #result p{font-size:13px}
-.zone-plan{border-bottom:1px solid var(--line)}
-.zone-plan .columns h2{margin-bottom:20px}
-.zone-plan .actions{gap:20px}
-.zone-plan .primary{padding:0 15px}
 @media(min-width:1001px){.compact-plan{display:none}}
 
 /* Lernen am Beispiel Eilenburg */

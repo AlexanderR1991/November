@@ -1,0 +1,50 @@
+<section class="brandfall" id="brand" aria-labelledby="brandTitel" data-bild="2">
+  <div class="wrap">
+    <div class="eyebrow">[[Vision · Gebäudebrand|Vision · Building fire]]</div>
+    <h2 id="brandTitel">[[Wir erweitern die Sinne des Menschen.|We extend the human senses.]]</h2>
+    <p class="brandvorspann">[[Du siehst Rauch. Deine Kameradin sieht eine Hand am Fenster. Was, wenn ich dir zeigen könnte, was sie sieht?|You see smoke. Your teammate sees a hand at the window. What if I could show you what she sees?]]</p>
+    <div class="buehne">
+      <div class="bildfolge">
+        <div class="sicht" role="img" aria-labelledby="sichtText">
+          <!--ZEICHNUNG-->
+          <div class="glas oben"><span id="blick">[[Visier · Innen|Visor · Inside]]</span><span id="zeitbild">00:08</span></div>
+          <div class="glas unten"><span id="beleg">[[Letzte Sichtung · vor 8 s|Last seen · 8 s ago]]</span><span>[[Simulation|Simulation]]</span></div>
+        </div>
+        <div class="filmtasten" role="group" aria-labelledby="brandTitel" hidden>
+          <button type="button" class="abspielen" id="ablaufBrand" aria-label="Abspielen">{{play}}</button>
+          <button type="button" data-akt="0"><b>00:00</b>[[Außen|Outside]]</button>
+          <button type="button" data-akt="1"><b>00:03</b>[[Drohne|Drone]]</button>
+          <button type="button" data-akt="2" aria-pressed="true"><b>00:08</b>[[Visier|Visor]]</button>
+          <button type="button" data-akt="3"><b>00:12</b>[[Korrektur|Revision]]</button>
+        </div>
+      </div>
+      <div class="brandtext">
+        <div aria-live="polite" aria-atomic="true" id="brandsatz">
+          <div class="sprechrolle" id="sprechrolle">[[November · Im Ohr|November · In your ear]]</div>
+          <blockquote id="brandwort">[[„Vor acht Sekunden wurde am Fenster hinter dieser Wand eine Person gesehen. Wo sie jetzt ist, ist unklar.“|“Someone was seen at the window behind this wall eight seconds ago. Their current location is unknown.”]]</blockquote>
+          <p id="sichtText">[[Draußen hat deine Kameradin die Hand gesehen. Du siehst im Flur nur die Wand. Die gestrichelte Kontur markiert die frühere Beobachtung. Sie bewegt sich nicht mit der Person.|Outside, your teammate saw the hand. In the corridor you see only the wall. The dashed outline marks the earlier sighting. It does not track the person.]]</p>
+        </div>
+        <div class="tonzeile">
+          <button type="button" id="brandTon" class="minor" hidden>{{ton}} [[Anhören|Listen]]</button>
+          <span id="brandTonInfo" role="status"></span>
+        </div>
+        <div class="bprobe" hidden>
+          <button id="gegenprobeBrand" type="button" class="line" aria-pressed="false">[[Kontur ausblenden|Hide outline]]</button>
+          <button id="weiterBrand" type="button" class="minor">[[Korrektur einspielen|Show correction]] {{pfeil}}</button>
+        </div>
+      </div>
+    </div>
+    <div class="bildlegende">
+      <p>[[Fiktive Szene mit erfundenen Zeiten. Die Website nutzt weder Sensoren noch echte Einsatzdaten.|Fictional sequence. Times illustrate the story. This page uses no sensors or real incident data.]]</p>
+      <details id="brandTechnik">
+        <summary>[[Wie kommt die Linie ins Visier?|How does the outline reach the visor?]]</summary>
+        <div class="erklaert">
+          <div><h3>[[01 · Die Beobachtung|01 · The observation]]</h3><p>[[Eine Feuerwehrfrau sieht eine Person am offenen Fenster und gibt die Uhrzeit durch. Die KI könnte aus der Meldung einen Entwurf erstellen. Die Einsatzleitung prüft ihn am Original. Die Uhr läuft ab der Sichtung.|A firefighter sees someone at an open window and reports the time. AI could draft a note from that report. Command checks the original. The clock starts at the sighting.]]</p></div>
+          <div><h3>[[02 · Der Ort|02 · The location]]</h3><p>[[Ein Drohnenbild hilft, das Fenster im Gebäudeplan zu finden. Für die Einblendung müssten auch Geschoss, Position und Blickrichtung des Helms zum Plan passen. Ist die Zuordnung unsicher, bleibt die Kontur aus.|An aerial image helps match the window to the building plan. The helmet’s floor, position and viewing direction must align with the same plan. If the match is uncertain, the outline stays off.]]</p></div>
+          <div><h3>[[03 · Das Team|03 · The team]]</h3><p>[[Die Leitung gibt eine Fassung für bestimmte Teams frei. Das Visier zeigt ein Symbol am Fenster, die Stimme nennt das Alter. Bei einer Korrektur müssen erreichbare Geräte die alte Anzeige und wartende Sprachhinweise verwerfen. Ohne Bestätigung bleibt offen, wer die Korrektur erhalten hat.|Command approves one version for specific crews. The visor marks the window and the voice gives the age. After a correction, connected devices must clear the old mark and queued speech. Delivery remains uncertain without a receipt.]]</p></div>
+        </div>
+        <p class="quellenBrand">[[Die Form der Figur ist frei gezeichnet. Eine übliche Wärmebildkamera erfasst die Wandoberfläche. Wie genau die räumliche Zuordnung im Brandfall gelingt, müsste erst geprüft werden.|The figure is symbolic. A conventional thermal camera sees the surface of the wall. Registration accuracy in a real fire would require testing.]] <a href="https://www.flir.com/discover/home-outdoor/can-thermal-imaging-see-through-walls/" rel="noreferrer">[[FLIR · Wärmebild|FLIR · Thermal imaging]] ↗</a> · <a href="https://www.nist.gov/ctl/pscr/challenges-testing-indoor-localization-systems" rel="noreferrer">[[NIST · Innenraumortung|NIST · Indoor positioning]] ↗</a></p>
+      </details>
+    </div>
+  </div>
+</section>

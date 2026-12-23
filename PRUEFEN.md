@@ -66,6 +66,8 @@ Baue mit `node seiten.mjs` die statische Ausgabe. Die Datei `dist/einsatz/index.
 
 `node seiten-check.cjs` prüft über `lage/browser.cjs` alle vier Kartenfälle und sechs Perspektivwechsel auf Deutsch und Englisch, schmale Displays, Tastaturbedienung, reduzierte Bewegung, Rückwege, den lokalen Protokollexport, den Weg von der Nachbesprechung zur Rettungsrobotik und die Drucklänge von zwölf Seiten je Sprachfassung. Beim Wechsel der Übung bleibt der jeweilige Stand im geöffneten Tab. Der Sprung zu einem früheren Zeitpunkt verwirft spätere Entscheidungen dieser Übung. Nach dem Neuladen beginnt die Simulation von vorn.
 
+Zur Brandvision auf der Startseite gehört eine Gegenprobe. Blende bei 00:08 die Kontur aus und wieder ein. Spiele dann die Korrektur ein. Die Wand bleibt gleich, die Markierung muss verschwinden und die alte Sprachausgabe abbrechen. Die Meldung vom Hof bleibt erhalten, die Zustellung an den zweiten Trupp bleibt offen. Der Browser prüft beide Sprachen, die vier Ansichten, Tastatursteuerung und lokale Teststimmen. Die Zeitangaben sind Teil der Erzählung. Der Test misst weder Funklaufzeiten noch die Genauigkeit einer Ortung.
+
 ## Architektur und Kosten
 
 `node pruefen.mjs` prüft auch den lokalen [Prüfstand](ausbau/pruefstand.mjs), die [Modellprobe](ausbau/MODELLPROBE.md) und die drei Rechenvarianten mit KI-Cluster. Der Browserlauf prüft zusätzlich Rollenwechsel nach Netzverlust, CSV, ungültige Mengen, Schichtdienst, deutsch-englische Rückwege und die Werte im Paper. Die Funktionsprobe liefert keine Leistungswerte eines Sprachmodells.

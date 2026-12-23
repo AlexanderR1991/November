@@ -3,6 +3,7 @@ import {readFileSync as file, writeFileSync, mkdirSync} from 'node:fs';
 process.chdir(import.meta.dirname);
 const read = path => file(path,'utf8');
 const paths = {
+  ton:'M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19',
   pfeil:'M4 12h16m-7-7 7 7-7 7', weiter:'m9 6 6 6-6 6', zurueck:'m15 6-6 6 6 6',
   extern:'M5 19 19 5M6 5h13v13', karte:'m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16',
   papier:'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6',
@@ -37,9 +38,10 @@ function html(mil) {
   const root=mil?'../':'./';
   const page=mil?'militaer/':'';
   const title=mil?'Militärische Nutzung · November':'November · Architektur für zivile KI-Einsatzassistenz';
-  const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'Die Stimme im Ohr von Einsatzkräften. Sechs fiktive Einsätze, vier Kartenübungen und ein Vorschlag für einen KI-Cluster in Sachsen.';
+  const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'Wir erweitern die Sinne des Menschen. Ein fiktiver Gebäudebrand zeigt, wie die Beobachtung einer Feuerwehrfrau ins Visier ihres Teams gelangen könnte.';
   const nav=(href,de,en,selected)=>`<a href="${href}" ${selected?'aria-current="page"':''}>${both(de,en)}</a>`;
   const content=read(mil?'militaer.html':'zivil.html')
+    .replace('<!--BRAND-->',()=>read('../brand/szene.html').replace('<!--ZEICHNUNG-->',()=>read('../brand/bild.svg')))
     .replace('@handbuch@',()=>file('handbuch.png').toString('base64'))
     .replace('<!--AVATAR-->',`<figure class="avatar">
       <canvas id="avatar" role="img" width="1" height="1"></canvas>
@@ -79,7 +81,7 @@ if(en)document.title='${mil?'Military use · November':'November · AI architect
 <style>
 @font-face{font-family:Inter;src:url(data:font/woff;base64,${file('../schrift/inter.woff').toString('base64')}) format('woff');font-display:swap}
 ${read('seite.css').replace('@stadt@',()=>mil?'':file('stadt.svg').toString('base64'))}
-${mil?'':read('licht.css').replace('@fluss@',()=>file('fluss.jpg').toString('base64'))}
+${mil?'':read('licht.css').replace('@fluss@',()=>file('fluss.jpg').toString('base64'))+'\n'+read('../brand/szene.css')}
 </style>
 </head>
 <body${mil?' class="mil"':''}>
@@ -87,7 +89,7 @@ ${mil?'':read('licht.css').replace('@fluss@',()=>file('fluss.jpg').toString('bas
 <a href="#inhalt" class="skip">${both('Zum Inhalt','Skip to content')}</a>
 <header><div class="wrap top">
 <a class="brand" href="${root}">${logo} NOVEMBER</a>
-<nav>${nav(root,'Zivile Nutzung','Civilian use',!mil)}${mil?'':nav('#pilot','Pilotprojekt','Pilot project')}${nav(root+'militaer/','Militärische Nutzung','Military use',mil)}</nav>
+<nav>${mil?nav(root,'Zivile Nutzung','Civilian use'):nav('#halt-finden','Soforthilfe','Quick guide')}${mil?'':nav('#pilot','Pilotprojekt','Pilot project')}${nav(root+'militaer/','Militärische Nutzung','Military use',mil)}</nav>
 <div class="tools">${mil?'':`<a class="pilot-link" href="./ausbau/"><span class="langplan">${both('Ausbau & Kosten','Plan & costs')}</span><span class="kurzplan">${both('Kosten','Costs')}</span>${icon('extern')}</a>`}
 <a id="lang" href="?lang=en">${icon('welt')} ${both('EN','DE')}</a></div>
 </div></header>
@@ -114,7 +116,7 @@ window.addEventListener('hashchange',sprachlink);
 ${read('../wirbel.js')}
 ${mil?'':read('linien.js')}
 ${read('avatar.js')}
-${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('ansicht.js')}
+${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('ansicht.js')+'\n'+read('../brand/szene.js')}
 </script>
 <script type="text/plain" id="lizenz">${read('../schrift/inter.txt')}</script>
 </body></html>`;

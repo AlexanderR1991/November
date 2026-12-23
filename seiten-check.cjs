@@ -29,6 +29,23 @@ const server=createServer((req,res)=>{
   });
   p.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])});
   const q=selector=>p.locator(selector), enter=s=>q(s).first().press('Enter');
+  // Bildkontrolle der fiktiven Szene im PR, ausschließlich lokale Testseite
+  const proof=async (name,sel)=>{
+    const jpg=await q(sel).screenshot({type:'jpeg',quality:86,animations:'disabled'});
+    for(const part of jpg.toString('base64').match(/.{1,4096}/g))console.log('BRANDQA_'+name+' '+part);
+  };
+  await p.setViewportSize({width:1400,height:1000});
+  await p.goto(root+'#brand');
+  await p.evaluate(()=>document.fonts.ready);
+  await proof('desktop','#brand');
+  for(const [i,n] of ['hof','dach'].entries()){
+    await enter('[data-akt="'+i+'"]');
+    await proof(n,'.sicht');
+  }
+  await p.setViewportSize({width:390,height:844});
+  await enter('[data-akt="2"]');
+  await proof('handy','#brand');
+  await proof('start','#start');
   const fit=async name=>{
     await p.evaluate(()=>document.fonts.ready);
     const bad=await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open],#wege,.wegeListe')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>[e.id,e.scrollWidth,e.clientWidth]));
