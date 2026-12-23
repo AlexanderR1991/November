@@ -239,10 +239,6 @@ module.exports=async function pruefeLage(p,root){
     await staticPage.locator('#brandTechnik summary').press('Enter');
     assert.equal(await staticPage.locator('#brandTechnik h3:visible').count(),3);
   }finally{await staticPage.close()}
-  await p.setViewportSize({width:1400,height:1000});
-  await p.goto(root+'#brand');await p.evaluate(()=>document.fonts.ready);
-  const proof=await p.locator('#brand').screenshot({type:'jpeg',quality:86,animations:'disabled'});
-  for(const part of proof.toString('base64').match(/.{1,4096}/g))console.log('VISIERBILD '+part);
   // Der Browser dekodiert die MP3s selbst. Nur die Systemstimmen sind simuliert.
   const audio=await p.context().browser().newPage({reducedMotion:'reduce'});
   audio.setDefaultTimeout(5000);
@@ -338,6 +334,17 @@ module.exports=async function pruefeLage(p,root){
         await recording(visor,audio.locator('#brandwort'),id);
       }
       assert.equal(await audio.evaluate(()=>window.ended),11);
+      // Ein Fehler der alten Wiedergabe darf die neue nicht ausschalten.
+      await hello.scrollIntoViewIfNeeded();
+      await enter(hello);
+      await audio.waitForFunction(()=>window.recording.currentTime>0);
+      await audio.evaluate(()=>{window.oldError=window.recording.onerror});
+      await enter(hello);
+      await enter(hello);
+      await audio.evaluate(()=>window.oldError());
+      await audio.waitForFunction(()=>window.recording.currentTime>0);
+      assert.equal(await hello.getAttribute('data-spielt'),'ja');
+      await enter(hello);
       await enter(audio.locator('[data-akt="2"]'));
       await visor.scrollIntoViewIfNeeded();
       await enter(visor);
@@ -389,6 +396,8 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await hello.getAttribute('data-spielt'),'ja');
       await offer(lang,preferred);
       assert.equal(await hello.getAttribute('data-spielt'),null);
+      assert.equal(await choose.inputValue(),'');
+      assert.equal(await mirror.inputValue(),'');
       await enter(stories.first().locator('summary'));
       await enter(b);
       await enter(stories.nth(1).locator('summary'));

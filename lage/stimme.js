@@ -31,14 +31,15 @@
     voices=[...new Map(local.map(v=>[key(v),v])).values()].sort((a,b)=>score(b)-score(a));
     const available=id=>voices.some(v=>key(v)===id);
     if(active?.voice&&!available(key(active.voice)))stop();
-    if(choice!=='studio'&&(!voices.length||choice&&!available(choice)))choice=standard;
+    // Die Gerätewahl bleibt erhalten, solange es eine lokale Alternative gibt.
+    if(choice!=='studio'&&!available(choice))choice=voices.length?'':standard;
     for(const select of selectors){
       select.replaceChildren();
       if(studio)select.add(new Option('November','studio'));
       if(voices.length)select.add(new Option(t('Gerät · Automatisch','Device · Automatic'),''));
       for(const v of voices)select.add(new Option(v.name||v.lang,key(v)));
       select.value=choice;
-      select.closest('label').hidden=studio?!voices.length:voices.length<2;
+      select.closest('label').hidden=studio ? !voices.length : voices.length<2;
     }
     for(const button of buttons)button.hidden=!studio&&!voices.length;
     status.textContent=studio||voices.length?original:fallback;
@@ -124,7 +125,7 @@
       const info=visor?fire:status;
       if(!clip){info.textContent=failed;return}
       const voice=choice==='studio'?null:voices.find(v=>key(v)===choice)||voices[0];
-      const parts=text.split(/(?<=[.!?])\s+/u);
+      const parts=text.match(/[^.!?]+[.!?]?/gu).map(s=>s.trim());
       const role=button.id==='stimmprobe'?'hello':visor&&el('brand').dataset.bild!=='2'?'radio':'november';
       info.textContent=visor?'':original;
       active={button,voice,role,parts,info,markup:button.innerHTML,timer:null,msg:null};
