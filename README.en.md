@@ -9,15 +9,13 @@ Independent guidance in German. [Read online](https://alexanderr1991.github.io/N
 
 ## Hi, I’m November.
 
-**I want to be the voice in your ear.**
-
 You kneel beside someone who is hurt. While you stay with them, I could keep track of what dispatch just heard, what firefighters can see and which question the ambulance crew still has. When something changes for you, one verified sentence should reach you.
 
 November is a public reference architecture for civilian AI assistance across fire, police, technical relief, ambulance, mountain and sea rescue services. People decide what to share and with whom. Each responder can mute the voice.
 
 **We extend the human senses.** You’re kneeling outside room 214. A teammate in the courtyard reports a hand at a window. Three seconds later, smoke obscures the person in the drone image. In the [visor demonstration](https://alexanderr1991.github.io/November/?lang=en#brand), you can hide the last sighting and play a correction. The [view through the mask](brand/visier.jpg) stays the same. The images and voices in this fictional incident are AI-generated.
 
-**[Hear November](https://alexanderr1991.github.io/November/?lang=en#stimme)** · “Window B. Last seen eight seconds ago. Current position unknown.” November uses [the same AI voice](lage/funk/README.md) in English and German for the greeting, the visor message and six more incidents. The teammate and command have distinct radio voices. The recordings are embedded in the home page. You can also choose a local voice if your device has one for the page language. The data centre AI is a proposal.
+[Helmet camera](https://alexanderr1991.github.io/November/?lang=en#brand) · “Window B. Last seen eight seconds ago. Current position unknown.” November uses [the same AI voice](lage/funk/README.md) in English and German for the visor message and [six more incidents](https://alexanderr1991.github.io/November/?lang=en#stimme). Playback is optional. The teammate and command have distinct radio voices. The recordings are embedded in the home page. You can also choose a local voice if your device has one for the page language. The data centre AI is a proposal.
 
 **[Try the incident map](https://alexanderr1991.github.io/November/?lang=en#lage)** · [Twelve-chapter vision paper](https://alexanderr1991.github.io/November/vision/?lang=en) · [Pilot project](https://alexanderr1991.github.io/November/?lang=en#pilot)
 

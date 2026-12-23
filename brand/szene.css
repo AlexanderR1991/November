@@ -1,5 +1,21 @@
 /* Die zivile Startseite wechselt hier vom Porträt in die Maskenperspektive. */
-.brandfall{padding-block:clamp(36px,4.5vw,76px)}
+.brandfall{padding-block:clamp(24px,2.6vw,48px) clamp(36px,4.5vw,76px)}
+.brandauftakt{display:grid;grid-template-columns:minmax(0,1.94fr) 1fr;gap:clamp(28px,4.5vw,88px);align-items:center;margin-bottom:clamp(18px,2vw,34px)}
+.brandauftakt .brandvorspann{margin-bottom:0;max-width:57ch}
+.helm{position:relative;margin:0;min-height:100%;aspect-ratio:1.55;width:100%;overflow:hidden;
+  background:radial-gradient(ellipse closest-side,#8797a23d,transparent)}
+.helm img{position:absolute;width:136%;height:auto;left:-25%;top:-2%;clip-path:url(#helmform);
+  mask-image:linear-gradient(transparent,#000 5% 39%,transparent 64%),linear-gradient(90deg,#000 71%,transparent 91%);mask-composite:intersect}
+.helm figcaption{position:absolute;bottom:0;right:0;color:#c0c9cd;font:10px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+@media(min-width:690px) and (max-width:1120px){
+  .brandauftakt{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px}
+  .helm{min-height:0}
+}
+@media(max-width:689px){
+  .brandauftakt{grid-template-columns:1fr;gap:0}
+  .helm{grid-row:1;max-width:355px;min-height:0;margin:0 auto 6px}
+  .helm figcaption{font-size:9px}
+}
 .brandfall h2{margin:18px 0 14px;font-size:clamp(34px,4.1vw,76px);line-height:1.04;text-wrap:balance}
 .buehne{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4.5vw,88px)}
 .bildfolge{min-width:0;background:transparent;color:#fff}

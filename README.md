@@ -11,15 +11,13 @@ Unabhängige Orientierung für die Bevölkerung. [Direkt lesen](https://alexande
 
 ## Hi, ich bin November.
 
-**Ich möchte die Stimme in deinem Ohr sein.**
-
 Du kniest neben einem Verletzten. Während du bei ihm bleibst, könnte ich verfolgen, was die Leitstelle gerade erfährt, was die Feuerwehr sieht und welche Frage im Rettungswagen noch offen ist. Wenn sich dadurch etwas für dich ändert, soll dich ein einziger geprüfter Satz erreichen.
 
 November ist eine öffentlich einsehbare Referenzarchitektur für zivile KI-Assistenz. Die Idee reicht vom Gebäudebrand über Polizei, THW und Rettungsdienst bis zur Berg- und Seenotrettung. Der Mensch entscheidet, wer was hören darf. Jede Einsatzkraft kann die Stimme abschalten.
 
 **Wir erweitern die Sinne des Menschen.** Du kniest vor Zimmer 214. Deine Kameradin im Hof meldet eine Hand am Fenster. Drei Sekunden später sieht die Drohne nur noch Rauch vor dem Fenster. Im [Visier](https://alexanderr1991.github.io/November/#brand) kannst du die letzte Sichtung ausblenden und eine Korrektur einspielen. Der [Blick durch die Maske](brand/visier.jpg) bleibt dabei gleich. Die Bilder und Stimmen des fiktiven Einsatzes sind KI-generiert.
 
-**[November anhören](https://alexanderr1991.github.io/November/#stimme)** · „Fenster B. Person vor acht Sekunden gesehen. Position unklar.“ November spricht die Begrüßung, die Visiermeldung und die Hinweise in sechs weiteren Einsätzen auf Deutsch und Englisch mit [derselben KI-Stimme](lage/funk/README.md). Die Kameradin und die Einsatzleitung bleiben am Funkklang erkennbar. Die fertigen Hörproben liegen in der Startseite. Wenn dein Gerät lokale Stimmen der Seitensprache anbietet, kannst du auch eine davon wählen. Die KI im Rechenzentrum ist ein Entwurf.
+[Helmkamera](https://alexanderr1991.github.io/November/#brand) · „Fenster B. Person vor acht Sekunden gesehen. Position unklar.“ Nur auf Wunsch hörst du die Visiermeldung und die Hinweise in [sechs weiteren Einsätzen](https://alexanderr1991.github.io/November/#stimme) auf Deutsch und Englisch mit [derselben KI-Stimme](lage/funk/README.md). Die Kameradin und die Einsatzleitung bleiben am Funkklang erkennbar. Die fertigen Hörproben liegen in der Startseite. Wenn dein Gerät lokale Stimmen der Seitensprache anbietet, kannst du auch eine davon wählen. Die KI im Rechenzentrum ist ein Entwurf.
 
 **[Lagekarte ausprobieren](https://alexanderr1991.github.io/November/#lage)** · [Visionspapier in zwölf Kapiteln](https://alexanderr1991.github.io/November/vision/) · [Pilotprojekt](https://alexanderr1991.github.io/November/#pilot)
 
