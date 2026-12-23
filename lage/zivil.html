@@ -17,8 +17,11 @@
   <div class="lernort">
     <div class="eyebrow">[[Sechs fiktive Einsätze|Six fictional incidents]]</div>
     <h2 id="stimmfrage">[[Die Stimme in deinem Ohr|The voice in your ear]]</h2>
-    <p class="uferfrage">[[Was wäre, wenn du bei einem einzigen Menschen bleiben und trotzdem den ganzen Einsatz überblicken könntest?|What if you could stay with one person and still keep the whole incident in view?]]</p>
-    <p>[[Bei einem Brand zählt jemand die Hotelgäste. Die Leitstelle hört den Nachtportier. In der Wäscherei hat gerade die Schicht gewechselt. Was fällt erst auf, wenn wir alle drei hören?|At a fire, someone counts hotel guests. Dispatch takes a call from the night porter. The laundry staff have just changed shifts. What do we notice when we listen to all three?]]</p>
+    <p class="uferfrage" id="stimmgruss">[[„Ich bin November. Manchmal braucht ein Mensch deine ganze Aufmerksamkeit. Dann höre ich für dich mit.“|“I’m November. Sometimes one person needs your undivided attention. That’s when I listen for you.”]]</p>
+    <div class="tonzeile">
+      <button id="stimmprobe" type="button" class="minor" hidden>{{ton}} [[November anhören|Hear November]]</button>
+      <label class="tonwahl" hidden>[[Stimme|Voice]] <select></select></label>
+    </div>
     <div class="actions">
       <a href="#lage" class="minor">[[Zur Lagekarte|Open incident map]] {{pfeil}}</a>
       <a href="#lernen" class="minor">[[Was ich lernen möchte|What I want to learn]] {{pfeil}}</a>
@@ -29,45 +32,45 @@
         <summary>01 &nbsp; [[Gebäudebrand|Building fire]]</summary>
         <p>[[Alle 48 Hotelgäste stehen draußen. Kann die Einsatzleitung für das ganze Gebäude Entwarnung geben?|All 48 hotel guests are outside. Can command account for the whole building?]]</p>
         <p>[[Der Nachtportier hat kurz vor dem Alarm die Wäscherei für die Nachtschicht aufgeschlossen.|The night porter unlocked the laundry for the night shift just before the alarm.]]</p>
-        <blockquote>[[„Die Gästeliste ist vollständig. Wer hat die Nachtschicht der Wäscherei gesehen?“|“All guests are accounted for. Has anyone seen the laundry staff?”]]</blockquote>
+        <blockquote>[[„Alle Gäste sind draußen. Eine Frage hab ich noch. Wer hat die Nachtschicht der Wäscherei gesehen?“|“All the guests are outside. One more question. Has anyone seen the night shift from the laundry?”]]</blockquote>
         <button class="line" hidden>{{play}} [[Hinweis anhören|Play message]]</button>
       </details>
       <details name="einsatzstimmen">
         <summary>02 &nbsp; [[Polizei|Police]]</summary>
         <p>[[Eine Familie sucht öffentlich nach ihrer erwachsenen Tochter. Die Frau meldet sich bei der Polizei. Was darf die Familie erfahren?|A family has launched a public search for their adult daughter. She contacts the police. What can her family be told?]]</p>
         <p>[[Im Gespräch bittet sie um ein Lebenszeichen an ihre Familie. Ihre Adresse soll vertraulich bleiben.|She asks the officer to tell her family she is alive and to keep her address private.]]</p>
-        <blockquote>[[„Sie möchte ihrer Familie sagen, dass sie lebt. Ihren Aufenthaltsort möchte sie schützen.“|“She wants her family to know she is alive. She wants her location kept private.”]]</blockquote>
+        <blockquote>[[„Sie möchte, dass ihre Familie weiß, dass sie lebt. Ihre Adresse soll vertraulich bleiben.“|“She wants her family to know she’s alive. She’d like her address kept private.”]]</blockquote>
         <button class="line" hidden>{{play}} [[Hinweis anhören|Play message]]</button>
       </details>
       <details name="einsatzstimmen">
         <summary>03 &nbsp; [[THW|Technical relief · THW]]</summary>
         <p>[[Der Sportplatz ist als Sammelpunkt für ein Pflegeheim eingeplant. Im Hochwasserplan steht „Rückhaltefläche West“.|The care home plans to assemble on the sports field. The flood plan names a western retention area.]]</p>
         <p>[[Legt man beide Karten übereinander, decken sich die Flächen. Welche Planung gilt noch?|The two areas coincide when the maps are overlaid. Which plan is current?]]</p>
-        <blockquote>[[„Der Sammelplatz des Pflegeheims liegt auf der Fläche, die das Wasser aufnehmen soll.“|“The care home’s assembly point is on land designated to hold floodwater.”]]</blockquote>
+        <blockquote>[[„Ich habe beide Karten verglichen. Der Sammelplatz des Pflegeheims liegt mitten auf der Rückhaltefläche.“|“I’ve compared the maps. The care home’s meeting point is right where the floodwater is meant to collect.”]]</blockquote>
         <button class="line" hidden>{{play}} [[Hinweis anhören|Play message]]</button>
       </details>
       <details name="einsatzstimmen">
         <summary>04 &nbsp; [[Rettungswagen|Ambulance]]</summary>
         <p>[[In der Übergabe steht „Beginn 08:10“. Von welcher Uhrzeit spricht die Tochter?|The handover says “Onset 08:10”. Which event did the daughter mean?]]</p>
         <p>[[Um zehn nach acht kam sie zur Tür herein. Da sprach ihr Vater schon anders.|She walked in at ten past eight. Her father’s speech had already changed.]]</p>
-        <blockquote>[[„Um acht Uhr zehn hat die Tochter es bemerkt. Wann es anfing, ist offen.“|“His daughter noticed the change at eight ten. We don’t know when it began.”]]</blockquote>
+        <blockquote>[[„Um acht Uhr zehn hat seine Tochter die Veränderung bemerkt. Wann sie begann, wissen wir noch nicht.“|“His daughter noticed the change at eight ten. We don’t yet know when it began.”]]</blockquote>
         <button class="line" hidden>{{play}} [[Hinweis anhören|Play message]]</button>
       </details>
       <details name="einsatzstimmen">
         <summary>05 &nbsp; [[Bergrettung|Mountain rescue]]</summary>
         <p>[[Der letzte Punkt auf der Karte wandert talwärts. Ist der vermisste Wanderer schon auf dem Rückweg?|A dot on the map is moving downhill. Is the missing hiker on his way back?]]</p>
         <p>[[Sein Begleiter meldet sich von der Hütte. Er hat beide Telefone im Rucksack.|His companion calls from the hut. He has both phones in his pack.]]</p>
-        <blockquote>[[„Der Punkt folgt dem Telefon. Das hat sein Begleiter bei sich.“|“The dot tracks the phone. His companion has it.”]]</blockquote>
+        <blockquote>[[„Der Punkt, den du siehst, folgt dem Telefon. Sein Begleiter hat beide Handys bei sich.“|“The dot you see tracks the phone. His companion has both phones with him.”]]</blockquote>
         <button class="line" hidden>{{play}} [[Hinweis anhören|Play message]]</button>
       </details>
       <details name="einsatzstimmen">
         <summary>06 &nbsp; [[Seenotrettung|Sea rescue]]</summary>
         <p>[[Drei Menschen waren auf der Yacht. Das Rettungsboot meldet drei Gerettete. Sind alle da?|Three people were aboard the yacht. The rescue boat reports three survivors. Is everyone accounted for?]]</p>
         <p>[[Einer der Geretteten erzählt, er sei vom Nachbarboot zu Hilfe geschwommen.|One survivor says he swam over from a neighbouring boat to help.]]</p>
-        <blockquote>[[„Einer der drei kam vom Nachbarboot. Wer von der Yacht ist bisher erfasst?“|“One of the three came from the other boat. Who from the yacht is accounted for?”]]</blockquote>
+        <blockquote>[[„Einer der drei sagt, er kam vom Nachbarboot. Wen von der Yacht haben wir schon erfasst?“|“One of the three says he came from the other boat. Who have we accounted for from the yacht?”]]</blockquote>
         <button class="line" hidden>{{play}} [[Hinweis anhören|Play message]]</button>
       </details>
-    <p class="note" id="tonstatus" role="status">[[Geschriebene Beispiele. Mit passender lokaler Gerätestimme auch hörbar.|Scripted examples. Listen if your device has a matching local voice.]]</p>
+    <p class="note" id="tonstatus" role="status">[[Fiktive Meldungen. Die Stimme kommt von deinem Gerät.|Fictional messages. Your device provides the voice.]]</p>
   </div>
   <div class="lernprobe">
     <blockquote>[[Technologie soll an uns wachsen.|Technology should grow with us.]]</blockquote>

@@ -239,46 +239,123 @@ module.exports=async function pruefeLage(p,root){
     await staticPage.locator('#brandTechnik summary').press('Enter');
     assert.equal(await staticPage.locator('#brandTechnik h3:visible').count(),3);
   }finally{await staticPage.close()}
-  // Ausschließlich Teststimmen. Keine echte Audioausgabe im Prüflauf.
+  // Bild für die aktualisierte Vorschau des Visiers
+  await p.setViewportSize({width:1400,height:1000});
+  await p.goto(root+'#brand');
+  await p.evaluate(()=>document.fonts.ready);
+  const proof=await p.locator('#brand').screenshot({type:'jpeg',quality:86,animations:'disabled'});
+  for(const part of proof.toString('base64').match(/.{1,4096}/g))console.log('VISIERBILD '+part);
+  // Kontrollierbare lokale Teststimmen, keine echte Audioausgabe im Prüflauf.
   const audio=await p.context().browser().newPage({reducedMotion:'reduce'});
   audio.setDefaultTimeout(5000);
   try{
     await audio.addInitScript(()=>{
-      let voices=[{lang:'de-DE',localService:false},{lang:'en-US',localService:false}];
+      let voices=[{name:'Microsoft Katja',lang:'de-DE',localService:false},
+                  {name:'Microsoft Aria',lang:'en-US',localService:false}];
       const synth=new EventTarget();
-      window.calls=[];
+      window.said=[];
+      window.cancelled=0;
       synth.getVoices=()=>voices;
-      synth.speak=m=>window.calls.push([m.voice.localService,m.lang,m.text]);
-      synth.cancel=()=>window.calls.push('stop');
-      window.localVoice=lang=>{
-        voices.push({lang,localService:true});
+      synth.speak=m=>window.said.push(m);
+      synth.cancel=()=>window.cancelled++;
+      window.offer=(lang,names)=>{
+        voices=voices.filter(v=>!v.localService);
+        voices.push({lang:lang==='de-DE'?'en-US':'de-DE',localService:true,name:'Other language'});
+        for(const name of names)voices.push({name,voiceURI:name,lang,localService:true});
         synth.dispatchEvent(new Event('voiceschanged'));
       };
       Object.defineProperty(window,'speechSynthesis',{value:synth});
       Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}}});
     });
+    const offer=(lang,...names)=>audio.evaluate(([l,ns])=>window.offer(l,ns),[lang,names]);
+    const enter=locator=>locator.press('Enter');
+    const count=()=>audio.evaluate(()=>window.said.length);
+    const finish=()=>audio.evaluate(()=>window.said.at(-1).onend());
+    const all=async(button,source,preferred,lang)=>{
+      const start=await count();
+      const quote=(await source.innerText()).slice(1,-1);
+      const parts=quote.split(/(?<=[.!?])\s+/);
+      await enter(button);
+      for(const [i,part] of parts.entries()){
+        await audio.waitForFunction(n=>window.said.length===n,start+i+1);
+        const line=await audio.evaluate(()=>{
+          const m=window.said.at(-1);
+          return [m.text,m.voice.localService,m.lang,m.voice.name,m.rate,m.pitch];
+        });
+        assert.deepEqual(line.slice(0,4),[part,true,lang,preferred]);
+        assert(line[4]>=0.89&&line[4]<=1&&line[5]>=0.94&&line[5]<=1.05);
+        if(part.endsWith('?'))assert(line[5]>1);
+        if(i===parts.length-1&&!part.endsWith('?'))assert(line[5]<1);
+        await finish();
+        if(i<parts.length-1)assert.equal(await button.getAttribute('data-spielt'),'ja');
+      }
+      assert.equal(await button.getAttribute('data-spielt'),null);
+    };
     for(const lang of ['de-DE','en-US']){
+      const de=lang==='de-DE', preferred=de?'Microsoft Katja - German (Germany)':'Microsoft Aria - English (United States)';
+      const other=de?'Microsoft Stefan':'Microsoft David';
+      await audio.setViewportSize({width:320,height:680});
       await audio.goto(root+'?lang='+lang.slice(0,2)+'#stimme');
       const b=audio.locator('.stimmen button').first();
-      const visor=audio.locator('#brandTon');
-      assert(await visor.isHidden());
-      assert(await b.isHidden());
-      await audio.evaluate(l=>window.localVoice(l),lang);
+      const visor=audio.locator('#brandTon'),hello=audio.locator('#stimmprobe');
+      const choose=audio.locator('#stimme select'),mirror=audio.locator('#brand select');
+      for(const btn of [b,visor,hello])assert(await btn.isHidden());
+      await offer(lang,other);
       assert(await b.isVisible());
-      const quote=await audio.locator('.stimmen blockquote').first().textContent();
-      assert.deepEqual(await audio.evaluate(()=>window.calls),[]);
-      await b.press('Enter');
-      await audio.keyboard.press('Escape');
-      assert.deepEqual(await audio.evaluate(()=>window.calls),[[true,lang,quote],'stop']);
-      await b.press('Enter');
-      await audio.locator('.stimmen summary').nth(1).press('Enter');
-      await audio.waitForFunction(()=>window.calls.length===4,null,{timeout:3000});
-      assert.deepEqual(await audio.evaluate(()=>window.calls.slice(2)),[[true,lang,quote],'stop']);
+      assert(await choose.isHidden());
+      await offer(lang,other,preferred);
+      assert.deepEqual(await choose.locator('option').allTextContents(),[de?'Automatisch':'Automatic',preferred,other]);
+      assert.equal(await count(),0);
+      if(de){
+        const shot=await audio.locator('#stimme').screenshot({type:'jpeg',quality:85,animations:'disabled'});
+        for(const part of shot.toString('base64').match(/.{1,4096}/g))console.log('MOBILBILD '+part);
+      }
+      assert(await audio.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+
+      await all(hello,audio.locator('#stimmgruss'),preferred,lang);
+      const stories=audio.locator('.stimmen details');
+      for(const story of await stories.all()){
+        if(!await story.evaluate(el=>el.open))await enter(story.locator('summary'));
+        await all(story.locator('button'),story.locator('blockquote'),preferred,lang);
+      }
       await visor.scrollIntoViewIfNeeded();
-      const lastSeen=await audio.locator('#brandwort').textContent();
-      await visor.press('Enter');
-      await audio.locator('#weiterBrand').press('Enter');
-      assert.deepEqual(await audio.evaluate(()=>window.calls.slice(4)),[[true,lang,lastSeen],'stop']);
+      await all(visor,audio.locator('#brandwort'),preferred,lang);
+      await enter(visor);
+      await finish();
+      const paused=await count();
+      await enter(audio.locator('#weiterBrand'));
+      await audio.waitForTimeout(330);
+      assert.equal(await count(),paused,'Keine alte Position nach der Korrektur');
+      assert.equal(await visor.getAttribute('data-spielt'),null);
+      await enter(visor);
+      assert.deepEqual(await audio.evaluate(()=>[window.said.at(-1).rate,window.said.at(-1).pitch]),[1,1]);
+      await audio.keyboard.press('Escape');
+      assert.equal(await audio.evaluate(()=>window.cancelled),1);
+
+      await choose.selectOption({label:other});
+      await offer(lang,preferred,other);
+      assert.equal(await mirror.inputValue(),await choose.inputValue());
+      assert.equal(await count(),paused+1,'Stimmenwahl startet keine Wiedergabe');
+      await enter(hello);
+      assert.equal(await audio.evaluate(()=>window.said.at(-1).voice.name),other);
+      await enter(hello);
+      assert.equal(await hello.getAttribute('data-spielt'),null);
+      await enter(hello);
+      await audio.evaluate(()=>{window.said.at(-2).onend();window.said.at(-2).onerror()});
+      assert.equal(await hello.getAttribute('data-spielt'),'ja');
+      await offer(lang,preferred);
+      assert.equal(await hello.getAttribute('data-spielt'),null);
+      await enter(stories.first().locator('summary'));
+      await enter(b);
+      await enter(stories.nth(1).locator('summary'));
+      await audio.waitForFunction(()=>!document.querySelector('.stimmen [data-spielt]'));
+      await enter(hello);
+      await audio.evaluate(()=>window.said.at(-1).onerror());
+      assert.equal(await hello.getAttribute('data-spielt'),null);
+      await offer(lang);
+      for(const btn of [b,visor,hello])assert(await btn.isHidden());
+      assert.match(await audio.locator('#tonstatus').innerText(),de?/Nur Text/:/Text only/);
+      console.log('STIMME',lang,'Begrüßung, sechs Einsätze, Visier, Sprecherwahl, Pausen und Abbruch geprüft');
     }
   }finally{await audio.close()}
   await p.goto(root+'?lang=en#N435').catch(e=>{if(!e.message.includes('ERR_ABORTED'))throw e});
