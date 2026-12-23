@@ -239,12 +239,6 @@ module.exports=async function pruefeLage(p,root){
     await staticPage.locator('#brandTechnik summary').press('Enter');
     assert.equal(await staticPage.locator('#brandTechnik h3:visible').count(),3);
   }finally{await staticPage.close()}
-  // Bild für die aktualisierte Vorschau des Visiers
-  await p.setViewportSize({width:1400,height:1000});
-  await p.goto(root+'#brand');
-  await p.evaluate(()=>document.fonts.ready);
-  const proof=await p.locator('#brand').screenshot({type:'jpeg',quality:86,animations:'disabled'});
-  for(const part of proof.toString('base64').match(/.{1,4096}/g))console.log('VISIERBILD '+part);
   // Kontrollierbare lokale Teststimmen, keine echte Audioausgabe im Prüflauf.
   const audio=await p.context().browser().newPage({reducedMotion:'reduce'});
   audio.setDefaultTimeout(5000);
@@ -306,10 +300,6 @@ module.exports=async function pruefeLage(p,root){
       await offer(lang,other,preferred);
       assert.deepEqual(await choose.locator('option').allTextContents(),[de?'Automatisch':'Automatic',preferred,other]);
       assert.equal(await count(),0);
-      if(de){
-        const shot=await audio.locator('#stimme').screenshot({type:'jpeg',quality:85,animations:'disabled'});
-        for(const part of shot.toString('base64').match(/.{1,4096}/g))console.log('MOBILBILD '+part);
-      }
       assert(await audio.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
 
       await all(hello,audio.locator('#stimmgruss'),preferred,lang);
