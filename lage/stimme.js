@@ -3,7 +3,7 @@
   const synth=window.SpeechSynthesisUtterance && window.speechSynthesis;
   const studio=typeof Audio==='function' && !!new Audio().canPlayType('audio/mpeg');
   const standard=studio?'studio':'';
-  const buttons=[...document.querySelectorAll('#brandTon, #stimmprobe, .stimmen button')];
+  const buttons=[...document.querySelectorAll('#brandTon, .stimmen button')];
   const selectors=[...document.querySelectorAll('.tonwahl select')];
   const status=el('tonstatus'), original=status.textContent, fire=el('brandTonInfo');
   const fallback=t('Nur Text · keine Wiedergabe verfügbar.','Text only · playback unavailable.');
@@ -91,8 +91,6 @@
     msg.lang=voice.lang;
     if(role==='radio'){
       msg.rate=1;msg.pitch=1;
-    }else if(role==='hello'){
-      msg.rate=last ? 0.91 : 0.95;msg.pitch=last ? 0.96 : 1.02;
     }else{
       msg.rate=last ? 0.94 : 0.99;msg.pitch=question ? 1.03 : last ? 0.96 : 1;
     }
@@ -104,7 +102,7 @@
         if(error)run.info.textContent=failed;
         return;
       }
-      const pause=role==='radio'?95:role==='hello'?260:parts[index+1].endsWith('?')?230:165;
+      const pause=role==='radio'?95:parts[index+1].endsWith('?')?230:165;
       run.timer=setTimeout(()=>speak(run,index+1),pause);
     }
     msg.onend=()=>finish(false);
@@ -118,7 +116,7 @@
       const toggle=active?.button===button;
       stop();
       if(toggle||choice!=='studio'&&!voices.length)return;
-      const quote=panel?panel.querySelector('blockquote'):el(visor?'brandwort':'stimmgruss');
+      const quote=panel?panel.querySelector('blockquote'):el('brandwort');
       const text=quote.textContent.trim().replace(/^[„“]|[“”]$/gu,'');
       // Nach einem Szenenwechsel darf nur der sichtbare Wortlaut erklingen.
       const clip=Object.values(funk).find(item=>item.text===text);
@@ -126,7 +124,7 @@
       if(!clip){info.textContent=failed;return}
       const voice=choice==='studio'?null:voices.find(v=>key(v)===choice)||voices[0];
       const parts=text.match(/[^.!?]+[.!?]?/gu).map(s=>s.trim());
-      const role=button.id==='stimmprobe'?'hello':visor&&el('brand').dataset.bild!=='2'?'radio':'november';
+      const role=visor&&el('brand').dataset.bild!=='2'?'radio':'november';
       info.textContent=visor?'':original;
       active={button,voice,role,parts,info,markup:button.innerHTML,timer:null,msg:null};
       button.dataset.spielt='ja';
@@ -135,6 +133,18 @@
       else play(active,clip);
     };
   }
+  // Alte Direktlinks öffnen die Beispiele, starten aber keinen Ton.
+  const examples=el('stimme');
+  function openExamples(){
+    if(location.hash==='#stimme')examples.open=true;
+  }
+  openExamples();
+  addEventListener('hashchange',openExamples);
+  examples.querySelector('a[href="#lage"]').addEventListener('click',stop);
+  el('expand').addEventListener('click',stop);
+  examples.addEventListener('toggle',()=>{
+    if(!examples.open&&active&&examples.contains(active.button))stop();
+  });
   refresh();
   synth?.addEventListener('voiceschanged',refresh);
   document.addEventListener('november-stille',stop);

@@ -56,11 +56,15 @@ module.exports=async function pruefeLage(p,root){
       assert(await q('header .pilot-link').isVisible());
       assert.equal(await q('header .pilot-link').getAttribute('href'),'./ausbau/'+suffix);
       assert.equal(await q('#vision h2').innerText(),lang==='de'?'Wer fehlt im Lagebild?':'Who’s missing from the picture?');
-      assert(await q('.helm img').evaluate(async img=>{
+      assert(await q('#brand .helm img').evaluate(async img=>{
         await img.decode();
         return img.naturalWidth>=1200 && img.getBoundingClientRect().width>260;
       }));
-      assert(await q('#stimme #avatar').isVisible());
+      assert(await q('.intro #avatar').isVisible());
+      assert.equal(await q('#start .helm, #stimmgruss, #stimmprobe, section#stimme').count(),0);
+      assert.equal(await q('#start + #halt-finden + #brand + .paperBand + #lernen + .demo #stimme').count(),1);
+      assert((await q('#halt-finden').boundingBox()).height <= (width>980?96:146));
+      assert.equal(await q('#stimme').evaluate(d=>d.open),false);
       await avatar(lang);
       assert.equal(await q('html').getAttribute('lang'),lang);
       assert.equal(await q('#cases button').count(),4);
@@ -87,7 +91,7 @@ module.exports=async function pruefeLage(p,root){
         assert.match(await q('#blatt-4').innerText(),/03423.685594/);
         await Promise.all([p.waitForURL(root+'#halt-finden'),enter('header a')]);
       }
-      await enter('#stimme a[href="#lernen"]');
+      await enter('.intro a[href="#lernen"]');
       assert.equal(new URL(p.url()).hash,'#lernen');
       assert.equal(await q('#lernfrage').innerText(),lang==='de'?'Was ich lernen möchte':'What I want to learn');
       assert.match(await q('#lernen').innerText(),/Hainichen/);
@@ -185,8 +189,8 @@ module.exports=async function pruefeLage(p,root){
         await frame(2,'08','flur');
         assert.equal(await q('#ablaufBrand').getAttribute('aria-label'),'Bis zum Visier abspielen');
       }
-      await enter('.intro a[href="#stimme"]');
-      assert.equal(new URL(p.url()).hash,'#stimme');
+      await enter('#stimme > summary');
+      assert(await q('#stimme').evaluate(d=>d.open));
       const stories=q('.stimmen details');
       assert.equal(await stories.count(),6);
       for(let i=0;i<6;i++){
@@ -361,14 +365,15 @@ module.exports=async function pruefeLage(p,root){
       await audio.setViewportSize({width:320,height:680});
       await audio.goto(root+'?lang='+lang.slice(0,2)+'#stimme');
       const b=audio.locator('.stimmen button').first();
-      const visor=audio.locator('#brandTon'),hello=audio.locator('#stimmprobe');
+      const visor=audio.locator('#brandTon');
       const choose=audio.locator('#stimme select'),mirror=audio.locator('#brand select');
-      for(const btn of [b,visor,hello])assert(await btn.isVisible());
+      for(const btn of [b,visor])assert(await btn.isVisible());
       assert(await choose.isHidden());
       assert.equal(await choose.inputValue(),'studio');
       assert.equal(await audio.evaluate(()=>window.recording),undefined);
       const stories=audio.locator('.stimmen details');
-      await recording(hello,audio.locator('#stimmgruss'),'gruss');
+      assert.equal(await audio.evaluate(()=>Object.keys(funk).length),10);
+      assert.equal(await audio.evaluate(()=>'gruss' in funk),false);
       const cases=['brand','polizei','thw','rettung','berg','see'];
       for(const [i,story] of (await stories.all()).entries()){
         if(!await story.evaluate(el=>el.open))await enter(story.locator('summary'));
@@ -379,18 +384,18 @@ module.exports=async function pruefeLage(p,root){
         await enter(audio.locator('[data-akt="'+i+'"]'));
         await recording(visor,audio.locator('#brandwort'),id);
       }
-      assert.equal(await audio.evaluate(()=>window.ended),11);
+      assert.equal(await audio.evaluate(()=>window.ended),10);
       // Ein Fehler der alten Wiedergabe darf die neue nicht ausschalten.
-      await hello.scrollIntoViewIfNeeded();
-      await enter(hello);
+      await visor.scrollIntoViewIfNeeded();
+      await enter(visor);
       await audio.waitForFunction(()=>window.recording.currentTime>0);
       await audio.evaluate(()=>{window.oldError=window.recording.onerror});
-      await enter(hello);
-      await enter(hello);
+      await enter(visor);
+      await enter(visor);
       await audio.evaluate(()=>window.oldError());
       await audio.waitForFunction(()=>window.recording.currentTime>0);
-      assert.equal(await hello.getAttribute('data-spielt'),'ja');
-      await enter(hello);
+      assert.equal(await visor.getAttribute('data-spielt'),'ja');
+      await enter(visor);
       await enter(audio.locator('[data-akt="2"]'));
       await visor.scrollIntoViewIfNeeded();
       await enter(visor);
@@ -410,7 +415,6 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await count(),0);
       assert(await audio.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
 
-      await all(hello,audio.locator('#stimmgruss'),preferred,lang);
       for(const story of await stories.all()){
         if(!await story.evaluate(el=>el.open))await enter(story.locator('summary'));
         await all(story.locator('button'),story.locator('blockquote'),preferred,lang);
@@ -433,33 +437,45 @@ module.exports=async function pruefeLage(p,root){
       await offer(lang,preferred,other);
       assert.equal(await mirror.inputValue(),await choose.inputValue());
       assert.equal(await count(),paused+1,'Stimmenwahl startet keine Wiedergabe');
-      await enter(hello);
+      await enter(visor);
       assert.equal(await audio.evaluate(()=>window.said.at(-1).voice.name),other);
-      await enter(hello);
-      assert.equal(await hello.getAttribute('data-spielt'),null);
-      await enter(hello);
+      await enter(visor);
+      assert.equal(await visor.getAttribute('data-spielt'),null);
+      await enter(visor);
       await audio.evaluate(()=>{window.said.at(-2).onend();window.said.at(-2).onerror()});
-      assert.equal(await hello.getAttribute('data-spielt'),'ja');
+      assert.equal(await visor.getAttribute('data-spielt'),'ja');
       await offer(lang,preferred);
-      assert.equal(await hello.getAttribute('data-spielt'),null);
+      assert.equal(await visor.getAttribute('data-spielt'),null);
       assert.equal(await choose.inputValue(),'');
       assert.equal(await mirror.inputValue(),'');
       await enter(stories.first().locator('summary'));
       await enter(b);
       await enter(stories.nth(1).locator('summary'));
       await audio.waitForFunction(()=>!document.querySelector('.stimmen [data-spielt]'));
-      await enter(hello);
+      const second=stories.nth(1).locator('button');
+      for(const target of ['#stimme a[href="#lage"]','#expand']){
+        await enter(second);
+        assert.equal(await second.getAttribute('data-spielt'),'ja');
+        await enter(audio.locator(target));
+        assert.equal(await second.getAttribute('data-spielt'),null);
+        if(target==='#expand')await audio.keyboard.press('Escape');
+      }
+      await enter(second);
+      await enter(audio.locator('#stimme > summary'));
+      await audio.waitForFunction(()=>!document.querySelector('.stimmen [data-spielt]'));
+      await visor.scrollIntoViewIfNeeded();
+      await enter(visor);
       await audio.evaluate(()=>window.said.at(-1).onerror());
-      assert.equal(await hello.getAttribute('data-spielt'),null);
+      assert.equal(await visor.getAttribute('data-spielt'),null);
       await offer(lang);
       assert(await choose.isHidden());
       assert.equal(await mirror.inputValue(),'studio');
-      await enter(hello);
+      await enter(visor);
       await audio.waitForFunction(()=>window.recording.currentTime>0);
       await audio.keyboard.press('Escape');
       assert(await audio.evaluate(()=>window.recording.paused));
-      assert.equal(await hello.getAttribute('data-spielt'),null);
-      console.log('STIMME',lang,'11 MP3s, Visier, Sprecherwahl, Pausen und Abbruch geprüft');
+      assert.equal(await visor.getAttribute('data-spielt'),null);
+      console.log('STIMME',lang,'10 MP3s, Visier, Sprecherwahl, Pausen und Abbruch geprüft');
     }
   }finally{await audio.close()}
   await p.goto(root+'?lang=en#N435').catch(e=>{if(!e.message.includes('ERR_ABORTED'))throw e});

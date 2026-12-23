@@ -32,7 +32,7 @@ const repo='https://github.com/AlexanderR1991/November';
 // Die Seite enthält nur die fertigen Hörproben. Text und Ton haben dieselbe ID.
 const texte=JSON.parse(read('funk/texte.json'));
 function hoerproben(lang){
-  return Object.fromEntries(Object.entries(texte).map(([id,paar])=>{
+  return Object.fromEntries(Object.entries(texte).filter(([id])=>id!=='gruss').map(([id,paar])=>{
     if(!/^[a-z]+$/.test(id)||!paar[lang]||/[<>&"\n]/.test(paar[lang]))throw Error(id);
     return [id,{text:paar[lang],mp3:file('funk/'+lang+'-'+id+'.mp3').toString('base64')}];
   }));

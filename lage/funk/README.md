@@ -1,4 +1,4 @@
-# November im Ohr · Voice recordings
+# Einsatzbeispiele · Voice recordings
 
 Elf fiktive Meldungen je Sprache. Die [Texte](texte.json) stehen in der Reihenfolge Begrüßung, Hof, Drohne, Visier, Korrektur und sechs weitere Einsatzbeispiele. Der Dateiname verbindet Sprachcode und Textschlüssel. Ändert sich ein Satz, muss auch die zugehörige MP3 neu eingesprochen und abgehört werden.
 
@@ -12,6 +12,6 @@ November nennt im Visier zuerst das Fenster, dann das Alter der Sichtung. „Pos
 
 ## Wiedergabe · Playback
 
-Die Funksprüche `hof`, `drohne` und `korrektur` bleiben in beiden Sprachen eigenständige Aufnahmen mit schmalerem Klang (Stereo-MP3, 24 kHz, 96 kbit/s). Das [Bauprogramm](../bauen.mjs) bettet die Aufnahmen in die zivile Startseite ein. Die [Wiedergabe](../stimme.js) benötigt weder ein Konto noch einen Sprachdienst.
+Die Funksprüche `hof`, `drohne` und `korrektur` bleiben in beiden Sprachen eigenständige Aufnahmen mit schmalerem Klang (Stereo-MP3, 24 kHz, 96 kbit/s). Das [Bauprogramm](../bauen.mjs) bettet je Sprache die zehn Einsatzmeldungen in die zivile Startseite ein. Die Begrüßung (`gruss`) bleibt nur im Quellpaket. Die [Wiedergabe](../stimme.js) benötigt weder ein Konto noch einen Sprachdienst.
 
-All 22 clips are synthetic performances of fictional messages. November speaks both languages using the same ElevenLabs Voice Design v4 voice, rendered with Eleven v4. The six radio clips have a narrower frequency range. The page plays the embedded recordings without contacting ElevenLabs. Only the rendered MP3s are included. No model weights, training recordings or speech engine are distributed here. Playback starts on request. The optional device mode only lists voices reported as local for the page language.
+All 22 clips are synthetic performances of fictional messages. November speaks both languages using the same ElevenLabs Voice Design v4 voice, rendered with Eleven v4. The six radio clips have a narrower frequency range. The page omits both greetings and plays the other 20 recordings without contacting ElevenLabs. Only the rendered MP3s are included. No model weights, training recordings or speech engine are distributed here. Playback starts on request. The optional device mode only lists voices reported as local for the page language.
