@@ -122,7 +122,7 @@ Die [3D-Modelle](./miniaturen.js) für Einsatzkraft, Drohne und Löschfahrzeug h
 
 Für ein reales Visier müssten Gebäudeplan, Helm und Auge räumlich aufeinander abgestimmt sein. Die Helmkamera sitzt seitlich oder oberhalb des Auges. Dieser Versatz verändert die scheinbare Lage naher Kanten stärker als die entfernter Kanten. Eine feste Verschiebung um einige Pixel würde daher nur für eine bestimmte Tiefe passen.
 
-Dreht sich der Kopf mit 40 Grad pro Sekunde, hinkt eine um 50 Millisekunden verspätete Anzeige um zwei Grad hinterher. Das entspricht nahe der Bildmitte rund 18 Pixeln und in zehn Metern Entfernung etwa 35 Zentimetern seitlicher Abweichung. Das Rechenbeispiel beschreibt keine gemessene Geräteleistung.
+Dreht sich der Kopf mit 40 Grad pro Sekunde, hinkt eine um 50 Millisekunden verspätete Anzeige um zwei Grad hinterher. Nahe der Bildmitte beträgt der Versatz $f \tan(2°)$, also rund 18 Pixel in der Skizze ($f=520$ Pixel) und 21 Pixel für die angenommene Visierkamera ($f=605$ Pixel). In zehn Metern Entfernung sind das rund 35 Zentimeter seitliche Abweichung. Das Rechenbeispiel beschreibt keine gemessene Geräteleistung.
 
 Sind Position, Orientierung, Zeitabgleich oder Fensterzuordnung unsicher, blendet der Entwurf die räumliche Markierung aus. Der ursprüngliche Bildausschnitt bleibt mit Aufnahmezeit und Quelle prüfbar. Die alte Aufnahme liefert keine Live-Ortung der Person.
 

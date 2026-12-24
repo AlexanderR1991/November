@@ -8,9 +8,12 @@ A helmet camera, a drone and a fire engine’s mast camera capture the same wind
 
 [Deutsch](README.md) · [480 questions](fragen.en.tsv) · [Search model](MODELL.md) · [Command line](CLI.md)
 
-**[Open November](https://alexanderr1991.github.io/November/?lang=en)** · [Offline edition](https://alexanderr1991.github.io/November/November.html)
+**[Open November](https://alexanderr1991.github.io/November/?lang=en)** · [Offline ethics lab](https://alexanderr1991.github.io/November/November.html?lang=en)
 
-**[Doomsday Leitfaden · Eilenburg on the Mulde](https://alexanderr1991.github.io/November/#halt-finden)**  
+[**Commander Map · Mulde flood**](https://alexanderr1991.github.io/November/?lang=en#commander) · Compare your estimate with daily mean flows from December 2023. The 3D wave is a separate experiment. The [incident map](https://alexanderr1991.github.io/November/?lang=en#lage) covers four fictional incidents.
+
+**[Doomsday Leitfaden · Eilenburg on the Mulde](https://alexanderr1991.github.io/November/?lang=en#halt-finden)**
+
 Eilenburg-Mitte lies between the Mulde and the Mühlgraben. What if the crossing to Ost is closed? [Blocked routes](https://alexanderr1991.github.io/November/soforthilfe/#blatt-7) · [River levels by phone](https://alexanderr1991.github.io/November/soforthilfe/#blatt-4)
 
 Independent guidance in German. [Read online](https://alexanderr1991.github.io/November/soforthilfe/) · [Local quick guide](November-Soforthilfe-Eilenburg.pdf) · [Handbook with fillable plans](November-Doomsday-Leitfaden-Eilenburg.pdf) · [Quick guide for Germany](November-Soforthilfe-Deutschland.pdf)
