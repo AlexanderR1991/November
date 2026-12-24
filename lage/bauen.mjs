@@ -144,3 +144,7 @@ ${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('stadt.js')+'\n'+rea
 mkdirSync('../dist/militaer',{recursive:true});
 writeFileSync('../dist/index.html',html(false));
 writeFileSync('../dist/militaer/index.html',html(true));
+
+// Erstimport der öffentlichen Reliefkachel zur Prüfung im PR. Vor dem Merge
+// durch das geprüfte, statische Raster ersetzen. Keine Abfrage im Browser.
+await import('./relief-import.mjs');
