@@ -2,7 +2,7 @@
 
 # November
 
-[**We are Math**](https://alexanderr1991.github.io/November/?lang=en#projektion) · [**We are Human**](https://alexanderr1991.github.io/November/medizin/?lang=en) · [**We are Rescue**](https://alexanderr1991.github.io/November/?lang=en#brand)
+[**We are Math**](https://alexanderr1991.github.io/November/?lang=en#math) · [**We are Human**](https://alexanderr1991.github.io/November/?lang=en#human) · [**We are Rescue**](https://alexanderr1991.github.io/November/?lang=en#rescue)
 
 Two cameras capture the same window corner. Geometry gives us a location. Is someone still there? In the [visor simulation](https://alexanderr1991.github.io/November/?lang=en#brand) you can review the sighting and withdraw the match.
 

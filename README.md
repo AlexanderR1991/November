@@ -2,7 +2,7 @@
 
 # November
 
-[**We are Math**](https://alexanderr1991.github.io/November/#projektion) · [**We are Human**](https://alexanderr1991.github.io/November/medizin/) · [**We are Rescue**](https://alexanderr1991.github.io/November/#brand)
+[**We are Math**](https://alexanderr1991.github.io/November/#math) · [**We are Human**](https://alexanderr1991.github.io/November/#human) · [**We are Rescue**](https://alexanderr1991.github.io/November/#rescue)
 
 Zwei Kameras zeigen dieselbe Fensterecke. [Die Geometrie](brand/PROJEKTION.md) liefert einen Ort. Wer dort noch auf Hilfe wartet, bleibt offen. Im [Visier](https://alexanderr1991.github.io/November/#brand) kannst du die Sichtung prüfen und die Zuordnung zurücknehmen.
 

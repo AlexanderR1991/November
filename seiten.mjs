@@ -1,8 +1,9 @@
 import {execFileSync} from 'node:child_process';
-import {copyFileSync,mkdirSync,readFileSync} from 'node:fs';
+import {copyFileSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
 import {Script} from 'node:vm';
+import {signatur} from './signatur.mjs';
 process.chdir(import.meta.dirname);
 const run=(...args)=>execFileSync(process.execPath,args,{stdio:'inherit'});
 const output='dist';
@@ -18,14 +19,20 @@ run('einsatz/bauen.mjs');
 run('generate.mjs');
 run('generate.mjs','--pages',output);
 run('horizont/bauen.mjs',join(output,'angebot/index.html'));
-for(const path of ['soforthilfe/index.html','November-Soforthilfe-Eilenburg.pdf','November-Halt-finden-Eilenburg.pdf','November-Soforthilfe-Deutschland.pdf',
+for(const path of ['soforthilfe/index.html','November-Soforthilfe-Eilenburg.pdf','November-Doomsday-Leitfaden-Eilenburg.pdf','November-Soforthilfe-Deutschland.pdf',
   '.nojekyll','teilen.png','November.html','fragen.tsv','fragen.en.tsv','schrift/inter.txt',
   'schrift/cormorant-garamond.txt','wache/LICENSE','aufmerksamkeit/index.html','forschung/index.html']){
   copyFileSync(path,join(output,path));
 }
+// Bestehende Lesezeichen und Ausdrucke behalten ihre Adresse.
+copyFileSync(join(output,'November-Doomsday-Leitfaden-Eilenburg.pdf'),join(output,'November-Halt-finden-Eilenburg.pdf'));
 const read=file=>readFileSync(join(output,file),'utf8');
 for(const file of ['index.html','soforthilfe/index.html','militaer/index.html','medizin/index.html','vision/index.html','ausbau/index.html','labor.html','einsatz/index.html','angebot/index.html','aufmerksamkeit/index.html','forschung/index.html','feuerwehr.html','November.html']){
-  const html=read(file);
+  let html=read(file);
+  if(!['index.html','soforthilfe/index.html','aufmerksamkeit/index.html','forschung/index.html'].includes(file)){
+    html=signatur(html,file);
+    writeFileSync(join(output,file),html);
+  }
   assert.match(html,/default-src 'none'/);
   assert.doesNotMatch(html,/<html[^>]+data-(spiel|film)|connect-src|november\.webp|data:image\/webp|<iframe|\/\*[A-Z]+\*\//,file);
   assert.doesNotMatch(html,/<(?:script|link|img|video|source)\b[^>]+(?:src|href)\s*=\s*["'](?:https?:|\/\/)/i);

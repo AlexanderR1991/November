@@ -21,7 +21,7 @@ function aufnehmen(p,source){
 for(const p of quellen)aufnehmen(p,p);
 for(const p of gebaut)aufnehmen(p,join('dist',p));
 aufnehmen('November-Quellcode.zip','dist/November-Quellcode.zip');
-for(const file of ['soforthilfe/index.html','November-Soforthilfe-Eilenburg.pdf','November-Halt-finden-Eilenburg.pdf','November-Soforthilfe-Deutschland.pdf',
+for(const file of ['soforthilfe/index.html','November-Soforthilfe-Eilenburg.pdf','November-Doomsday-Leitfaden-Eilenburg.pdf','November-Halt-finden-Eilenburg.pdf','November-Soforthilfe-Deutschland.pdf',
   'labor.html','medizin/index.html','militaer/index.html','vision/index.html','ausbau/index.html','einsatz/index.html','November-Entscheidungsvorlage.pdf','November-Visionspapier.pdf','November-Vision.pdf','teilen.png','index.html','angebot/index.html','aufmerksamkeit/index.html','forschung/index.html','feuerwehr.html','November.html','wache/LICENSE','.nojekyll']){
   assert(kopie.has(file),file);
   assert.deepEqual(kopie.get(file),readFileSync(join('dist',file)));
