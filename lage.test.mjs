@@ -76,7 +76,7 @@ test('1.000 Eingänge, vier getrennte Einsätze und keine Wiederbelebung alter A
   });
 });
 test('Lokale Karte ohne Gerätezugriff, Telemetrie und aktive Netzverbindung',()=>{
-  for(const path of ['lage/ansicht.js','lage/modell.js','lage/faelle.js','lage/stadt.svg','lage/stimme.js','brand/szene.js','brand/raster.js','brand/raum.js']){
+  for(const path of ['lage/ansicht.js','lage/modell.js','lage/faelle.js','lage/stadt.svg','lage/stimme.js','brand/szene.js','brand/raster.js','brand/raum.js','brand/punktwolke.js','brand/projektion.js']){
     const code=readFileSync(path,'utf8');
     assert.doesNotMatch(code,/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|mediaDevices|geolocation|localStorage|sessionStorage|indexedDB)\b/i);
     assert.doesNotMatch(code,/<script|<foreignObject|href="(?!#)/i);
@@ -108,4 +108,36 @@ test('Stereomodell · feste Fensterecke, fehlende Basis und ein Pixel Fehler',()
   }
   assert.ok(punkt(.5,24).tiefe>punkt(15,749).tiefe);
   assert.equal(punkt(4,100,0,0,400).tiefe,16);
+});
+
+test('Planprojektion · Fluchtpunkte, Tiefen und Augenbewegung',()=>{
+  const kamera=runInNewContext(readFileSync('brand/projektion.js','utf8')+'\nvisorKamera');
+  const start=kamera(25);
+  assert.equal(Math.round(start.flur),258);
+  assert.equal(Math.round(start.quer),1615);
+  assert.equal(kamera(0).quer,null);
+  assert.equal(kamera(0).punkt([0,0,0]),null);
+  assert.equal(start.punkt([-1,-1,0]),null);
+  for(const winkel of [14,25,38]){
+    const a=kamera(winkel), b=kamera(winkel,[.2,.3,1.6]);
+    assert.equal(a.flur,b.flur);
+    assert.notEqual(a.punkt([1.5,2,0])[0],b.punkt([1.5,2,0])[0]);
+    for(const [ende,v] of [[[1.5,6,0],a.flur],[[4.7,2,0],a.quer]]){
+      const [x,y]=a.punkt([1.5,2,0]),[u,z]=a.punkt(ende);
+      assert.ok(Math.abs((x-v)*(z-300)-(u-v)*(y-300))<1e-6);
+    }
+  }
+});
+test('Punktwolke · Messung bleibt beim Wechsel der Ansicht ortsfest',()=>{
+  const {modellwolke,strecke3D,projektion3D}=runInNewContext(readFileSync('brand/punktwolke.js','utf8')+'\n;({modellwolke,strecke3D,projektion3D})');
+  const wolke=modellwolke();
+  assert.ok(wolke.n>300000&&wolke.xyz.every(Number.isFinite));
+  const a=[0,0,7.1], b=[3,4,0];
+  const messung=strecke3D(a,b);
+  assert.equal(messung.plan,5);
+  assert.equal(messung.hoehe,7.1);
+  assert.ok(Math.abs(messung.laenge-Math.sqrt(75.41))<1e-9);
+  const x=projektion3D(.4,.5,[1,0,0],25), y=projektion3D(1,.7,[1,0,0],32);
+  assert.notDeepEqual([...x.ort(a)],[...y.ort(a)]);
+  assert.equal(strecke3D(a,b).laenge,messung.laenge);
 });

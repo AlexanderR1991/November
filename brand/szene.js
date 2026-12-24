@@ -16,7 +16,7 @@
     [12,t('Visier · Innen','Visor · Inside'),t('Fenster unklar','Window uncertain'),
      t('November · Korrektur','November · Correction'),
      zitat('korrektur'),
-     t('Ich nehme den Ausschnitt aus deinem Visier. Das Hofbild bleibt mit Uhrzeit im Bericht. Trupp 2 ist offline. Ob die Korrektur dort ankam, weiß ich nicht.','I’ve cleared the inset from your visor. The time-stamped courtyard image stays on record. Crew 2 is offline. I can’t confirm they got the correction.')]
+     t('Ich nehme den Hinweis vom Visierrand. Das Hofbild bleibt mit Uhrzeit im Bericht. Trupp 2 ist offline. Ob die Korrektur dort ankam, weiß ich nicht.','I’ve cleared the cue from the edge of your visor. The time-stamped courtyard image stays on record. Crew 2 is offline. I can’t confirm they got the correction.')]
   ];
   const distribution=[
     t(['Prüft Bild','Wartet','Wartet'],['Checking image','Waiting','Waiting']),
@@ -36,6 +36,7 @@
     if(timer!==null)clearInterval(timer);
     timer=null;button();
   }
+  visierProbe();
   const messen=bildraster(root), raum=raumbild(root);
   const modi=[...root.querySelectorAll('button[data-modus]')];
   function ansicht(modus){
@@ -64,7 +65,7 @@
     stop();
     document.dispatchEvent(new Event('november-stille'));
     ansicht(modus);
-    const ziel=modus==='raum'?el('abstandBrand'):root.querySelector('[data-modus="hilfe"]');
+    const ziel=modus==='raum'?el('raumBild'):root.querySelector('[data-modus="hilfe"]');
     ziel.focus({preventScroll:true});
     root.querySelector(modus==='raum'?'#raumModell':'.sicht').scrollIntoView({block:'center'});
   }

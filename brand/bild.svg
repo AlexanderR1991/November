@@ -16,7 +16,7 @@
       <text x="-84.5" y="48" text-anchor="middle" fill="#ffb174" font-family="monospace" font-size="26" font-weight="bold">P</text>
     </g>
     <g id="bAusschnitt">
-      <!-- Originalpixel des Hofbilds, in der Hofansicht und im Visier identisch. -->
+      <!-- Originalpixel des Hofbilds, nur auf Wunsch in der Hofansicht vergrößert. -->
       <svg width="200" height="228" viewBox="436 282 130 148" preserveAspectRatio="none" overflow="hidden">
         <use href="#bAussen" y="-2"/>
       </svg>
@@ -51,10 +51,4 @@
     <image href="visier.jpg" width="1000" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <rect width="1000" height="600" fill="url(#bRand)"/>
-  <g id="bKontur" class="messung" transform="translate(432 184)">
-    <use href="#bAusschnitt"/>
-    <g class="etikett" transform="translate(0 -40)">
-      <rect width="200" height="40"/><text x="100" y="27">02 / B? · −8 s</text>
-    </g>
-  </g>
 </svg>

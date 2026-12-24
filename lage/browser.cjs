@@ -131,8 +131,14 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await q('#brandTitel').innerText(),lang==='de'?'Wir erweitern die Sinne des Menschen.':'We extend the human senses.');
       await frame(2,'08','flur');
       assert(await q('#raumStart').isVisible());
+      assert(await q('#messbild').isHidden());
+      assert(await q('#bKontur').evaluate(m=>{
+        const hud=m.getBoundingClientRect(),bild=m.closest('.sicht').getBoundingClientRect();
+        return hud.top>bild.top+bild.height*.80 && hud.right<=bild.right;
+      }));
+      assert.match(await q('#bKontur').innerText(),/B\?/);
       await enter('#raumStart');
-      await p.waitForSelector('#abstandBrand:focus');
+      await p.waitForSelector('#raumBild:focus');
       assert(await q('#raumBild').isVisible());
       assert(await q('#messbild').isHidden());
       assert.equal(await q('#versatz').innerText(),'750 px');
@@ -143,6 +149,18 @@ module.exports=async function pruefeLage(p,root){
       await q('#abstandBrand').press('ArrowRight');
       assert.match(await q('#abweichung').innerText(),/ 50 cm/);
       await fit(name+' 3D');
+      await enter('[data-kamera="dach"]');
+      await enter('#massStart');
+      await q('#raumBild').press('Enter');
+      await q('#raumBild').press('ArrowRight');
+      await q('#raumBild').press('ArrowRight');
+      await q('#raumBild').press('Enter');
+      const dist=await q('#streckeWert').innerText();
+      assert.match(dist,/\d[.,]\d m/);
+      await enter('[data-kamera="fenster"]');
+      assert.equal(await q('#streckeWert').innerText(),dist);
+      await enter('#massStart');
+      await enter('[data-kamera="gesamt"]');
       await enter('#raumEnde');
       await frame(2,'08','flur');
       // Bereits im Moment der Fokusrückgabe muss das aktive Bild wieder auf der Seite sein.
@@ -223,6 +241,16 @@ module.exports=async function pruefeLage(p,root){
       await enter('#zumHof');
       await frame(0,'00','hof');
       await enter('[data-akt="2"]');
+      await enter('#projektion summary');
+      assert(await q('#planProjektion').isVisible());
+      assert.match(await q('#fluchtWerte').innerText(),/258 px.*1615 px/);
+      await q('#kopfWinkel').press('End');
+      assert.equal(await q('#winkelWert').innerText(),'38°');
+      await q('#bezugFehlt').press('Space');
+      assert.doesNotMatch(await q('#fluchtWerte').innerText(),/px/);
+      await fit(name+' Projektion');
+      await q('#bezugFehlt').press('Space');
+      await enter('#projektion summary');
       await enter('#brandTechnik summary');
       assert.equal(await q('#brandTechnik h3:visible').count(),3);
       await fit(name+' Technik');

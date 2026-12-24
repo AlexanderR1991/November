@@ -39,7 +39,7 @@ function bildraster(root){
   function zeichnen(){
     const raster=modus==='raster', limit=Number(schieber.value);
     const feld=bilder[Math.min(szene,2)];
-    anzeige.hidden=!feld||modus==='original'||modus==='raum';
+    anzeige.hidden=!feld||modus==='original'||modus==='raum'||(szene===2&&!raster);
     root.querySelector('.schwelle').hidden=!raster||!feld;
     if(anzeige.hidden)return;
     const zeit=feld.ms<.1?'< 0.1':feld.ms.toFixed(1);
@@ -67,10 +67,8 @@ function bildraster(root){
       }else if(v>=16){
         const relevant=szene===0?x>433&&x<565&&y>274&&y<449:
           szene===1&&x>417&&x<586&&y>250&&y<454;
-        // Bildausschnitte und Türschild von Hintergrundpunkten freihalten.
+        // Die Vergrößerung im Hofbild von Hintergrundpunkten freihalten.
         if(szene===0&&x>=666&&x<=870&&y>=133&&y<=405)continue;
-        if(szene===2&&x>=692&&x<=757&&y>=155&&y<224)continue;
-        if(szene===2&&x>=428&&x<=632&&y>=140&&y<=412)continue;
         c.fillStyle=relevant?'#b9f4ff':'#c6e8ed';
         c.globalAlpha=relevant ? .70 : Math.min(.38,v/180);
         c.fillRect(x+.5,y+.5,relevant?2.45:2,relevant?2.45:2);
@@ -84,8 +82,8 @@ function bildraster(root){
     }
     // Messpunkte aus derselben Hofaufnahme mit derselben Vergrößerung
     // wie der verknüpfte Ausschnitt in bild.svg.
-    if(szene!==0&&szene!==2)return;
-    const links=szene===0?670:432, oben=szene===0?177:184;
+    if(szene!==0)return;
+    const links=670, oben=177;
     c.save();
     c.translate(links,oben);
     c.beginPath();c.rect(0,0,200,228);c.clip();
