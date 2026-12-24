@@ -40,10 +40,10 @@
 .uebergang .i{width:17px;color:var(--accent)}
 .uebergang p{max-width:54ch}
 .more{background:#101518}
-.nahbild{display:flex;position:relative;isolation:isolate;flex-direction:column;justify-content:end;align-items:start;gap:9px;min-height:196px;aspect-ratio:1.96;margin-top:32px;padding:clamp(16px,2vw,32px);color:white;background-size:cover;background-position:50% 54%}
+.nahbild{width:100%;min-width:0;display:flex;position:relative;isolation:isolate;flex-direction:column;justify-content:end;align-items:start;gap:9px;min-height:196px;aspect-ratio:1.96;margin-top:32px;padding:clamp(16px,2vw,32px);color:white;background-size:cover;background-position:50% 54%}
 .nahbild:before{content:'';position:absolute;inset:0;background:linear-gradient(25deg,#020506f0,transparent 78%);z-index:-1}
-.nahbild span:first-child{font-size:clamp(25px,2.1vw,38px);letter-spacing:-.045em;font-weight:550}
-.nahbild span+span{font-size:14px;display:inline-flex;align-items:center;gap:10px}
+.nahbild>span:first-child{font-size:clamp(25px,2.1vw,38px);letter-spacing:-.045em;font-weight:550}
+.nahbild>span+span{font-size:14px;display:inline-flex;align-items:center;gap:10px}
 .nahbild .i{width:17px;color:#ff9459}
 .nahbild small{top:6%;bottom:auto}
 .nahbild:hover{color:white;outline:1px solid var(--accent)}

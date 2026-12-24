@@ -53,7 +53,7 @@ ${schrift}
 <text x="56" y="24" font-size="21" font-weight="600" letter-spacing="5">NOVEMBER</text>
 </g>
 <g font-size="${teilen?101:72}" font-weight="500" letter-spacing="${teilen?'-0.06em':'-0.045em'}">${titel}</g>
-<text x="73" y="${teilen?466:273}" font-size="${teilen?27:23}" font-weight="500" letter-spacing="-.5">We are Math. We are Human. We are Rescue<tspan fill="#ff683b">.</tspan></text>
+<text x="73" y="${teilen?466:273}" font-size="${teilen?24:23}" font-weight="500" letter-spacing="-.5">We are Math. We are Human. We are Rescue<tspan fill="#ff683b">.</tspan></text>
 <g transform="${teilen?'translate(74 532) scale(1.02)':'translate(73 321)'}">
 <rect y="-13" width="11" height="11" fill="#ff683b"/><text x="30" font-size="19" letter-spacing="1.8" fill="#ccd1d5">KI-ARCHITEKTUR FÜR RETTUNGSKRÄFTE</text>
 </g></g>
