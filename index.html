@@ -4985,7 +4985,12 @@ if(typeof module!=='undefined')module.exports=muldeBild;
     try{
       const data=JSON.parse($('Data').textContent);
       const sat=await Promise.all(data.sat.map(async s=>{
-        const img=new Image();img.src='data:image/jpeg;base64,'+s.jpg;await img.decode();
+        const img=new Image();
+        await new Promise((resolve,reject)=>{
+          img.onload=resolve;
+          img.onerror=()=>reject(new Error('Sentinel-2 JPEG'));
+          img.src='data:image/jpeg;base64,'+s.jpg;
+        });
         const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
         const g=c.getContext('2d');g.drawImage(img,0,0);
         return {...s,width:img.width,height:img.height,data:g.getImageData(0,0,img.width,img.height).data};
@@ -5004,7 +5009,7 @@ if(typeof module!=='undefined')module.exports=muldeBild;
         if(i)dist+=Math.hypot((x-points[i-1][0])*69.6,(y-points[i-1][1])*111.2);
         return dist;
       }).map(d=>d/dist);
-      ready=true;schedule();
+      ready=true;draw();
     }catch(error){
       write('Loading',t('Gelände konnte nicht geladen werden. Die Tagesrechnung bleibt verfügbar.','Terrain unavailable. The daily comparison still works.'));
       stop();console.error(error);
@@ -5012,6 +5017,11 @@ if(typeof module!=='undefined')module.exports=muldeBild;
   }
   for(const [id,de,en] of [['Plus','Vergrößern','Zoom in'],['Minus','Verkleinern','Zoom out'],['Reset','Ansicht zurücksetzen','Reset view'],['Full','Große Ansicht','Expand view']])titel(id,t(de,en));
   stop();day();home();
+  // Ein Direktlink und der Sprachwechsel sollen auch bei verzögerter
+  // Sichtbarkeitsmeldung schon das erste vollständige Bild liefern.
+  function direkt(){if(location.hash==='#commander')init()}
+  window.addEventListener('hashchange',direkt);
+  direkt();
   new ResizeObserver(schedule).observe(canvas);
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
