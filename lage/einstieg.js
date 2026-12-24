@@ -2,20 +2,20 @@
 (()=>{
   const start=document.getElementById('start'),wahl=start.querySelector('.dreiklang');
   const motive=[...wahl.querySelectorAll('button')], ring=start.querySelector('.avatar');
+  const sprung=start.querySelector('.primary'), beschriftung=sprung.querySelector('span');
   const links={
-    math:['#brand','Helmkamera','Helmet camera'],
-    human:['./medizin/'+(en?'?lang=en':''),'Übergabe','Handover'],
-    rescue:['#bergbeispiel','Bergrettung','Mountain rescue']
+    math:[sprung.getAttribute('href'),beschriftung.textContent],
+    human:['./medizin/'+(en?'?lang=en':''),t('Übergabe','Handover')],
+    rescue:['#bergbeispiel',t('Bergrettung','Mountain rescue')]
   };
-  const sprung=start.querySelector('.primary');
   function zeigeMotiv(button){
     const id=button.dataset.wahl;
     start.dataset.motiv=id;
     for(const b of motive)b.setAttribute('aria-pressed',String(b===button));
     for(const satz of start.querySelectorAll('[data-satz]'))satz.hidden=satz.dataset.satz!==id;
-    const [ziel,de,eng]=links[id];
+    const [ziel,text]=links[id];
     sprung.setAttribute('href',ziel);
-    sprung.querySelector('span').textContent=t(de,eng);
+    beschriftung.textContent=text;
     ring.inert=id!=='math';
     start.dispatchEvent(new Event('motivwechsel'));
   }
