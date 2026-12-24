@@ -7,6 +7,8 @@
 .helm img{position:absolute;width:128%;height:auto;left:-22%;top:-2%;
   mask-image:linear-gradient(transparent,#000 5% 39%,transparent 65%),linear-gradient(90deg,transparent 16%,#000 29% 71%,transparent 94%);mask-composite:intersect}
 .helm figcaption{position:absolute;bottom:0;right:0;color:#c0c9cd;font:10px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.helm figcaption a{display:inline-flex;align-items:end;gap:.45em;min-height:36px;padding:0 3px 3px 8px;text-decoration:underline;text-decoration-color:#8f9da4;text-underline-offset:3px}
+.helm figcaption a:is(:hover,:focus-visible){color:#fff;text-decoration-color:#ff7849;outline-offset:-2px}
 @media(min-width:690px) and (max-width:1120px){
   .brandauftakt{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px}
   .helm{min-height:0}
