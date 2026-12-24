@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <!-- Die beiden Außenansichten teilen sich eine Datei. Etwas Beschnitt hält die Bildkante aus dem Blickfeld. -->
+    <!-- Die beiden Außenansichten teilen sich eine Datei. -->
     <image id="bAussen" href="aussen.jpg" x="-4" width="1008" height="1209.6"/>
     <linearGradient id="bRand" x2="0" y2="1">
       <stop stop-color="#06090a" stop-opacity=".85"/>
@@ -8,41 +8,46 @@
       <stop offset=".8" stop-color="#06090a" stop-opacity="0"/>
       <stop offset="1" stop-color="#06090a" stop-opacity=".95"/>
     </linearGradient>
-    <g id="bKennung">
-      <rect width="102" height="37" rx="2" fill="#121619" fill-opacity=".92"/>
-      <path d="M1 0V37" stroke="#ff9d59" stroke-width="3"/>
-      <text x="52" y="26" text-anchor="middle" fill="#ffdfb4" font-family="monospace" font-size="21" font-weight="600">02 / B</text>
+    <g id="bAusschnitt">
+      <!-- Originalpixel des Hofbilds, in der Hofansicht und im Visier identisch. -->
+      <svg width="200" height="228" viewBox="436 282 130 148" preserveAspectRatio="none" overflow="hidden">
+        <use href="#bAussen" y="-2"/>
+      </svg>
+      <rect width="200" height="228" fill="none" stroke="#ffdda5" stroke-width="1" opacity=".55"/>
+      <path d="M0 26V0H26M174 0H200V26M0 202V228H26M174 228H200V202" class="ecken"/>
     </g>
-    <!-- Frei gezeichnetes Symbol der Beobachtung vom Hof. -->
-    <path id="bHand" d="M-59 0Q-61 -17 -70 -42L-78 -92Q-80 -109 -71 -133L-66 -152
-      L-67 -166L-71 -180Q-71 -186 -67 -183L-60 -170L-58 -193Q-56 -198 -53 -193L-52 -171
-      L-46 -196Q-42 -202 -40 -194L-44 -170L-33 -189Q-29 -192 -28 -186L-36 -163
-      L-22 -169Q-16 -169 -20 -163L-37 -149L-49 -143L-51 -129L-53 -95L-42 -67
-      Q-29 -60 -16 -62L-12 -70Q-24 -83 -21 -101Q-20 -123 4 -124Q30 -124 30 -99
-      Q32 -83 20 -70L24 -60L49 -52Q67 -46 65 -21L61 0Z"/>
   </defs>
-
   <g data-szene="hof">
     <use href="#bAussen" y="-2"/>
+    <g class="messung">
+      <path d="M455 278H440V293M496 278H511V293M440 327V342H455M496 342H511V327M521 407H509V419M546 407H558V419M509 431V443H521M558 431V443H546" class="ecken"/>
+      <path d="M511 278L613 177H670" class="bezug"/>
+      <use href="#bAusschnitt" x="670" y="177"/>
+      <g class="etikett" transform="translate(670 137)">
+        <rect width="200" height="40"/><text x="100" y="27">×1.54 · 00:00</text>
+      </g>
+    </g>
   </g>
   <g data-szene="dach">
     <use href="#bAussen" y="-607.6"/>
-    <path d="M428 290L426 263L452 262M544 258L576 257L576 283M434 418L435 447L463 446M546 441L575 440L575 412"
-          fill="none" stroke="#ffc98d" stroke-width="3"/>
-    <use href="#bKennung" x="449" y="207"/>
+    <g class="messung">
+      <path class="ecken" d="M428 290L426 263L452 262M544 258L576 257L576 283M434 418L435 447L463 446M546 441L575 440L575 412"/>
+      <g class="etikett" transform="translate(438 206)">
+        <rect width="126" height="40"/><text x="63" y="27">02 / B ?</text>
+      </g>
+    </g>
   </g>
-  <!-- Ab 00:08 ein und dasselbe Bild, auch nach Rücknahme der Zuordnung. -->
+  <!-- Nach der Korrektur bleibt nur dasselbe Kamerabild. -->
   <g data-szene="flur">
     <image href="visier.jpg" width="1000" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <rect width="1000" height="600" fill="url(#bRand)"/>
-
-  <g id="bKontur" transform="translate(533 409)">
-    <path d="M-103 -194V-222H-76M76 -222H103V-194M-103 -24V1H-76M76 1H103V-24"
-          stroke="#ffc68a" stroke-width="3" fill="none"/>
-    <path d="M-75 1H75" stroke="#ffdfb9" stroke-width="2" stroke-dasharray="2 7"/>
-    <use href="#bHand" fill="#1a1007" fill-opacity=".13" stroke="#301e10" stroke-opacity=".72" stroke-width="5.6" stroke-linejoin="round" stroke-dasharray="10 6"/>
-    <use href="#bHand" fill="none" stroke="#ffe2b6" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 6"/>
-    <use href="#bKennung" x="-51" y="-271"/>
+  <g id="bKontur" class="messung" transform="translate(432 184)">
+    <use href="#bAusschnitt"/>
+    <g class="etikett" transform="translate(0 -40)">
+      <rect width="200" height="40"/><text x="100" y="27">02 / B · −8 s</text>
+    </g>
+    <path d="M200 37H226L268 4" class="bezug" stroke-dasharray="6 5"/>
+    <circle cx="268" cy="4" r="4" fill="#ffda91"/>
   </g>
 </svg>

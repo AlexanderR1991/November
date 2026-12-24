@@ -7,14 +7,9 @@
           <button type="button" class="minor" id="bildGross" aria-haspopup="dialog" aria-controls="visierRahmen" hidden>{{gross}} [[Großansicht|Expand]]</button>
         </div>
         <h2 id="brandTitel">[[Wir erweitern die Sinne des Menschen.|We extend the human senses.]]</h2>
-        <p class="brandvorspann">[[Du kniest vor Zimmer 214. Am Ende des Flurs brennt es. Über Funk meldet deine Kameradin eine Hand am Fenster.|You’re on your knees outside room 214. Fire lights up the far end of the corridor. Over the radio, your teammate reports a hand at a window.]]</p>
+        <p class="brandvorspann">[[Du kniest vor Zimmer 214. Draußen erfasst die Helmkamera eines Feuerwehrmanns eine erhobene Hand am Fenster. Was davon kann die KI dir acht Sekunden später noch zeigen?|You’re kneeling outside room 214. In the courtyard, a firefighter’s helmet camera captures a raised hand at a window. What can AI still show you eight seconds later?]]</p>
       </div>
       <figure class="helm">
-        <svg class="defs" aria-hidden="true" focusable="false">
-          <clipPath id="helmform" clipPathUnits="objectBoundingBox">
-            <path transform="scale(.00071327 .00089127)" d="M512 658 Q471 572 468 425 Q412 402 429 372 L455 316 477 279 483 257 509 220 Q589 67 795 55 Q876 53 969 91 Q1011 114 1032 133 Q1082 188 1120 310 L1115 315 1113 377 1127 418 1150 445 Q1170 500 1161 511 L1156 521 1138 530 1149 581 1194 622 1229 658 1253 712 Q1274 639 1360 637 L1402 646 1402 1122 403 1122 Q429 966 530 930 L563 926 590 883 Q490 860 489 792 L498 738 531 673 531 629Z"/>
-          </clipPath>
-        </svg>
         <img alt="" width="1402" height="1122" src="data:image/jpeg;base64,@helm@">
         <figcaption><span class="sr">[[Eine Einsatzkraft trägt einen weißen Helm mit Kamera. Im Visier spiegelt sich Feuer. |A responder wears a white helmet with a camera. Fire is reflected in the visor. ]]</span>[[Helmstudie · KI-Bild|Helmet concept · AI image]]</figcaption>
       </figure>
@@ -23,15 +18,29 @@
       <div class="bildfolge">
         <div class="sicht" role="img" aria-labelledby="blick zeitbild beleg sichtText">
           <!--ZEICHNUNG-->
+          <canvas width="1500" height="900" id="messbild" aria-hidden="true" hidden></canvas>
           <div class="glas oben"><span id="blick">[[Visier · Innen|Visor · Inside]]</span><span id="zeitbild">00:08</span></div>
           <div class="glas unten"><span id="beleg">[[Letzte Sichtung · vor 8 s|Last seen · 8 s ago]]</span><span>[[Simulation|Simulation]]</span></div>
         </div>
         <div class="filmtasten" role="group" aria-labelledby="brandTitel" hidden>
           <button type="button" class="abspielen" id="ablaufBrand" aria-label="Abspielen">{{play}}</button>
-          <button type="button" data-akt="0"><b>00:00</b>[[Außen|Outside]]</button>
+          <button type="button" data-akt="0"><b>00:00</b>[[Helmkamera|Helmet cam]]</button>
           <button type="button" data-akt="1"><b>00:03</b>[[Drohne|Drone]]</button>
           <button type="button" data-akt="2" aria-pressed="true"><b>00:08</b>[[Visier|Visor]]</button>
           <button type="button" data-akt="3"><b>00:12</b>[[Korrektur|Correction]]</button>
+        </div>
+        <div class="bildanalyse" hidden>
+          <div class="analysewahl" role="group" aria-labelledby="analyseTitel">
+            <span id="analyseTitel">[[Bildanalyse|Image analysis]]</span>
+            <button type="button" id="gegenprobeBrand" data-modus="original">Original</button>
+            <button type="button" data-modus="hilfe" aria-pressed="true">[[KI-Sicht|AI view]]</button>
+            <button type="button" data-modus="raster" id="rasterBrand" hidden><span class="rastericon" aria-hidden="true"></span>[[Pixelraster|Pixel grid]]</button>
+          </div>
+          <div class="schwelle" hidden>
+            <label for="minKante">[[Schwelle|Threshold]] <span id="formelBrand"></span></label>
+            <input id="minKante" type="range" min="4" max="60" step="2" value="16">
+            <output id="punktzahl" for="minKante"></output>
+          </div>
         </div>
         <dl class="brandteam">
           <div><dt>[[Einsatzleitung|Command]]</dt><dd id="leitungBrand">[[Freigegeben|Approved]]</dd></div>
@@ -41,9 +50,9 @@
       </div>
       <div class="brandtext">
         <div aria-live="polite" aria-atomic="true" id="brandsatz">
-          <div class="sprechrolle" id="sprechrolle">[[November · Hinweis|November · Report]]</div>
+          <div class="sprechrolle" id="sprechrolle">[[November · Helmkamera im Hof|November · Courtyard camera]]</div>
           <blockquote id="brandwort">@zitat:visier@</blockquote>
-          <p id="sichtText">[[Deine Lampe trifft auf eine Wand. Die gestrichelte Kontur ist ein Symbol für die Sichtung vom Hof. Sie zeigt, wo Fenster B hinter der Wand liegen dürfte. Wo die Person jetzt ist, bleibt offen.|Your light hits a wall. The dashed outline is a symbol for the sighting from the courtyard. It shows where window B is thought to be beyond the wall. The person’s current position is unknown.]]</p>
+          <p id="sichtText">[[Im Visier siehst du einen Ausschnitt der früheren Helmaufnahme. Die KI hat die Hand im Hofbild markiert. Die Kamera im Flur zeigt nur die Wand. Wo die Person jetzt ist, bleibt offen.|The visor shows a crop from the earlier helmet recording. AI flagged the hand in the courtyard image. The indoor camera sees only the wall. The person’s current position is unknown.]]</p>
         </div>
         <div class="tonzeile">
           <button type="button" id="brandTon" class="minor" hidden>{{ton}} [[Anhören|Listen]]</button>
@@ -51,7 +60,7 @@
           <span id="brandTonInfo" role="status"></span>
         </div>
         <div class="bprobe" hidden>
-          <button id="gegenprobeBrand" type="button" class="line" aria-describedby="beleg">[[Kontur ausblenden|Hide outline]]</button>
+          <button id="zumHof" type="button" class="line">[[Hofbild prüfen|Inspect source]]</button>
           <button id="weiterBrand" type="button" class="minor">[[Korrektur einspielen|Show correction]] {{pfeil}}</button>
         </div>
       </div>
@@ -63,15 +72,15 @@
       </div>
     </dialog>
     <div class="bildlegende">
-      <p>[[Fiktiver Einsatz mit KI-generierten Bildern und Stimmen. Alle Zeiten sind erfunden. Die Website nutzt weder Sensoren noch echte Einsatzdaten.|Fictional incident with AI-generated images and voices. All timings are illustrative. This page uses no sensors or real incident data.]]</p>
+      <p>[[Simulation mit KI-generierten Bildern und Stimmen. Der Browser berechnet das Pixelraster. Die Deutung als Hand und die Zuordnung zum Fenster sind im Beispiel vorgegeben.|Simulation with AI-generated images and voices. The browser computes the pixel grid. The hand interpretation and the window assignment are scripted.]]</p>
       <details id="brandTechnik">
-        <summary>[[Wie kommt die Linie ins Visier?|How does the outline reach the visor?]]</summary>
+        <summary>[[Wie wird aus Pixeln ein Hinweis?|How do pixels become a clue?]]</summary>
         <div class="erklaert">
-          <div><h3>[[01 · Die Beobachtung|01 · The observation]]</h3><p>[[Eine Feuerwehrfrau sieht eine Person mit erhobener Hand. Aus dem Funkspruch könnte die KI einen kurzen Bericht mit Quelle, Zeit und Ort entwerfen. Die Einsatzleitung gleicht ihn mit dem Wortlaut ab. Die Uhr läuft ab der Sichtung.|A firefighter sees someone with a raised hand. AI could extract the source, time and location from her radio message. Command checks the draft against her words. The clock starts at the sighting.]]</p></div>
-          <div><h3>[[02 · Der Ort|02 · The location]]</h3><p>[[Das Drohnenbild hilft, Fenster B im Gebäudeplan zu finden. Aus Geschoss, Position und Blickrichtung des Helms ließe sich berechnen, wo das Fenster im Visier läge. Ist die Zuordnung unsicher, bleibt die Kontur aus.|A drone image helps match window B to the building plan. The helmet’s floor, position and viewing direction would determine where the window appears in the visor. If the match is uncertain, the outline stays off.]]</p></div>
-          <div><h3>[[03 · Das Team|03 · The team]]</h3><p>[[Die Einsatzleitung gibt die Meldung für beide Trupps frei. Jedes Visier berechnet die Einblendung aus der eigenen Perspektive. Eine Korrektur löscht die alte Markierung und ausstehende Sprachhinweise auf den erreichten Geräten. Ohne Bestätigung bleibt offen, wer die Korrektur erhalten hat.|Command approves the report for both crews. Each visor calculates the overlay from its own viewpoint. Devices that receive a correction clear the old mark and any queued speech. Delivery remains uncertain without a receipt.]]</p></div>
+          <div><h3>[[01 · Pixel vergleichen|01 · Compare pixels]]</h3><p>[[Wähle „Pixelraster“. Das Bild besteht hier aus 250 × 150 Grauwerten. Für jeden inneren Punkt vergleichen wir links mit rechts und oben mit unten. Je größer der Unterschied, desto stärker die Kante.|Select “Pixel grid”. The image is sampled at 250 × 150 grayscale values. At each interior point we compare left with right and top with bottom. A larger difference means a stronger edge.]]</p><p class="gleichung">|∇I| ≈ ½ √(Δx² + Δy²)</p></div>
+          <div><h3>[[02 · Die Hand prüfen|02 · Inspect the hand]]</h3><p>[[Senke die Schwelle im Hofbild. Mehr Punkte leuchten auf, auch am Fensterrahmen. Eine KI müsste aus Form und Umgebung ableiten, ob die Kontur zu einer Hand passt. Im Drohnenbild verdeckt Rauch die Stelle. Daraus folgt keine Entwarnung.|Lower the threshold in the courtyard image. More points light up, including the window frame. AI would need shape and context to decide whether the outline fits a hand. Smoke obscures the area in the drone view. The lack of a new sighting does not give the all-clear.]]</p></div>
+          <div><h3>[[03 · Die Quelle behalten|03 · Keep the source]]</h3><p>[[Die Einsatzleitung vergleicht Fassade und Gebäudeplan. Sie gibt das Hofbild mit Aufnahmezeit und vermutetem Fenster frei. Wird die Zuordnung zurückgezogen, verschwindet das Bild im Visier. Der zweite Trupp ist offline. Ob ihn die Korrektur erreicht hat, bleibt offen.|Command compares the façade with the building plan and shares the original view with its time and provisional window label. Withdrawing that label removes the inset. Crew 2 is offline, so receipt of the correction is unknown.]]</p></div>
         </div>
-        <p class="quellenBrand">[[Die Form der Figur ist frei gezeichnet. Eine übliche Wärmebildkamera erfasst die Wandoberfläche. Wie genau die räumliche Zuordnung im Brandfall gelingt, müsste erst geprüft werden.|The figure is symbolic. A conventional thermal camera sees the surface of the wall. Registration accuracy in a real fire would require testing.]] <a href="https://www.flir.com/discover/home-outdoor/can-thermal-imaging-see-through-walls/" rel="noreferrer">[[FLIR · Wärmebild|FLIR · Thermal imaging]] ↗</a> · <a href="https://www.nist.gov/ctl/pscr/challenges-testing-indoor-localization-systems" rel="noreferrer">[[NIST · Innenraumortung|NIST · Indoor positioning]] ↗</a></p>
+        <p class="quellenBrand">[[Der Bildausschnitt stammt aus der Helmkamera im Hof. Für einen realen Einsatz müssten Bilderkennung und räumliche Zuordnung erst erprobt werden. Die Kamera am Helm ist eine Designstudie.|The inset comes from the courtyard helmet camera. Recognition and positioning would require testing in real conditions. The camera mount is a design study.]] <a href="https://www.flir.com/discover/home-outdoor/can-thermal-imaging-see-through-walls/" rel="noreferrer">[[FLIR · Wärmebild|FLIR · Thermal imaging]] ↗</a> · <a href="https://www.nist.gov/ctl/pscr/challenges-testing-indoor-localization-systems" rel="noreferrer">[[NIST · Innenraumortung|NIST · Indoor positioning]] ↗</a></p>
       </details>
     </div>
   </div>

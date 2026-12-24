@@ -158,23 +158,43 @@ module.exports=async function pruefeLage(p,root){
       await enter('#gegenprobeBrand');
       assert(await outline.isHidden());
       assert.match(await q('#sichtText').innerText(),/214/);
-      await enter('#gegenprobeBrand');
+      await enter('[data-modus="hilfe"]');
       assert(await outline.isVisible());
-      assert.match(await q('#sichtText').innerText(),lang==='de'?/Symbol/:/symbol/);
+      assert.match(await q('#sichtText').innerText(),lang==='de'?/Hofbild/:/courtyard image/);
       await enter('#weiterBrand');
       await frame(3,'12','flur');
       assert(await wand.isVisible());
       assert((await wand.getAttribute('href'))===flur,'Bei Korrektur muss der Flur gleich bleiben');
-      assert(await q('#gegenprobeBrand').isHidden());
+      assert(await q('[data-modus="hilfe"]').isDisabled());
+      assert(await q('#messbild').isHidden());
       assert.match(await q('#sichtText').innerText(),/offline/);
       assert.match(await q('#zweiBrand').innerText(),/Offline/);
       assert.equal(await q('#einsBrand').innerText(),lang==='de'?'Empfangen':'Received');
       await enter('#weiterBrand');
       await frame(0,'00','hof');
+      assert(await q('#brandTon').isHidden());
+      assert.match(await q('#sprechrolle').innerText(),/KI-BILDANALYSE|AI IMAGE ANALYSIS/i);
+      assert.match(await q('#sichtText').innerText(),lang==='de'?/Helmkamera des Feuerwehrmanns/:/helmet camera/);
+      assert.doesNotMatch(await q('#brand').innerText(),/Kameradin|teammate|Ich sehe jemanden/i);
+      await q('#rasterBrand').waitFor();
+      await enter('#rasterBrand');
+      assert(await q('#messbild').isVisible());
+      const treffer=()=>q('#punktzahl').evaluate(n=>parseInt(n.value,10));
+      await q('#minKante').press('Home');
+      const viele=await treffer();
+      await q('#minKante').press('End');
+      assert(viele>await treffer() && await treffer()>0);
+      assert(await q('#messbild').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===0&&v===255)));
+      await fit(name+' Raster');
+      await enter('#gegenprobeBrand');
+      assert(await q('#messbild').isHidden());
       await q('[data-akt="0"]').press('ArrowRight');
       await frame(1,'03','dach');
       await enter('[data-akt="2"]');
       await frame(2,'08','flur');
+      await enter('#zumHof');
+      await frame(0,'00','hof');
+      await enter('[data-akt="2"]');
       await enter('#brandTechnik summary');
       assert.equal(await q('#brandTechnik h3:visible').count(),3);
       await fit(name+' Technik');
@@ -372,19 +392,20 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await choose.inputValue(),'studio');
       assert.equal(await audio.evaluate(()=>window.recording),undefined);
       const stories=audio.locator('.stimmen details');
-      assert.equal(await audio.evaluate(()=>Object.keys(funk).length),10);
-      assert.equal(await audio.evaluate(()=>'gruss' in funk),false);
+      assert.equal(await audio.evaluate(()=>Object.keys(funk).length),9);
+      assert.equal(await audio.evaluate(()=>'gruss' in funk||'hof' in funk),false);
       const cases=['brand','polizei','thw','rettung','berg','see'];
       for(const [i,story] of (await stories.all()).entries()){
         if(!await story.evaluate(el=>el.open))await enter(story.locator('summary'));
         await recording(story.locator('button'),story.locator('blockquote'),cases[i]);
       }
-      const frames=['hof','drohne','visier','korrektur'];
-      for(const [i,id] of frames.entries()){
+      await enter(audio.locator('[data-akt="0"]'));
+      assert(await visor.isHidden());
+      for(const [i,id] of [[1,'drohne'],[2,'visier'],[3,'korrektur']]){
         await enter(audio.locator('[data-akt="'+i+'"]'));
         await recording(visor,audio.locator('#brandwort'),id);
       }
-      assert.equal(await audio.evaluate(()=>window.ended),10);
+      assert.equal(await audio.evaluate(()=>window.ended),9);
       // Ein Fehler der alten Wiedergabe darf die neue nicht ausschalten.
       await visor.scrollIntoViewIfNeeded();
       await enter(visor);
@@ -475,7 +496,7 @@ module.exports=async function pruefeLage(p,root){
       await audio.keyboard.press('Escape');
       assert(await audio.evaluate(()=>window.recording.paused));
       assert.equal(await visor.getAttribute('data-spielt'),null);
-      console.log('STIMME',lang,'10 MP3s, Visier, Sprecherwahl, Pausen und Abbruch geprüft');
+      console.log('STIMME',lang,'9 MP3s, Visier, Sprecherwahl, Pausen und Abbruch geprüft');
     }
   }finally{await audio.close()}
   await p.goto(root+'?lang=en#N435').catch(e=>{if(!e.message.includes('ERR_ABORTED'))throw e});

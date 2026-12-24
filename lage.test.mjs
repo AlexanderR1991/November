@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {runInNewContext} from 'node:vm';
 import assert from 'node:assert/strict';
 import beispiele from './lage/faelle.js';
 import Lage from './lage/modell.js';
@@ -75,9 +76,20 @@ test('1.000 Eingänge, vier getrennte Einsätze und keine Wiederbelebung alter A
   });
 });
 test('Lokale Karte ohne Gerätezugriff, Telemetrie und aktive Netzverbindung',()=>{
-  for(const path of ['lage/ansicht.js','lage/modell.js','lage/faelle.js','lage/stadt.svg','lage/stimme.js','brand/szene.js']){
+  for(const path of ['lage/ansicht.js','lage/modell.js','lage/faelle.js','lage/stadt.svg','lage/stimme.js','brand/szene.js','brand/raster.js']){
     const code=readFileSync(path,'utf8');
     assert.doesNotMatch(code,/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|mediaDevices|geolocation|localStorage|sessionStorage|indexedDB)\b/i);
     assert.doesNotMatch(code,/<script|<foreignObject|href="(?!#)/i);
   }
+});
+
+test('Pixelraster reagiert auf die Grauwertkante und nicht auf gleichmäßiges Licht',()=>{
+  const kantenfeld=runInNewContext(readFileSync('brand/raster.js','utf8')+'\nkantenfeld');
+  function probe(werte){
+    const rgba=Uint8ClampedArray.from(werte.flatMap(v=>[v,v,v,255]));
+    return [...kantenfeld(rgba,3,3).staerke];
+  }
+  assert.deepEqual(probe(Array(9).fill(85)),Array(9).fill(0));
+  assert.deepEqual(probe([0,0,0,0,0,60,0,80,0]),[0,0,0,0,50,0,0,0,0]);
+  assert.equal(probe([0,0,0,100,0,0,0,0,0])[4],50);
 });
