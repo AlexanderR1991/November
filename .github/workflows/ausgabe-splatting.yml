@@ -1,0 +1,58 @@
+name: November · PR 31 · geprüfte Pages-Dateien vorbereiten
+on:
+  push:
+    branches: ['release/november-splatting-31-20261224']
+    paths: ['.github/workflows/ausgabe-splatting.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  prepare:
+    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted && github.event.before == '5613be6fc02789da27305a610463498bb34c3110' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Geprüfte Ausgabe aus Lauf 51490586535 mit der letzten Version vergleichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          gh api repos/AlexanderR1991/November/actions/artifacts/17729371817/zip > November.zip
+          echo '468a0a9f1e5a2b3b310a086e0a31791d55dac0fc4ee30cd96de4f2d1d10259d1  November.zip' | sha256sum --check
+          python3 - <<'PY'
+          # Only verify files and prepare Git blobs. Never execute archive
+          # contents or change a branch, including gh-pages, from this workflow.
+          from base64 import b64encode
+          from hashlib import sha256, sha1
+          from json import dumps, loads
+          from subprocess import check_output
+          from zipfile import ZipFile
+          api = 'repos/AlexanderR1991/November/'
+          def read(path):
+              return loads(check_output(['gh','api',api+path]))
+          assert read('git/ref/heads/main')['object']['sha'] == '5613be6fc02789da27305a610463498bb34c3110'
+          assert read('git/ref/heads/gh-pages')['object']['sha'] == 'f0a3b661919da7c6aca6104455a08c53c0746b96'
+          files = [".nojekyll","November-Doomsday-Leitfaden-Eilenburg.pdf","November-Entscheidungsvorlage.pdf","November-Halt-finden-Eilenburg.pdf","November-Quellcode.zip","November-Soforthilfe-Deutschland.pdf","November-Soforthilfe-Eilenburg.pdf","November-Vision.pdf","November-Visionspapier.pdf","November.html","angebot/index.html","aufmerksamkeit/index.html","ausbau/index.html","einsatz/index.html","feuerwehr.html","forschung/index.html","fragen.en.tsv","fragen.tsv","helm/index.html","index.html","labor.html","medizin/index.html","militaer/index.html","schrift/cormorant-garamond.txt","schrift/inter.txt","soforthilfe/index.html","teilen.png","vision/index.html","wache/LICENSE"]
+          old = read('git/trees/f0a3b661919da7c6aca6104455a08c53c0746b96?recursive=1')
+          assert not old['truncated']
+          previous = {entry['path']:entry['sha'] for entry in old['tree'] if entry['type']=='blob'}
+          assert set(previous) == set(files)
+          expected = {"November-Quellcode.zip":"e0377c4650244f95f5f3603bc9e500ba49d1d0bb","index.html":"b8c1e435b147680134bcfd55126758a0ca6a1c4a","November.html":"d9657a9f75f4c4c05f0b350e052bf4cd50f90142","angebot/index.html":"19b8345c083eee1f46a410bac8d4269a90114735","feuerwehr.html":"03790350543268ab5efb5011390626f754aab311"}
+          changed = {'index.html','November-Quellcode.zip','November-Visionspapier.pdf','November-Vision.pdf','November-Entscheidungsvorlage.pdf'}
+          with ZipFile('November.zip') as archive:
+              hashes = {p: d for d,p in (s.split('  ',1) for s in archive.read('SHA256SUMS').decode().splitlines())}
+              for path in files:
+                  filename = 'November/' + path
+                  data = archive.read(filename)
+                  assert sha256(data).hexdigest() == hashes[filename]
+                  oid = sha1(b'blob %d\0'%len(data) + data).hexdigest()
+                  if path in expected:
+                      assert oid == expected[path], path
+                  if oid != previous[path]:
+                      assert path in changed, path
+                      obj = dumps(dict(content=b64encode(data).decode(),encoding='base64')).encode()
+                      uploaded = loads(check_output(['gh','api',api+'git/blobs','--input','-'], input=obj))
+                      assert oid == uploaded['sha']
+                  print('PAGES31', oid, len(data), path, previous[path], flush=True)
+          PY
