@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: a7949b89ecc31f525de24551fc5b55ad192221a6
+          ref: 199ce349ee80de7930a5b72873f5ef6b066869e8
           persist-credentials: false
       - name: Ansichten vergleichen
         run: |
@@ -49,6 +49,15 @@ jobs:
                 if(await q('#raumStart>span').evaluate(s=>s.clientHeight>31))throw Error('Umbruch 3D bei '+width);
                 if([768,1024].includes(width))await snap('start'+width,'#brand');
                 if([1366,390,320].includes(width))await snap('start'+width,'#brand');
+                if([1366,390,320].includes(width)){
+                  await q('#bildGross').click();
+                  await snap('hud'+width,'.bildfolge');
+                  await q('#psaSchalter').click();
+                  if(await q('#bKontur').isVisible()||await q('#raumKontur').isVisible())throw Error('PSA Schalter');
+                  if(width===390)await snap('aus'+width,'.bildfolge');
+                  await q('#bildKlein').click();
+                  await q('#psaSchalter').click();
+                }
                 await q('#raumStart').click();
                 await fit('raum');
                 if([1366,390,320,1024].includes(width))await snap('raum'+width,width<400?'#brand':'.buehne');
