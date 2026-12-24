@@ -1,49 +1,250 @@
-name: November 23 · geprüfte Pages-Dateien bereitstellen
+name: November 23 · Startseite, Leitfäden und Einsatzdemos live prüfen
 on:
   push:
     branches: ['release/november-23-20261224']
     paths: ['.github/workflows/ausgabe-23.yml']
-permissions:
-  actions: read
-  contents: write
+permissions: {}
 jobs:
-  prepare:
-    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted && github.event.before == '2a11ed227b009d577a8c39278a77273dbe50e4ef'
+  compare:
+    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Geprüftes Archiv aus Lauf 51471757602 verifizieren und ausschließlich Dateiobjekte bereitstellen
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Öffentliche Seiten und Downloads prüfen
+        run: |
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          const {createHash}=require('node:crypto');
+          const root='https://alexanderr1991.github.io/November/';
+          const expected={".nojekyll":{"sha":"8b137891791fe96927ad78e64b0aad7bded08bdc","size":1},"November-Entscheidungsvorlage.pdf":{"sha":"845d651a18542fd7079fee270b0a432f9a7e69b7","size":124867},"November-Halt-finden-Eilenburg.pdf":{"sha":"f66c48a2bede5a52a6476e113523fe3a8d752bfd","size":1179486},"November-Quellcode.zip":{"sha":"6c8cc81b658aee8d01119d2595d33ae778762bfa","size":6169120},"November-Soforthilfe-Deutschland.pdf":{"sha":"2c749e8388a59e68fd3842432f850d44ea0b03da","size":65074},"November-Soforthilfe-Eilenburg.pdf":{"sha":"ea35c6fd5af0c8befa8a43cbd0c1f69f1e34d408","size":65693},"November-Vision.pdf":{"sha":"3ae49dac9031b41133e25c596a3da26b0081a1b1","size":253937},"November-Visionspapier.pdf":{"sha":"858b70af1c89c2245d40750c66da052ca1e44bbd","size":276707},"November.html":{"sha":"b7f99eeab3fe2b3fa22d4bdf2b13a51d8fb170f6","size":592568},"angebot/index.html":{"sha":"27c648319369922c509aabdf347683ff32aa5f7c","size":36194},"aufmerksamkeit/index.html":{"sha":"397f4bc0d674743aaf94f4df9e1ae95e57df5701","size":20686},"ausbau/index.html":{"sha":"d00815f5337dc875019283ed1dbbb896724704e3","size":123922},"einsatz/index.html":{"sha":"3c784a6b5d249b21d61f416b3f92b8baeed5bf2c","size":95369},"feuerwehr.html":{"sha":"5561895abf52f7416ae903b7b4a7300e8c4224e5","size":19332},"forschung/index.html":{"sha":"5c7ed1e3339c8dd6306266fac293e3b874728434","size":34701},"fragen.en.tsv":{"sha":"2f2b73315e98085581b8692f21543db33f1b08f3","size":81704},"fragen.tsv":{"sha":"4facf23f68c9c05674eb662ea6fd92b0d07ec24f","size":91490},"index.html":{"sha":"e55ca6221f4a3b87348e8390bf5c7fb07769b027","size":3523779},"labor.html":{"sha":"7f920462ddfedb666da90efff54351def5323522","size":641855},"medizin/index.html":{"sha":"c21e84fde06198cd89e043768756d52990f8f8c2","size":75706},"militaer/index.html":{"sha":"c6541e173076680bb11724dae5282684cb53ce8c","size":78489},"schrift/cormorant-garamond.txt":{"sha":"507d70f4565352dbfcf2dfc9b42eb092b57c0be8","size":4387},"schrift/inter.txt":{"sha":"21f6aff961064c2e429f570995e446bcdd555422","size":4377},"soforthilfe/index.html":{"sha":"139c6bf4e5aeee18d1a05cb825f70501c0a1cafb","size":20612},"teilen.png":{"sha":"7bec1c56020015479b307611208c7fd7d8d01acb","size":405717},"vision/index.html":{"sha":"32d7b214c187fa961d9fde35a4e13238a2a6c7c4","size":140170},"wache/LICENSE":{"sha":"a3bc09d0c76363dee8781647c7479b21b23027f6","size":1071}};
+          const queue=Object.keys(expected).filter(p=>p!=='.nojekyll');
+          async function work(){
+            while(queue.length){
+              const path=queue.shift(), info=expected[path];
+              const url=root+path.replace(/index\.html$/,'');
+              for(let i=0;i<4;i++){
+                try{
+                  const r=await fetch(url+(i?'?release=f1016a5d':''),{cache:'no-store',signal:AbortSignal.timeout(20000)});
+                  assert.equal(r.status,200);
+                  const bytes=Buffer.from(await r.arrayBuffer());
+                  assert.equal(bytes.length,info.size);
+                  assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),info.sha);
+                  console.log('LIVE',path,r.status,bytes.length,'OK');
+                  break;
+                }catch(e){if(i===3)throw e;await new Promise(r=>setTimeout(r,6000))}
+              }
+            }
+          }
+          Promise.all(Array.from({length:4},work)).catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Alle neun Aufnahmen pro Sprache in Chrome prüfen, inklusive Abbruch bei Korrektur
         run: |
           set -eu
-          gh api repos/AlexanderR1991/November/actions/artifacts/17720957135/zip > "$RUNNER_TEMP/November.zip"
-          cd "$RUNNER_TEMP"
-          echo 'f7bbb8a2a69a5ddbd798830c3eec898f06e1024276b55a89c25a3ca3813aee6c  November.zip' | sha256sum --check
-          python3 - <<'PY'
-          # Only the approved public pages. No checkout, no execution of archive
-          # files, no branch updates and no deployment by the workflow.
-          from base64 import b64encode
-          from hashlib import sha256, sha1
-          from subprocess import check_output
-          from zipfile import ZipFile
-          from json import dumps, loads
-          files = [".nojekyll","November-Entscheidungsvorlage.pdf","November-Halt-finden-Eilenburg.pdf","November-Quellcode.zip","November-Soforthilfe-Deutschland.pdf","November-Soforthilfe-Eilenburg.pdf","November-Vision.pdf","November-Visionspapier.pdf","November.html","angebot/index.html","aufmerksamkeit/index.html","ausbau/index.html","einsatz/index.html","feuerwehr.html","forschung/index.html","fragen.en.tsv","fragen.tsv","index.html","labor.html","medizin/index.html","militaer/index.html","schrift/cormorant-garamond.txt","schrift/inter.txt","soforthilfe/index.html","teilen.png","vision/index.html","wache/LICENSE"]
-          old = {".nojekyll":"8b137891791fe96927ad78e64b0aad7bded08bdc","November-Entscheidungsvorlage.pdf":"bb171c4216c2bbc649b9b7d2998023dd1230b1c7","November-Halt-finden-Eilenburg.pdf":"f66c48a2bede5a52a6476e113523fe3a8d752bfd","November-Quellcode.zip":"0d5edc2fbf4de77f4539a470e88c22d6bed7bb50","November-Soforthilfe-Deutschland.pdf":"2c749e8388a59e68fd3842432f850d44ea0b03da","November-Soforthilfe-Eilenburg.pdf":"ea35c6fd5af0c8befa8a43cbd0c1f69f1e34d408","November-Vision.pdf":"3b243e0d81c2d3277a31291f39565d2262a303e5","November-Visionspapier.pdf":"e983728f6171ebbbb6f4ec990a130c8716a59080","November.html":"b7f99eeab3fe2b3fa22d4bdf2b13a51d8fb170f6","angebot/index.html":"27c648319369922c509aabdf347683ff32aa5f7c","aufmerksamkeit/index.html":"397f4bc0d674743aaf94f4df9e1ae95e57df5701","ausbau/index.html":"d00815f5337dc875019283ed1dbbb896724704e3","einsatz/index.html":"3c784a6b5d249b21d61f416b3f92b8baeed5bf2c","feuerwehr.html":"5561895abf52f7416ae903b7b4a7300e8c4224e5","forschung/index.html":"5c7ed1e3339c8dd6306266fac293e3b874728434","fragen.en.tsv":"2f2b73315e98085581b8692f21543db33f1b08f3","fragen.tsv":"4facf23f68c9c05674eb662ea6fd92b0d07ec24f","index.html":"445568f1d8b1f7d3b996adcaeacceb47008844ab","labor.html":"7f920462ddfedb666da90efff54351def5323522","medizin/index.html":"c21e84fde06198cd89e043768756d52990f8f8c2","militaer/index.html":"c6541e173076680bb11724dae5282684cb53ce8c","schrift/cormorant-garamond.txt":"507d70f4565352dbfcf2dfc9b42eb092b57c0be8","schrift/inter.txt":"21f6aff961064c2e429f570995e446bcdd555422","soforthilfe/index.html":"139c6bf4e5aeee18d1a05cb825f70501c0a1cafb","teilen.png":"7bec1c56020015479b307611208c7fd7d8d01acb","vision/index.html":"32d7b214c187fa961d9fde35a4e13238a2a6c7c4","wache/LICENSE":"a3bc09d0c76363dee8781647c7479b21b23027f6"}
-          verified = {"November-Quellcode.zip":"6c8cc81b658aee8d01119d2595d33ae778762bfa","index.html":"e55ca6221f4a3b87348e8390bf5c7fb07769b027","November.html":"b7f99eeab3fe2b3fa22d4bdf2b13a51d8fb170f6","angebot/index.html":"27c648319369922c509aabdf347683ff32aa5f7c","feuerwehr.html":"5561895abf52f7416ae903b7b4a7300e8c4224e5"}
-          with ZipFile('November.zip') as archive:
-              hashes = {p: d for d,p in (s.split('  ',1) for s in archive.read('SHA256SUMS').decode().splitlines())}
-              for path in files:
-                  filename = 'November/' + path
-                  data = archive.read(filename)
-                  assert sha256(data).hexdigest() == hashes[filename]
-                  oid = sha1(b'blob %d\0'%len(data) + data).hexdigest()
-                  if path in verified:
-                      assert verified[path] == oid, path
-                  if oid != old[path]:
-                      assert path in ['index.html','November-Quellcode.zip','November-Vision.pdf','November-Visionspapier.pdf','November-Entscheidungsvorlage.pdf'], path
-                      obj = dumps(dict(content=b64encode(data).decode(),encoding='base64')).encode()
-                      uploaded = loads(check_output(['gh','api','repos/AlexanderR1991/November/git/blobs','--input','-'], input=obj))
-                      assert oid == uploaded['sha']
-                  print('PAGES23',oid,len(data),path,flush=True)
-          PY
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          export CHROMIUM="$(command -v google-chrome)"
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          const {createHash}=require('node:crypto');
+          const mp3={"de-visier":"e448f827dbe0bb8a2db479cfd4935d7ac396d497","de-brand":"b67554b54ba97379b66f378c44cc4c0aaf07dbee","de-polizei":"e7510ebde4299b455974f01af23e49a4fd6661ea","de-thw":"9c4b13616cecbf93ae4a6fb4cd230f8a30ed3004","de-rettung":"f9e8247d20c63f1235a1ab83304d23608445a49f","de-berg":"e2ac6fb3a3584fa963dbe073d50aa0992eb77c27","de-see":"ffd036a6e0d550a77ac7b1be68f5c49878ecef2c","en-visier":"f74d350ac6fd6c63c25f3aca2cd6beaa947ad9c0","en-brand":"8ed1e7b342d802ea380aeb4723386d27c5703772","en-polizei":"d8261bd59a935a05400c30912dcc77b88cfa5fb8","en-thw":"d73f215cd3cfea3c6dcb4c6aa5b7309911438f6c","en-rettung":"0123c07739dbef6923851e0108f23fdf999e7286","en-berg":"88ad67f38973a83739d12f99bb4629992b6e75f7","en-see":"97048c208bd8da27def0806a0345a37c4e3b56ca","de-drohne":"f0ddc18517da0df448fa8e2e0ece4b4ec7104f83","de-korrektur":"3d8727112fda9254c207921cbfe3aa7e3190d7c1","en-drohne":"6e7112c701edcfe3a20c1284e4df2ff07c693459","en-korrektur":"450dc4e91c441188be77e87136fed6c081861d4b"};
+          const {chromium}=require('playwright');
+          const root='https://alexanderr1991.github.io/November/';
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
+            try{
+              await Promise.all([390,1366].flatMap(width=>['de','en'].map(async lang=>{
+                const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+                const errors=[];
+                p.on('pageerror',e=>errors.push(e.message));
+                p.setDefaultTimeout(15000);
+                await p.addInitScript(()=>{
+                  const start=HTMLMediaElement.prototype.play;
+                  window.heard=[];
+                  HTMLMediaElement.prototype.play=function(){
+                    const clip={source:this.src,started:false,finished:false};
+                    window.heard.push(clip);
+                    window.currentAudio=this;
+                    this.addEventListener('playing',()=>{clip.started=true;clip.duration=this.duration},{once:true});
+                    this.addEventListener('ended',()=>{clip.finished=true},{once:true});
+                    return start.call(this);
+                  };
+                });
+                const hear=async(button,id)=>{
+                  const n=await p.evaluate(()=>window.heard.length);
+                  await button.scrollIntoViewIfNeeded();
+                  await button.click();
+                  await p.waitForFunction(n=>window.heard.length===n+1&&window.heard[n].finished,n);
+                  const clip=await p.evaluate(()=>window.heard.at(-1));
+                  assert(clip.started&&clip.source.startsWith('data:audio/mpeg;base64,')&&clip.duration>1&&clip.duration<10);
+                  const data=Buffer.from(clip.source.split(',')[1],'base64');
+                  assert.equal(createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex'),mp3[lang+'-'+id]);
+                  assert.equal(await button.getAttribute('data-spielt'),null);
+                  console.log('NOVEMBER',width,lang,id,clip.duration,'OK');
+                };
+                const q=s=>p.locator(s);
+                const go=s=>q(s).press('Enter');
+                // Der Screenshot enthält auch darüberliegende Geschwister. Uhr und Status wechseln absichtlich.
+                const raw=async()=>{
+                  const view=q('.sicht');
+                  await view.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+                  const b=await view.boundingBox();
+                  // Außen auf ganze Pixel gerundete Bildschirmfotos enthalten mitunter die aktive Filmtaste.
+                  const clip={x:Math.ceil(b.x)+2,y:Math.ceil(b.y)+2,width:Math.floor(b.width)-5,height:Math.floor(b.height)-5};
+                  console.log('SICHT',clip);
+                  return p.screenshot({clip,animations:'disabled',style:'.sicht .glas { visibility:hidden !important }'});
+                };
+                const response=await p.goto(root+(lang==='en'?'?lang=en':''),{waitUntil:'load'});
+                assert.equal(response.status(),200);
+                assert.equal(await q('html').getAttribute('lang'),lang);
+                assert.match(await q('.brandvorspann').innerText(),/214/);
+                await p.evaluate(()=>document.fonts.ready);
+                const frame=async(i,time,view)=>{
+                  assert.equal(await q('#zeitbild').textContent(),'00:'+time);
+                  assert.equal(await q('#brand').getAttribute('data-bild'),String(i));
+                  assert.equal(await q('#brand [data-szene]:visible').getAttribute('data-szene'),view);
+                  assert.equal(await q('#bKontur').isVisible(),i===2);
+                  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                };
+                const image=q('#brand .helm img');
+                assert(await image.evaluate(async i=>{await i.decode();return i.naturalWidth>=1200&&Math.abs(i.naturalWidth/i.naturalHeight-1.25)<.02}));
+                assert(await q('.intro #avatar').isVisible());
+                assert.equal(await q('#start + #halt-finden + #brand + .paperBand + #lernen + .demo #stimme').count(),1);
+                assert.equal(await q('#stimme').evaluate(d=>d.open),false);
+                assert.equal(await q('#stimmgruss, #stimmprobe, #start .helm, section#stimme').count(),0);
+                assert.equal(await p.evaluate(()=>Object.keys(funk).length),9);
+                assert.deepEqual(await q('#halt-finden a[download]').evaluateAll(links=>links.map(a=>a.pathname.split('/').pop())),['November-Soforthilfe-Eilenburg.pdf','November-Halt-finden-Eilenburg.pdf','November-Soforthilfe-Deutschland.pdf']);
+                assert.equal(await q('#halt-finden .read').getAttribute('href'),'soforthilfe/');
+                assert((await q('#halt-finden').boundingBox()).height <= (width>980?96:146));
+                await go('.intro a[href="#lernen"]');
+                assert.equal(new URL(p.url()).hash,'#lernen');
+                await go('#zur-flut');
+                assert.equal(await q('#caseID').textContent(),'NV–249');
+                console.log('START',width,lang,'Ring, Leitfäden, Reihenfolge, Hainichen OK');
+
+                await go('.intro .primary');
+                assert.equal(new URL(p.url()).hash,'#brand');
+                await frame(2,'08','flur');
+                await go('#bildGross');
+                assert(await q('#visierRahmen[open] .buehne').isVisible());
+                assert((await q('#visierRahmen').evaluate(e=>e.scrollWidth-e.clientWidth))<2);
+                await go('#weiterBrand');
+                await frame(3,'12','flur');
+                await p.keyboard.press('Escape');
+                await p.waitForSelector('#bildGross:focus');
+                await frame(3,'12','flur');
+                await go('#bildGross');
+                await go('[data-akt="2"]');
+                await go('#bildKlein');
+                await p.waitForSelector('#bildGross:focus');
+                await frame(2,'08','flur');
+                console.log('HELM',width,lang,'Bild, Großansicht, Rückkehr und Korrektur OK');
+
+                await go('#raumStart');
+                await p.waitForSelector('#abstandBrand:focus');
+                assert(await q('#raumBild').isVisible());
+                assert.equal(await q('#versatz').innerText(),'750 px');
+                assert.match(await q('#eckenHoehe').innerText(),/7[.,]1 m/);
+                assert.match(await q('#abweichung').innerText(),/ 2 cm/);
+                await q('#abstandBrand').press('Home');
+                assert.equal(await q('#eckenHoehe').innerText(),'—');
+                await q('#abstandBrand').press('ArrowRight');
+                assert.match(await q('#abweichung').innerText(),/ 50 cm/);
+                assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                await go('#raumEnde');
+                await frame(2,'08','flur');
+                console.log('MODELL',width,lang,'15 m, 0 m, 0.5 m OK');
+                const visor=await raw();
+                await go('#gegenprobeBrand');
+                assert(await q('#bKontur').isHidden());
+                assert.match(await q('#sichtText').innerText(),/214/);
+                const plain=await raw();
+                const original=await q('[data-szene="flur"] image').getAttribute('href');
+                const photo=Buffer.from(original.split(',')[1],'base64');
+                assert.equal(createHash('sha1').update('blob '+photo.length+'\0').update(photo).digest('hex'),'b550c147e57c9772d686679f57227ee88b5a3ab4');
+                console.log('ORIGINAL',width,lang,'Flur unverändert');
+                assert(!plain.equals(visor));
+                await go('[data-modus="hilfe"]');
+                assert(await q('#bKontur').isVisible());
+                await q('#brandTon').scrollIntoViewIfNeeded();
+                assert.equal(await p.evaluate(()=>window.heard.length),0);
+                await go('#brandTon');
+                await p.waitForFunction(()=>window.heard.at(-1)?.started&&window.currentAudio.currentTime>.1);
+                await p.waitForFunction(()=>document.querySelector('#brandTon').hasAttribute('data-spielt'));
+                await go('#weiterBrand');
+                await frame(3,'12','flur');
+                assert.equal(await q('#brandTon').getAttribute('data-spielt'),null);
+                assert(await p.evaluate(()=>window.currentAudio.paused&&!window.currentAudio.hasAttribute('src')));
+                assert.match(await q('#zweiBrand').innerText(),/Offline/);
+                assert.equal(await q('#einsBrand').innerText(),lang==='en'?'Received':'Empfangen');
+
+                assert(original===(await q('[data-szene="flur"] image').getAttribute('href')));
+                assert(plain.equals(await raw()),'Gleiche Wand nach Korrektur erwartet');
+                await go('[data-akt="0"]');
+                await frame(0,'00','hof');
+                assert(await q('#brandTon').isHidden());
+                assert(await p.evaluate(()=>!('hof' in funk)));
+                assert(await q('#messbild').isVisible());
+                await go('#rasterBrand');
+                await q('#minKante').press('Home');
+                const many=await q('#punktzahl').evaluate(n=>parseInt(n.value,10));
+                await q('#minKante').press('End');
+                const few=await q('#punktzahl').evaluate(n=>parseInt(n.value,10));
+                assert(many>few&&few>0);
+                await go('[data-modus="hilfe"]');
+                console.log('RASTER',width,lang,many,few,await q('.messwert').innerText());
+                const hof=await raw();
+
+                await q('[data-akt="0"]').press('ArrowRight');
+                await frame(1,'03','dach');
+                assert(!hof.equals(await raw()));
+
+                await go('[data-akt="2"]');
+                await frame(2,'08','flur');
+                await hear(q('#brandTon'),'visier');
+                for(const [i,id] of [[1,'drohne'],[3,'korrektur']]){
+                  await go('[data-akt="'+i+'"]');
+                  await hear(q('#brandTon'),id);
+                }
+                await q('#bewegung').scrollIntoViewIfNeeded();
+                assert(await q('#avatar').evaluate(canvas=>canvas.width>200));
+                await go('#bewegung');
+                assert.match(await q('#bewegung').getAttribute('aria-label'),/pausieren|Pause/);
+                await go('#bewegung');
+                await go('#stimme > summary');
+                assert(await q('#stimme').evaluate(d=>d.open));
+                const stories=q('.stimmen details');
+                const ids=['brand','polizei','thw','rettung','berg','see'];
+                assert.equal(await stories.count(),ids.length);
+                for(const [i,id] of ids.entries()){
+                  const story=stories.nth(i);
+                  if(!await story.evaluate(el=>el.open))await story.locator('summary').press('Enter');
+                  await hear(story.locator('button'),id);
+                }
+                assert.equal(await p.evaluate(()=>window.heard.length),10);
+                await go('#stimme > summary');
+                await go('#vision');
+                await p.waitForURL(/\/vision\//);
+                const direct=q('a[href$="#stimme"]:visible').first();
+                console.log('VISION',width,lang,await direct.getAttribute('href'));
+                assert.equal(await direct.getAttribute('href'),lang==='en'?'../?lang=en#stimme':'../#stimme');
+                await direct.press('Enter');
+                await p.waitForURL(/#stimme$/);
+                await p.waitForSelector('#stimme[open]');
+                assert.equal(await p.evaluate(()=>window.heard.length),0);
+                assert.equal(await q('html').getAttribute('lang'),lang);
+                if(width===1366){
+                  await p.setViewportSize({width:4500,height:1600});
+                  await p.evaluate(()=>document.fonts.ready);
+                  const h=await image.boundingBox(), a=await q('#avatar').boundingBox();
+                  assert(h.x+h.width/2>2250&&h.x+h.width/2<3050);
+                  assert(a.x+a.width/2>2250&&a.x+a.width/2<3050);
+                  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                  console.log('BREIT',lang,'4500 px, Ring und Helm im Inhaltsbereich OK');
+                }
+                assert.deepEqual(errors,[]);
+                console.log('VISIER',width,lang,'Hof, Drohne, Visier, Zimmer 214, Abbruch, Korrektur, Bildvergleich OK');
+                await p.close();
+              })));
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
