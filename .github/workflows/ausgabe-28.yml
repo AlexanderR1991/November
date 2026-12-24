@@ -1,93 +1,49 @@
-name: November 28 · Startseite mit Helmkamera prüfen
+name: November 28 · geprüfte Pages-Dateien bereitstellen
 on:
   push:
     branches: ['release/november-28-20261224']
     paths: ['.github/workflows/ausgabe-28.yml']
 permissions:
-  contents: read
+  actions: read
+  contents: write
 jobs:
-  preview:
-    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted
+  prepare:
+    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted && github.event.before == '55753093d93958ee1e0a7400f9b83e08a6d81a6e'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: 2c73b9fc2dd64c66c5daf7207cdcfc6b1fa1290f
-          persist-credentials: false
-      - name: Ansichten vergleichen
+      - name: Geprüftes Archiv aus Lauf 51486004160 verifizieren und ausschließlich Dateiobjekte bereitstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          node --test lage.test.mjs
-          node lage/bauen.mjs
-          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
-          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          export CHROMIUM="$(command -v google-chrome)"
-          node <<'JS'
-          const {chromium}=require('playwright');
-          const root=require('node:url').pathToFileURL(process.cwd()+'/dist/index.html').href;
-          (async()=>{
-            const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
-            try{
-              for(const width of [1366,390,320,768,1024,1920]){
-                const p=await browser.newPage({viewport:{width,height:width===390?845:980},deviceScaleFactor:width>2000?.36:1,reducedMotion:'reduce'});
-                p.setDefaultTimeout(7500);
-                const q=s=>p.locator(s);
-                const snap=async(label,selector,fullPage=false)=>{
-                  const target=selector?q(selector):p;
-                  const b=await target.screenshot({fullPage,type:'jpeg',quality:90,animations:'disabled'});
-                  for(const part of b.toString('base64').match(/.{1,4096}/g))console.log('PLATE_'+label+' '+part);
-                };
-                p.on('pageerror',err=>console.log('JSERROR',err.message));
-                await p.goto(root+(width===320||width===1024?'?lang=en':''));
-                await p.evaluate(()=>document.fonts.ready);
-                await q('#rasterBrand').waitFor();
-                const fit=async label=>console.log('FIT',width,label,JSON.stringify(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('#brand button,#brand .bildfolge,#brand h2,#brand .sichtQuellen,#brand .glas,#brand .analysewahl,#brand #raumText,#brand .raumDaten')].filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.id||n.tagName,n.scrollWidth,n.clientWidth]))));
-                await p.locator('#brand').evaluate(el=>el.scrollIntoView());
-                await p.waitForFunction(()=>document.querySelector('#punktAnzahl').textContent.length>2);
-                await fit('start');
-                const pixels=await q('#raumKontur').evaluate(f=>{
-                  const rgba=f.getContext('2d').getImageData(0,0,f.width,f.height).data;
-                  let lo=2,hi=0,n=0;
-                  for(let i=3;i<rgba.length;i+=4)if(rgba[i]>8){
-                    const x=(i>>2)%f.width/f.width;
-                    lo=Math.min(x,lo);hi=Math.max(x,hi);n++;
-                  }
-                  return [lo,hi,n,n/(f.width*f.height)];
-                });
-                console.log('HUD',width,pixels.join(' '));
-                if([1366,390].includes(width))await snap('start'+width,'#raumStart');
-                if(width===1920)await snap('bild'+width,'.sicht');
-                await q('#projektion summary').click();
-                await q('#fotoFlucht').click();
-                await p.waitForFunction(()=>document.querySelector('#fluchtWerte').innerText.includes('1590'));
-                await fit('flucht');
-                if([1366,390].includes(width))await snap('line'+width,'.perspektive');
-                await q('#fotoFlucht').click();
-                await q('#projektion summary').click();
-                await q('#raumStart').click();
-                await fit('raum');
-                if(width===1366)await snap('raum'+width,'#raumModell');
-                if(width===1920)await snap('gross','#raumModell');
-                if(width===1366){
-                  await q('#sichtDrohne').click();await snap('helm','#raumModell');
-                  await q('#sichtDrohne').click();await q('#sichtHelm').click();await snap('drohne','#raumModell');
-                  await q('#sichtHelm').click();
-                  for(let i=0;i<15;i++)await q('#raumBild').press('ArrowRight');
-                  await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
-                  await snap('hinten','#raumModell');
-                }
-                await q('#abstandBrand').press('Home');await fit('0m');
-                await q('#abstandBrand').press('ArrowRight');await fit('0.5m');
-                if(width===390)await snap('nah','#raumModell');
-                await q('#abstandBrand').press('End');
-                await q('[data-kamera=dach]').click();
-                if(width===1366)await snap('dach','#raumModell');
-                await q('#massStart').click();await fit('mass');
-                await q('#massStart').click();
-                await q('#raumEnde').click();
-                await p.close();
-              }
-            }finally{await browser.close()}
-          })().catch(e=>{console.error(e);process.exitCode=1});
-          JS
+          gh api repos/AlexanderR1991/November/actions/artifacts/17727406488/zip > "$RUNNER_TEMP/November.zip"
+          cd "$RUNNER_TEMP"
+          echo 'e7f8413785cabd9c23903e4cf3bde4cb4c41dfa823f69945e261d13504bcb543  November.zip' | sha256sum --check
+          python3 - <<'PY'
+          # Only the approved public pages. No checkout, no execution of archive
+          # files, no branch updates and no deployment by the workflow.
+          from base64 import b64encode
+          from hashlib import sha256, sha1
+          from subprocess import check_output
+          from zipfile import ZipFile
+          from json import dumps, loads
+          files = [".nojekyll","November-Doomsday-Leitfaden-Eilenburg.pdf","November-Entscheidungsvorlage.pdf","November-Halt-finden-Eilenburg.pdf","November-Quellcode.zip","November-Soforthilfe-Deutschland.pdf","November-Soforthilfe-Eilenburg.pdf","November-Vision.pdf","November-Visionspapier.pdf","November.html","angebot/index.html","aufmerksamkeit/index.html","ausbau/index.html","einsatz/index.html","feuerwehr.html","forschung/index.html","fragen.en.tsv","fragen.tsv","helm/index.html","index.html","labor.html","medizin/index.html","militaer/index.html","schrift/cormorant-garamond.txt","schrift/inter.txt","soforthilfe/index.html","teilen.png","vision/index.html","wache/LICENSE"]
+          old = {".nojekyll":"8b137891791fe96927ad78e64b0aad7bded08bdc","November-Doomsday-Leitfaden-Eilenburg.pdf":"8e203927e2c0e338e6d9e1658378044038bd7cdb","November-Entscheidungsvorlage.pdf":"841bdf69e672346ee23eb6ff2159665927e3087e","November-Halt-finden-Eilenburg.pdf":"8e203927e2c0e338e6d9e1658378044038bd7cdb","November-Quellcode.zip":"","November-Soforthilfe-Deutschland.pdf":"bb8aa23056a13223a7e39a4f03319d6784a0b2d1","November-Soforthilfe-Eilenburg.pdf":"72a15cefd5352b85c9f1e6adf656855c30167be7","November-Vision.pdf":"cbe251b875a918fae57ab681aebedaa9f352f6da","November-Visionspapier.pdf":"bd655480fe3d9d4c03f2898225f5d171a9c84dbd","November.html":"d9657a9f75f4c4c05f0b350e052bf4cd50f90142","angebot/index.html":"19b8345c083eee1f46a410bac8d4269a90114735","aufmerksamkeit/index.html":"608f710de86c4e15b545d70b1ae8ce82fab0b461","ausbau/index.html":"43ddf2d6bc00d446bf1af70c9d16ce26bad50c2d","einsatz/index.html":"85c10078c61690ad9c6985f81d1c4cd7ee51b3ce","feuerwehr.html":"03790350543268ab5efb5011390626f754aab311","forschung/index.html":"9ea0f04da4ab66546d5f4fedd8ad344e20d74469","fragen.en.tsv":"2f2b73315e98085581b8692f21543db33f1b08f3","fragen.tsv":"4facf23f68c9c05674eb662ea6fd92b0d07ec24f","helm/index.html":"7af0772a1178ae7dcceeec153f0365b1c6424428","index.html":"","labor.html":"f7e811bc1ed5d24fd6fe26566bbadde57085d9b1","medizin/index.html":"5de315a13beaa996d91524b09d48e6e5c363f99e","militaer/index.html":"e29e08ecf4fff74e0c3079036f451514af763e6d","schrift/cormorant-garamond.txt":"507d70f4565352dbfcf2dfc9b42eb092b57c0be8","schrift/inter.txt":"21f6aff961064c2e429f570995e446bcdd555422","soforthilfe/index.html":"4100deb92b8861bbf29fae50f63162f2e2c6b517","teilen.png":"914c529f7cac0316fefd398544f5bd7cb3efed96","vision/index.html":"6213f52853ef6dd911288758a3e55ba7fe2a3237","wache/LICENSE":"a3bc09d0c76363dee8781647c7479b21b23027f6"}
+          verified = {"November-Quellcode.zip":"c6baec8881a6fbaf71738c21cc59d1eabf150f58","index.html":"721f536036ba25727a2e4fb43cbf4583487749ba","November.html":"d9657a9f75f4c4c05f0b350e052bf4cd50f90142","angebot/index.html":"19b8345c083eee1f46a410bac8d4269a90114735","feuerwehr.html":"03790350543268ab5efb5011390626f754aab311","November-Soforthilfe-Eilenburg.pdf":"72a15cefd5352b85c9f1e6adf656855c30167be7","November-Soforthilfe-Deutschland.pdf":"bb8aa23056a13223a7e39a4f03319d6784a0b2d1","November-Halt-finden-Eilenburg.pdf":"8e203927e2c0e338e6d9e1658378044038bd7cdb","November-Doomsday-Leitfaden-Eilenburg.pdf":"8e203927e2c0e338e6d9e1658378044038bd7cdb","teilen.png":"914c529f7cac0316fefd398544f5bd7cb3efed96"}
+          with ZipFile('November.zip') as archive:
+              hashes = {p: d for d,p in (s.split('  ',1) for s in archive.read('SHA256SUMS').decode().splitlines())}
+              for path in files:
+                  filename = 'November/' + path
+                  data = archive.read(filename)
+                  assert sha256(data).hexdigest() == hashes[filename]
+                  oid = sha1(b'blob %d\0'%len(data) + data).hexdigest()
+                  if path in verified:
+                      assert verified[path] == oid, path
+                  if oid != old[path]:
+                      assert path in ["November-Quellcode.zip","index.html","November-Entscheidungsvorlage.pdf","November-Visionspapier.pdf","November-Vision.pdf"], path
+                      obj = dumps(dict(content=b64encode(data).decode(),encoding='base64')).encode()
+                      uploaded = loads(check_output(['gh','api','repos/AlexanderR1991/November/git/blobs','--input','-'], input=obj))
+                      assert oid == uploaded['sha']
+                  print('PAGES28',oid,len(data),path,flush=True)
+          PY
