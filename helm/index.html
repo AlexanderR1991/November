@@ -382,6 +382,7 @@ button:hover{color:var(--orange)}
       <button id="reset" type="button">↺ &nbsp; <span data-en="Reset all values">Alle Werte zurücksetzen</span></button>
     </div>
   </div>
+  <p class="note"><span data-en="The bench camera provides one view. Combining it with a drone, an engine mast and radio traffic is a separate trial.">Der Prüfkopf liefert ein Bild. Die gemeinsame Auswertung mit Drohne, LF-Mast und Funk ist ein eigener Versuch.</span> <a href="../ausbau/#brandkosten"><span data-en="Calculate AI costs at window B">KI-Kosten am Fenster B berechnen</span> ↗</a></p>
   <details><summary><span data-en="What the estimate leaves out">Was im Preis noch fehlt</span></summary>
     <div class="twocol">
       <p><span data-en="For comparison, a white Dräger HPS 7000 PRO is listed by">Als Größenvergleich kostet ein Dräger HPS 7000 PRO in Weiß bei</span> <a href="https://shop.murer-feuerschutz.de/feuerwehrhelm-hps-7000-pro-wei-ral-9010-302909">MURER</a> <span data-en="at €546.64 including VAT, excluding delivery (24 Dec 2026). This separate product is excluded from our estimate. There is no approval for this concept.">546,64 € inkl. MwSt. ohne Versand (24.12.2026). Das ist ein eigenständiges Produkt. Der Preis bleibt außerhalb der Rechnung. Eine Freigabe für diesen Entwurf liegt nicht vor.</span></p>
@@ -430,7 +431,7 @@ if(en){
   document.title='Helmet study · November';
   get('portrait').alt='White fire helmet with a side camera. Fire is reflected in the visor.';
   for(const node of document.querySelectorAll('[data-en]'))node.textContent=node.dataset.en;
-  for(const a of document.querySelectorAll('a[href^="../"]'))a.href=a.getAttribute('href').replace('../','../?lang=en');
+  for(const a of document.querySelectorAll('a[href^="../"]'))a.href=a.getAttribute('href').replace(/#|$/,m=>'?lang=en'+m);
   const lang=get('lang');
   lang.textContent='DE';
   lang.hreflang='de';
