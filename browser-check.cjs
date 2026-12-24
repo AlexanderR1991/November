@@ -4,6 +4,59 @@ const fs=require('node:fs');
 (async()=>{
  const b=await chromium.launch(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM} : {});
  try{
+  // Einmalige Abnahme des bereits veröffentlichten Stands. Nur dieser Prüfzweig.
+  const site='https://alexanderr1991.github.io/November/';
+  const hash=bytes=>require('node:crypto').createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+  for(const [width,lang] of [[1280,'de'],[390,'en']]){
+    const tab=await b.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+    tab.setDefaultTimeout(15000);
+    const errors=[];
+    tab.on('pageerror',e=>errors.push(e.message));
+    await tab.route('**/*',route=>{
+      const r=route.request();
+      return r.method()==='GET' && r.url().startsWith(site)?route.continue():route.abort();
+    });
+    const res=await tab.goto(site+'?lang='+lang+'#commander',{waitUntil:'load',timeout:45000});
+    assert.equal(res.status(),200);
+    const id=hash(await res.body());
+    console.log('PAGES HTML',lang,width,id);
+    assert.equal(id,'8842d35e2e084823a9a454447bb8e4c3a0a10c98');
+    const ready=async code=>{
+      await tab.waitForFunction(c=>{
+        const m=document.getElementById('cmMap'),r=m.getBoundingClientRect();
+        return document.documentElement.lang===c&&m.dataset.state&&document.getElementById('cmLoading').hidden&&r.top<innerHeight&&r.bottom>0;
+      },code);
+      assert.match(await tab.locator('#cmPublicTitle').innerText(),code==='de'?/Freiwillige/:/Voluntary/);
+      console.log('PAGES VIEW',code,width,await tab.locator('#cmMap').getAttribute('aria-label'));
+    };
+    await ready(lang);
+    await tab.locator('#cmSax').click();
+    await tab.waitForFunction(()=>document.querySelector('#cmSax').getAttribute('aria-pressed')==='true');
+    await tab.locator('#cmRise').press('Home');
+    await tab.waitForFunction(()=>document.querySelector('#cmExtent').textContent==='≈ 0 km²');
+    await tab.locator('#cmRise').press('End');
+    await tab.waitForFunction(()=>document.querySelector('#cmExtent').textContent!=='≈ 0 km²');
+    await tab.locator('#cmCheck').click();
+    await tab.locator('#cmReveal').click();
+    assert.match(await tab.locator('#cmOutcome').innerText(),/498/);
+    await tab.locator('#cmModes button:last-child').click();
+    await tab.locator('#cmSame').click();
+    await tab.waitForFunction(()=>document.querySelector('#cmGain').textContent==='+ 0');
+    await tab.locator('#cmOpp').click();
+    await tab.waitForFunction(()=>document.querySelector('#cmGain').textContent!=='+ 0');
+    console.log('PAGES CONTROLS',lang,width,await tab.locator('#cmGain').textContent());
+    if(width===1280){
+      await Promise.all([tab.waitForURL(site+'?lang=en#commander'),tab.locator('#lang').click()]);
+      await ready('en');
+      const archive=await tab.request.get(site+'November-Quellcode.zip',{maxRedirects:0});
+      assert.equal(archive.status(),200);
+      assert.equal(hash(await archive.body()),'524fa15e4e4bf16b905c0dccb714a1d9b0a07fde');
+      console.log('PAGES ZIP PASS');
+    }
+    await tab.close();
+    assert.deepEqual(errors,[]);
+  }
+  console.log('PAGES LIVE PASS');
   const p=await b.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'}),errs=[];
   p.setDefaultTimeout(2800);
   p.on('pageerror',e=>{errs.push(e.message);console.error(e.message)});
