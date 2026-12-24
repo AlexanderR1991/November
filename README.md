@@ -57,6 +57,14 @@ Eine Anruferin vermutet, jemand sei eingeklemmt. Eine weitere Meldung nennt eine
 
 Die Übung läuft lokal im Browser. Der Übungsserver und die Schnittstelle zum BOS-Funk sind Teil der Zeichnung. Es gibt keine Anbindung, automatische Alarmierung oder Einsatzfreigabe. Das [Modell im Planspiel](einsatz/modell.js) folgt festen Regeln. Das getrennte [Suchmodell](MODELL.md) arbeitet mit den Fragen des Ethiklabors. Der Quellcode ist öffentlich. Die Lizenzhinweise stehen am Ende dieser Seite.
 
+## [Open Source Militär](https://alexanderr1991.github.io/November/militaer/)
+
+**Herr Minister, wer sagt Ihnen Nein?** Die Truppe meldet die Übergabe der Schule. Am Tor wartet eine Familie. Im [Schichtwechsel](https://alexanderr1991.github.io/November/militaer/#schicht) bestimmen drei Entscheidungen, was die Ablösung erfährt. [Mandat](https://alexanderr1991.github.io/November/militaer/#mandat) zeigt, welche Mehrheiten bei zwölf Haushalten noch möglich sind. In [800 Millisekunden](https://alexanderr1991.github.io/November/militaer/#sekunde) lassen sich drei fiktive Berichte in derselben Erzählzeit prüfen.
+
+Die [vier Akten](https://alexanderr1991.github.io/November/militaer/#akten) führen direkt in die Übungen des Ethiklabors. Der [offene Brief](https://alexanderr1991.github.io/November/November-Ministervorlage.pdf) schlägt einen Vergleich mit und ohne Assistenz vor. Das Titelmotiv der Soldatin ist KI-generiert. [Die Wache als MIT-Paket](https://alexanderr1991.github.io/November/November-Wache-MIT.zip) enthält alle acht Dateien des eigenständigen Spiels.
+
+[Militärmodule unter MIT](https://alexanderr1991.github.io/November/November-Militaer-MIT.zip) · Schichtwechsel und Mandat sind auch offline spielbar. Die neue Seitenvorlage und die Tests gehören zum Paket. [Dateiliste und Nachbau](lage/MIT.md) · [Lizenz](lage/MIT-LICENSE)
+
 ## [Ethiklabor](https://alexanderr1991.github.io/November/labor.html) · Zwei Ufer
 
 Seit 90 Tagen verzeichnet die Stadt an beiden Ufern des Flusses keine einzige Beschwerde. Wen fragst du zuerst?
@@ -86,7 +94,7 @@ Lies die beiden Stimmen in deiner Reihenfolge. Vera fragt, was die Zahl belegt. 
 
 Am Ende der Seite findest du den Download **Quellcode**. Alle Dateien für den Nachbau liegen in diesem Paket. Die Quelle der Website ist der Zweig `gh-pages` dieses Repositories.
 
-**Zum Bauen** brauchst du Node.js 24 und für die drei Druckfassungen Chrome oder Chromium (Pfad über `CHROMIUM`). Mit `node seiten.mjs` entstehen die zivile Startseite, der Ausbauplan, das Visionspapier, der militärische Bereich, das Ethiklabor, die Übungen und die Entscheidungsvorlage für Sachsen in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Das Ethiklabor läuft offline als **November.html**. Die Animation funktioniert eigenständig mit der gebauten Datei **dist/einsatz/index.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
+**Zum Bauen** brauchst du Node.js 24 und für die Druckfassungen Chrome oder Chromium (Pfad über `CHROMIUM`). Mit `node seiten.mjs` entstehen die zivile Startseite, der Ausbauplan, das Visionspapier, der militärische Bereich, das Ethiklabor, die Übungen und die Entscheidungsvorlage für Sachsen in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Das Ethiklabor läuft offline als **November.html**. Die Animation funktioniert eigenständig mit der gebauten Datei **dist/einsatz/index.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
 
 ## The Frozen Moment
 
@@ -162,4 +170,4 @@ Das kleine [Suchmodell](modell.js) lernt aus den Themen des Katalogs, wenn du zu
 
 In der Offline-Ausgabe bleiben Eingaben bis auf lokal gemerkte Fragen-IDs in der geöffneten Ansicht. Exportierte Texte verwaltest du selbst. Die Offline-Ausgabe betreibt keine Hintergrundrecherche. Das Repository ist öffentlich, einschließlich seiner Zweige und der Historie. Halte neue private Entwürfe außerhalb von GitHub. Der private [Forschungslauf](KREIS.md) ist hier inaktiv.
 
-**Ausgabe vom 23. Dezember 2026.** Die Texte sind mit KI-Unterstützung entstanden. Auswahl und Wertbezeichnungen sind redaktionelle Entscheidungen. Für [Die Wache](wache/LICENSE) gilt MIT. [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) behalten ihre Schriftlizenzen. Für die übrigen Bestandteile wird mit der Offenlegung keine zusätzliche Lizenz erteilt.
+**Ausgabe vom 24. Dezember 2026.** Die Texte sind mit KI-Unterstützung entstanden. Auswahl und Wertbezeichnungen sind redaktionelle Entscheidungen. Für [Die Wache](wache/LICENSE) und die [ausgewiesenen Militärmodule](lage/MIT.md) gilt MIT. [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) behalten ihre Schriftlizenzen. Für die übrigen Bestandteile wird mit der Offenlegung keine zusätzliche Lizenz erteilt.

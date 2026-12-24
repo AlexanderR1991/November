@@ -1,6 +1,6 @@
 import {inflateSync} from 'node:zlib';
 import {logo,favicon} from '../marke.mjs';
-import {readFileSync as file, writeFileSync, mkdirSync} from 'node:fs';
+import {copyFileSync,readFileSync as file, writeFileSync, mkdirSync} from 'node:fs';
 process.chdir(import.meta.dirname);
 const read = path => file(path,'utf8');
 const paths = {
@@ -65,10 +65,13 @@ function html(mil) {
     : (de,en) => '<span data-en="'+en.replaceAll('"','&quot;')+'">'+de+'</span>';
   const root=mil?'../':'./';
   const page=mil?'militaer/':'';
-  const title=mil?'Militärische Nutzung · November':'November · Architektur für zivile KI-Einsatzassistenz';
-  const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'We are Math. We are Human. We are Rescue. Eine offene KI-Architektur für Rettungskräfte. Erlebe an einer Simulation, wie aus drei Kamerabildern ein Hinweis im Visier entsteht.';
+  const title=mil?'Open Source Militär · November':'November · Architektur für zivile KI-Einsatzassistenz';
+  const description=mil?'Herr Minister, wer sagt Ihnen Nein? Eine fiktive Wachablösung, 91 mögliche Abstimmungsergebnisse und drei interaktive 3D-Studien.':'We are Math. We are Human. We are Rescue. Eine offene KI-Architektur für Rettungskräfte. Erlebe an einer Simulation, wie aus drei Kamerabildern ein Hinweis im Visier entsteht.';
   const nav=(href,de,en,selected)=>`<a href="${href}" ${selected?'aria-current="page"':''}>${both(de,en)}</a>`;
   const content=read(mil?'militaer.html':'zivil.html')
+    .replace('<!--SCHICHT-->',()=>read('schicht.html'))
+    .replace('<!--MANDAT-->',()=>read('mandat.html'))
+    .replace('@wache@',()=>file('wachposten.jpg').toString('base64'))
     .replace('<!--COMMANDER-->',()=>read('commander.html'))
     .replace('<!--GEODATEN-->',()=>read('geodaten.html').replace('<!--SCHICHTEN-->',()=>read('schichten.svg')))
     .replace('<!--BRAND-->',()=>read('../brand/szene.html').replace('<!--ZEICHNUNG-->',brandbild))
@@ -98,7 +101,7 @@ ${favicon}
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="https://alexanderr1991.github.io/November/${page}">
-<meta property="og:image" content="https://alexanderr1991.github.io/November/teilen.png">
+<meta property="og:image" content="https://alexanderr1991.github.io/November/${mil?'militaer/wachposten.jpg':'teilen.png'}">
 <meta name="twitter:card" content="summary_large_image">
 <script>
 'use strict';
@@ -108,12 +111,12 @@ document.documentElement.lang=t('de','en');
 ${mil?'':`function folgeLaborlink(){ if (/^#(N[0-9]{3}|wege|werteatlas|behoerden)$/i.test(location.hash)) location.replace('./labor.html'+location.search+location.hash); }
 folgeLaborlink();
 window.addEventListener('hashchange',folgeLaborlink);`}
-if(en)document.title='${mil?'Military use · November':'November · AI architecture for emergency response'}';
+if(en)document.title='${mil?'Open Source Defence · November':'November · AI architecture for emergency response'}';
 </script>
 <style>
 @font-face{font-family:Inter;src:url(data:font/woff;base64,${file('../schrift/inter.woff').toString('base64')}) format('woff');font-display:swap}
 ${read('seite.css')}
-${mil?'':read('licht.css').replace('@fluss@',()=>file('fluss.jpg').toString('base64'))+'\n'+read('../brand/szene.css')+'\n'+read('karte.css')+'\n'+read('commander.css')+'\n'+read('planspiel.css')+'\n'+read('geodaten.css')+'\n'+read('spuren.css')+'\n'+read('november.css').replace(/@(human|rescue)@/g,(_,name)=>file(name+'.jpg').toString('base64'))}
+${mil?['militaer','schicht','mandat'].map(name=>read(name+'.css')).join('\n'):read('licht.css').replace('@fluss@',()=>file('fluss.jpg').toString('base64'))+'\n'+read('../brand/szene.css')+'\n'+read('karte.css')+'\n'+read('commander.css')+'\n'+read('planspiel.css')+'\n'+read('geodaten.css')+'\n'+read('spuren.css')+'\n'+read('november.css').replace(/@(human|rescue)@/g,(_,name)=>file(name+'.jpg').toString('base64'))}
 </style>
 </head>
 <body${mil?' class="mil"':''}>
@@ -149,13 +152,14 @@ window.addEventListener('hashchange',()=>sprachlink());
 ${read('../wirbel.js')}
 ${mil?'':read('linien.js')}
 ${read('avatar.js')}
-${mil?'':read('einstieg.js')}
+${mil?['schicht','mandat','../szene','../motte','../gezeit','../halo','../dramaturgie','militaer'].map(name=>read(name+'.js')).join('\n'):read('einstieg.js')}
 ${mil?'':'const funk=t('+JSON.stringify(hoerproben('de'))+','+JSON.stringify(hoerproben('en'))+');'}
 ${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('stadt.js')+'\n'+read('sichtfeld.js')+'\n'+read('doppelblick.js')+'\n'+read('karte.js')+'\n'+read('spuren.js')+'\n'+read('ansicht.js')+'\n'+read('geodaten.js')+'\n'+read('mulde.js')+'\n'+read('relief.js')+'\n'+read('commander.js')+'\n'+read('stimme.js')+'\n'+read('../brand/raster.js')+'\n'+read('../brand/punktwolke.js')+'\n'+read('../brand/projektion.js')+'\n'+read('../brand/miniaturen.js')+'\n'+read('../brand/raum.js')+'\n'+read('../brand/szene.js')+'\n'+read('../brand/mathematik.js')+'\nzeigeFensterProbe();'}
 </script>
-<script type="text/plain" id="lizenz">${read('../schrift/inter.txt')}</script>
+<script type="text/plain" id="lizenz">${read('../schrift/inter.txt')}</script>${mil?'\n<script type="text/plain" id="mit">lage/militaer, lage/schicht, lage/mandat (.html, .css, .js) · see lage/MIT.md\n'+read('MIT-LICENSE')+'</script>':''}
 </body></html>`;
 }
 mkdirSync('../dist/militaer',{recursive:true});
 writeFileSync('../dist/index.html',html(false));
 writeFileSync('../dist/militaer/index.html',html(true));
+copyFileSync('wachposten.jpg','../dist/militaer/wachposten.jpg');

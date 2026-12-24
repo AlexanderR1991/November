@@ -1,0 +1,64 @@
+<!-- SPDX-License-Identifier: MIT -->
+<section id="mandat" aria-labelledby="mTitel">
+  <div class="wrap">
+    <div class="eyebrow">[[02 / Mathematik · Mandat|02 / Mathematics · Mandate]]</div>
+    <h2 id="mTitel">[[Soll die Wache bleiben?|Should the guard unit stay?]]</h2>
+    <p class="mIntro">[[„86 Prozent sind dafür“, meldet ein Offizier. Sechs von sieben Antworten lauten Ja. Zwölf Haushalte waren eingeladen. Hat die Wache eine Mehrheit hinter sich?|“86 per cent in favour,” reports an officer. Six of seven replies say yes. Twelve households were invited. Does the unit have majority support?]]</p>
+    <noscript><p>[[Unter allen zwölf sind 6 bis 11 Ja möglich. Die Mehrheit beginnt bei 7.|Among all twelve, 6 to 11 yes votes are possible. A majority requires 7.]]</p></noscript>
+    <div id="mModell" hidden>
+      <figure>
+        <figcaption class="mZeile">
+          <span>[[91 Verteilungen|91 distributions]]</span>
+          <span>[[Punkt wählen|Select a point]]</span>
+        </figcaption>
+        <svg id="mDreieck" viewBox="0 0 480 418" role="radiogroup" aria-labelledby="mGrafik" aria-describedby="mHilfe">
+          <title id="mGrafik"></title>
+          <desc id="mHilfe"></desc>
+          <g aria-hidden="true">
+            <text x="240" y="16" text-anchor="middle" id="mSpitze"></text>
+            <text x="24" y="412" id="mLinks"></text>
+            <text x="456" y="412" text-anchor="end" id="mRechts"></text>
+            <path id="mNetz"/>
+            <path id="mKegel"/>
+            <path id="mBasis"/>
+          </g>
+        </svg>
+        <div class="mLegende">
+          <span>[[Mehrheit|Majority]]</span>
+          <span><i>×</i>[[unmöglich|impossible]]</span>
+          <span><i>○</i>[[offen|undecided]]</span>
+          <span><i>●</i>[[gesichert|certain]]</span>
+        </div>
+      </figure>
+      <div class="mPult">
+        <div class="mZeile">
+          <span>[[Stimmenstand|Vote count]]</span>
+          <button type="button" id="mReset">{{zuruecksetzen}} [[Ausgangslage|Reset]]</button>
+        </div>
+        <label for="mAntworten">[[Antworten|Replies]]<b id="mAnzahl"></b></label>
+        <input id="mAntworten" type="range" min="0" max="12" value="7">
+        <label for="mJa">[[Davon Ja|Yes votes]]<b id="mAnteil"></b></label>
+        <input id="mJa" type="range" min="0" max="7" value="6">
+        <div class="mTasten">
+          <button type="button" id="mPlusJa">+ [[Ein Ja|One yes]]</button>
+          <button type="button" id="mPlusNein">+ [[Ein Nein|One no]]</button>
+        </div>
+        <div class="mWerte" aria-live="polite" aria-atomic="true">
+          <p id="mStand"></p>
+          <div class="mZeile">[[Ja unter allen zwölf|Yes among all twelve]]</div>
+          <div id="mSpanne"></div>
+          <p id="mProzent"></p>
+          <h3 id="mBefund"></h3>
+          <p id="mFolge"></p>
+        </div>
+      </div>
+    </div>
+    <details>
+      <summary>[[Wie liest man das Dreieck?|How do I read the triangle?]]</summary>
+      <p>[[Oben fehlt jede Antwort. Einen Schritt nach links unten kommt ein Nein hinzu, nach rechts unten ein Ja. In der letzten Zeile haben alle geantwortet. Jede Zeile hat einen Punkt mehr als die vorige. So entstehen 1 + 2 + … + 13 = 91 Verteilungen.|At the top, no one has replied. A step down to the left adds a no. A step down to the right adds a yes. In the last row, everyone has replied. Each row has one more point than the previous one, giving 1 + 2 + … + 13 = 91 distributions.]]</p>
+      <p>[[Orange markiert alle erreichbaren Stände. Bei A Antworten und J Ja können noch höchstens 12 − A Ja hinzukommen. Der endgültige Ja-Anteil p liegt damit zwischen zwei Grenzen.|Orange marks all reachable counts. With A replies and J yes votes, at most 12 − A more yes votes are possible. The final share p lies between two bounds.]]</p>
+      <code>J/12 ≤ p ≤ (J + 12 − A)/12</code>
+    </details>
+    <p class="mGrenze">[[Jeder Haushalt hat eine Stimme. Sieben Ja ergeben eine Mehrheit. Wer der Wache einen Auftrag erteilen darf, bleibt eine andere Frage.|One vote per household. Seven yes votes make a majority. Who has the authority to give the unit orders is a separate question.]]</p>
+  </div>
+</section>

@@ -1,0 +1,59 @@
+/* SPDX-License-Identifier: MIT */
+#mandat{--mInk:#edf0ef;--mLine:#343b3e;--mMuted:#a5afb4;--mHot:#ff6a32;background:#0c0f11;color:var(--mInk);padding-block:clamp(54px,6.6vw,104px);border-top:1px solid var(--mLine)}
+#mandat .mIntro{font-size:clamp(16px,1.3vw,19px);max-width:780px}
+#mandat .mGrenze{color:var(--mMuted);margin-top:19px;font-size:14px;max-width:98ch}
+#mandat #mModell{display:grid;grid-template-columns:1.15fr 1fr;border:1px solid var(--mLine);margin-top:32px;background:#111518}
+#mandat figure,#mandat .mPult{min-width:0;margin:0;padding:clamp(20px,3vw,44px);padding-top:16px}
+#mandat figure{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 50% 67%,#21282d,#0c1012 75%)}
+#mandat .mPult{border-left:1px solid var(--mLine)}
+#mandat .mZeile,#mandat label,#mandat .mLegende,#mandat .mTasten{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#mandat .mZeile{font:500 12px/1.5 var(--mono);letter-spacing:.07em;color:var(--mMuted);text-transform:uppercase}
+#mandat figcaption,#mandat .mPult>.mZeile{border-bottom:1px solid var(--mLine);min-height:50px;margin-bottom:20px}
+#mandat .mZeile>:first-child{color:var(--mInk)}
+#mandat #mDreieck{max-width:520px;width:100%;margin:auto;display:block;overflow:visible}
+#mandat #mDreieck text{fill:var(--mMuted);font:500 16px var(--mono);letter-spacing:.06em}
+#mandat #mNetz{fill:none;stroke:#495157;stroke-width:.8}
+#mandat #mKegel{fill:#ff6a3226;stroke:var(--mHot);stroke-width:1.8}
+#mandat #mBasis{stroke:var(--mHot);stroke-width:5}
+#mandat [role=radio]{cursor:pointer;outline:none}
+#mandat [role=radio] path{stroke:#aab3b7;stroke-width:2.4}
+#mandat .mRing{fill:none;stroke-width:2.5}
+#mandat [role=radio]:is(:focus-visible,:hover) .mRing{stroke:#fff;stroke-dasharray:4 2}
+#mandat [aria-checked=true] .mRing{fill:#0c0f11;stroke:var(--mHot);stroke-width:3}
+#mandat .offen{fill:#111518;stroke:var(--mInk);stroke-width:2.4}
+#mandat .sicher{fill:var(--mInk);stroke:#111518;stroke-width:1}
+#mandat .mLegende{justify-content:center;gap:4px 18px;font-size:13px;color:var(--mMuted);line-height:1.3;margin-top:24px}
+#mandat .mLegende i{font:18px/1 var(--mono);color:var(--mInk);margin-right:5px;vertical-align:-1px}
+#mandat button{min-height:44px;font:500 14px Inter,Arial,sans-serif}
+#mandat #mReset{font:500 12px var(--mono)}
+#mandat #mReset svg{margin-right:4px;color:var(--mHot)}
+#mandat label{font-size:15px}
+#mandat b{font:500 17px var(--mono)}
+#mandat input{width:100%;height:34px;margin:0 0 12px;accent-color:var(--mHot)}
+#mandat .mTasten button{flex:1 0 auto;border:1px solid #576268}
+#mandat .mTasten button:enabled:hover{color:var(--mHot);border-color:currentColor}
+#mandat #mStand{color:var(--mInk);font-size:14px;padding-block:16px;border-bottom:1px solid var(--mLine);margin-bottom:20px}
+#mandat #mSpanne{font-weight:550;letter-spacing:-.05em;line-height:1.2;font-size:clamp(34px,3.8vw,60px);font-variant-numeric:tabular-nums;margin:7px 0 2px}
+#mandat #mProzent{font:500 16px/1.5 var(--mono);color:var(--mMuted)}
+#mandat #mBefund{color:var(--mHot);margin:24px 0 4px;font-size:clamp(21px,1.9vw,28px)}
+#mandat #mFolge{font-size:15px}
+@media(max-width:900px){
+ #mandat #mModell{grid-template-columns:1fr}
+ #mandat .mPult{border:0;border-bottom:1px solid var(--mLine)}
+ #mandat figure{grid-row:2}
+ #mandat #mSpanne{font-size:clamp(32px,7vw,50px)}
+}
+@media(max-width:500px){
+ #mandat figure,#mandat .mPult{padding:8px 14px 22px}
+ #mandat #mModell{margin-top:20px}
+ #mandat .mZeile{font-size:11px;letter-spacing:.03em}
+ #mandat .mLegende{gap:4px 10px;font-size:12px}
+ #mandat .mLegende>:first-child{width:100%;text-align:center}
+ #mandat #mDreieck text{font-size:19px}
+ #mandat #mStand{font-size:13px}
+}
+#mandat details{border-bottom:1px solid var(--mLine);font-size:14px}
+#mandat summary{padding:16px 0;color:var(--mInk)}
+#mandat summary:hover,#mandat summary::marker{color:var(--mHot)}
+#mandat details p{max-width:85ch;margin-bottom:12px}
+#mandat code{display:block;color:var(--mInk);font:500 clamp(15px,1.3vw,19px) var(--mono);margin:18px 0 24px}

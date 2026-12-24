@@ -95,3 +95,15 @@ Nach dem Bau mit `node seiten.mjs` prüft `node seiten-check.cjs` den Einstieg v
 Schalte die drei Ansichten der Startseite per Klick und Pfeiltasten durch. Die Mathematik bleibt beim ersten Aufruf ausgewählt. Die Fotomotive sind KI-generiert. „Human“ führt zur Übergabe, „Rescue“ öffnet die Bergrettung ohne Ton. Nach der Rückkehr zur Mathematik müssen die Pausentaste und die Helmkamera wieder erreichbar sein.
 
 Im schmalen PDF-Streifen sind die lokale Soforthilfe, der Doomsday Leitfaden und die bundesweite Soforthilfe getrennt verlinkt. Prüfe im Online-Leitfaden die Sprünge zum Pegel und zur gesperrten Verbindung. Die alte Adresse des Handbuchs muss dieselben PDF-Daten wie die neue liefern.
+
+## Militärbereich
+
+Mit `node --test schicht.test.mjs mandat.test.mjs` die 27 Wege je Sprache und alle 91 Verteilungen prüfen. Beim Schichtwechsel die erste Angabe übernehmen, die Stadt fragen und den Stand ohne Namen weitergeben. Die Reservierung ist belegt, die Ankunft offen. Im TXT bleiben alle drei Entscheidungen als Spielverlauf erkennbar. Zurückgehen und Mira fragen, dann den Unterschied im selben Bericht prüfen. Das Protokoll wird nur auf Wunsch lokal gespeichert.
+
+Beim Mandat zählt jeder Haushalt einmal. Sechs Ja und ein Nein unter zwölf Eingeladenen ergeben sechs bis elf mögliche Ja. Noch ein Ja sichert die absolute Mehrheit, ein Nein lässt sie offen. Auch wenn alle zwölf zustimmen, könnte eine Person in einem Haushalt übergangen worden sein. Das Modell prüft die Stimmenzahl und kann keine Befugnis erteilen. Zeitgewinn oder Nutzen im Einsatz werden nicht behauptet.
+
+`node seiten-check.cjs` prüft zusätzlich die Gestaltung, die Tastatur, die Direktaufrufe und Rückwege sowie den einseitigen offenen Brief in beiden Sprachen. Bei 200 ms zwischen MOTTE, GEZEIT und HALO wechseln. Die Zeit bleibt gleich, die gezeigte Aussage wechselt. Die drei Modelle dienen nur der Illustration. Das KI-Bild in [der Kopfzeile](lage/wachposten.jpg) stellt eine fiktive Soldatin dar.
+
+Das [MIT-Paket](https://alexanderr1991.github.io/November/November-Wache-MIT.zip) in einen frischen Ordner entpacken. Es enthält genau die acht Quelldateien unter `November/wache/`. Dort `node --test kern.test.mjs` ausführen und die Lizenz mit [wache/LICENSE](wache/LICENSE) vergleichen.
+
+Das [zweite MIT-Paket](lage/MIT.md) separat entpacken. Es enthält die 16 angegebenen Quelldateien und die Offline-Ausgabe. Im entpackten Ordner `November` mit `node --test schicht.test.mjs mandat.test.mjs` ohne andere Projektdateien prüfen. Mit `node lage/mit.mjs Nachbau.html` die Startdatei neu bauen und byteweise mit `November-Module.html` vergleichen. Beide Sprachen und den lokalen Export ohne Netzwerk testen.

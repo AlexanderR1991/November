@@ -1,0 +1,66 @@
+/* SPDX-License-Identifier: MIT */
+#schicht {
+  --sw-line: #343b3e;
+  --sw-orange: #ff6a32;
+  color: #edf0ef;
+  background: #0c0f11;
+  padding-block: clamp(48px, 6vw, 100px);
+}
+#schicht .sw-head { display:grid; grid-template-columns: 1.15fr 1fr; gap:4%; align-items:end; margin-bottom:30px }
+#schicht h2 { margin: 15px 0 0 }
+#schicht .sw-head p { max-width: 46ch; font-size:clamp(15px,1.3vw,18px); line-height:1.55 }
+#schicht .sw-stage { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(365px,1fr); border:1px solid var(--sw-line) }
+#schicht .sw-map {
+  position:relative; isolation:isolate; display:grid; align-items:center;
+  background:radial-gradient(ellipse at center,#1d282c,transparent 71%),#0a0e10;
+  overflow:hidden;
+}
+#schicht .sw-map svg { width:100%; display:block; margin-block:44px }
+#schicht .sw-map text { font:600 24px var(--mono); fill:var(--sw-orange); stroke:none }
+#schicht .sw-map svg>rect { mask-image:radial-gradient(ellipse,#000 36%,transparent 77%) }
+#schicht .sw-map :is(.sw-hall,.sw-gate,.sw-watch) { opacity:0 }
+#schicht[data-phase="0"] .sw-map .sw-hall,
+#schicht[data-phase="1"] .sw-map .sw-gate,
+#schicht:is([data-phase="2"],[data-phase="3"]) .sw-map .sw-watch { opacity:1 }
+#schicht :is(.sw-caption,.sw-tag,.sw-kicker) {
+  display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap;
+  font:500 12px/1.35 var(--mono); letter-spacing:.09em; text-transform:uppercase;
+}
+#schicht .sw-caption { position:absolute; inset:20px 20px auto; color:#a5afb4 }
+#schicht .sw-tag { position:absolute; bottom:20px; left:20px; color:var(--sw-orange); display:grid }
+#schicht .sw-tag > span { grid-area:1/1 }
+#schicht .sw-tag > span::before { content:""; display:inline-block; width:8px; height:8px; margin-right:10px; background:currentColor }
+#schicht .sw-page { padding:clamp(22px,2.9vw,44px) clamp(22px,3vw,46px) 12px; background:#111518; border-left:1px solid var(--sw-line); min-width:0 }
+#schicht .sw-kicker { color:var(--sw-orange) }
+#schicht h3 { font-size:clamp(24px,2.1vw,33px); margin:18px 0 12px; font-weight:550; scroll-margin-top:55px }
+#schicht h3:focus { outline:none }
+#schicht .sw-page p { font-size:clamp(15px,1.15vw,17px); line-height:1.5; color:#b6c0c3 }
+#schicht #swVoice { margin:16px 0 24px; padding-left:14px; border-left:2px solid var(--sw-orange); color:#edf0ef }
+#schicht[data-phase="3"] #swNote { font-size:clamp(20px,1.7vw,26px); line-height:1.35; color:#edf0ef; margin-block:22px; letter-spacing:-.02em }
+#schicht #swOptions { display:grid; gap:6px; counter-reset:antwort }
+#schicht #swOptions > * {
+  display:flex; gap:14px; align-items:center; padding:11px 15px; min-height:49px; text-align:left;
+  color:#edf0ef; font-size:15px; line-height:1.35; border:1px solid #495154; background:#191f22;
+}
+#schicht #swOptions button::before { counter-increment:antwort; content:counter(antwort,upper-alpha); color:#a5afb4; font:13px var(--mono) }
+#schicht #swOptions :is(button,a):is(:hover,:focus-visible) { border-color:var(--sw-orange); background:#202729 }
+#schicht #swOptions :is(button,a)::after { content:'→'; font:17px/1 var(--mono); margin-left:auto; color:var(--sw-orange) }
+#schicht #swOptions a::after { content:'↓' }
+#schicht .sw-nav { display:flex; justify-content:space-between; flex-wrap:wrap; gap:0 12px; margin-top:5px; font-size:13px; color:#b6c0c3 }
+#schicht .sw-nav button { display:flex; align-items:center; gap:5px; min-height:44px }
+#schicht .sw-local { font-size:13px; margin-top:13px; color:#a5afb4 }
+@media (max-width:900px) {
+  #schicht .sw-head { grid-template-columns:1fr; gap:14px; margin-bottom:22px }
+  #schicht .sw-head p { max-width:62ch }
+  #schicht .sw-stage { grid-template-columns:minmax(0,1fr) }
+  #schicht .sw-map svg { max-width:540px; margin:22px auto }
+  #schicht .sw-page { padding:22px 20px 7px; border-left:0; border-top:1px solid var(--sw-line) }
+  #schicht .sw-caption { inset:12px 12px auto; font-size:11px }
+  #schicht .sw-tag { bottom:12px; left:12px; font-size:11px }
+}
+@media (max-width:470px) {
+  #schicht .sw-caption { font-size:10px }
+  #schicht .sw-page { padding-inline:14px }
+  #schicht .sw-page p, #schicht #swOptions > * { font-size:14px }
+  #schicht #swOptions > * { gap:9px; padding-inline:11px }
+}

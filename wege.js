@@ -33,8 +33,17 @@ function wege(){
   const fuss=$('welcome');
   root.replaceChildren();
   const en=lang==='en', suffix=en?'?lang=en':'';
-  $('zivil').href='./'+suffix;
-  $('zivil').textContent=t('← Zivile Nutzung','← Civilian use');
+  const ausAkten=new URLSearchParams(location.search).get('von')==='militaer';
+  $('zivil').href=ausAkten?'./militaer/'+suffix+'#akten':'./'+suffix;
+  $('zivil').textContent=ausAkten?t('← Militärbereich','← Military section'):t('← Zivile Nutzung','← Civilian use');
+  if(ausAkten){
+    // Ein eigener Rückweg bleibt auch im geöffneten Dialog erreichbar.
+    const zurueck=$('aktenZurueck')||document.createElement('a');
+    zurueck.id='aktenZurueck';
+    zurueck.href=$('zivil').href;
+    zurueck.textContent=t('← Militärbereich','← Military section');
+    if(!zurueck.isConnected)$('close').before(zurueck);
+  }
   $('lagebild').href='./'+suffix+'#lage';
   $('lagebild').textContent=t('Lagekarte ↗','Incident map ↗');
   const picture=(box,path)=>{
@@ -164,7 +173,7 @@ function wege(){
     element('h3',block,t('Was verlässt meinen Browser?','What leaves my browser?'));
     element('p',block,t('GitHub Pages liefert die aufgerufenen Dateien aus. Dazu erhält GitHub Verbindungsdaten wie deine IP-Adresse. Die Anwendung lädt weder externe Schriften noch Analysewerkzeuge. Sie sendet keine Spielzüge, Eingaben oder Notizen.','GitHub Pages serves requested files and receives connection data such as your IP address. This app loads no external fonts or analytics. It sends no choices, entries or notes.'));
     element('p',block,t('Gemerkte Fragen werden unter november.fragen.v1 im Browser abgelegt. Entferne sie in der Merkliste oder lösche die Websitedaten. Heruntergeladene Protokolle enthalten deine Notizen. Verwende nur fiktive Angaben.','Your bookmarked question IDs are stored locally under november.fragen.v1. Unmark them or clear site data. Downloads contain your notes. Use fictional details only.'));
-    element('p',block,t('Die Dialoge sind geschrieben. Die Suche vergleicht Wörter mit dem zweisprachigen Katalog. Schriften stehen unter der SIL Open Font License. Die Wache ist unter MIT lizenziert.','The dialogue is scripted. Search compares words against the bilingual collection. Fonts are distributed under the SIL Open Font License. The Watch is MIT licensed.'));
+    element('p',block,t('Die Dialoge sind geschrieben. Die Suche vergleicht Wörter mit dem zweisprachigen Katalog. Schriften stehen unter der SIL Open Font License. Die Wache und die ausgewiesenen Militärmodule stehen unter MIT.','The dialogue is scripted. Search compares words against the bilingual collection. Fonts are distributed under the SIL Open Font License. The Watch and the listed defence modules are MIT licensed.'));
     const links=element('div',block);
     for(const [name,url] of [['GitHub Privacy Statement','https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement'],['Inter','./schrift/inter.txt'],['Cormorant Garamond','./schrift/cormorant-garamond.txt'],[t('Die Wache','The Watch'),'./wache/LICENSE']]){
       element('a',links,name).href=url;
@@ -178,8 +187,31 @@ function wege(){
   const hoch=link(bar,t('Zum Anfang','Back to top'),()=>{$('home').focus();window.scrollTo(0,0)});
   hoch.id='anfang';
 }
+// Nur bekannte Dialoge öffnen. Ein Link enthält weder Spielzüge noch Notizen.
+const aktenDialoge=new Map([
+  ['WACHE',wacheOeffnen],['SPIEL',spielStart],['FILM',()=>kino(0,false)],
+  ['MOMENT',()=>momentOeffnen(0,0)],['QUELLEN',quellenProbe],['EID',grenze]
+]);
 function querverweis(){
   const id=location.hash.slice(1).toUpperCase();
   const nr=fragen.findIndex(f=>f[0]===id);
-  if(nr>=0)go(nr);
+  if(nr>=0)return go(nr);
+  const oeffnen=aktenDialoge.get(id);
+  if(!oeffnen)return;
+  oeffnen();
+  // #wache und #film sind auch Element-IDs. Der native Ankersprung
+  // darf den Fokus nach dem Laden nicht aus dem offenen Dialog holen.
+  const fokus=()=>{
+    if(panel.open&&!panel.contains(document.activeElement))$('close').focus({preventScroll:true});
+  };
+  if(document.readyState==='complete')fokus();
+  else window.addEventListener('load',()=>requestAnimationFrame(fokus),{once:true});
+  panel.addEventListener('close',()=>{
+    if(panel.open||location.hash.slice(1).toUpperCase()!==id)return;
+    const url=new URL(location.href);
+    url.hash='';
+    history.replaceState(null,'',url);
+    $('zivil').focus();
+    $('zivil').scrollIntoView();
+  },{once:true});
 }

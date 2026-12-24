@@ -52,6 +52,14 @@ The civilian browser prototype covers a road collision, a building fire, floodin
 
 Follow a fictional call in seven steps. Interrupt the tablet connection before or after a handover and check what the sender actually knows. The animation uses [local rules](einsatz/modell.js). The training server and emergency radio interface are simulated. No live dispatch or operational guidance. The [search model](MODELL.md) is a separate part of the ethics lab. The code is public. See the licensing note at the end of this page.
 
+## [Open Source Defence](https://alexanderr1991.github.io/November/militaer/?lang=en)
+
+**Minister, who tells you no?** The unit reports a successful handover. A family is still waiting at the gate. In [Changing the guard](https://alexanderr1991.github.io/November/militaer/?lang=en#schicht), three decisions determine what the next shift learns. [Mandate](https://alexanderr1991.github.io/November/militaer/?lang=en#mandat) shows which majorities remain possible among twelve households. [800 milliseconds](https://alexanderr1991.github.io/November/militaer/?lang=en#sekunde) lets you compare three fictional reports at the same instant.
+
+[Four files](https://alexanderr1991.github.io/November/militaer/?lang=en#akten) lead directly to the exercises. The [open letter](https://alexanderr1991.github.io/November/November-Minister-Brief.pdf) proposes a comparison with and without assistance. The photograph of the soldier is AI-generated. The [MIT package](https://alexanderr1991.github.io/November/November-Wache-MIT.zip) contains all eight standalone files for The Watch.
+
+[Defence modules under MIT](https://alexanderr1991.github.io/November/November-Militaer-MIT.zip) · Changing the guard and Mandate work offline. The new page template and tests are included. [Files and build steps](lage/MIT.md) · [Licence](lage/MIT-LICENSE)
+
 ## [Ethics lab](https://alexanderr1991.github.io/November/labor.html?lang=en) · Two banks
 
 For 90 days the town has recorded no complaints on either side of the river. Who do you ask first?
@@ -133,4 +141,4 @@ Open **November.html** and select EN. To build the file from source, run `node g
 
 Run `node pruefen.mjs` for the offline checks and model evaluation. This repository, its branches and its history are public. Keep new private drafts outside GitHub. The private research workflow is inactive here. The offline application does not send your entries to a server. Notes disappear when you leave a worksheet unless you export them.
 
-Research edition, 23 December 2026. The fictional cases were drafted with AI assistance. The Watch is MIT licensed. Both fonts retain their own licences. Publication grants no additional licence for other project materials.
+Research edition, 24 December 2026. The fictional cases were drafted with AI assistance. The Watch and the [listed defence modules](lage/MIT.md) are MIT licensed. Both fonts retain their own licences. Publication grants no additional licence for other project materials.
