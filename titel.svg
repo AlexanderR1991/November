@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="396" viewBox="0 0 1280 396" role="img" aria-labelledby="n">
-<title id="n">Hi, ich bin November. · KI-Architektur für Rettungskräfte</title>
+<title id="n">November · We are Math. We are Human. We are Rescue.</title>
 <defs>
 
 <linearGradient id="licht" gradientUnits="userSpaceOnUse" x1="147" y1="96" x2="527" y2="510">
@@ -17,6 +17,7 @@
 <text x="56" y="24" font-size="21" font-weight="600" letter-spacing="5">NOVEMBER</text>
 </g>
 <g font-size="72" font-weight="500" letter-spacing="-0.045em"><text x="66" y="221">Hi, ich bin November.</text></g>
+<text x="73" y="273" font-size="23" font-weight="500" letter-spacing="-.5">We are Math. We are Human. We are Rescue<tspan fill="#ff683b">.</tspan></text>
 <g transform="translate(73 321)">
 <rect y="-13" width="11" height="11" fill="#ff683b"/><text x="30" font-size="19" letter-spacing="1.8" fill="#ccd1d5">KI-ARCHITEKTUR FÜR RETTUNGSKRÄFTE</text>
 </g></g>

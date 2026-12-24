@@ -37,7 +37,7 @@
   }
   function aktualisieren(){
     cancelAnimationFrame(frame);
-    if(!ruhe&&sichtbar&&!document.hidden){
+    if(!ruhe&&sichtbar&&!document.hidden&&!canvas.parentElement.inert){
       zuletzt=performance.now();
       frame=requestAnimationFrame(bewegen);
     }
@@ -45,6 +45,7 @@
     taste.setAttribute('aria-label',taste.title);
     taste.querySelector('use').setAttribute('href',ruhe?'#nv-play':'#nv-pause');
   }
+  if(zivil)document.getElementById('start').addEventListener('motivwechsel',aktualisieren);
   taste.onclick=()=>{ruhe=!ruhe;aktualisieren()};
   reduziert.addEventListener('change',e=>{if(e.matches){ruhe=true;aktualisieren()}});
   document.addEventListener('visibilitychange',aktualisieren);

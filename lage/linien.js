@@ -48,5 +48,16 @@ function linienring(ctx,zeit){
     ctx.lineWidth=i%4===0?1.45:.73;
     linie(v,phase+.07*Math.sin(i*2.399)+.05*Math.cos(23*v));
   }
+  // Drei benachbarte Punkte derselben Kurvenschar, direkt aus faden().
+  // Die kleinen Querschnitte drehen sich gemeinsam mit dem Linienring.
+  for(let i=0;i<9;i++){
+    const u=tau*i/9+phase*.14;
+    const punkte=[faden(u,-.76,phase),faden(u+.08,.08,phase),faden(u,.82,phase)];
+    ctx.beginPath();
+    for(const [x,y] of punkte)ctx.lineTo(x,y);
+    ctx.closePath();ctx.strokeStyle='#25343b';ctx.globalAlpha=.42;ctx.lineWidth=.8;ctx.stroke();
+    ctx.fillStyle=i%3===0?'#f44e14':'#1b2428';ctx.globalAlpha=.95;
+    const [x,y]=punkte[i%3];ctx.fillRect(x-1.85,y-1.85,3.7,3.7);
+  }
   ctx.restore();
 }

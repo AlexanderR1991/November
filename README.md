@@ -2,12 +2,18 @@
 
 # November
 
+[**We are Math**](https://alexanderr1991.github.io/November/#math) · [**We are Human**](https://alexanderr1991.github.io/November/#human) · [**We are Rescue**](https://alexanderr1991.github.io/November/#rescue)
+
+Zwei Kameras zeigen dieselbe Fensterecke. [Die Geometrie](brand/PROJEKTION.md) liefert einen Ort. Wer dort noch auf Hilfe wartet, bleibt offen. Im [Visier](https://alexanderr1991.github.io/November/#brand) kannst du die Sichtung prüfen und die Zuordnung zurücknehmen.
+
 [English](README.en.md) · [Charta](CHARTA.md) · [Auftrag](AUFTRAG.md) · [Mitwirken](CONTRIBUTING.md) · [Prüfungen](PRUEFEN.md)
 
 **[November öffnen](https://alexanderr1991.github.io/November/)** · [English edition](https://alexanderr1991.github.io/November/?lang=en) · [Offline-Ausgabe](https://alexanderr1991.github.io/November/November.html)
 
-**[Halt finden · Eilenburg und Umgebung](https://alexanderr1991.github.io/November/#halt-finden)**  
-Unabhängige Orientierung für die Bevölkerung. [Direkt lesen](https://alexanderr1991.github.io/November/soforthilfe/) · [Soforthilfe](November-Soforthilfe-Eilenburg.pdf) · [Notfallhandbuch mit ausfüllbaren Plänen](November-Halt-finden-Eilenburg.pdf) · [Soforthilfe für Deutschland](November-Soforthilfe-Deutschland.pdf)
+**[Doomsday Leitfaden · Eilenburg an der Mulde](https://alexanderr1991.github.io/November/#halt-finden)**  
+Eilenburg-Mitte liegt zwischen Mulde und Mühlgraben. Was tun, wenn der Weg nach Ost gesperrt ist? [Gesperrte Wege](https://alexanderr1991.github.io/November/soforthilfe/#blatt-7) · [Pegel per Telefon](https://alexanderr1991.github.io/November/soforthilfe/#blatt-4)
+
+Unabhängige Orientierung für die Bevölkerung. [Direkt lesen](https://alexanderr1991.github.io/November/soforthilfe/) · [Soforthilfe](November-Soforthilfe-Eilenburg.pdf) · [Notfallhandbuch mit ausfüllbaren Plänen](November-Doomsday-Leitfaden-Eilenburg.pdf) · [Soforthilfe für Deutschland](November-Soforthilfe-Deutschland.pdf)
 
 ## Hi, ich bin November.
 

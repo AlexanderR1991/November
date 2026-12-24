@@ -1,13 +1,30 @@
-<section id="start" class="hero">
+<section id="start" class="hero" data-motiv="math">
+  <div class="bildraum" id="bildraum" aria-hidden="true">
+    <div class="motiv motiv-human"></div>
+    <div class="motiv motiv-rescue"></div>
+    <span class="bildart">[[KI-Bild|AI image]]</span>
+  </div>
   <div class="wrap intro">
     <div class="text">
       <div class="eyebrow">[[KI-Architektur für Rettungskräfte|AI architecture for first responders]] <span class="divider">/</span> [[Prototyp|Prototype]]</div>
       <h1><span class="gruss">[[Hi, ich bin|Hi, I am]]</span> November<span class="accent">.</span></h1>
-      <p class="mission">[[Ich möchte mit dir das Rettungswesen|I want to transform emergency response with you.]] <span class="wort"><span aria-hidden="true">r</span>evolutionieren.</span> <span class="schritt">[[Einsatz für Einsatz.|One call at a time.]]</span></p>
+      <div id="leitidee" aria-live="polite">
+      <p class="mission" data-satz="math">[[Ich möchte mit dir das Rettungswesen|I want to transform emergency response with you.]] <span class="wort"><span aria-hidden="true">r</span>evolutionieren.</span> <span class="schritt">[[Einsatz für Einsatz.|One call at a time.]]</span></p>
+      <p class="mission" data-satz="human" hidden>[[Du hältst seine Hand. Seine Tochter sagt „acht Uhr zehn“. Was genau ist um diese Zeit passiert?|You hold his hand. His daughter says “eight ten”. What exactly happened at that time?]]</p>
+      <p class="mission" data-satz="rescue" hidden>[[Das Handy des vermissten Bergsteigers bewegt sich. Wer trägt es gerade bei sich?|The missing hiker’s phone is moving. Who’s carrying it?]]</p>
+      </div>
       <div class="actions">
         <a href="#brand" class="primary">[[Helmkamera|Helmet camera]] {{pfeil}}</a>
         <a href="#lernen" class="minor">[[Was ich lernen möchte|What I want to learn]] {{pfeil}}</a>
       </div>
+    <div class="dreiklang" role="group" aria-label="Ansicht" hidden>
+      <button type="button" aria-controls="leitidee bildraum" data-wahl="math" aria-pressed="true">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 27H2ZM16 3v15M2 27l14-9 14 9M9 15h14l-7 12z"/></svg>We are Math</button>
+      <button type="button" aria-controls="leitidee bildraum" data-wahl="human" aria-pressed="false">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16C3 0 27-2 29 15M4 23C8 18 2 9 14 7 28 5 24 20 29 22M6 27C14 21 5 12 15 11 25 10 18 22 26 26M11 29C17 24 12 15 16 15 20 15 14 24 22 29M16 29l1-3"/></svg>We are Human</button>
+      <button type="button" aria-controls="leitidee bildraum" data-wahl="rescue" aria-pressed="false">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 2h6v9l8-5 3 6-8 4 8 4-3 6-8-5v9h-6v-9l-8 5-3-6 8-4-8-4 3-6 8 5z"/></svg>We are Rescue</button>
+    </div>
     </div>
     <!--AVATAR-->
   </div>
@@ -20,8 +37,8 @@
     </div>
     <a class="read" href="soforthilfe/" hreflang="de"><span class="sr">[[Soforthilfe |Quick guide · ]]</span>[[Online lesen|Read online]] {{pfeil}}</a>
     <div class="ausgaben">
-      <a href="./November-Soforthilfe-Eilenburg.pdf" download type="application/pdf" hreflang="de"><span>Eilenburg<small>[[Soforthilfe|Quick guide]] <span>[[8 Seiten|8 pages]]</span></small></span>{{download}}</a>
-      <a href="./November-Halt-finden-Eilenburg.pdf" download type="application/pdf" hreflang="de"><span>Halt finden<small>[[Handbuch|Handbook]] <span>[[280 Seiten|280 pages]]</span></small></span>{{download}}</a>
+      <a href="./November-Soforthilfe-Eilenburg.pdf" download type="application/pdf" hreflang="de"><span>[[Eilenburg an der Mulde|Eilenburg on the Mulde]]<small>[[Soforthilfe|Quick guide]] <span>[[8 Seiten|8 pages]]</span></small></span>{{download}}</a>
+      <a href="./November-Doomsday-Leitfaden-Eilenburg.pdf" download type="application/pdf" hreflang="de"><span>[[Doomsday Leitfaden|Doomsday Guide]]<small>Eilenburg <span>[[280 Seiten|280 pages]]</span></small></span>{{download}}</a>
       <a href="./November-Soforthilfe-Deutschland.pdf" download type="application/pdf" hreflang="de"><span>[[Deutschland|Germany]]<small>[[Soforthilfe|Quick guide]] <span>[[8 Seiten|8 pages]]</span></small></span>{{download}}</a>
     </div>
   </div>
@@ -55,6 +72,18 @@
       <p>[[Die Fahrt ist bestätigt. Die Unterkunft auch. Hat jemand die Familie ankommen sehen?|The ride is confirmed. So is the room. Has anyone seen the family arrive?]]</p></div>
     <div><h3>[[Von anderen lernen|Learn from others]]</h3>
       <p>[[Welche Frage aus der letzten Nachbesprechung fehlt uns noch in der Übung?|Which question from our last debrief is missing from this exercise?]]</p></div>
+    <div class="uebergang">
+      <svg viewBox="0 0 420 75" aria-hidden="true" fill="none" stroke="currentColor">
+        <path d="M100 -5c2 33 53 22 30 85M107 -5c2 33 53 22 30 85" opacity=".65"/>
+        <path d="M268 -6c-32 40 56 34 31 88M273 -6c-32 40 56 34 31 88M278 -6c-32 40 56 34 31 88M283 -6c-32 40 56 34 31 88M288 -6c-32 40 56 34 31 88" opacity=".65"/>
+        <path d="M36 34H380" stroke-dasharray="2 5"/>
+        <g fill="currentColor"><circle cx="36" cy="34" r="3"/><circle cx="209" cy="34" r="3"/></g>
+        <circle cx="380" cy="34" r="5" stroke="#ad380d" stroke-width="2"/>
+        <g fill="currentColor" stroke="none" font-family="monospace" font-size="13" text-anchor="middle"><text x="36" y="58">Berg</text><text x="209" y="58">Mitte</text><text x="380" y="58">Ost</text><text x="73" y="18">Mühlgraben</text><text x="318" y="18">Mulde</text></g>
+      </svg>
+      <p>[[Du bist in Eilenburg-Mitte, deine Familie ist in Ost. Wie bleibt ihr in Kontakt, wenn der Weg über die Mulde gesperrt ist?|You’re in Eilenburg-Mitte. Your family is in Ost. How will you stay in touch if the crossing over the Mulde is closed?]]</p>
+      <a href="soforthilfe/#blatt-7" hreflang="de">[[Bei gesperrten Wegen|If a route is closed (DE)]] {{pfeil}}</a>
+    </div>
   </div>
 </section>
 <section class="wrap demo">
@@ -158,7 +187,7 @@
           <blockquote>@zitat:rettung@</blockquote>
           <button class="line" hidden>{{play}} [[Hinweis anhören|Play message]]</button>
         </details>
-        <details name="einsatzstimmen">
+        <details name="einsatzstimmen" id="bergbeispiel">
           <summary>05 &nbsp; [[Bergrettung|Mountain rescue]]</summary>
           <p>[[Auf deiner Karte bewegt sich der Punkt talwärts. „Er kommt uns entgegen.“|The dot on your map is moving downhill. “He’s coming towards us.”]]</p>
           <p>[[Der Begleiter des Vermissten ruft beim Abstieg an. Beide Telefone stecken in seinem Rucksack.|The missing hiker’s companion calls on his way down. He has both phones in his pack.]]</p>
@@ -184,6 +213,11 @@
       <p>[[Vier Einsätze laufen gleichzeitig. Dazwischen treffen immer wieder Kopien alter Meldungen ein. Probiere aus, wie November die Einträge trennt.|Four incidents run at once. Copies of old reports keep arriving. Try sorting the incoming records with November.]]</p>
       <button id="burst" class="line">{{play}} [[1.000 Meldungen sortieren|Sort 1,000 reports]]</button>
       <div id="result" role="status"></div>
+      <a class="nahbild" href="./medizin/">
+        <span>We are Human.</span>
+        <span>[[Zur Übergabe an die Klinik|Follow the hospital handover]] {{pfeil}}</span>
+        <small>[[KI-Bild|AI image]]</small>
+      </a>
     </div>
     <div class="links">
       <a href="./einsatz/"><span>01</span><div><h3>[[Vom Notruf zum Fahrzeug|From call to vehicle]]</h3><p>[[Verfolge einen Unfall in sieben Schritten. Trenne die Verbindung und prüfe, ob die Leitstelle eine Korrektur erhalten hat.|Follow a crash in seven steps. Interrupt the connection and check whether dispatch received a correction.]]</p></div>{{extern}}</a>
@@ -210,3 +244,8 @@
   </div>
   <p class="note">[[GitHub ist öffentlich. Bitte dort nur Projektideen teilen und alle Einsatz- und Personendaten weglassen.|GitHub is public. Share project ideas only and leave out all personal and incident data.]]</p>
 </section>
+<div class="abschluss">
+  <div class="wrap"><p lang="en-US">We are Math.<br>We are Human.<br>We are Rescue<span>.</span></p>
+  <a href="#start">[[Zurück zum Anfang|Back to top]] {{pfeil}}</a>
+  <small>[[Bergrettung · KI-Bild|Mountain rescue · AI image]]</small></div>
+</div>

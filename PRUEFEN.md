@@ -83,3 +83,9 @@ Eine wählbare Gerätestimme muss als lokal gemeldet sein und zur Seitensprache 
 Mit `node --test medizin.test.mjs` alle 6, 24, 2 und 120 möglichen Reihenfolgen innerhalb der vier fiktiven Fälle prüfen. Beide Regeln sehen dieselben Dokumente. Nur die Ersetzung je Quelle ändert sich. Ein unbekannter Beginn bleibt für die Auswertung auch dann unbekannt, wenn die Korrektur auf dem Weg verloren geht. Genau dort versagen beide Regeln. Ein richtiger Endstatus schließt weder vorübergehende Fehler noch eine unvollständige Darstellung aus. Keine Schätzung eines klinischen Nutzens.
 
 Nach dem Bau mit `node seiten.mjs` prüft `node seiten-check.cjs` den Einstieg von der Startseite, alle vier Fälle, Sprachwechsel, Tastatur, schmale Displays und den Rückweg bei reduzierter Bewegung.
+
+## We are Math · We are Human · We are Rescue
+
+Schalte die drei Ansichten der Startseite per Klick und Pfeiltasten durch. Die Mathematik bleibt beim ersten Aufruf ausgewählt. Die Fotomotive sind KI-generiert. „Human“ führt zur Übergabe, „Rescue“ öffnet die Bergrettung ohne Ton. Nach der Rückkehr zur Mathematik müssen die Pausentaste und die Helmkamera wieder erreichbar sein.
+
+Im schmalen PDF-Streifen sind die lokale Soforthilfe, der Doomsday Leitfaden und die bundesweite Soforthilfe getrennt verlinkt. Prüfe im Online-Leitfaden die Sprünge zum Pegel und zur gesperrten Verbindung. Die alte Adresse des Handbuchs muss dieselben PDF-Daten wie die neue liefern.
