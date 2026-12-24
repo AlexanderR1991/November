@@ -185,7 +185,9 @@ function kommandokarte(){
       }
     }
     if(!wolke)wolke=stadtmodell();
-    ratio=Math.min(2,Math.max(1.33,devicePixelRatio),1540/w,1100/h);
+    // Breite Karten möglichst in nativer Auflösung zeichnen. Das Pixelbudget
+    // begrenzt den Speicher für Farb-, Tiefen- und Trefferpuffer gemeinsam.
+    ratio=Math.min(2,Math.max(1.33,devicePixelRatio),Math.max(1,1540/w),1100/h,Math.sqrt(2300000/(w*h)));
     const W=Math.round(w*ratio),H=Math.round(h*ratio);
     if(!puffer||canvas.width!==W||canvas.height!==H){
       puffer=stadtpuffer(canvas,W,H);overlay.width=W;overlay.height=H;
@@ -244,7 +246,7 @@ function kommandokarte(){
     }
     ctx.save();
     // Ein feines 25-m-Kreuzraster liegt auf der Nullebene.
-    for(let i=-325;i<=325;i+=25)for(let j=-300;j<=300;j+=25){
+    for(let i=-700;i<=700;i+=25)for(let j=-700;j<=700;j+=25){
       const [a,b]=ort([i,j,0]);
       if(a>0&&a<w&&b>0&&b<h){
         ctx.fillStyle='#c9e6f34d';ctx.fillRect(a-2,b,5,.75);ctx.fillRect(a,b-2,.75,5);
