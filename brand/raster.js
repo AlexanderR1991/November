@@ -65,10 +65,10 @@ function bildraster(root){
         }
         c.fillRect(x+.3,y+.3,3.35,3.35);
       }else if(v>=16){
-        const relevant=szene===0?x>433&&x<565&&y>274&&y<449:
-          szene===1&&x>417&&x<586&&y>250&&y<454;
+        const relevant=szene===0?x>424&&x<592&&y>276&&y<462:
+          szene===1&&x>412&&x<572&&y>208&&y<445;
         // Die Vergrößerung im Hofbild von Hintergrundpunkten freihalten.
-        if(szene===0&&x>=666&&x<=870&&y>=133&&y<=405)continue;
+        if(szene===0&&x>=107&&x<=350&&y>=173&&y<=446)continue;
         c.fillStyle=relevant?'#b9f4ff':'#c6e8ed';
         c.globalAlpha=relevant ? .70 : Math.min(.38,v/180);
         c.fillRect(x+.5,y+.5,relevant?2.45:2,relevant?2.45:2);
@@ -83,13 +83,16 @@ function bildraster(root){
     // Messpunkte aus derselben Hofaufnahme mit derselben Vergrößerung
     // wie der verknüpfte Ausschnitt in bild.svg.
     if(szene!==0)return;
-    const links=670, oben=177;
+    const ausschnitt=root.querySelector('#bAusschnitt svg');
+    const lupe=root.querySelector('use[href="#bAusschnitt"]');
+    const {x:x0,y:y0,width:breite,height:hoehe}=ausschnitt.viewBox.baseVal;
+    const bw=ausschnitt.width.baseVal.value,bh=ausschnitt.height.baseVal.value;
     c.save();
-    c.translate(links,oben);
-    c.beginPath();c.rect(0,0,200,228);c.clip();
-    c.scale(200/130,228/148);
-    c.translate(-436,-282);
-    for(let y=70;y<=107;y++)for(let x=109;x<=141;x++){
+    c.translate(lupe.x.baseVal.value,lupe.y.baseVal.value);
+    c.beginPath();c.rect(0,0,bw,bh);c.clip();
+    c.scale(bw/breite,bh/hoehe);
+    c.translate(-x0,-y0);
+    for(let y=Math.floor(y0/4);y<(y0+hoehe)/4;y++)for(let x=Math.floor(x0/4);x<(x0+breite)/4;x++){
       const v=bilder[0].staerke[y*w+x];
       c.fillStyle=v>=16?'#bcf1ff':'#b0d7dc';
       c.globalAlpha=v>=16 ? .65 : .13;

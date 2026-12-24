@@ -138,6 +138,28 @@ module.exports=async function pruefeLage(p,root){
       const [[wa,ha],[wi,hi]]=fotos;
       assert(wa>=1000 && Math.abs(wa/(ha/2)-5/3)<0.01);
       assert(wi>=1000 && Math.abs(wi/hi-5/3)<0.01);
+      // Regressionsprobe für diesen Bildschnitt. Vergleicht helle, warme
+      // Bildpunkte in drei Fenstern, ohne Markierungen oder Vordergrundhelm.
+      const reihen=await q('#bAussen').evaluate(async node=>{
+        const img=new Image();
+        img.src=node.getAttribute('href');
+        await img.decode();
+        const canvas=document.createElement('canvas');
+        canvas.width=250;canvas.height=300;
+        const c=canvas.getContext('2d',{willReadFrequently:true});
+        c.drawImage(img,0,0,250,300);
+        return [0,150].map(y=>[38,105,173].map(x=>{
+          const pixel=c.getImageData(x,y+53,47,56).data;
+          let n=0;
+          for(let i=0;i<pixel.length;i+=4){
+            if(pixel[i]>220&&pixel[i+1]>80&&pixel[i]-pixel[i+2]>90)n++;
+          }
+          return n;
+        }));
+      });
+      for(const [links,mitte,rechts] of reihen){
+        assert.ok(rechts>80&&links<10&&mitte<10,JSON.stringify(reihen));
+      }
       const wand=q('#brand [data-szene="flur"] image');
       const flur=await wand.getAttribute('href');
       assert(await wand.isVisible());
@@ -269,6 +291,7 @@ module.exports=async function pruefeLage(p,root){
       assert(await q('#raumTaste').isDisabled());
       assert(await q('#raumStart').isHidden());
       assert(await q('#messbild').isHidden());
+      assert.match(await q('#blick').innerText(),/00:08/);
       assert.match(await q('#sichtText').innerText(),/offline/);
       assert.match(await q('#zweiBrand').innerText(),/Offline/);
       assert.equal(await q('#einsBrand').innerText(),lang==='de'?'Empfangen':'Received');
@@ -303,6 +326,7 @@ module.exports=async function pruefeLage(p,root){
       assert(await q('.messwert').isHidden());
       await q('[data-akt="0"]').press('ArrowRight');
       await frame(1,'03','dach');
+      assert.match(await q('#sichtText').innerText(),lang==='de'?/Rauch.*mittlere/:/Smoke.*middle/);
       await enter('[data-akt="2"]');
       await frame(2,'08','flur');
       await enter('#zumHof');

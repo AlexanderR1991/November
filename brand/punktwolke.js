@@ -44,6 +44,7 @@ function modellwolke(){
       const eingang=seite===0&&lage===0&&j===1;
       const glas=j>=0&&lage<3&&(eingang||hz>.5)&&hz<2.52;
       if(glas){
+        if(seite===0&&lage===2&&j===1)continue;
         if(r()<.05||eingang)punkt(...pt(u,z,-.14),eingang?55:82);
         continue;
       }
@@ -51,7 +52,11 @@ function modellwolke(){
       let v=licht*(.95+.08*Math.sin(u*4+z*.7)+.035*Math.sin(u*51));
       if(z<.38||hz>3.1||z>9.9)v*=.59;
       if(z>.38&&z<.46||hz<.09||rand<.23)v*=1.24;
-      if(seite===0&&u<4.2&&z>6)v*=1-.56*(z-6)/5;
+      // Ruß oberhalb des rechten Fensters, nach links auslaufend.
+      if(seite===0&&z>8.6){
+        const t=z-8.6,abstand=u-(10.81-.48*t);
+        v*=1-.67*Math.min(1,t)*Math.exp(-abstand*abstand/(1+t));
+      }
       if(r()<.2&&Math.cos(6*u+z*.6)>.86)continue;
       punkt(...pt(u,z),v,6);
     }
@@ -63,11 +68,14 @@ function modellwolke(){
       const a=fenster[j],b=a+1.62,f=3.3*etage;
       const tür=seite===0&&etage===0&&j===1;
       const z=tür ? .14:f+.5,oben=f+2.52;
-      for(const u of [a,b,a+.085,b-.085,a+.81]){
+      const offen=seite===0&&etage===2&&j===1;
+      const pfosten=[a,b,a+.085,b-.085];
+      if(!offen)pfosten.push(a+.81);
+      for(const u of pfosten){
         lin(u,z,u,oben,-.025,u===a+.81?123:204,1.5);
         lin(u,z,u,oben,-.085,91);
       }
-      for(const h of [z,oben-.46,oben,oben+.07])lin(a,h,b,h,-.025,180,1.6);
+      for(const h of (offen?[z,oben,oben+.07]:[z,oben-.46,oben,oben+.07]))lin(a,h,b,h,-.025,180,1.6);
       if(!tür)for(let k=0;k<6;k++)lin(a-.13,z-k*.022,b+.13,z-k*.022,.18,228);
       for(let i=0;i<95;i++)punkt(...pt(a+1.62*r(),z,.2*r()),191);
     }
@@ -214,7 +222,8 @@ function scanPuffer(wolke,w,h,farbe=wolke.farbe){
 // Pro 4 × 4 Bildpixel speichert der Tiefenpuffer den vordersten Rücklauf.
 // Die geschlossene Gebäudehülle verhindert Durchblicke zwischen Abtastpunkten.
 function kamerasicht(wolke,cx,cz){
-  const {xyz,n}=wolke,w=240,h=168,f=150;
+  // Beide entzerrten Bildfelder umfassen in der Ausgangslage alle drei Fenster.
+  const {xyz,n}=wolke,w=328,h=198,f=150;
   const zbild=new Float32Array(w*h).fill(Infinity);
   const bildort=new Int32Array(n).fill(-1), sichtbar=new Uint8Array(n);
   for(let i=0;i<n;i++){
