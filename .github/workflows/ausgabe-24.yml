@@ -1,49 +1,134 @@
-name: November 24 · geprüfte Pages-Dateien bereitstellen
+name: November 24 · Wiedergabe in beiden Sprachen live prüfen
 on:
   push:
     branches: ['release/november-24-20261224']
     paths: ['.github/workflows/ausgabe-24.yml']
-permissions:
-  actions: read
-  contents: write
+permissions: {}
 jobs:
-  prepare:
-    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted && github.event.before == '60e79fca9652d4ea086ec573b850306ccc6b1dc4'
+  compare:
+    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Geprüftes Archiv aus Lauf 51472345665 verifizieren und ausschließlich Dateiobjekte bereitstellen
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Öffentliche Seiten und Downloads prüfen
+        run: |
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          const {createHash}=require('node:crypto');
+          const root='https://alexanderr1991.github.io/November/';
+          const expected={".nojekyll":{"sha":"8b137891791fe96927ad78e64b0aad7bded08bdc","size":1},"November-Entscheidungsvorlage.pdf":{"sha":"d993d281bfa008c6280f0cd9afd308dc477bbef7","size":124867},"November-Halt-finden-Eilenburg.pdf":{"sha":"f66c48a2bede5a52a6476e113523fe3a8d752bfd","size":1179486},"November-Quellcode.zip":{"sha":"cb2b35d3488a71e4c9af68a8b2444a05a2d1a58d","size":6604536},"November-Soforthilfe-Deutschland.pdf":{"sha":"2c749e8388a59e68fd3842432f850d44ea0b03da","size":65074},"November-Soforthilfe-Eilenburg.pdf":{"sha":"ea35c6fd5af0c8befa8a43cbd0c1f69f1e34d408","size":65693},"November-Vision.pdf":{"sha":"2d3d4b9000d128498dfbc8fd82d4cb3c8342ae29","size":253937},"November-Visionspapier.pdf":{"sha":"7324b0013ac3e6a9e80907ba3c32335886e1b2ac","size":276707},"November.html":{"sha":"b7f99eeab3fe2b3fa22d4bdf2b13a51d8fb170f6","size":592568},"angebot/index.html":{"sha":"27c648319369922c509aabdf347683ff32aa5f7c","size":36194},"aufmerksamkeit/index.html":{"sha":"397f4bc0d674743aaf94f4df9e1ae95e57df5701","size":20686},"ausbau/index.html":{"sha":"d00815f5337dc875019283ed1dbbb896724704e3","size":123922},"einsatz/index.html":{"sha":"3c784a6b5d249b21d61f416b3f92b8baeed5bf2c","size":95369},"feuerwehr.html":{"sha":"5561895abf52f7416ae903b7b4a7300e8c4224e5","size":19332},"forschung/index.html":{"sha":"5c7ed1e3339c8dd6306266fac293e3b874728434","size":34701},"fragen.en.tsv":{"sha":"2f2b73315e98085581b8692f21543db33f1b08f3","size":81704},"fragen.tsv":{"sha":"4facf23f68c9c05674eb662ea6fd92b0d07ec24f","size":91490},"index.html":{"sha":"669fbee077bf88634a57a78d56967521d36f3326","size":4104073},"labor.html":{"sha":"7f920462ddfedb666da90efff54351def5323522","size":641855},"medizin/index.html":{"sha":"c21e84fde06198cd89e043768756d52990f8f8c2","size":75706},"militaer/index.html":{"sha":"c6541e173076680bb11724dae5282684cb53ce8c","size":78489},"schrift/cormorant-garamond.txt":{"sha":"507d70f4565352dbfcf2dfc9b42eb092b57c0be8","size":4387},"schrift/inter.txt":{"sha":"21f6aff961064c2e429f570995e446bcdd555422","size":4377},"soforthilfe/index.html":{"sha":"139c6bf4e5aeee18d1a05cb825f70501c0a1cafb","size":20612},"teilen.png":{"sha":"7bec1c56020015479b307611208c7fd7d8d01acb","size":405717},"vision/index.html":{"sha":"32d7b214c187fa961d9fde35a4e13238a2a6c7c4","size":140170},"wache/LICENSE":{"sha":"a3bc09d0c76363dee8781647c7479b21b23027f6","size":1071}};
+          const queue=Object.keys(expected).filter(p=>p!=='.nojekyll');
+          async function work(){
+            while(queue.length){
+              const path=queue.shift(), info=expected[path];
+              const url=root+path.replace(/index\.html$/,'');
+              for(let i=0;i<4;i++){
+                try{
+                  const r=await fetch(url+(i?'?release=b58cd6ea2':''),{cache:'no-store',signal:AbortSignal.timeout(20000)});
+                  assert.equal(r.status,200);
+                  const bytes=Buffer.from(await r.arrayBuffer());
+                  assert.equal(bytes.length,info.size);
+                  assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),info.sha);
+                  console.log('LIVE',path,r.status,bytes.length,'OK');
+                  break;
+                }catch(e){if(i===3)throw e;await new Promise(r=>setTimeout(r,6000))}
+              }
+            }
+          }
+          Promise.all(Array.from({length:4},work)).catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Alle 18 neuen Aufnahmen in Chrome prüfen, inklusive Abbruch bei Korrektur
         run: |
           set -eu
-          gh api repos/AlexanderR1991/November/actions/artifacts/17721583455/zip > "$RUNNER_TEMP/November.zip"
-          cd "$RUNNER_TEMP"
-          echo '7437c633f1898e672b8119f565b409cee80e2eec388dab5b1ff44acad7da4623  November.zip' | sha256sum --check
-          python3 - <<'PY'
-          # Only the approved public pages. No checkout, no execution of archive
-          # files, no branch updates and no deployment by the workflow.
-          from base64 import b64encode
-          from hashlib import sha256, sha1
-          from subprocess import check_output
-          from zipfile import ZipFile
-          from json import dumps, loads
-          files = [".nojekyll","November-Entscheidungsvorlage.pdf","November-Halt-finden-Eilenburg.pdf","November-Quellcode.zip","November-Soforthilfe-Deutschland.pdf","November-Soforthilfe-Eilenburg.pdf","November-Vision.pdf","November-Visionspapier.pdf","November.html","angebot/index.html","aufmerksamkeit/index.html","ausbau/index.html","einsatz/index.html","feuerwehr.html","forschung/index.html","fragen.en.tsv","fragen.tsv","index.html","labor.html","medizin/index.html","militaer/index.html","schrift/cormorant-garamond.txt","schrift/inter.txt","soforthilfe/index.html","teilen.png","vision/index.html","wache/LICENSE"]
-          old = {".nojekyll":"8b137891791fe96927ad78e64b0aad7bded08bdc","November-Entscheidungsvorlage.pdf":"845d651a18542fd7079fee270b0a432f9a7e69b7","November-Halt-finden-Eilenburg.pdf":"f66c48a2bede5a52a6476e113523fe3a8d752bfd","November-Quellcode.zip":"6c8cc81b658aee8d01119d2595d33ae778762bfa","November-Soforthilfe-Deutschland.pdf":"2c749e8388a59e68fd3842432f850d44ea0b03da","November-Soforthilfe-Eilenburg.pdf":"ea35c6fd5af0c8befa8a43cbd0c1f69f1e34d408","November-Vision.pdf":"3ae49dac9031b41133e25c596a3da26b0081a1b1","November-Visionspapier.pdf":"858b70af1c89c2245d40750c66da052ca1e44bbd","November.html":"b7f99eeab3fe2b3fa22d4bdf2b13a51d8fb170f6","angebot/index.html":"27c648319369922c509aabdf347683ff32aa5f7c","aufmerksamkeit/index.html":"397f4bc0d674743aaf94f4df9e1ae95e57df5701","ausbau/index.html":"d00815f5337dc875019283ed1dbbb896724704e3","einsatz/index.html":"3c784a6b5d249b21d61f416b3f92b8baeed5bf2c","feuerwehr.html":"5561895abf52f7416ae903b7b4a7300e8c4224e5","forschung/index.html":"5c7ed1e3339c8dd6306266fac293e3b874728434","fragen.en.tsv":"2f2b73315e98085581b8692f21543db33f1b08f3","fragen.tsv":"4facf23f68c9c05674eb662ea6fd92b0d07ec24f","index.html":"e55ca6221f4a3b87348e8390bf5c7fb07769b027","labor.html":"7f920462ddfedb666da90efff54351def5323522","medizin/index.html":"c21e84fde06198cd89e043768756d52990f8f8c2","militaer/index.html":"c6541e173076680bb11724dae5282684cb53ce8c","schrift/cormorant-garamond.txt":"507d70f4565352dbfcf2dfc9b42eb092b57c0be8","schrift/inter.txt":"21f6aff961064c2e429f570995e446bcdd555422","soforthilfe/index.html":"139c6bf4e5aeee18d1a05cb825f70501c0a1cafb","teilen.png":"7bec1c56020015479b307611208c7fd7d8d01acb","vision/index.html":"32d7b214c187fa961d9fde35a4e13238a2a6c7c4","wache/LICENSE":"a3bc09d0c76363dee8781647c7479b21b23027f6"}
-          verified = {"November-Quellcode.zip":"cb2b35d3488a71e4c9af68a8b2444a05a2d1a58d","index.html":"669fbee077bf88634a57a78d56967521d36f3326","November.html":"b7f99eeab3fe2b3fa22d4bdf2b13a51d8fb170f6","angebot/index.html":"27c648319369922c509aabdf347683ff32aa5f7c","feuerwehr.html":"5561895abf52f7416ae903b7b4a7300e8c4224e5"}
-          with ZipFile('November.zip') as archive:
-              hashes = {p: d for d,p in (s.split('  ',1) for s in archive.read('SHA256SUMS').decode().splitlines())}
-              for path in files:
-                  filename = 'November/' + path
-                  data = archive.read(filename)
-                  assert sha256(data).hexdigest() == hashes[filename]
-                  oid = sha1(b'blob %d\0'%len(data) + data).hexdigest()
-                  if path in verified:
-                      assert verified[path] == oid, path
-                  if oid != old[path]:
-                      assert path in ['index.html','November-Quellcode.zip','November-Vision.pdf','November-Visionspapier.pdf','November-Entscheidungsvorlage.pdf'], path
-                      obj = dumps(dict(content=b64encode(data).decode(),encoding='base64')).encode()
-                      uploaded = loads(check_output(['gh','api','repos/AlexanderR1991/November/git/blobs','--input','-'], input=obj))
-                      assert oid == uploaded['sha']
-                  print('PAGES24',oid,len(data),path,flush=True)
-          PY
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          export CHROMIUM="$(command -v google-chrome)"
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          const {createHash}=require('node:crypto');
+          const mp3={"de-visier":"d55777336405358e3adbad2e64850a8366237e52","en-visier":"448bc8d05e76f8e4b25bfd58bfff624a02b820cd","de-drohne":"0df3ed0e63fa1adddee282404e91717c8e7d4d81","en-drohne":"1d3a1f94ac172a93a8f2f280978c7112b5162f90","de-korrektur":"95c6d6c1e653d2d01dc83ae0977909998e716172","en-korrektur":"ba7ee9ab07a4f6411e2b40ea7c50b4c18dd16feb","de-berg":"5d4e3dcaa271bdd5554de4a0dd3429756ac46295","en-berg":"84db02ecf05608aba506d5d6f16a2cbe591c9a2e","de-brand":"0f37471725e057a05befd00bd02034ba9623b593","en-brand":"fa0eb09b5b28d184152eb3dbde9941f6dcf76416","de-rettung":"8ce94c91069446e90613ac08064f45352373a791","en-rettung":"4542ddee223f1df37304f04660764b442aac6ab6","de-thw":"8f8fbcd29338a058c012c9ab89c2a681be63e1ab","en-thw":"852a465c86869fa4ba1b8998689a6cd94b782baa","de-polizei":"faa0f749d42c4b29e9801758317370eb6c214794","en-polizei":"f277cd379d684c7559574896f76360fb20a11480","de-see":"275d45afdd354e582f7c8a1ba02a9db46d61c152","en-see":"11cc3879a1c902a20d07694b5efd520811047de9"};
+          const {chromium}=require('playwright');
+          const root='https://alexanderr1991.github.io/November/';
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
+            try{
+              await Promise.all([[390,'de'],[390,'en'],[1366,'de'],[1366,'en']].map(async ([width,lang])=>{
+                const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+                const errors=[];
+                p.on('pageerror',e=>errors.push(e.message));
+                p.setDefaultTimeout(15000);
+                await p.addInitScript(()=>{
+                  const start=HTMLMediaElement.prototype.play;
+                  window.heard=[];
+                  HTMLMediaElement.prototype.play=function(){
+                    const clip={source:this.src,started:false,finished:false};
+                    window.heard.push(clip);
+                    window.currentAudio=this;
+                    this.addEventListener('playing',()=>{clip.started=true;clip.duration=this.duration},{once:true});
+                    this.addEventListener('ended',()=>{clip.finished=true},{once:true});
+                    return start.call(this);
+                  };
+                });
+                const hear=async(button,id)=>{
+                  const source=button.locator('xpath=..');
+                  const script={"drohne":{"de":"Die Einsatzleitung vermutet Fenster B. Im Drohnenbild verdeckt Rauch die Hand.","en":"Command suspects window B. Smoke hides the hand in the drone footage."},"visier":{"de":"Fenster B unbestätigt. Vor acht Sekunden hatte ich die Hand im Bild.","en":"Window B unconfirmed. I last saw the hand eight seconds ago."},"korrektur":{"de":"Korrektur der Einsatzleitung. Zuordnung zu Fenster B zurückgezogen. Trupp zwei ist offline.","en":"Correction from command. The match to window B has been withdrawn. Crew two is offline."},"brand":{"de":"Die Gästeliste stimmt. Mir fehlt die Nachtschicht. Wer hat die Leute aus der Wäscherei gesehen?","en":"The guest list checks out. I’m missing the night shift. Has anyone seen the laundry crew?"},"polizei":{"de":"Ich hab noch mal hingehört. Ihr Vater soll wissen, dass sie lebt. Die Adresse soll er nicht erfahren.","en":"I listened again. She wants her father to know she’s alive. She doesn’t want him to have her address."},"thw":{"de":"Ich hab beide Karten verglichen. Euer Sammelplatz liegt mitten in der Rückhaltefläche West.","en":"I checked both maps. Your assembly point is right in the middle of the western flood storage area."},"rettung":{"de":"Moment. Acht Uhr zehn kam die Tochter rein. Da sprach er schon so. Der Beginn ist offen.","en":"Wait. His daughter got there at eight ten. His speech had already changed. Onset unknown."},"berg":{"de":"Ja, der Punkt bewegt sich. Aber sein Begleiter sagt, er hat beide Handys.","en":"Yes, the dot’s moving. But his hiking partner says he’s carrying both phones."},"see":{"de":"Die Zahl stimmt. Die Besatzung vielleicht nicht. Einer sagt, er kam vom Nachbarboot.","en":"The numbers match. The crew might not. One says he came from the other boat."}};
+                  const quote=await (['visier','drohne','korrektur'].includes(id)?p.locator('#brandwort'):source.locator('blockquote')).innerText();
+                  assert.equal(quote.trim().slice(1,-1),script[id][lang]);
+                  const n=await p.evaluate(()=>window.heard.length);
+                  await button.scrollIntoViewIfNeeded();
+                  await button.click();
+                  await p.waitForFunction(n=>window.heard.length===n+1&&window.heard[n].finished,n);
+                  const clip=await p.evaluate(()=>window.heard.at(-1));
+                  assert(clip.started&&clip.source.startsWith('data:audio/mpeg;base64,')&&clip.duration>1&&clip.duration<10);
+                  const data=Buffer.from(clip.source.split(',')[1],'base64');
+                  assert.equal(createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex'),mp3[lang+'-'+id]);
+                  assert.equal(await button.getAttribute('data-spielt'),null);
+                  console.log('NOVEMBER',width,lang,id,clip.duration,'OK');
+                };
+                const q=s=>p.locator(s);
+                const go=s=>q(s).press('Enter');
+                const response=await p.goto(root+'?lang='+lang+'&release=b58cd6ea2#brand',{waitUntil:'load'});
+                assert.equal(response.status(),200);
+                assert.equal(await q('#brand').getAttribute('data-bild'),'2');
+                assert((await q('#bKontur').textContent()).includes('B?'));
+                assert(await q('#bKontur').isVisible());
+                assert.equal(await p.evaluate(()=>window.heard.length),0);
+                assert.equal(await q('#brand select').inputValue(),'studio');
+                await go('#raumStart');
+                assert(await q('#raumBild').isVisible());
+                await go('#raumEnde');
+                await go('[data-akt="0"]');
+                assert(await q('#brandTon').isHidden());
+                assert.equal(await p.evaluate(()=>window.heard.length),0);
+                await go('[data-akt="2"]');
+                await q('#brandTon').scrollIntoViewIfNeeded();
+                await q('#brandTon').click();
+                await p.waitForFunction(()=>window.heard.at(-1)?.started);
+                await go('#weiterBrand');
+                assert.equal(await q('#brandTon').getAttribute('data-spielt'),null);
+                assert(await p.evaluate(()=>window.currentAudio.paused&&!window.currentAudio.hasAttribute('src')));
+                assert(await q('#bKontur').isHidden());
+                assert.match(await q('#zweiBrand').innerText(),/offline/i);
+                for(const [i,id] of [[1,'drohne'],[2,'visier'],[3,'korrektur']]){
+                  await go('[data-akt="'+i+'"]');
+                  assert.match(await q('#sprechrolle').innerText(),/November/i);
+                  await hear(q('#brandTon'),id);
+                }
+                await go('#stimme > summary');
+                const stories=q('.stimmen details');
+                const ids=['brand','polizei','thw','rettung','berg','see'];
+                assert.equal(await stories.count(),ids.length);
+                for(const [i,id] of ids.entries()){
+                  const story=stories.nth(i);
+                  if(!await story.evaluate(el=>el.open))await story.locator('summary').press('Enter');
+                  await hear(story.locator('button'),id);
+                  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                }
+                assert.equal(await p.evaluate(()=>window.heard.length),10);
+                assert.deepEqual(errors,[]);
+                console.log('VISIER',width,lang,'Hof, 3D, Drohne, Visier, Abbruch, Korrektur und alle sechs Einsatzbeispiele OK');
+                await p.close();
+              }));
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
