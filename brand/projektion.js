@@ -97,9 +97,10 @@ function visierProbe(){
           kante([4.7,y,0],[4.7,y,2.7],eis,2);
         }
       }
-      for(const z of [.85,2.05])kante([4.7,3.2,z],[4.7,4.8,z],gold,3.2);
-      for(const y of [3.2,4,4.8])kante([4.7,y,.85],[4.7,y,2.05],gold,3);
-      const p=punkt([4.7,4.8,.85]);ring(p,gold);wort(p[0]-12,p[1]-14,'P',gold,'right');
+      // P sitzt vom Hof aus links. Innen ist es der nähere Pfosten.
+      for(const z of [.5,2.52])kante([4.7,3.19,z],[4.7,4.81,z],gold,3.2);
+      for(const y of [3.19,4.81])kante([4.7,y,.5],[4.7,y,2.52],gold,3);
+      const p=punkt([4.7,3.19,.5]);ring(p,gold);wort(p[0]+12,p[1]-14,'P',gold);
       ring([flur,300],eis);
       wort(flur,273,'V₁',eis,flur<85?'left':'center');
       wort(970,284,'V₂ →',eis,'right');
@@ -116,7 +117,7 @@ function visierProbe(){
   zeichne();
 }
 
-const zimmer214={vorn:1.46,hinten:3.20,links:4.75,rechts:2.10,hoch:2.45};
+const zimmer214={vorn:1.46,hinten:3.20,links:4.75,rechts:2.10,hoch:2.7};
 function flurbild(gier=0,neigung=0,rollen=0){
   // Näherung fürs Standbild. Der Fluchtpunkt des Gangs liegt bei (158,345).
   // Zwei Koordinaten und die angenommene Brennweite ergeben Nick- und Gierwinkel.
@@ -198,9 +199,12 @@ function raumHinweis(){
     }
   }
   const fenster=(y,z)=>[hinten,y,z];
-  for(const z of [.85,1.77,2.07])spur([fenster(4.57,z),fenster(3.37,z)],licht,1.48,.82);
-  for(const y of [4.57,3.97,3.37])spur([fenster(y,.85),fenster(y,y===3.97?1.77:2.07)],licht,1.35,.78);
-  spur([[3.12,4.61,.85],[3.12,3.33,.85]],fern,1.25,.68);
+  // Offenes Fenster wie im Hofbild. Der Flügel liegt an der nahen Laibung.
+  for(const z of [.5,2.52])spur([fenster(4.64,z),fenster(3.02,z)],licht,1.48,.82);
+  for(const y of [4.64,3.02])spur([fenster(y,.5),fenster(y,2.52)],licht,1.35,.78);
+  spur([[3.12,4.68,.5],[3.12,2.98,.5]],fern,1.25,.68);
+  for(const z of [.5,1.84,2.52])spur([fenster(3.02,z),[2.62,3.04,z]],eis,1.22,.64);
+  spur([[2.62,3.04,.5],[2.62,3.04,2.52]],eis,1.25,.67);
   // Aufrechter Stellvertreter der früheren Sichtung, keine rekonstruierte Pose.
   const x=2.92,y=3.85;
   const ring=r=>Array.from({length:97},(_,i)=>{
@@ -218,7 +222,8 @@ function raumHinweis(){
     [40,188],[43,196],[44,188],[47,193],[46,184],[49,188],[46,177],[44,173],
     [43,156],[40,149],[25,122],[19,111],[16,94],[19,82],[17,64],[16,45],[18,33],
     [16,8],[23,4],[24,1],[9,1],[7,8],[5,32],[3,42],[-1,67],[-4,43],[-5,29],[-6,6],[-8,1],[-18,1]];
-  const profil=figur.map(([a,h])=>[x+a*.008,y-a*.006,h/100]);
+  // Gegenblick zum Hofbild. Die dort rechts erhobene Hand erscheint hier links.
+  const profil=figur.map(([a,h])=>[x-a*.008,y+a*.006,h/100]);
   spur(profil,gold,1.72,.76,'#ffb251');
   // Das Referenzbild bleibt durchgehend sichtbar. Auslauf vor Schlauch,
   // Türrahmen und Atemschutzmaske. Die Gesamtfläche bleibt frei von Füllungen.

@@ -145,6 +145,14 @@ function raumbild(root){
       }
       if(mitHelm)sensor(h,f,false,vor);
     }
+    // Die Aufnahme zeigt Feuer im Nachbarfenster. Nur im festen
+    // Fassadenvergleich, getrennt von den vermessenen Punkten und Maßen.
+    if(!vor&&modus==='fenster'&&(mitHelm||mitDrohne&&b>0)){
+      const [x,y]=ort([5.62,0,8.11]),farbe='#ff9461';
+      linie([x+4,y-15],[x+4,y+15],farbe,3);
+      linie([x+4,y],[x+36,y],farbe,2);
+      textmarke(x+46,y+8,t('Flammen','Flames'),farbe);
+    }
     if(!p)return;
     const fuss=ort([0,0,0]);
     if(vor||modus==='fenster'||(neigung<44&&zoom<1.6)){

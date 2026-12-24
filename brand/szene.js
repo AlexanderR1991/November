@@ -7,16 +7,16 @@
     [0,t('Helmkamera · Hof','Helmet cam · Courtyard'),t('2. OG · Fenster offen','Floor 02 · Open window'),
      t('November · KI-Bildanalyse','November · AI image analysis'),
      t('Eine Hand im Rauch. Eine zweite am Sims.','One hand in the smoke. Another on the sill.'),
-     t('Die Helmkamera des Feuerwehrmanns erfasst das mittlere Fenster im zweiten Stock. Die KI markiert die Umrisse beider Hände. Ob sie zu einer oder zwei Personen gehören, bleibt offen.','The firefighter’s helmet camera captures the middle window on the second floor. AI marks the outlines of both hands. It’s unclear whether they belong to one person or two.')],
+     t('Die Helmkamera des Feuerwehrmanns zeigt drei Fenster im zweiten Stock. Rechts schlagen Flammen hoch. Rauch zieht nach links. Im offenen Fenster in der Mitte markiert die KI zwei Hände. Ob sie zu einer Person gehören, bleibt offen.','The firefighter’s helmet camera shows three second-floor windows. Flames rise on the right. Smoke drifts left. AI marks two hands at the open middle window. They may belong to one person or two.')],
     [3,t('Drohne · Fassade','Drone · Façade'),t('Sichtkontakt verloren','Visual contact lost'),
      t('November · Meldung der Einsatzleitung','November · Report from command'),
      zitat('drohne'),
-     t('Der Rauch verdeckt die Hand. Die untere Fensterecke ist in beiden Bildern sichtbar. Ihre Position im 3D-Modell passt zu Fenster B im Plan.','Smoke hides the hand. Both cameras can still see the bottom corner of the window. Its position in the 3D model matches window B on the plan.')],
+     t('Vom rechten Fenster zieht Rauch vor die mittlere Öffnung. Die erhobene Hand ist verdeckt. Auch am Sims ist keine Hand mehr zu sehen. Die linke untere Ecke bleibt sichtbar. Im Plan könnte das Fenster B sein.','Smoke from the right window drifts across the middle opening, hiding the raised hand. No hand is visible on the sill either. The bottom left corner is still in view. This could be window B on the plan.')],
     [8,...['blick','beleg','sprechrolle','brandwort','sichtText'].map(id=>el(id).textContent)],
-    [12,t('Visier · Innen','Visor · Inside'),t('Fenster unklar','Window uncertain'),
+    [12,t('Standbild · 00:08','Still frame · 00:08'),t('Fenster unklar','Window uncertain'),
      t('November · Korrektur','November · Correction'),
      zitat('korrektur'),
-     t('Ich blende Raum und Hinweis aus. Das Hofbild bleibt mit Uhrzeit im Bericht. Trupp 2 ist offline. Ob die Korrektur dort ankam, weiß ich nicht.','I’ve removed the room and the cue from your visor. The time-stamped courtyard image stays on record. Crew 2 is offline. I can’t confirm they got the correction.')]
+     t('Im selben Flurbild siehst du, wie ich den Hinweis zurücknehme. Das Hofbild bleibt mit Uhrzeit im Bericht. Trupp 2 ist offline. Ob die Korrektur dort ankam, weiß ich nicht.','The same corridor frame shows the cue being removed. The time-stamped courtyard image stays on record. Crew 2 is offline. I can’t confirm they got the correction.')]
   ];
   const distribution=[
     t(['Prüft Bild','Wartet','Wartet'],['Checking image','Waiting','Waiting']),
@@ -77,8 +77,8 @@
       info=t('Raumhinweis ausgeschaltet. Das Hofbild zeigt die Hand vor acht Sekunden. Die aktuelle Position bleibt offen.','Room overlay off. The courtyard image shows the hand eight seconds ago. The current position is unknown.');
       beleg=t('Einblendung aus','Overlay off');
     }else if(original&&shot!==3){
-      info=t(['Zwei Hände im mittleren Fenster. Vergleiche die Aufnahme mit den Markierungen der KI.','Die Drohne blickt von oben auf die Fassade. Rauch verdeckt die Hand. Die Fensterecke bleibt sichtbar.','Du siehst die Tür zu Zimmer 214. Die Wand verdeckt das Fenster.'],
-        ['Two hands in the middle window. Compare the image with the AI markings.','The drone looks down at the façade. Smoke hides the hand. The window corner is still visible.','You can see the door to room 214. The wall blocks your view of the window.'])[shot];
+      info=t(['Rechts brennt es. In der Mitte siehst du eine Hand oben im Rauch und eine zweite unten am Sims. Links bleibt das Fenster dunkel.','Von oben siehst du den Rauch vom rechten Fenster nach links ziehen. Am mittleren Fenster sind noch der offene Flügel und der Sims zu erkennen.','Rechts ist die Tür zu Zimmer 214. Weiter vorn im Flur siehst du Feuer. Unter der Decke steht Rauch. Von hier aus kannst du das Fenster nicht sehen.'],
+        ['Flames on the right. In the middle window, one hand is raised in the smoke and another grips the sill. The left window is dark.','From above, smoke drifts left from the burning window on the right. The open casement and sill of the middle window are still visible.','The door to room 214 is on your right. Flames are visible farther down the hall, with smoke below the ceiling. You can’t see the window from here.'])[shot];
       beleg=t('Ohne Markierung','No markings');
     }
     zeige('sichtText',info);

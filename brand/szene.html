@@ -7,7 +7,7 @@
           <button type="button" class="minor" id="bildGross" aria-haspopup="dialog" aria-controls="visierRahmen" hidden>{{gross}} [[Großansicht|Expand]]</button>
         </div>
         <h2 id="brandTitel">[[Wir erweitern die Sinne des Menschen.|We extend the human senses.]]</h2>
-        <p class="brandvorspann">[[Du kniest vor Zimmer 214. Vor acht Sekunden hat eine Helmkamera im Hof eine Hand am Fenster erfasst. Welches Fenster war es?|You’re kneeling outside room 214. Eight seconds ago, a helmet camera in the courtyard caught a raised hand at a window. Which window was it?]]</p>
+        <p class="brandvorspann">[[Du kniest vor Zimmer 214. Draußen erfasst eine Helmkamera eine Hand am Fenster. Welches Fenster gehört zu dieser Tür?|You’re kneeling outside room 214. A helmet camera in the courtyard picks up a hand at a window. Which window goes with this door?]]</p>
       </div>
       <figure class="helm">
         <img alt="" width="1402" height="1122" src="data:image/jpeg;base64,@helm@">
@@ -101,9 +101,9 @@
           <h3 id="raumTitel">[[Was sehen beide Kameras?|What can both cameras see?]]</h3>
           <p id="scanTipp">[[Zieh am Gebäude, um es zu drehen. Mit zwei Fingern oder + und − zoomst du. Schalte die Kameras einzeln zu.|Drag to rotate. Pinch or use + and − to zoom. Switch each camera on or off.]]</p>
           <div id="stereoText">
-          <p id="sichtTitel">[[Weiß leuchtet, was beide Kameras sehen. Dreh das Haus um. Auf der Rückseite bleibt nur das dunkle Bestandsmodell.|White points appear in both views. Turn the building around. On the far side, only the dark reference model remains.]]</p>
+          <p id="sichtTitel">[[Weiß markiert, wo sich beide Sichtfelder im Modell überschneiden. Rauch kann dort im Foto die Sicht verdecken. Dreh das Haus, um die dunkle Rückseite zu sehen.|White marks where the cameras’ fields of view overlap in the model. Smoke can obscure those areas in the photos. Rotate the building to see the dark rear wall.]]</p>
           <p class="gemeinsam">[[Gemeinsame Modellpunkte|Shared model points]] <b id="punktPaar"></b></p>
-          <p>[[P ist die linke untere Fensterecke. Verschiebe die Drohne und beobachte, wie sich die Überlappung verändert.|P is the lower left corner of the window. Move the drone and watch the overlap change.]]</p>
+          <p>[[Vom Hof aus liegt P unten links am mittleren Fenster. Verschiebe die Drohne und beobachte, wie sich die Überlappung verändert.|P is the bottom left corner of the middle window as seen from the courtyard. Move the drone and watch the overlap change.]]</p>
           <dl class="raumDaten">
             <div><dt>[[Versatz d|Disparity d]]</dt><dd id="versatz"></dd></div>
             <div><dt>[[Tiefe Z|Depth Z]]</dt><dd id="fensterTiefe"></dd></div>
@@ -125,7 +125,7 @@
         <div aria-live="polite" aria-atomic="true" id="brandsatz">
           <div class="sprechrolle" id="sprechrolle">[[November · Letzte Sichtung|November · Last sighting]]</div>
           <h3 id="kurzmeldung">[[Person in Fenster <span class="stockwerk">2. Stock</span> vermutet|Possible person at window, floor 2]]</h3>
-          <p id="sichtText">[[Im Hofbild war vor acht Sekunden eine Hand zu sehen. Die Linien zeigen, wo das Zimmer liegen könnte. Die leuchtende Kontur markiert die frühere Sichtung am Fenster. Wo die Person jetzt ist, bleibt offen.|A hand appeared in the courtyard image eight seconds ago. The lines estimate where the room might be. The glowing outline represents the earlier sighting at the window. The person’s current location is unknown.]]</p>
+          <p id="sichtText">[[Weiter vorn im Flur siehst du Flammen. Rauch hängt unter der Decke. Rechts hinter der Wand könnte das Fenster aus dem Hofbild liegen. Die Kontur steht für die Sichtung vor acht Sekunden. Wo die Person jetzt ist, bleibt offen.|Flames are visible farther down the hall. Smoke hangs below the ceiling. The window in the courtyard image may be behind the wall on your right. The outline marks the sighting eight seconds ago. The person’s current position is unknown.]]</p>
         </div>
         <div class="tonzeile">
           <button type="button" id="brandTon" class="minor" hidden>{{ton}} [[Anhören|Listen]]</button>
@@ -187,13 +187,13 @@
             <p class="gleichung">|∇I| ≈ ½ √(Δx² + Δy²)</p>
           </div>
           <div><h3>[[02 · Die Ecke verorten|02 · Locate the corner]]</h3>
-            <p>[[Im Modell sind beide Kameras kalibriert. Position und Blickrichtung sind bekannt. In den ausgerichteten Bildern verschiebt sich P um d Pixel entlang der Kamerabasis. Mit dem Kameraabstand B und der Brennweite f in Pixeln ergibt sich die Tiefe Z.|The model uses calibrated cameras with known positions and orientations. In the aligned images, P shifts by d pixels along the line between the cameras. Camera spacing B and focal length f in pixels give the depth Z.]]</p>
+            <p>[[Die Fotos zeigen Ausschnitte. Für die Rechnung verwenden wir zwei virtuelle, kalibrierte Kameras. Position und Blickrichtung sind bekannt. In den ausgerichteten Bildern verschiebt sich P um d Pixel entlang der Kamerabasis. Mit dem Kameraabstand B und der Brennweite f in Pixeln ergibt sich die Tiefe Z.|The photos are cropped views. The calculation uses two virtual calibrated cameras with known positions and orientations. In the aligned images, P shifts by d pixels along the line between the cameras. Camera spacing B and focal length f in pixels give the depth Z.]]</p>
             <p class="gleichung">Z = f · B / d &nbsp;·&nbsp; f = 600 px</p>
             <p>[[P liegt im Modell 270 Pixel über der Bildmitte der waagerechten Helmkamera, die 1,70 m über dem Hof sitzt.|In the model, P is 270 pixels above the centre of the level helmet camera’s image. The camera is 1.70 m above ground.]]</p>
             <p class="gleichung">[[H = 1,70 m + 270 · Z / 600|H = 1.70 m + 270 · Z / 600]]</p>
           </div>
           <div><h3>[[03 · Den Ort einordnen|03 · Add context]]</h3>
-            <p>[[Erst der Abgleich im selben Koordinatensystem verbindet die Ecke mit Fenster B im Plan. Die Uhrzeit gehört zur Hand im Hofbild. Das Drohnenbild ergänzt den Ort, die Sichtung bleibt acht Sekunden alt. Bei der Korrektur um 00:12 verschwindet die Zuordnung aus dem Visier.|Only a shared coordinate system lets the plan link the corner to window B. The timestamp belongs to the hand in the courtyard view. The drone adds location context. The sighting is still eight seconds old. At 00:12, the correction removes the match from the visor.]]</p>
+            <p>[[Erst der Abgleich im selben Koordinatensystem verbindet die Ecke mit Fenster B im Plan. Die Drohne liefert einen zweiten Blick auf den Rahmen. Die letzte Sichtung der Hand stammt aus dem Hofbild von 00:00. Im Visier bei 00:08 ist sie acht Sekunden alt. Bei der Korrektur um 00:12 verschwindet die Zuordnung aus dem Visier.|Only a shared coordinate system lets the plan link the corner to window B. The drone adds a second view of the frame. The hand was last seen in the courtyard image at 00:00. At 00:08 that sighting is eight seconds old. At 00:12, the correction removes the match from the visor.]]</p>
             <p class="gleichung">Δt = 00:08 − 00:00 = 8 s</p>
           </div>
         </div>
