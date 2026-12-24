@@ -145,5 +145,6 @@ mkdirSync('../dist/militaer',{recursive:true});
 writeFileSync('../dist/index.html',html(false));
 writeFileSync('../dist/militaer/index.html',html(true));
 
-// Einmaliger Import des öffentlichen Satellitenausschnitts für den PR.
+// Zweiter Maßstab für die Hügellandschaft und der feinere Mulde-Ausschnitt.
+await import('./relief-import.mjs');
 await import('./satellit-import.mjs');

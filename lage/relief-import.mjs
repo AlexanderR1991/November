@@ -4,8 +4,8 @@
 // funded by the European Union - EU-DEM layers. https://registry.opendata.aws/terrain-tiles/
 import {gunzipSync,deflateSync} from 'node:zlib';
 import assert from 'node:assert/strict';
-const tiles = new Map();
-for (const lat of [50,51]) for (const lon of [12,13]) {
+const tiles=new Map();
+for(const lat of [50,51])for(const lon of [11,12,13,14,15]){
   const name='N'+lat+'E0'+lon;
   const url='https://s3.amazonaws.com/elevation-tiles-prod/skadi/N'+lat+'/'+name+'.hgt.gz';
   const r=await fetch(url,{signal:AbortSignal.timeout(30000),redirect:'error'});
@@ -14,19 +14,22 @@ for (const lat of [50,51]) for (const lon of [12,13]) {
   assert.equal(bytes.length,3601**2*2);
   tiles.set(lat*100+lon,bytes);
 }
-// 360 × 360 Zellen. Etwa 350 m Abstand. 25 Stichproben je Knoten.
-const n=361, grid=Buffer.alloc(n*n*2);
-for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-  const east=12*3600+180+x*18, north=51*3600+2628-y*11;
-  let sum=0;
-  for(let i=-8;i<=8;i+=4)for(let j=-4;j<=4;j+=2){
-    const lon=Math.floor((east+i)/3600),lat=Math.floor((north+j)/3600);
-    const offset=(3600-(north+j)%3600)*3601+(east+i)%3600;
-    const h=tiles.get(lat*100+lon).readInt16BE(2*offset);
-    assert(h>0&&h<1500);
-    sum+=h;
+function raster(width,height,west,north,sx,sy){
+  const grid=Buffer.alloc(width*height*2);
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const east=Math.round(west*3600)+x*sx, up=Math.round(north*3600)-y*sy;
+    let sum=0;
+    for(let i=0;i<sx;i++)for(let j=0;j<sy;j++){
+      const e=east+i-(sx>>1),u=up+j-(sy>>1),lon=Math.floor(e/3600),lat=Math.floor(u/3600);
+      const offset=(3600-u%3600)*3601+e%3600;
+      const h=tiles.get(lat*100+lon).readInt16BE(2*offset);
+      assert(h>0&&h<1700);
+      sum+=h;
+    }
+    grid.writeUInt16LE(Math.round(sum/(sx*sy)),2*(x+y*width));
   }
-  grid.writeUInt16LE(Math.round(sum/25),2*(x+y*n));
+  return {width,height,west,north,dx:sx/3600,dy:sy/3600,metres:deflateSync(grid,{level:9}).toString('base64')};
 }
-const dem={width:n,west:12.05,north:51.73,dx:18/3600,dy:11/3600,metres:deflateSync(grid,{level:9}).toString('base64')};
-console.log(JSON.stringify(dem));
+// 11.80–15.20 E, 50.10–51.75 N. Zweites Raster entlang der Vereinigten Mulde.
+const relief=[raster(511,397,11.8,51.75,24,15),raster(325,565,12.475,51.64,5,3)];
+for(const line of JSON.stringify(relief).match(/.{1,4096}/g))console.log('DemSN '+line);
