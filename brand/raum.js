@@ -88,7 +88,7 @@ function raumbild(root){
   c.setTransform(1.6,0,0,1.6,0,0);
   fassade();
   function textmarke(x,y,name,farbe=weiss,align='left'){
-    c.font='600 25px ui-monospace, monospace';c.textAlign=align;
+    c.font='600 27px ui-monospace, monospace';c.textAlign=align;
     c.lineWidth=7;c.strokeStyle='#0b1114';c.strokeText(name,x,y);
     c.fillStyle=farbe;c.fillText(name,x,y);
   }
@@ -112,10 +112,10 @@ function raumbild(root){
       strahl(h,f,glut);
       kreis(f,18,'#ffb47855',2);kreis(f,8,'#fff0c8');kreis(f,4,'#ff7227');
       linie([f[0]-15,f[1]],[f[0]-132,f[1]],'#ffa967',1.8);
-      textmarke(f[0]-144,f[1]+8,kompakt?'B ?':zahl(p.ort[2])+' m',glut,'right');
+      textmarke(f[0]-144,f[1]+8,kompakt?'P':'P · '+zahl(p.ort[2])+' m',glut,'right');
     }else{
       strahl(h,[h[0]+(f[0]-h[0])*1.34,h[1]+(f[1]-h[1])*1.34],glut);
-      textmarke(635,214,t('TIEFE OFFEN','DEPTH UNKNOWN'),weiss);
+      textmarke(650,225,t('TIEFE OFFEN','DEPTH UNKNOWN'),weiss);
     }
     textmarke(h[0]-22,h[1]+7,t('HELM','HELMET'),glut,'right');
     if(kompakt)klein.drawImage(ziel,0,50,1600,800,0,0,1000,500);
@@ -132,10 +132,11 @@ function raumbild(root){
     zeige('fensterTiefe',p?zahl(p.tiefe)+' m':t('offen','unknown'));
     zeige('eckenHoehe',p?zahl(p.ort[2])+' m':'—');
     zeige('tiefenFormel',p?'Z = 600 × '+zahl(b)+' / '+Math.round(d)+' = '+zahl(p.tiefe)+' m':'Z = f · B / d');
+    regler.setAttribute('aria-valuetext',zahl(b)+' m');
     const cm=p?Math.round((fensterpunkt(b,d-1).tiefe-p.tiefe)*100):0;
     zeige('abweichung',p?
-      t('Ein Pixel weniger Versatz verschiebt die berechnete Tiefe um rund '+cm+' cm. Schieb die Drohne näher zum Helm und vergleiche.',
-        'One pixel less disparity shifts the calculated depth by about '+cm+' cm. Move the drone closer to the helmet and compare.'):
+      t('Ein Pixel weniger Versatz verschiebt die berechnete Tiefe um rund '+cm+' cm. '+(b<8?'Vergrößere den Kameraabstand und vergleiche.':'Schieb die Drohne näher zum Helm und vergleiche.'),
+        'One pixel less disparity shifts the calculated depth by about '+cm+' cm. '+(b<8?'Move the drone farther from the helmet and compare.':'Move the drone closer to the helmet and compare.')):
       t('Beide Kameras am selben Ort. Der Lichtstrahl gibt nur die Richtung vor. Verschiebe die Drohne für einen zweiten Blickwinkel.',
         'Both cameras share a viewpoint. The ray only gives a direction. Move the drone to get a second angle.'));
   }

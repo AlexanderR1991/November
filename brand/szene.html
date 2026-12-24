@@ -49,7 +49,7 @@
             <button type="button" id="gegenprobeBrand" data-modus="original">Original</button>
             <button type="button" data-modus="hilfe" aria-pressed="true">[[KI-Sicht|AI view]]</button>
             <button type="button" data-modus="raster" id="rasterBrand" hidden><span class="rastericon" aria-hidden="true"></span>[[Pixelraster|Pixel grid]]</button>
-            <button type="button" data-modus="raum" id="raumTaste" aria-controls="raumModell">[[3D-Modell|3D model]]</button>
+            <button type="button" data-modus="raum" id="raumTaste" aria-controls="raumModell"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M10 1.5 18 6v8l-8 4.5L2 14V6zM2 6l8 4.5L18 6m-8 4.5v8"/></svg>[[3D-Modell|3D model]]</button>
           </div>
           <div class="schwelle" hidden>
             <label for="minKante">[[Schwelle|Threshold]] <span id="formelBrand"></span></label>
@@ -71,7 +71,7 @@
         <div id="raumText" hidden>
           <div class="sprechrolle">[[Triangulation · Rechenbeispiel|Triangulation · Worked example]]</div>
           <h3 id="raumTitel">[[Wie hoch liegt das Fenster?|How high is the window?]]</h3>
-          <p>[[Die Hand verschwindet im Rauch. Die linke untere Ecke des Rahmens bleibt sichtbar. Aus zwei Blickrichtungen lässt sich ihre Lage im Raum berechnen.|Smoke hides the hand. The bottom left corner of the frame is still visible. Two viewing directions let us calculate its position in space.]]</p>
+          <p>[[Die Hand verschwindet im Rauch. Punkt P an der unteren linken Fensterecke bleibt sichtbar. Zwei Blickrichtungen reichen im Modell, um ihn im Raum zu verorten.|Smoke hides the hand. Point P at the bottom left of the window stays visible. In this model, two views let us locate it in space.]]</p>
           <dl class="raumDaten">
             <div><dt>[[Versatz d|Disparity d]]</dt><dd id="versatz"></dd></div>
             <div><dt>[[Tiefe Z|Depth Z]]</dt><dd id="fensterTiefe"></dd></div>
@@ -83,7 +83,7 @@
         <div aria-live="polite" aria-atomic="true" id="brandsatz">
           <div class="sprechrolle" id="sprechrolle">[[November · Hinweis im Visier|November · Visor cue]]</div>
           <blockquote id="brandwort">@zitat:visier@</blockquote>
-          <p id="sichtText">[[Im Gebäudeplan passt die Fensterecke zu Fenster B. Die Einsatzleitung gibt das Hofbild mit Uhrzeit frei. Im Flur siehst du die letzte Aufnahme. Wo die Person jetzt ist, bleibt offen.|The corner matches window B on the floor plan. Command shares the time-stamped courtyard image. In the corridor you see that earlier frame. The person’s current location is unknown.]]</p>
+          <p id="sichtText">[[Helmkamera und Drohne sehen dieselbe Fensterecke. Im Plan passt sie zu Fenster B. Die Einsatzleitung gibt das Hofbild fürs Visier frei. Die letzte Sichtung ist acht Sekunden alt.|The helmet camera and drone see the same corner. It matches window B on the plan. Command shares the courtyard image with your visor. The sighting is eight seconds old.]]</p>
         </div>
         <div class="tonzeile">
           <button type="button" id="brandTon" class="minor" hidden>{{ton}} [[Anhören|Listen]]</button>
@@ -103,7 +103,7 @@
       </div>
     </dialog>
     <div class="bildlegende">
-      <p>[[Simulation mit KI-Bildern und Stimmen. Der Browser berechnet Kanten im Bild und die 3D-Geometrie mit Beispielwerten. Handerkennung und Planabgleich sind inszeniert.|Simulation with AI-generated images and voices. The browser computes image edges and 3D geometry with sample values. Hand detection and plan matching are scripted.]]</p>
+      <p>[[Simulation mit KI-Bildern und Stimmen. Der Browser berechnet die Bildkanten. Das 3D-Modell nutzt Beispieldaten. Handerkennung und Planabgleich sind simuliert.|Simulation with AI-generated images and voices. The browser computes image edges and 3D geometry with sample values. Hand detection and plan matching are scripted.]]</p>
       <details id="brandTechnik">
         <summary>[[Wie wird aus zwei Bildern ein Hinweis fürs Visier?|How do two images become a visor cue?]]</summary>
         <div class="erklaert">
@@ -112,16 +112,18 @@
             <p class="gleichung">|∇I| ≈ ½ √(Δx² + Δy²)</p>
           </div>
           <div><h3>[[02 · Die Ecke verorten|02 · Locate the corner]]</h3>
-            <p>[[Damit zwei Bildpunkte dieselbe Ecke beschreiben, müssen Kameras kalibriert, ihre Position und Ausrichtung bekannt und die Bilder passend ausgerichtet sein. Im Modell ist B der Kameraabstand, f die Brennweite in Pixeln und d der Bildversatz entlang der Kamerabasis. Aus der Tiefe Z und der Blickrichtung folgt die Höhe über dem Hof.|This requires calibrated cameras with known positions and orientations, aligned images and a match on the same corner. In this model B is camera spacing, f is focal length in pixels and d is disparity along the baseline. Depth Z and the viewing direction give height above the courtyard.]]</p>
+            <p>[[Im Modell sind beide Kameras kalibriert. Position und Blickrichtung sind bekannt. In den ausgerichteten Bildern verschiebt sich P um d Pixel entlang der Kamerabasis. Mit dem Kameraabstand B und der Brennweite f in Pixeln ergibt sich die Tiefe Z.|The model uses calibrated cameras with known positions and orientations. In the aligned images, P shifts by d pixels along the line between the cameras. Camera spacing B and focal length f in pixels give the depth Z.]]</p>
             <p class="gleichung">Z = f · B / d &nbsp;·&nbsp; f = 600 px</p>
+            <p>[[P liegt im Modell 270 Pixel über der Bildmitte der waagerechten Helmkamera, die 1,70 m über dem Hof sitzt.|In the model, P is 270 pixels above the centre of the level helmet camera’s image. The camera is 1.70 m above ground.]]</p>
+            <p class="gleichung">[[H = 1,70 m + 270 · Z / 600|H = 1.70 m + 270 · Z / 600]]</p>
           </div>
           <div><h3>[[03 · Den Ort einordnen|03 · Add context]]</h3>
             <p>[[Erst der Abgleich im selben Koordinatensystem verbindet die Ecke mit Fenster B im Plan. Die Uhrzeit gehört zur Hand im Hofbild. Das Drohnenbild ergänzt den Ort, die Sichtung bleibt acht Sekunden alt. Bei der Korrektur um 00:12 verschwindet die Zuordnung aus dem Visier.|Only a shared coordinate system lets the plan link the corner to window B. The timestamp belongs to the hand in the courtyard view. The drone adds location context. The sighting is still eight seconds old. At 00:12, the correction removes the match from the visor.]]</p>
-            <p class="gleichung">[[Ort + Quelle + Zeit|Place + source + time]]</p>
+            <p class="gleichung">Δt = 00:08 − 00:00 = 8 s</p>
           </div>
         </div>
-        <p class="quellenBrand">[[Parallele Bildverarbeitung kann Rechenschritte in Sekundenbruchteilen ermöglichen. Die eingeblendete Zeit misst nur die Kantenberechnung für 250 × 150 Pixel in diesem Browser. KI, Funk und Freigabe sind darin nicht enthalten. Die Kamera am Helm ist eine Designstudie.|Parallel image processing can run individual steps in fractions of a second. The displayed time covers only edge computation on 250 × 150 pixels in this browser. It excludes AI inference, radio and approval. The camera mount is a design study.]]</p>
-        <p class="quellenBrand"><a href="https://docs.opencv.org/4.x/dd/d53/tutorial_py_depthmap.html" rel="noreferrer">[[OpenCV · Stereogeometrie|OpenCV · Stereo geometry]] ↗</a> · <a href="https://colmap.github.io/tutorial.html" rel="noreferrer">[[COLMAP · Bildabgleich|COLMAP · Feature matching]] ↗</a> · <a href="https://www.nist.gov/ctl/pscr/challenges-testing-indoor-localization-systems" rel="noreferrer">[[NIST · Innenraumortung|NIST · Indoor positioning]] ↗</a></p>
+        <p class="quellenBrand">[[Wie schnell geht das? Auf einer Grafikkarte kann eine KI viele Bildbereiche parallel auswerten. Im Labortest von Zhao und seinem Team verarbeitete der Objektdetektor RT-DETR-R50 auf einer T4 108 Bilder pro Sekunde. Die Millisekunden im Visier messen hier nur die Kantenberechnung für 250 × 150 Pixel im Browser. Bilderkennung, Funk und Freigabe sind darin nicht enthalten.|How fast can this be? A GPU can process many image regions in parallel. In a lab benchmark by Zhao and colleagues, the RT-DETR-R50 object detector processed 108 frames per second on a T4 GPU. The visor times only edge computation on 250 × 150 pixels in this browser. That excludes recognition, radio transmission and approval.]]</p>
+        <p class="quellenBrand"><a href="https://arxiv.org/abs/2304.08069" rel="noreferrer">Zhao et al. · RT-DETR ↗</a> · <a href="https://docs.opencv.org/4.x/dd/d53/tutorial_py_depthmap.html" rel="noreferrer">[[OpenCV · Stereogeometrie|OpenCV · Stereo geometry]] ↗</a> · <a href="https://colmap.github.io/tutorial.html" rel="noreferrer">[[COLMAP · Bildabgleich|COLMAP · Feature matching]] ↗</a> · <a href="https://www.nist.gov/ctl/pscr/challenges-testing-indoor-localization-systems" rel="noreferrer">[[NIST · Innenraumortung|NIST · Indoor positioning]] ↗</a></p>
       </details>
     </div>
   </div>

@@ -8,6 +8,13 @@
       <stop offset=".8" stop-color="#06090a" stop-opacity="0"/>
       <stop offset="1" stop-color="#06090a" stop-opacity=".95"/>
     </linearGradient>
+    <g id="bPunkt">
+      <path d="M0 0L-39 39H-65" stroke="#ffb174" stroke-width="2.4" fill="none"/>
+      <circle r="10" fill="#171511" stroke="#ff934c" stroke-width="3"/>
+      <circle r="4.5" fill="#fff3df"/>
+      <rect x="-104" y="20" width="39" height="38" fill="#111a1ef5"/>
+      <text x="-84.5" y="48" text-anchor="middle" fill="#ffb174" font-family="monospace" font-size="26" font-weight="bold">P</text>
+    </g>
     <g id="bAusschnitt">
       <!-- Originalpixel des Hofbilds, in der Hofansicht und im Visier identisch. -->
       <svg width="200" height="228" viewBox="436 282 130 148" preserveAspectRatio="none" overflow="hidden">
@@ -21,6 +28,7 @@
     <use href="#bAussen" y="-2"/>
     <g class="messung">
       <path d="M455 278H440V293M496 278H511V293M440 327V342H455M496 342H511V327M521 407H509V419M546 407H558V419M509 431V443H521M558 431V443H546" class="ecken"/>
+      <use href="#bPunkt" x="434" y="430"/>
       <path d="M511 278L613 177H670" class="bezug"/>
       <use href="#bAusschnitt" x="670" y="177"/>
       <g class="etikett" transform="translate(670 137)">
@@ -32,6 +40,7 @@
     <use href="#bAussen" y="-607.6"/>
     <g class="messung">
       <path class="ecken" d="M428 290L426 263L452 262M544 258L576 257L576 283M434 418L435 447L463 446M546 441L575 440L575 412"/>
+      <use href="#bPunkt" x="436" y="437"/>
       <g class="etikett" transform="translate(438 206)">
         <rect width="126" height="40"/><text x="63" y="27">02 / B ?</text>
       </g>
