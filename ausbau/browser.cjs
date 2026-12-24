@@ -19,6 +19,28 @@ module.exports=async function(p,root){
       assert.equal(await q('html').getAttribute('lang'),lang);
       assert.equal(await total(),13461791);
       assert.equal(await q('.device').count(),6);
+      assert.match(await q('#fire-mini').innerText(),/4[,.]00 USD/);
+      assert.match(await q('#fire-standard').innerText(),/10[,.]94 USD/);
+      assert.equal(await q('#fire-hit.miss').count(),1);
+      await q('#seconds').press('Home');
+      assert.match(await q('#fire-mini').innerText(),/15[,.]90 USD/);
+      assert.equal(await q('#fire-hit.miss').count(),0);
+      await q('#brand').press('Space');
+      assert.equal(await total(),14176791);
+      await q('#knoten').fill('3');
+      assert.equal(await total(),14669451);
+      if(width===390){
+        const [file]=await Promise.all([p.waitForEvent('download'),enter('#save')]);
+        const csv=await fs.readFile(await file.path(),'utf8');
+        assert(csv.includes('14669451')&&csv.includes('4062980')&&csv.includes(lang==='de'?'Kamerakalibrierung':'camera calibration'));
+        await Promise.all([p.waitForEvent('load'),enter('#lang')]);
+        assert.equal(await total(),14669451);
+        assert.equal(await q('#seconds').inputValue(),'1');
+        await Promise.all([p.waitForEvent('load'),enter('#lang')]);
+      }
+      await enter('#reset');
+      assert.equal(await total(),13461791);
+      await q('#seconds').selectOption('5');
       await fit('Ausbau '+width);
       for(const [key,value] of [['region',35838773],['land',13461791],['bund',1769811972]]){
         await enter('[data-key='+key+']');

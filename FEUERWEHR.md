@@ -1,6 +1,6 @@
 # Die Stimme im Ohr
 
-**November · Entscheidungsvorlage für einen Landesversuch in Sachsen · 23.12.2026**
+**November · Entscheidungsvorlage für einen Landesversuch in Sachsen · 24.12.2026**
 
 **Entscheidungsvorschlag.** Der Freistaat und die Träger der Leitstellen prüfen gemeinsam einen zweijährigen Versuch mit einer selbst betriebenen KI. Für die Planung setzen wir **13,46 Mio. € netto** inklusive Aufbaureserve an. Zunächst sind Teilnahme, Lastprofil und Angebote für die Schnittstellen zu klären. Der Vorschlag umfasst ausschließlich fiktive Einsätze im getrennten Netz.
 
@@ -65,7 +65,7 @@ Die Auswertung erfasst Fallzahlen, Ausfälle, Median, 95. Perzentil und längste
 
 1.000 strukturierte Meldungen in zehn Sekunden einspeisen. Mindestens 950 sollen innerhalb von 500 Millisekunden ab Servereingang auf der Prüfansicht stehen. Fehlende Anzeigen als Fehler zählen. Sprachverarbeitung, menschliche Prüfung und Empfang im Fahrzeug separat messen.
 
-Parallel zehn fiktive Einsätze mit je einem Entwurf alle zehn Sekunden einspielen. Bei Ausfall eines Standorts muss der andere zunächst eine Anfrage pro Sekunde, danach die dreifache Last bewältigen. Das sind Testziele. Für den KI-Cluster liegen keine Messwerte vor.
+Parallel zehn fiktive Textfälle mit je einem Entwurf alle zehn Sekunden einspielen. Bei Ausfall eines Standorts muss der andere zunächst eine Anfrage pro Sekunde, danach die dreifache Last bewältigen. Das sind Testziele. Für den KI-Cluster liegen keine Messwerte vor.
 
 ---
 
@@ -103,9 +103,11 @@ Planwerte in Euro 2026 ohne Umsatzsteuer. Die Rechnung umfasst fünf Testanbindu
 
 ### Welcher Anteil auf die KI entfällt
 
-**2.855.320 € sind bereits in der Summe enthalten.** Davon entfallen 1.850.000 € auf Sprachintegration, vier Server, Clusternetz und anteilige Reserve. Der jährliche KI-Betrieb umfasst zwei Stellen, Modellsupport, Ersatz und Strom für zusammen 502.660 €.
+**2.855.320 € für Sprach- und Text-KI sind bereits in der Summe enthalten.** Davon entfallen 1.850.000 € auf Sprachintegration, vier Server, Clusternetz und anteilige Reserve. Der jährliche KI-Betrieb umfasst zwei Stellen, Modellsupport, Ersatz und Strom für zusammen 502.660 €.
 
 Eine [Ausschreibung der Universität Koblenz](https://oeffentlichevergabe.de/api/notices/3fb45313-8175-49df-b975-0f03ac2e2244?format=pdf) begrenzt drei Server mit je vier GPUs auf zusammen 420.168 € netto. Wir verwenden gerundet 140.000 € je Knoten als Vergleichswert. Ein Angebot für November steht aus.
+
+Der optionale [Bildversuch](https://alexanderr1991.github.io/November/ausbau/#brandkosten) mit drei simulierten Kameras kostet bei freier Serverkapazität zusätzlich 575.000 € Aufbau und zweimal 70.000 € Betrieb. Zusammen 14.176.791 € netto. Ein weiterer Server je Standort erhöht diese Variante auf 14.669.451 €. Ein Lasttest steht aus.
 
 ### Welche Annahmen den Betrag verändern
 

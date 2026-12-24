@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {stufen,kosten,vorgabe} from './kosten.mjs';
+import {stufen,kosten,vorgabe,brandlast} from './kosten.mjs';
 import {readFileSync} from 'node:fs';
 
 test('Drei alternative Projekte mit KI-Cluster und eigenem Zeithorizont',()=>{
@@ -43,4 +43,40 @@ test('Standortgrenzen, Leistung und Eingabefehler',()=>{
   for(const bad of [{wagen:-1},{zentren:0},{zentren:2.5},{satz:NaN},{strom:Infinity},{reserve:70},{key:'fehlt'},{knoten:1},{preis:-1},{stelle:NaN},{leistung:0}]){
     assert.throws(()=>kosten({...p,...bad}));
   }
+});
+
+test('Bildversuch bleibt eine zuschaltbare Einzelstudie mit zwei Betriebsjahren',()=>{
+  const base=vorgabe('land');
+  const p={...base,brand:true};
+  const b=kosten(base),s=kosten(p);
+  assert.equal(s.first-b.first,575000);
+  assert.equal(s.year-b.year,70000);
+  assert.equal(s.total,14176791);
+  assert.equal(s.aiTotal,3570320);
+  assert.equal(s.fte,12.5);
+  assert.equal(kosten(p,'en').total,s.total);
+  assert.equal(kosten({...p,knoten:3}).total,14669451);
+  assert.equal(kosten({...p,satz:125}).total-kosten({...base,satz:125}).total,840000);
+  assert.equal(kosten({...p,wagen:60}).total-kosten({...base,wagen:60}).total,715000);
+  for(const key of ['region','bund'])assert.throws(()=>kosten({...vorgabe(key),brand:true}));
+  assert.throws(()=>kosten({...base,brand:'0'}));
+});
+test('Gebäudebrand · drei Bilder pro Anfrage und nur ein Transkript',()=>{
+  const p={minutes:60,seconds:5,cameras:3,context:1000};
+  const a=brandlast(p);
+  assert.deepEqual([a.calls,a.images,a.imageTokens,a.input,a.output],[720,2160,1104,3104640,144000]);
+  assert.deepEqual([a.mbps,a.gb,a.audio],[6,2.7,1.02]);
+  const totals=x=>[x.mini,x.standard].map(n=>(n+x.audio).toFixed(2));
+  assert.deepEqual(totals(a),['4.00','10.94']);
+  assert.deepEqual(totals(brandlast({...p,seconds:1})),['15.90','50.63']);
+  for(const seconds of [1,2,5,10,30])for(const minutes of [15,30,60,90,120,180])
+    for(const cameras of [1,2,3,4])for(const context of [1000,4000,16000]){
+      const r=brandlast({minutes,seconds,cameras,context});
+      assert.equal(r.images,minutes*60/seconds*cameras);
+      assert.equal(r.input,r.images*1104+r.calls*context);
+      assert.equal(r.audio,minutes*0.017);
+      assert.equal(r.gb,cameras*minutes*120/8000);
+    }
+  for(const bad of [{minutes:0},{seconds:0},{cameras:1.5},{context:Infinity}])
+    assert.throws(()=>brandlast({...p,...bad}));
 });

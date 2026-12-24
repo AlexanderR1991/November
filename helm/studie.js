@@ -12,7 +12,7 @@ if(en){
   document.title='Helmet study · November';
   get('portrait').alt='White fire helmet with a side camera. Fire is reflected in the visor.';
   for(const node of document.querySelectorAll('[data-en]'))node.textContent=node.dataset.en;
-  for(const a of document.querySelectorAll('a[href^="../"]'))a.href=a.getAttribute('href').replace('../','../?lang=en');
+  for(const a of document.querySelectorAll('a[href^="../"]'))a.href=a.getAttribute('href').replace(/#|$/,m=>'?lang=en'+m);
   const lang=get('lang');
   lang.textContent='DE';
   lang.hreflang='de';

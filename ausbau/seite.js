@@ -11,6 +11,7 @@ const explain={
 for(const a of document.querySelectorAll('a[href^="../"]:not([download])')){
   if(en)a.setAttribute('href',a.getAttribute('href').replace(/#|$/,m=>'?lang=en'+m));
 }
+if(en)el('fire-plan').href='?lang=en&brand=1#kosten';
 const inputs=['zentren','wachen','wagen','satz','reserve','strom','knoten','preis','leistung','stelle'];
 const selectors=[...document.querySelectorAll('[data-key]')];
 const esc=v=>'"'+String(v).replaceAll('"','""')+'"';
@@ -18,6 +19,7 @@ let route,report;
 function read(){
   const p=vorgabe(route);
   for(const name of inputs)p[name]=el(name).valueAsNumber;
+  p.brand=route==='land'&&el('brand').checked;
   p.dienst=el('dienst').checked;
   return p;
 }
@@ -32,6 +34,7 @@ function draw(){
   const ok=!bad.length;
   for(const id of inputs)el(id).setAttribute('aria-invalid',String(bad.includes(id)));
   el('warning').hidden=ok;
+  el('brand-delta').hidden=!ok;
   for(const id of ['valid','assumptions','entries'])el(id).hidden=!ok;
   el('print').disabled=el('save').disabled=!ok;
   if(!ok){
@@ -41,7 +44,8 @@ function draw(){
   const q=new URLSearchParams(en?'lang=en':'');
   if(route!=='land')q.set('stufe',route);
   const base=vorgabe(route);
-  for(const name of [...inputs,'dienst'])if(p[name]!==base[name])q.set(name,String(+p[name]));
+  for(const name of [...inputs,'dienst','brand'])if(p[name]!==base[name])q.set(name,String(+p[name]));
+  for(const field of fireFields)if(el(field).value!==el(field).querySelector('option[selected]').value)q.set(field,el(field).value);
   if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(q.size?'?'+q:'')+location.hash);
   url();
   const c=kosten(p,lang);
@@ -55,6 +59,10 @@ function draw(){
   el('parts').innerHTML=lines.map(([s,v])=>'<div><dt>'+s+'</dt><dd>'+money(v)+'</dd></div>').join('');
   el('strip').innerHTML=lines.map(([,v])=>'<span style="width:'+100*v/c.total+'%"></span>').join('');
   text('extra',t('Enthaltener KI-Anteil ','AI share included ')+money(c.aiTotal)+t(', davon Serverhardware ',', including server hardware of ')+money(c.hardware)+'.');
+  if(route==='land'){
+    const delta=kosten({...p,brand:true}).total-kosten({...p,brand:false}).total;
+    text('brand-delta',money(delta)+t(p.brand?' im Gesamtbetrag enthalten.':' zusätzlich für 24 Monate.',p.brand?' included in the total.':' extra over 24 months.'));
+  }
   const note=c.groups+t((c.groups===1?' Betriebsgruppe · ':' Betriebsgruppen · '),(c.groups===1?' operating group · ':' operating groups · '))+c.sites+t(' Standorte · ',' sites · ')+c.nodes+t(' KI-Server · ',' AI servers · ')+c.gpus+' GPUs · '+num(c.fte)+t(' Vollzeitstellen im Betrieb. Kapazität unter Spitzenlast nachweisen.',' operational FTEs. Peak capacity requires testing.');
   text('assumptions',note);
   const lower=kosten({...p,satz:80,reserve:15,preis:100000,stelle:110000}).total;
@@ -71,6 +79,7 @@ function draw(){
     [t('kW je Knoten','kW per server'),val(p.leistung)],['PUE',val(1.4)],
     [t('Volle Betriebsjahre','Full operating years'),c.years],
     [t('Ausbaujahre bei halber Last','Rollout years at half cost'),c.rampYears],
+    [t('Brandversuch im Gesamtbetrag','Fire trial included'),p.brand?t('Ja','Yes'):t('Nein','No')],
     [t('Reserve %','Contingency %'),p.reserve],[]
   ];
   for(const g of ['B','Y']){
@@ -97,6 +106,8 @@ function choose(id,custom){
   for(const b of selectors)b.setAttribute('aria-pressed',String(b.dataset.key===id));
   el('zentren').min=id==='bund'?'16':'2';
   for(const name of inputs)el(name).value=p[name];
+  el('brand-row').hidden=el('brand-note').hidden=id!=='land';
+  el('brand').checked=id==='land'&&custom?.get('brand')==='1';
   el('dienst').checked=custom?.get('dienst')==='1';
   if(custom)for(const name of inputs)if(custom.has(name)&&!el(name).readOnly&&!el(name).parentElement.closest('[hidden]')){
     el(name).value=custom.get(name);
@@ -117,6 +128,34 @@ el('save').onclick=()=>{
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
 };
 const params=new URLSearchParams(location.search);
+const fireFields=['minutes','seconds','cameras','context'];
+for(const id of fireFields){
+  const field=el(id);
+  if([...field.options].some(o=>o.value===params.get(id)))field.value=params.get(id);
+  field.onchange=()=>{showFire();draw()};
+}
+function showFire(){
+  const p=Object.fromEntries(fireFields.map(id=>[id,Number(el(id).value)]));
+  const a=brandlast(p);
+  const usd=v=>v.toLocaleString(t('de-DE','en-GB'),{minimumFractionDigits:2,maximumFractionDigits:2})+' USD';
+  text('fire-mini',usd(a.mini+a.audio));
+  text('fire-standard',usd(a.standard+a.audio));
+  text('fire-audio',usd(a.audio));
+  text('fire-vision',usd(a.mini)+' / '+usd(a.standard));
+  text('fire-band',num(a.mbps)+' Mbit/s · '+a.gb.toLocaleString(t('de-DE','en-GB'),{maximumFractionDigits:3})+' GB');
+  text('fire-requests',num(a.calls)+t(' Anfragen · ',' requests · ')+num(a.images)+t(' Bilder',' images'));
+  text('fire-tokens',num(a.input)+' / '+num(a.output));
+  text('fire-load',num(10/p.seconds)+t(' Anfragen/s · ',' requests/s · ')+num(10*p.cameras/p.seconds)+t(' Bilder/s',' images/s'));
+  // Gegenprobe [1,3) s, nicht die tatsächliche, bei t=0 sichtbare Hand der Szene.
+  const ticks=Array.from({length:13},(_,i)=>i).filter(i=>i%p.seconds===0);
+  const hits=ticks.filter(i=>i>=1&&i<3).length;
+  el('fire-ticks').innerHTML=ticks.map(i=>'<circle cx="'+(10+i*30)+'" cy="21" r="5" fill="var(--'+(i>=1&&i<3?'mint':'ink')+')" stroke="var(--bg)" stroke-width="1.5"/>').join('');
+  text('fire-hit',hits?t('Im Raster erfasst','Sampled'):t('Im Raster verpasst','Missed by sampling'));
+  el('fire-hit').classList.toggle('miss',!hits);
+  text('fire-wait',t('Eine Änderung kurz nach einer Aufnahme wartet bis zu ','A change just after a sample waits up to ')+p.seconds+t(' s auf das nächste Bild. Verarbeitung und Freigabe dauern zusätzlich.',' s for the next image. Processing and review take additional time.'));
+}
+el('fire-ui').hidden=false;
+showFire();
 choose(stufen.find(s=>s[0]===params.get('stufe'))?.[0]||'land',params);
 addEventListener('hashchange',url);
 let opened=[];
