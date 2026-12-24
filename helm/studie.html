@@ -76,9 +76,9 @@
         <span>[[Versatz zur Fenstermitte|Offset from window centre]]</span></div>
     </div>
     <div class="sliders">
-      <label>[[Verzögerung|Latency]] <output for="delay"></output><input type="range" id="delay" min="0" max="250" step="10" value="100"></label>
-      <label>[[Kopfdrehung|Head rotation]] <output for="speed"></output><input type="range" id="speed" min="0" max="120" step="5" value="60"></label>
-      <label>[[Abstand|Distance]] <output for="distance"></output><input type="range" id="distance" min="1" max="15" step="0.5" value="5"></label>
+      <div class="regler"><label for="delay">[[Verzögerung|Latency]]</label><output for="delay" aria-hidden="true"></output><input type="range" id="delay" min="0" max="250" step="10" value="100"></div>
+      <div class="regler"><label for="speed">[[Kopfdrehung|Head rotation]]</label><output for="speed" aria-hidden="true"></output><input type="range" id="speed" min="0" max="120" step="5" value="60"></div>
+      <div class="regler"><label for="distance">[[Abstand|Distance]]</label><output for="distance" aria-hidden="true"></output><input type="range" id="distance" min="1" max="15" step="0.5" value="5"></div>
       <p id="edge"></p>
     </div>
   </div>
@@ -132,21 +132,21 @@
     <article>
       <h3>[[Hebelarm|Lever arm]]</h3>
       <strong id="moment"></strong><code>M = m × g × r</code>
-      <label>[[Zusatzmasse|Added mass]]<output for="mass"></output><input id="mass" type="range" min="50" max="400" value="150" step="10"></label>
-      <label>[[Hebelarm|Lever arm]]<output for="arm"></output><input id="arm" type="range" min="1" max="16" value="8"></label>
+      <div class="regler"><label for="mass">[[Zusatzmasse|Added mass]]</label><output for="mass" aria-hidden="true"></output><input id="mass" type="range" min="50" max="400" value="150" step="10"></div>
+      <div class="regler"><label for="arm">[[Hebelarm|Lever arm]]</label><output for="arm" aria-hidden="true"></output><input id="arm" type="range" min="1" max="16" value="8"></div>
       <p>[[Das statische Zusatzmoment halbiert sich bei halbem waagerechtem Abstand zur Drehachse. Wir rechnen mit 9,81 m/s². Bewegungen und individuelle Belastbarkeit bleiben offen.|Halving the horizontal distance to the pivot halves the added static torque. We use 9.81 m/s². This leaves motion and individual tolerance untested.]]</p>
     </article>
     <article>
       <h3>[[Laufzeit|Runtime]]</h3>
       <strong id="runtime"></strong><code>t = [[0,8|0.8]] × E / P</code>
-      <label>[[Akkuenergie|Battery energy]]<output for="energy"></output><input id="energy" type="range" min="10" max="100" step="5" value="40"></label>
-      <label>[[Mittlere Last|Mean load]]<output for="power"></output><input id="power" type="range" min="2" max="30" value="8"></label>
+      <div class="regler"><label for="energy">[[Akkuenergie|Battery energy]]</label><output for="energy" aria-hidden="true"></output><input id="energy" type="range" min="10" max="100" step="5" value="40"></div>
+      <div class="regler"><label for="power">[[Mittlere Last|Mean load]]</label><output for="power" aria-hidden="true"></output><input id="power" type="range" min="2" max="30" value="8"></div>
       <p>[[Für das spätere mobile Modell nehmen wir 80 % nutzbare Energie an. Verluste, Temperatur und Alterung müssen gemessen werden. Der Laboraufbau läuft am Netzteil.|For a later mobile version, we assume 80% usable energy. Losses, temperature effects and ageing require measurement. The bench uses a power supply.]]</p>
     </article>
     <article>
       <h3>[[Sichtfeld|Field of view]]</h3>
       <strong id="width"></strong><code>W = 2d × tan(θ/2)</code>
-      <label>[[Abstand wie oben|Same distance as above]]<output for="range"></output><input type="range" id="range" min="1" max="15" step="0.5" value="5"></label>
+      <div class="regler"><label for="range">[[Abstand wie oben|Same distance as above]]</label><output for="range" aria-hidden="true"></output><input type="range" id="range" min="1" max="15" step="0.5" value="5"></div>
       <p id="pixel"></p>
       <p>[[Mittlere Breite pro Spalte auf einer ebenen Fläche bei voller Auflösung. Hochskalieren erzeugt keine weiteren Messpunkte. Daraus folgt keine Erkennungsreichweite.|Mean width per column on a flat surface at full resolution. Upscaling adds no measurements. These numbers cannot predict detection range.]] <a href="#quellen">[1–2]</a></p>
     </article>
@@ -171,10 +171,10 @@
     </div>
     <div class="estimate">
       <h3>[[Deine Annahmen|Your assumptions]]</h3>
-      <label>[[Zusatzmaterial|Extra materials]]<output for="extras"></output><input id="extras" type="range" min="0" max="1000" step="25" value="150"></label>
+      <div class="regler"><label for="extras">[[Zusatzmaterial|Extra materials]]</label><output for="extras" aria-hidden="true"></output><input id="extras" type="range" min="0" max="1000" step="25" value="150"></div>
       <p>[[Pauschale für Prüfkopf, Attrappen, Halter, Adapter und Kabel. Ein Monitor ist vorhanden.|Allowance for a headform, dummy parts, mounts, adapters and cables. Assumes an existing monitor.]]</p>
-      <label>[[Entwicklungszeit|Engineering time]]<output for="hours"></output><input id="hours" type="range" min="0" max="240" step="4" value="40"></label>
-      <label>[[Stundensatz|Hourly rate]]<output for="rate"></output><input id="rate" type="range" min="0" max="200" step="5" value="80"></label>
+      <div class="regler"><label for="hours">[[Entwicklungszeit|Engineering time]]</label><output for="hours" aria-hidden="true"></output><input id="hours" type="range" min="0" max="240" step="4" value="40"></div>
+      <div class="regler"><label for="rate">[[Stundensatz|Hourly rate]]</label><output for="rate" aria-hidden="true"></output><input id="rate" type="range" min="0" max="200" step="5" value="80"></div>
       <div class="subtotal">[[Arbeit|Labour]]<span id="labour"></span></div>
       <small>[[Ein Laboraufbau · Modellrechnung|One bench setup · estimate]]</small>
       <strong id="total" aria-live="polite"></strong>
@@ -188,7 +188,7 @@
       <p>[[Für einen tragbaren Prototyp fehlen Angebote für Optik, Lagesensor, Akku, Gehäuse, Funk, Softwareintegration und Musterbau. Für die Serie kommen Werkzeugbau und Prüfungen hinzu. Ersatzteile, Schulung und Wartung belasten später das Betriebsbudget.|A wearable prototype still needs quotes for optics, motion sensing, battery, housing, radio, software integration and fabrication. Production adds tooling and testing costs. Spares, training and maintenance then affect the operating budget.]]</p>
       <div><h3>[[Von der Entwicklung zur Serie|From development to production]]</h3>
         <p>[[Stückkosten = Fertigung pro Helm + einmaliger Aufwand geteilt durch Stückzahl. Der Regler zeigt nur die Verteilung von beispielhaft 100.000 € Fixkosten. Die tatsächliche Höhe ist offen.|Unit cost = manufacturing per helmet + one-time costs divided by volume. The slider spreads an illustrative €100,000 of fixed costs across the run. The actual amount is unknown.]]</p></div>
-      <div><label>[[Stückzahl|Units]]<output for="units"></output><input id="units" type="range" min="100" max="5000" value="1000" step="100"></label>
+      <div><div class="regler"><label for="units">[[Stückzahl|Units]]</label><output for="units" aria-hidden="true"></output><input id="units" type="range" min="100" max="5000" value="1000" step="100"></div>
         <small>[[Beispiel · Fixkosten je Helm|Example · fixed cost per helmet]]</small><strong id="share"></strong></div>
     </div>
   </details>

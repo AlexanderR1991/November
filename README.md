@@ -8,7 +8,9 @@ Helm, Drohne und der Kameramast eines Löschfahrzeugs zeigen dieselbe Fenstereck
 
 [English](README.en.md) · [Charta](CHARTA.md) · [Auftrag](AUFTRAG.md) · [Mitwirken](CONTRIBUTING.md) · [Prüfungen](PRUEFEN.md)
 
-**[November öffnen](https://alexanderr1991.github.io/November/)** · [English edition](https://alexanderr1991.github.io/November/?lang=en) · [Offline-Ausgabe](https://alexanderr1991.github.io/November/November.html)
+**[November öffnen](https://alexanderr1991.github.io/November/)** · [English edition](https://alexanderr1991.github.io/November/?lang=en) · [Ethiklabor offline](https://alexanderr1991.github.io/November/November.html)
+
+[**Commander Map · Hochwasser an der Mulde**](https://alexanderr1991.github.io/November/#commander) · Vergleiche die Tagesmittel vom Dezember 2023 mit einer eigenen Schätzung. Die 3D-Welle ist ein getrennter Modellversuch. Die [Lagekarte der Einsatzleitung](https://alexanderr1991.github.io/November/#lage) zeigt vier erfundene Einsätze.
 
 **[Doomsday Leitfaden · Eilenburg an der Mulde](https://alexanderr1991.github.io/November/#halt-finden)**  
 Eilenburg-Mitte liegt zwischen Mulde und Mühlgraben. Was tun, wenn der Weg nach Ost gesperrt ist? [Gesperrte Wege](https://alexanderr1991.github.io/November/soforthilfe/#blatt-7) · [Pegel per Telefon](https://alexanderr1991.github.io/November/soforthilfe/#blatt-4)

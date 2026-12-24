@@ -92,7 +92,8 @@ function muldeBild(daten,geo,grenze,sat,t){
         const tx=valley?x:((d.west+x*d.dx)-tal.west)/tal.dx;
         const ty=valley?y:(tal.north-(d.north-y*d.dy))/tal.dy;
         const cell=ort(tal,tx,ty)?round(tx)+round(ty)*tal.width:-1;
-        if(opt.count)seen.add(m);
+        // Eine angeschnittene Randzelle zählt nur mit mindestens einem Bildpixel.
+        if(opt.count&&max(0,sy)<edge)seen.add(m);
         const point=layer===2;
         for(let row=max(0,sy);row<edge;row++){
           const idx=row*w+col,p=4*idx;

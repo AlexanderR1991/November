@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync as file} from 'node:fs';
 import {inflateSync} from 'node:zlib';
 import modell from './mulde.js';
+import bild from './relief.js';
 const m=modell();
 test('Mulde · nur abgeschlossene Tage. Der zweite Test verliert gegen Fortschreibung',()=>{
   assert.deepEqual(m.probe(24,.25,false),{g:555,b:216,q:470.25});
@@ -31,6 +32,22 @@ test('Mulde · Daten, zwei Maßstäbe und veränderliche, reproduzierbare Welle'
   const geo=read('fluesse.json');
   assert.equal(geo.reach.length,698);
   const f=m.tal(tal,geo.reach);
+  // Am Ende der Strecke schneidet die Kamera den Rasterrand.
+  // Nur Zellen, für die tatsächlich mindestens ein Pixel gezeichnet wird, dürfen zählen.
+  const view=bild([sn,tal],geo,{ring:[]},[{},{}],s=>s);
+  const [lon,lat]=view.welt(tal,...f.stand(24,4).kamm);
+  const ctx={canvas:{width:288,height:182},createImageData:(w,h)=>({data:new Uint8ClampedArray(4*w*h)})};
+  const shot=view.raster(ctx,{lon,lat,yaw:260,tilt:46,span:14,valley:true,layer:1,count:true,exag:34});
+  const actual=new Set();
+  for(let y=0;y<shot.h;y++)for(let x=0;x<shot.w;x++){
+    const p=shot.an(x,y);
+    if(p){
+      const [u,v]=view.xy(tal,...p);
+      actual.add(Math.round(u)+Math.round(v)*tal.width);
+    }
+  }
+  assert(actual.size>0);
+  assert.deepEqual(shot.seen,actual);
   assert.equal(f.stand(15,0).neu,0);
   const a=f.stand(15,4).neu;
   assert(a>0&&a<f.stand(15,8).neu);

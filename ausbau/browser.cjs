@@ -52,8 +52,13 @@ module.exports=async function(p,root){
       assert.equal(await total(),1769811972);
       await q('#wagen').fill('-1');
       assert(await q('#warning').isVisible());
+      assert(await q('#range').isHidden());
+      assert(await q('#valid').isHidden());
+      assert(await q('#print').isDisabled());
       assert(await q('#save').isDisabled());
       await q('#wagen').fill('22001');
+      assert(await q('#range').isVisible());
+      assert(await q('#save').isEnabled());
       assert.equal(await total(),1769811972+6813+8*1720);
       await enter('#reset');
       await enter('#entries summary');

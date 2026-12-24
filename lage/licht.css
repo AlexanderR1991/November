@@ -168,7 +168,9 @@ h2{letter-spacing:-.05em}
   .eyebrow,.paper small{font-size:10px;gap:7px;letter-spacing:.08em}
 }
 @media(max-width:355px){
-  .tools a#lang .i,nav a[href="#pilot"]{display:none}
+  .tools a#lang .i{display:none}
+  nav{height:auto;min-height:44px;gap:0 6px;flex-wrap:wrap}
+  nav a{min-height:44px;letter-spacing:-.03em}
 }
 @media(min-width:1760px){
   .paperBand{position:relative;isolation:isolate;background:#dcddde}

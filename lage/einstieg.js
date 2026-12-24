@@ -19,13 +19,19 @@
     ring.inert=id!=='math';
     start.dispatchEvent(new Event('motivwechsel'));
   }
+  function waehle(button){
+    zeigeMotiv(button);
+    const hash='#'+button.dataset.wahl;
+    if(location.protocol!=='file:'&&location.hash!==hash)history.replaceState(history.state,'',hash);
+    sprachlink(hash);
+  }
   for(const [i,b] of motive.entries()){
-    b.onclick=()=>zeigeMotiv(b);
+    b.onclick=()=>waehle(b);
     b.onkeydown=e=>{
       if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
       e.preventDefault();
       const j=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;
-      motive[j].focus();zeigeMotiv(motive[j]);
+      motive[j].focus();waehle(motive[j]);
     };
   }
   // Vor dem nativen Sprung öffnen, damit genau das Beispiel im Bild liegt.

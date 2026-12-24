@@ -143,9 +143,9 @@ for(const a of document.querySelectorAll('a[href]')){
 const language=document.getElementById('lang');
 language.setAttribute('aria-label', t('English','Deutsch'));
 language.hreflang=t('en','de');
-function sprachlink(){language.href=t('?lang=en','?lang=de')+location.hash}
+function sprachlink(hash=location.hash){language.href=t('?lang=en','?lang=de')+hash}
 sprachlink();
-window.addEventListener('hashchange',sprachlink);
+window.addEventListener('hashchange',()=>sprachlink());
 ${read('../wirbel.js')}
 ${mil?'':read('linien.js')}
 ${read('avatar.js')}
