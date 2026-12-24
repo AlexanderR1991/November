@@ -160,7 +160,7 @@ module.exports=async function pruefeLage(p,root){
       for(const [links,mitte,rechts] of reihen){
         assert.ok(rechts>80&&links<10&&mitte<10,JSON.stringify(reihen));
       }
-            const wand=q('#brand [data-szene="flur"] image');
+      const wand=q('#brand [data-szene="flur"] image');
       const flur=await wand.getAttribute('href');
       assert(await wand.isVisible());
       const frame=async (i,sec,scene)=>{
