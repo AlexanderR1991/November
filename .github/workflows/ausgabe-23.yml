@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 2978e1b5ae4f5e28eb0bf04cb02dab75129b227c
+          ref: 828132dc2d01c416d92b3fd17a6aed5fc14013a1
           persist-credentials: false
       - name: Ansichten vergleichen
         run: |
@@ -42,9 +42,18 @@ jobs:
                 await p.evaluate(()=>document.fonts.ready);
                 await q('#rasterBrand').waitFor();
                 const clip=async n=>{if([1366,390].includes(width))await snap(n+width,'.bildfolge')};
-                const fit=async label=>console.log('FIT',width,label,JSON.stringify(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('#brand button,#brand .bildfolge,#brand h2,#brand .schwelle,#brand .glas')].filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.id||n.tagName,n.scrollWidth,n.clientWidth]))));
+                const fit=async label=>console.log('FIT',width,label,JSON.stringify(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('#brand button,#brand .bildfolge,#brand h2,#brand .schwelle,#brand .glas,#brand .analysewahl,#brand #raumText,#brand .raumDaten')].filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.id||n.tagName,n.scrollWidth,n.clientWidth]))));
                 await fit('start');
                 if([1366,390,320].includes(width))await snap('start'+width,'#brand');
+                await q('#raumStart').click();
+                await fit('raum');
+                if([1366,390,320,1024].includes(width))await snap('raum'+width,'.buehne');
+                await q('#abstandBrand').press('Home');
+                if(width===390)await clip('solo');
+                await q('#abstandBrand').press('ArrowRight');
+                if(width===1366)await clip('kurz');
+                await q('#raumEnde').click();
+                if(width===1366){await q('#brandTechnik summary').click();await snap('technik1366','#brandTechnik');await q('#brandTechnik summary').click()}
                 await q('#zumHof').click();
                 await fit('hof');
                 if(width===1366)await snap('hof'+width,'#brand');
