@@ -16,7 +16,7 @@
     [12,t('Standbild · 00:08','Still frame · 00:08'),t('Fenster unklar','Window uncertain'),
      t('November · Korrektur','November · Correction'),
      zitat('korrektur'),
-     t('Im selben Flurbild siehst du, wie ich den Hinweis zurücknehme. Das Hofbild bleibt mit Uhrzeit im Bericht. Trupp 2 ist offline. Ob die Korrektur dort ankam, weiß ich nicht.','The same corridor frame shows the cue being removed. The time-stamped courtyard image stays on record. Crew 2 is offline. I can’t confirm they got the correction.')]
+     t('Ich nehme den Hinweis aus dem Visier. Zum Vergleich siehst du noch einmal das Flurbild von 00:08. Das Hofbild bleibt im Bericht. Trupp 2 ist offline. Ob die Korrektur dort ankam, weiß ich nicht.','I’ve removed the cue. Here’s the same corridor frame from 00:08 for comparison. The courtyard image stays on record. Crew 2 is offline. I can’t confirm they got the correction.')]
   ];
   const distribution=[
     t(['Prüft Bild','Wartet','Wartet'],['Checking image','Waiting','Waiting']),

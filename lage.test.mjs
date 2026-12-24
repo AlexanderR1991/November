@@ -175,3 +175,18 @@ test('Sichtkegel · Kameras, Attika, Verdeckung und getrennte Bilder',()=>{
   // Zwei Proben auf demselben Strahl vor der Fassade.
   assert.deepEqual([...kamerasicht({xyz:[5,-7,10.7,5,-4,10.7],n:2},5,10.7)],[255,0]);
 });
+
+test('Brandfolge · beide Modellkameras umfassen alle drei Fenster im zweiten Stock',()=>{
+  const {kamerasicht}=runInNewContext(readFileSync('brand/punktwolke.js','utf8')+'\n;({kamerasicht})');
+  const ecken=[];
+  for(const a of [-4,0,4])for(const x of [a,a+1.62])for(const z of [7.1,9.12])ecken.push([x,0,z]);
+  const probe={xyz:ecken.flat(),n:ecken.length};
+  for(const [x,z] of [[-7,1.7],[5,10.7]]){
+    assert.ok(kamerasicht(probe,x,z).every(v=>v>0));
+  }
+  // Mit der Hofwand rechts entspricht +y im Flur der Richtung +X der Fassade.
+  // Deshalb liegen Hand und Feuer bei gleicher Tiefe im Gegenblick weiter links.
+  const bild=runInNewContext(readFileSync('brand/projektion.js','utf8')+'\nflurbild()');
+  const u=y=>bild.punkt([3.2,y,1.5])[0];
+  assert.ok(u(3.02)>u(4.64)&&u(4.64)>u(7.83));
+});

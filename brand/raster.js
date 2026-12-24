@@ -68,7 +68,7 @@ function bildraster(root){
         const relevant=szene===0?x>424&&x<592&&y>276&&y<462:
           szene===1&&x>412&&x<572&&y>208&&y<445;
         // Die Vergrößerung im Hofbild von Hintergrundpunkten freihalten.
-        if(szene===0&&x>=107&&x<=350&&y>=141&&y<=454)continue;
+        if(szene===0&&x>=107&&x<=350&&y>=173&&y<=446)continue;
         c.fillStyle=relevant?'#b9f4ff':'#c6e8ed';
         c.globalAlpha=relevant ? .70 : Math.min(.38,v/180);
         c.fillRect(x+.5,y+.5,relevant?2.45:2,relevant?2.45:2);

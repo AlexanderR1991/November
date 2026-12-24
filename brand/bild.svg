@@ -31,9 +31,9 @@
       <path d="M544 284H529V299M569 284H584V299M529 336V351H544M569 351H584V336M451 418H439V430M467 418H479V430M439 442V454H451M467 454H479V442" class="ecken"/>
       <use href="#bPunkt" x="400" y="440"/>
       <path d="M529 284L441 196H350" class="bezug"/>
-      <use href="#bAusschnitt" x="110" y="184"/>
-      <g class="etikett" transform="translate(110 144)">
-        <rect width="240" height="40"/><text x="120" y="27">×1.50 · 00:00</text>
+      <use href="#bAusschnitt" x="110" y="176"/>
+      <g class="etikett" transform="translate(110 446)">
+        <rect width="176" height="40"/><text x="88" y="27">×1.5 · 00:00</text>
       </g>
     </g>
   </g>

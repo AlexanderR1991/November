@@ -204,9 +204,9 @@ function raumHinweis(){
   for(const y of [4.64,3.02])spur([fenster(y,.5),fenster(y,2.52)],licht,1.35,.78);
   spur([[3.12,4.68,.5],[3.12,2.98,.5]],fern,1.25,.68);
   for(const z of [.5,1.84,2.52])spur([fenster(3.02,z),[2.62,3.04,z]],eis,1.22,.64);
-  spur([[2.62,3.04,.5],[2.62,3.04,2.52]],eis,1.25,.67);
+  spur([[2.62,3.04,.5],[2.62,3.04,2.52]],fern,1.25,.67);
   // Aufrechter Stellvertreter der früheren Sichtung, keine rekonstruierte Pose.
-  const x=2.92,y=3.85;
+  const x=2.96,y=3.48;
   const ring=r=>Array.from({length:97},(_,i)=>{
     const a=2*Math.PI*i/96;
     return [x+r*Math.cos(a),y+r*Math.sin(a),.018];
@@ -223,7 +223,8 @@ function raumHinweis(){
     [43,156],[40,149],[25,122],[19,111],[16,94],[19,82],[17,64],[16,45],[18,33],
     [16,8],[23,4],[24,1],[9,1],[7,8],[5,32],[3,42],[-1,67],[-4,43],[-5,29],[-6,6],[-8,1],[-18,1]];
   // Gegenblick zum Hofbild. Die dort rechts erhobene Hand erscheint hier links.
-  const profil=figur.map(([a,h])=>[x-a*.008,y+a*.006,h/100]);
+  // Das Symbol bleibt im Bild innerhalb der Öffnung. Seine Größe ist keine Messung.
+  const profil=figur.map(([a,h])=>[x-a*.0064,y+a*.0048,h*.0086]);
   spur(profil,gold,1.72,.76,'#ffb251');
   // Das Referenzbild bleibt durchgehend sichtbar. Auslauf vor Schlauch,
   // Türrahmen und Atemschutzmaske. Die Gesamtfläche bleibt frei von Füllungen.

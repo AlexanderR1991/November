@@ -190,7 +190,7 @@ function raumbild(root){
   function ansicht(name){
     modus=name;
     [winkel,neigung,fokus,zoom]=name==='dach'?[0,90,[.7,4.3,0],1.85]:
-      name==='fenster'?[0,4,[.6,0,4.1],1.98]:[51,17,[1.1,-2,4.8],1];
+      name==='fenster'?[0,4,[.6,0,5.52],1.70]:[51,17,[1.1,-2,4.8],1];
     zeichne();
   }
   function planen(){
