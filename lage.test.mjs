@@ -1,3 +1,4 @@
+import './lage/mulde.test.mjs';
 import './lage/sichtfeld.test.mjs';
 import './lage/doppelblick.test.mjs';
 import test from 'node:test';

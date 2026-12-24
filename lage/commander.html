@@ -1,0 +1,114 @@
+<section id="commander" aria-labelledby="cmTitle">
+  <div class="wrap cmIntro">
+    <div><div class="eyebrow">Commander Map &nbsp; / &nbsp; [[Sachsen · 3D|Saxony · 3D]]</div>
+      <h2 id="cmTitle">[[Der Fluss von morgen.|Tomorrow’s river.]]</h2></div>
+    <p>[[Heiligabend 2023. In Golzern steigt die Mulde. Was wird morgen in Bad Düben ankommen? Lass die Welle durch das Tal laufen und prüfe die Rechnung an den Werten vom nächsten Tag.|Christmas Eve 2023. The Mulde is rising at Golzern. What will reach Bad Düben tomorrow? Send a wave through the valley and check the estimate against the next day’s records.]]</p>
+  </div>
+  <div id="cmDesk">
+    <div class="cmBar">
+      <div class="cmGroup" id="cmScale">
+        <button id="cmSax" aria-pressed="false">{{karte}} [[Sachsen|Saxony]]</button>
+        <button id="cmVal" aria-pressed="true">{{wasser}} [[Muldental|Mulde valley]]</button>
+      </div>
+      <div class="cmGroup" id="cmLayers">
+        <button id="cmSat" aria-pressed="true">Sentinel-2</button>
+        <button id="cmDem" aria-pressed="false">[[Höhen|Relief]]</button>
+        <button id="cmPts" aria-pressed="false">[[Punkte|Points]]</button>
+      </div>
+      <div class="cmGroup cmRight"><a href="#cmSources" id="cmSourceLink">[[Quellen|Sources]] {{weiter}}</a><button id="cmFull">{{gross}}</button></div>
+    </div>
+    <div class="cmSplit">
+      <div class="cmStage">
+        <div class="cmViewport" id="cmView">
+          <canvas id="cmMap" role="group" tabindex="0" aria-describedby="cmKeys" width="1" height="1"></canvas>
+          <div class="cmStamp"><b>[[Simulation|Simulation]]</b><span id="cmStamp"></span></div>
+          <span id="cmProbe" aria-live="polite"></span>
+          <div class="cmNav"><button id="cmPlus">{{zoom}}</button><button id="cmMinus">{{minus}}</button><button id="cmTop">2D</button><button id="cmReset">{{mitte}}</button></div>
+          <div id="cmLoading">[[Lade Geländemodell …|Loading terrain …]]</div>
+          <div class="cmAttribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://www.mapzen.com/rights/" target="_blank" rel="noopener">Mapzen</a> · <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless by EOX IT Services GmbH</a> · Contains modified Copernicus Sentinel data 2016 &amp; 2017</div>
+        </div>
+        <div class="cmLegend">
+          <span><i></i>[[Fluss|River]]</span><span><i></i>[[Modellfläche|Model extent]]</span><span><i></i>[[Wellenkamm|Crest]]</span>
+          <span id="cmGrid"></span>
+        </div>
+        <div class="cmTransport">
+          <button id="cmRun">{{play}}</button>
+          <div><label for="cmTime">[[Modellzeit ab Golzern|Model time from Golzern]] <output id="cmClock"></output></label>
+            <input id="cmTime" type="range" min="0" max="36" step="0.25" value="15">
+            <div class="cmTicks"><span>0 h</span><span>12 h</span><span>24 h</span><span>36 h</span></div></div>
+        </div>
+      </div>
+      <div class="cmSide">
+        <div class="cmGroup" id="cmModes"><button aria-pressed="true" aria-controls="cmWave">[[Welle|Wave]]</button><button aria-pressed="false" aria-controls="cmTest">[[Morgen prüfen|Check tomorrow]]</button><button aria-pressed="false" aria-controls="cmCams">[[Kameras|Cameras]]</button></div>
+        <div class="cmPane" id="cmWave">
+          <div class="cmCap">[[Modellversuch · 60,3 Flusskilometer|Scenario · 60.3 river kilometres]]</div>
+          <h3 id="cmWhere"></h3>
+          <p>[[Die orange Markierung folgt dem Scheitel. Türkis zeigt, wo das Wasser im Modell vom Fluss aus hingelangen könnte.|Orange marks the crest. Turquoise shows low ground the river could reach in this model.]]</p>
+          <label for="cmRise">[[Angenommener Anstieg|Assumed rise]] <output id="cmMetres"></output></label>
+          <input id="cmRise" type="range" min="0" max="8" value="4" step=".25">
+          <label for="cmLag">[[Laufzeit der Welle|Wave travel time]] <output id="cmHours"></output></label>
+          <input id="cmLag" type="range" min="12" max="36" step="1" value="24">
+          <button id="cmWire" aria-pressed="true">[[Wellenprofil in 3D|3D wave profile]]</button>
+          <div class="cmResult"><strong id="cmExtent"></strong><p>[[zusätzlich verbundene Fläche im Raster. Keine gemessene Überflutung.|of additional connected land on this grid. Simulated extent only.]]</p></div>
+          <button class="cmCTA" id="cmCheck">[[Was kommt morgen an?|What arrives tomorrow?]] {{pfeil}}</button>
+        </div>
+        <div class="cmPane" id="cmTest" hidden>
+          <div class="cmCap">[[Eigene Rechnung · Tagesmittel|Separate test · daily means]]</div>
+          <h3 id="cmCut"></h3>
+          <p id="cmInputs"></p>
+          <div class="cmSeries">Golzern <span>Bad Düben</span> <b>□ [[Modell|Model]]</b></div>
+          <canvas id="cmGraph" width="700" height="184" role="img"></canvas>
+          <label for="cmDate">[[Daten bis einschließlich|Use data through]] <output id="cmDay"></output></label>
+          <input id="cmDate" type="range" min="21" max="30" step="1" value="24">
+          <label for="cmWeight">[[Gewicht Bad Düben|Bad Düben weight]] <output id="cmPercent"></output></label>
+          <input id="cmWeight" type="range" min="0" max="100" step="5" value="25">
+          <div class="cmResult" aria-live="polite"><strong id="cmPrediction"></strong><p id="cmOutcome"></p></div>
+          <button id="cmReveal" class="cmCTA"></button>
+        </div>
+        <div class="cmPane" id="cmCams" hidden>
+          <div class="cmCap">[[Zwei virtuelle Kameras · Modell|Two virtual cameras · model]]</div>
+          <h3>[[Was ergänzt B?|What does B add?]]</h3>
+          <div class="cmPair"><button id="cmFlyA"><canvas width="288" height="182" id="cmA"></canvas><span>A · [[Öffnen|Open]] {{gross}}</span></button><button id="cmFlyB"><canvas width="288" height="182" id="cmB"></canvas><span>B · [[Öffnen|Open]] {{gross}}</span></button></div>
+          <label for="cmYaw">[[Blickrichtung B|B bearing]] <output id="cmDeg"></output></label><input id="cmYaw" type="range" min="0" max="359" value="260">
+          <label for="cmTilt">[[Neigung B|B depression angle]] <output id="cmAng"></output></label><input id="cmTilt" type="range" min="12" max="90" value="46">
+          <label for="cmAlt">[[Modellhöhe B|Model altitude B]] <output id="cmKm"></output></label><input id="cmAlt" type="range" min="2" max="12" value="7">
+          <div class="cmResult"><strong id="cmGain"></strong><p>[[weitere Geländezellen im Bild von B. Orange zeigt nur A, Blau nur B, Weiß beide. Die Sicht gilt für das überhöhte Modell.|extra terrain cells visible to B. Orange shows A alone, blue B alone, white both. Visibility refers to the exaggerated relief.]]</p></div>
+          <div class="cmBtns"><button id="cmSame">B = A</button><button id="cmOpp">[[Gegenblick|Reverse]]</button><button id="cmBoth">[[Übersicht|Overview]]</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="cmFoot"><span id="cmKeys">[[Ziehen oder Pfeiltasten zum Drehen und Neigen. + / − zum Zoomen. Klick misst die Geländehöhe. Doppelklick zentriert.|Drag or use arrows to rotate and tilt. + / − to zoom. Click for elevation. Double-click to centre.]]</span><b>[[Historischer Versuch · Keine Warnkarte|Historical experiment · No live warnings]]</b></div>
+  </div>
+  <details class="wrap" id="cmSources">
+    <summary>[[Was wurde gemessen, was gerechnet?|What was measured and what was modelled?]]</summary>
+    <div class="cmDocs">
+      <article><h3>[[Regen und Tauwetter|Rain and snowmelt]]</h3>
+        <p>[[Vom 23. bis 26. Dezember 2023 kamen im Muldegebiet durch Regen und schmelzenden Schnee etwa 35 bis 80 mm Wasser zusammen. Im Monatsbericht liegen die Scheitel an den Pegeln Golzern 1 und Bad Düben 1 genau 21 h 15 min auseinander. Diese Differenz kennt man erst im Rückblick.|Rain and snowmelt supplied about 35 to 80 mm of water in the Mulde basin from 23 to 26 December 2023. The monthly report places the two peaks 21 h 15 min apart. That interval is only known in hindsight.]]</p>
+        <table><caption>[[Scheitel laut Monatsbericht · Dezember 2023|Peaks in the monthly report · December 2023]]</caption>
+          <thead><tr><th>[[Pegel|Gauge]]</th><th>[[Tag · Zeit|Day · Time]]</th><th>cm</th><th>m³/s</th></tr></thead>
+          <tbody><tr><td>Golzern 1</td><td>24 · 23:30</td><td>548</td><td>844</td></tr><tr><td>Bad Düben 1</td><td>25 · 20:45</td><td>683</td><td>733</td></tr></tbody></table>
+        <p>[[In den Jahreslisten stehen für die jeweiligen Abflussspitzen 549 cm und 849 m³/s sowie 685 cm und 681 m³/s. Die beiden Quellen weichen voneinander ab. Jeder Pegel hat seinen eigenen Nullpunkt. Aus der Differenz folgt keine Wassertiefe in Eilenburg.|The annual sheets give 549 cm and 849 m³/s, then 685 cm and 681 m³/s at peak discharge. The records differ. Each gauge has its own zero. Their difference cannot give water depth in Eilenburg.]]</p>
+        <p>LfULG Sachsen · <a href="https://www.umwelt.sachsen.de/umwelt/infosysteme/lhwz/download/Monatsbericht_2023_12.pdf#page=10" target="_blank" rel="noopener">[[Monatsbericht, S. 4 und 10|Monthly report, pp. 4 and 10]]</a> · <a href="https://www.umwelt.sachsen.de/umwelt/infosysteme/lhwz/download/560021_Golzern_1_2023_Q.PDF" target="_blank" rel="noopener">Golzern 1</a> · <a href="https://www.umwelt.sachsen.de/umwelt/infosysteme/lhwz/download/560051_Bad_Dueben_1_2023_Q.PDF" target="_blank" rel="noopener">Bad Düben 1</a></p>
+      </article>
+      <article><h3>[[Zwei getrennte Versuche|Two different experiments]]</h3>
+        <p>[[„Morgen prüfen“ nimmt die geprüften Tagesmittel vom 21. bis 31. Dezember. Die Rechnung sieht nur den gewählten Tag. Bei 25 % Gewicht nimmt sie drei Teile Golzern und einen Teil Bad Düben. Der Vergleich lässt den Wert in Bad Düben unverändert. Versuch den 24. und dann den 25. Dezember.|“Check tomorrow” uses daily means from 21 to 31 December. Only the selected day enters the estimate. At 25% it mixes three parts Golzern with one part Bad Düben. The baseline repeats Bad Düben’s last value. Try 24 December, then 25 December.]]</p>
+        <p class="cmEq">Q̂(t+1) = (1−r) G(t) + r B(t)</p>
+        <p>[[Die räumliche Welle ist davon unabhängig. Eine Glockenkurve mit fünf Stunden Standardabweichung läuft mit konstanter Geschwindigkeit. Die aufgespannte Kurve zeigt den relativen Anstieg als Diagramm über dem Fluss. Der Regler setzt ihre Höhe über einem aus den Geländedaten geschätzten Talboden. Die 60,3 Flusskilometer verteilen sich proportional auf die Kartenlinie.|The spatial wave is independent. A bell curve with a five-hour standard deviation travels at constant speed. The raised line charts relative rise above the river. The slider sets its height above an estimated valley floor. We distribute the 60.3 river kilometres proportionally along the mapped line.]]</p>
+        <p>[[Nur über Zellkanten verbundene Tiefpunkte im Abstand von höchstens 6 km zum Abschnitt zählen. Die Fläche bei 0 m wird abgezogen. Deiche, Brücken, Rückstau und Zuflüsse sind nicht verlässlich erfasst. Eine hydraulische Vorhersage oder eine Aussage über einzelne Häuser ist so nicht möglich.|Only low cells connected across edges within 6 km of the reach count. We subtract the extent at zero rise. Levees, bridges, backwater and tributaries are unresolved. This cannot predict local flooding or identify affected homes.]]</p>
+      </article>
+      <article><h3>[[Die Erde unter der Welle|The land underneath]]</h3>
+        <p>[[Das Satellitenmosaik ist älter als das Ereignis. Es zeigt die Landschaft. Die türkise Fläche ist vollständig berechnet. Beide Modellkameras folgen dem Scheitel. In der Parallelprojektion ist die Bildbreite doppelt so groß wie die gewählte Modellhöhe. Pro Pixel zählt die vorderste sichtbare Zelle. Der Blickwinkel ändert die Sicht, der Wasserstand im Modell bleibt gleich.|The satellite mosaic predates the flood. It shows the landscape. The turquoise extent is entirely computed. Both cameras follow the crest. Each orthographic view spans twice its model altitude. The nearest terrain cell counts at each pixel. Changing the view leaves the model water level untouched.]]</p>
+        <p><a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · [[Ausschnitt, Farbkorrektur, Projektion|Cropped, colour graded and projected]].</p>
+        <p><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen Terrain Tiles</a> · Produced using Copernicus data and information funded by the European Union – EU-DEM layers. [[Gemittelt und zur Ansicht überhöht.|Averaged and vertically exaggerated.]]</p>
+        <p>[[Flüsse|Rivers]] © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · [[gekürzt und vereinfacht, Daten im Quellpaket|clipped and simplified, data in source archive]]. [[Landesgrenze|State boundary]] © GeoBasis-DE / BKG (2013) · <a href="https://github.com/codeforgermany/click_that_hood/blob/main/public/data/germany.geojson" target="_blank" rel="noopener">Click That ’Hood</a> · [[gerundet|rounded]].</p>
+      </article>
+    </div>
+  </details>
+  <aside class="wrap cmPublic" aria-labelledby="cmPublicTitle">
+    <h3 id="cmPublicTitle">{{funkturm}} [[Freiwillige Hinweise aus der Bevölkerung|Voluntary reports from residents]]</h3>
+    <div><p>[[„Um 16:20 Uhr stand der Radweg an der Mulde unter Wasser.“ Was auf der Karte fehlt, hat vielleicht jemand vor Ort gesehen. In einer Krise möchte ich solche freiwilligen Hinweise mit Ort und Beobachtungszeit zusammenführen. Dafür brauche ich weder Namen noch Gesichter.|“At 16:20 the riverside cycle path was under water.” Someone nearby may have seen what the map is missing. In a crisis I’d like to bring together voluntary reports with the place and time of observation. No names or faces needed.]]</p>
+    <p>[[Mehrere Kopien zählen als ein Hinweis. Bis ein Mensch ihn prüft, bleibt er als unbestätigt markiert. Wer etwas meldet, soll es berichtigen oder zurückziehen können.|Copies count as a single report. Each stays unverified until a person checks it. Contributors should be able to correct or withdraw their reports.]]</p>
+    <small>[[Ausblick · Diese Demo nimmt keine Meldungen entgegen.|Concept · This demo does not collect reports.]]</small></div>
+  </aside>
+  <div class="wrap cmReturn"><a href="#sichtspiel">[[Zur 3D-Einsatzübung|Go to the 3D exercise]] {{pfeil}}</a></div>
+</section>

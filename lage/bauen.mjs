@@ -1,3 +1,4 @@
+import {inflateSync} from 'node:zlib';
 import {logo,favicon} from '../marke.mjs';
 import {readFileSync as file, writeFileSync, mkdirSync} from 'node:fs';
 process.chdir(import.meta.dirname);
@@ -44,6 +45,18 @@ function brandbild(){
   return read('../brand/bild.svg').replace(/href="(aussen|mast|visier)\.jpg"/g,(_,name)=>
     'href="data:image/jpeg;base64,'+file('../brand/'+name+'.jpg').toString('base64')+'"');
 }
+function commander(){
+  const relief=JSON.parse(read('relief.json'));
+  for(const d of relief){
+    const raster=inflateSync(Buffer.from(d.metres,'base64'));
+    if(raster.length!==d.width*d.height*2)throw Error('Relief');
+    d.metres=raster.toString('base64');
+  }
+  const sat=[{west:11.8,north:51.75,sx:3.4,sy:1.65,jpg:file('sachsen.jpg').toString('base64')},
+    {west:12.05,north:51.73,sx:1.8,sy:1.1,jpg:file('mulde.jpg').toString('base64')}];
+  const data={relief,sat,geo:JSON.parse(read('fluesse.json')),grenze:JSON.parse(read('sachsen.json'))};
+  return '<script type="application/json" id="cmData">'+JSON.stringify(data).replaceAll('<','\\u003c')+'</script>';
+}
 function html(mil) {
   // Auf der Startseite hat jeder Text nur einen Platz. So bleibt die Auswahl
   // auch in Vorschauen mit eigener Dokumentsprache oder ohne CSS eindeutig.
@@ -56,6 +69,7 @@ function html(mil) {
   const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'We are Math. We are Human. We are Rescue. Eine offene KI-Architektur für Rettungskräfte. Erlebe an einer Simulation, wie aus drei Kamerabildern ein Hinweis im Visier entsteht.';
   const nav=(href,de,en,selected)=>`<a href="${href}" ${selected?'aria-current="page"':''}>${both(de,en)}</a>`;
   const content=read(mil?'militaer.html':'zivil.html')
+    .replace('<!--COMMANDER-->',()=>read('commander.html'))
     .replace('<!--GEODATEN-->',()=>read('geodaten.html').replace('<!--SCHICHTEN-->',()=>read('schichten.svg')))
     .replace('<!--BRAND-->',()=>read('../brand/szene.html').replace('<!--ZEICHNUNG-->',brandbild))
     .replaceAll(/@zitat:([a-z]+)@/g,(_,id)=>both('„'+texte[id].de+'“','“'+texte[id].en+'”'))
@@ -99,7 +113,7 @@ if(en)document.title='${mil?'Military use · November':'November · AI architect
 <style>
 @font-face{font-family:Inter;src:url(data:font/woff;base64,${file('../schrift/inter.woff').toString('base64')}) format('woff');font-display:swap}
 ${read('seite.css')}
-${mil?'':read('licht.css').replace('@fluss@',()=>file('fluss.jpg').toString('base64'))+'\n'+read('../brand/szene.css')+'\n'+read('karte.css')+'\n'+read('planspiel.css')+'\n'+read('geodaten.css')+'\n'+read('spuren.css')+'\n'+read('november.css').replace(/@(human|rescue)@/g,(_,name)=>file(name+'.jpg').toString('base64'))}
+${mil?'':read('licht.css').replace('@fluss@',()=>file('fluss.jpg').toString('base64'))+'\n'+read('../brand/szene.css')+'\n'+read('karte.css')+'\n'+read('commander.css')+'\n'+read('planspiel.css')+'\n'+read('geodaten.css')+'\n'+read('spuren.css')+'\n'+read('november.css').replace(/@(human|rescue)@/g,(_,name)=>file(name+'.jpg').toString('base64'))}
 </style>
 </head>
 <body${mil?' class="mil"':''}>
@@ -112,6 +126,7 @@ ${mil?'':read('licht.css').replace('@fluss@',()=>file('fluss.jpg').toString('bas
 <a id="lang" href="?lang=en">${icon('welt')} ${both('EN','DE')}</a></div>
 </div></header>
 <main id="inhalt">${content}</main>
+${mil?'':commander()}
 <footer><div class="wrap foot"><a class="brand" href="${root}">${logo} NOVEMBER</a>
 <div><a href="${root}labor.html">${both('Ethiklabor','Ethics lab')}</a>
 <a href="${root}November-Quellcode.zip" download>${both('Quellcode','Source code')} ${icon('download')}</a>
@@ -136,7 +151,7 @@ ${mil?'':read('linien.js')}
 ${read('avatar.js')}
 ${mil?'':read('einstieg.js')}
 ${mil?'':'const funk=t('+JSON.stringify(hoerproben('de'))+','+JSON.stringify(hoerproben('en'))+');'}
-${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('stadt.js')+'\n'+read('sichtfeld.js')+'\n'+read('doppelblick.js')+'\n'+read('karte.js')+'\n'+read('spuren.js')+'\n'+read('ansicht.js')+'\n'+read('geodaten.js')+'\n'+read('stimme.js')+'\n'+read('../brand/raster.js')+'\n'+read('../brand/punktwolke.js')+'\n'+read('../brand/projektion.js')+'\n'+read('../brand/miniaturen.js')+'\n'+read('../brand/raum.js')+'\n'+read('../brand/szene.js')+'\n'+read('../brand/mathematik.js')+'\nzeigeFensterProbe();'}
+${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('stadt.js')+'\n'+read('sichtfeld.js')+'\n'+read('doppelblick.js')+'\n'+read('karte.js')+'\n'+read('spuren.js')+'\n'+read('ansicht.js')+'\n'+read('geodaten.js')+'\n'+read('mulde.js')+'\n'+read('relief.js')+'\n'+read('commander.js')+'\n'+read('stimme.js')+'\n'+read('../brand/raster.js')+'\n'+read('../brand/punktwolke.js')+'\n'+read('../brand/projektion.js')+'\n'+read('../brand/miniaturen.js')+'\n'+read('../brand/raum.js')+'\n'+read('../brand/szene.js')+'\n'+read('../brand/mathematik.js')+'\nzeigeFensterProbe();'}
 </script>
 <script type="text/plain" id="lizenz">${read('../schrift/inter.txt')}</script>
 </body></html>`;
@@ -144,7 +159,3 @@ ${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('stadt.js')+'\n'+rea
 mkdirSync('../dist/militaer',{recursive:true});
 writeFileSync('../dist/index.html',html(false));
 writeFileSync('../dist/militaer/index.html',html(true));
-
-// Zweiter Maßstab für die Hügellandschaft und der feinere Mulde-Ausschnitt.
-await import('./relief-import.mjs');
-await import('./satellit-import.mjs');

@@ -32,4 +32,4 @@ function raster(width,height,west,north,sx,sy){
 }
 // 11.80–15.20 E, 50.10–51.75 N. Zweites Raster entlang der Vereinigten Mulde.
 const relief=[raster(511,397,11.8,51.75,24,15),raster(325,565,12.475,51.64,5,3)];
-for(const line of JSON.stringify(relief).match(/.{1,4096}/g))console.log('DemSN '+line);
+console.log(JSON.stringify(relief));
