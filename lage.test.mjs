@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {runInNewContext} from 'node:vm';
 import assert from 'node:assert/strict';
 import beispiele from './lage/faelle.js';
 import Lage from './lage/modell.js';
@@ -75,9 +76,36 @@ test('1.000 Eingänge, vier getrennte Einsätze und keine Wiederbelebung alter A
   });
 });
 test('Lokale Karte ohne Gerätezugriff, Telemetrie und aktive Netzverbindung',()=>{
-  for(const path of ['lage/ansicht.js','lage/modell.js','lage/faelle.js','lage/stadt.svg','lage/stimme.js','brand/szene.js']){
+  for(const path of ['lage/ansicht.js','lage/modell.js','lage/faelle.js','lage/stadt.svg','lage/stimme.js','brand/szene.js','brand/raster.js','brand/raum.js']){
     const code=readFileSync(path,'utf8');
     assert.doesNotMatch(code,/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|mediaDevices|geolocation|localStorage|sessionStorage|indexedDB)\b/i);
     assert.doesNotMatch(code,/<script|<foreignObject|href="(?!#)/i);
   }
+});
+
+test('Pixelraster reagiert auf die Grauwertkante und nicht auf gleichmäßiges Licht',()=>{
+  const kantenfeld=runInNewContext(readFileSync('brand/raster.js','utf8')+'\nkantenfeld');
+  function probe(werte){
+    const rgba=Uint8ClampedArray.from(werte.flatMap(v=>[v,v,v,255]));
+    return [...kantenfeld(rgba,3,3).staerke];
+  }
+  assert.deepEqual(probe(Array(9).fill(85)),Array(9).fill(0));
+  assert.deepEqual(probe([0,0,0,0,0,60,0,80,0]),[0,0,0,0,50,0,0,0,0]);
+  assert.equal(probe([0,0,0,100,0,0,0,0,0])[4],50);
+});
+
+test('Stereomodell · feste Fensterecke, fehlende Basis und ein Pixel Fehler',()=>{
+  const punkt=runInNewContext(readFileSync('brand/raum.js','utf8')+'\nfensterpunkt');
+  assert.equal(punkt(0,0),null);
+  assert.equal(punkt(0,750),null);
+  assert.equal(punkt(15,0),null);
+  for(const b of [.5,1,7,15,16]){
+    const d=Math.hypot(40*b,30*b);
+    const p=punkt(b,d);
+    assert.equal(p.tiefe,12);
+    assert.ok(p.ort.every((x,i)=>Math.abs(x-[0,0,7.1][i])<1e-10));
+    assert.ok(punkt(b,d-1).tiefe>p.tiefe);
+  }
+  assert.ok(punkt(.5,24).tiefe>punkt(15,749).tiefe);
+  assert.equal(punkt(4,100,0,0,400).tiefe,16);
 });

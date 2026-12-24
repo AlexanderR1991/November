@@ -1,25 +1,25 @@
 // Vier feste Schlüsselszenen desselben fiktiven Vorgangs. Keine Messdaten.
 (()=>{
-  const root=el('brand'), play=el('ablaufBrand'), next=el('weiterBrand'), hide=el('gegenprobeBrand');
+  const root=el('brand'), play=el('ablaufBrand'), next=el('weiterBrand');
   const keys=[...root.querySelectorAll('[data-akt]')];
   const zitat=id=>t('„','“')+funk[id].text+t('“','”');
   const frames=[
-    [0,t('Hof · Außen','Courtyard · Outside'),t('Sichtkontakt · 2. OG','Visual contact · Floor 02'),
-     t('Kameradin · Im Hof','Teammate · Courtyard'),
-     zitat('hof'),
-     t('Eine Hand hält sich am Sims fest. Die andere hebt sich aus dem Rauch. Deine Kameradin funkt, was sie sieht. Mit dieser Sichtung beginnt die Zeitangabe im Visier.','One hand grips the sill. The other rises through the smoke. Your teammate radios what she sees. The visor measures time from this sighting.')],
+    [0,t('Helmkamera · Hof','Helmet cam · Courtyard'),t('2. OG · Fenster offen','Floor 02 · Open window'),
+     t('November · KI-Bildanalyse','November · AI image analysis'),
+     t('Eine Hand im Rauch. Eine zweite am Sims.','One hand in the smoke. Another on the sill.'),
+     t('Die Helmkamera des Feuerwehrmanns erfasst das mittlere Fenster im zweiten Stock. Die KI markiert die Umrisse beider Hände. Ob sie zu einer oder zwei Personen gehören, bleibt offen.','The firefighter’s helmet camera captures the middle window on the second floor. AI marks the outlines of both hands. It’s unclear whether they belong to one person or two.')],
     [3,t('Drohne · Fassade','Drone · Façade'),t('Sichtkontakt verloren','Visual contact lost'),
      t('Einsatzleitung · Zuordnung','Command · Matching the window'),
      zitat('drohne'),
-     t('Rauch zieht vor das mittlere Fenster. Die Einsatzleitung gleicht das Drohnenbild mit dem Gebäudeplan ab. Eine zweite Sichtung der Person gibt es nicht.','Smoke drifts across the middle window. Command matches the drone image to the building plan. Nobody has seen the person a second time.')],
+     t('Der Rauch verdeckt die Hand. Die untere Fensterecke ist in beiden Bildern sichtbar. Ihre Position im 3D-Modell passt zu Fenster B im Plan.','Smoke hides the hand. Both cameras can still see the bottom corner of the window. Its position in the 3D model matches window B on the plan.')],
     [8,...['blick','beleg','sprechrolle','brandwort','sichtText'].map(id=>el(id).textContent)],
     [12,t('Visier · Innen','Visor · Inside'),t('Fenster unklar','Window uncertain'),
-     t('Kameradin · Korrektur','Teammate · Correction'),
+     t('Einsatzleitung · Korrektur','Command · Correction'),
      zitat('korrektur'),
-     t('Die Kontur verschwindet. Die Meldung über die Hand bleibt im Bericht, die Zuordnung zu Fenster B ist zurückgezogen. Trupp 2 ist offline. Ob die Korrektur dort ankam, ist offen.','The outline disappears. The report of a raised hand remains on record, but the link to window B has been withdrawn. Crew 2 is offline. We don’t know if they received the correction.')]
+     t('Die Einsatzleitung zieht die Zuordnung zu Fenster B zurück. Das Hofbild bleibt im Bericht und verschwindet aus dem Visier. Trupp 2 ist offline. Ob die Korrektur dort ankam, ist offen.','Command withdraws the match to window B. The courtyard image stays on record and disappears from the visor. Crew 2 is offline. We don’t know if they received the correction.')]
   ];
   const distribution=[
-    t(['Meldung','Wartet','Wartet'],['Report','Waiting','Waiting']),
+    t(['Prüft Bild','Wartet','Wartet'],['Checking image','Waiting','Waiting']),
     t(['Prüft Ort','Wartet','Wartet'],['Checking','Waiting','Waiting']),
     ['leitungBrand','einsBrand','zweiBrand'].map(id=>el(id).textContent),
     t(['Korrigiert','Empfangen','Offline · offen'],['Corrected','Received','Offline · unclear'])
@@ -36,15 +36,47 @@
     if(timer!==null)clearInterval(timer);
     timer=null;button();
   }
-  function outline(off){
-    root.classList.toggle('ohne',off);
-    zeige('sichtText',off?t(
-      'Du siehst die Tür zu Zimmer 214. Wo das Fenster hinter der Wand liegt, kannst du von hier aus nicht erkennen.',
-      'You can see the door to room 214. From here you cannot tell where the window is behind the wall.'
-    ):frames[shot][5]);
-    hide.textContent=off?t('Kontur einblenden','Show outline'):t('Kontur ausblenden','Hide outline');
-    zeige('beleg',off?t('Einblendung aus','Overlay off'):frames[shot][2]);
+  const messen=bildraster(root), raum=raumbild(root);
+  const modi=[...root.querySelectorAll('button[data-modus]')];
+  function ansicht(modus){
+    const original=modus==='original', raster=modus==='raster';
+    root.dataset.ansicht=modus;
+    for(const taste of modi){
+      taste.setAttribute('aria-pressed',String(taste.dataset.modus===modus));
+      taste.disabled=shot===3&&taste.dataset.modus==='hilfe';
+    }
+    let info=frames[shot][5],beleg=frames[shot][2];
+    if(raster){
+      info=t('Jeder helle Punkt markiert einen Helligkeitssprung. Orange zeigt mindestens die doppelte Schwelle. Verschiebe den Regler und beobachte, welche Kanten übrig bleiben.','Each bright point marks a change in brightness. Orange means at least twice the threshold. Move the slider to see which edges remain.');
+      beleg='250 × 150 px';
+    }else if(original&&shot!==3){
+      info=t(['Zwei Hände im mittleren Fenster. Vergleiche die Aufnahme mit den Markierungen der KI.','Die Drohne blickt von oben auf die Fassade. Rauch verdeckt das Fenster.','Du siehst die Tür zu Zimmer 214. Die Wand verdeckt das Fenster.'],
+        ['Two hands in the middle window. Compare the image with the AI markings.','The drone looks down at the façade. Smoke covers the window.','You can see the door to room 214. The wall blocks your view of the window.'])[shot];
+      beleg=t('Ohne Markierung','No markings');
+    }
+    zeige('sichtText',info);
+    zeige('beleg',beleg);
+    messen(shot,modus);
+    raum(shot,modus);
   }
+  for(const taste of modi)taste.onclick=()=>{stop();ansicht(taste.dataset.modus)};
+  function raumwechsel(modus){
+    stop();
+    document.dispatchEvent(new Event('november-stille'));
+    ansicht(modus);
+    const ziel=modus==='raum'?el('abstandBrand'):root.querySelector('[data-modus="hilfe"]');
+    ziel.focus({preventScroll:true});
+    root.querySelector(modus==='raum'?'#raumModell':'.sicht').scrollIntoView({block:'center'});
+  }
+  el('raumStart').onclick=()=>raumwechsel('raum');
+  el('raumEnde').onclick=()=>raumwechsel('hilfe');
+  el('raumTaste').onclick=()=>raumwechsel('raum');
+  el('zumHof').onclick=()=>{
+    select(0);
+    keys[0].focus({preventScroll:true});
+    root.querySelector('.sicht').scrollIntoView({block:'center'});
+  };
+  root.querySelector('.bildanalyse').hidden=false;
   function show(i){
     document.dispatchEvent(new Event('november-stille'));
     shot=i;
@@ -55,8 +87,9 @@
     for(const key of keys)key.setAttribute('aria-pressed',String(+key.dataset.akt===i));
     zeige('zeitbild',time(sec*1000));zeige('blick',view);zeige('sprechrolle',role);
     zeige('brandwort',quote);
-    hide.hidden=i!==2;
-    outline(false);
+    root.querySelector('.brandtext .tonzeile').hidden=i===0;
+    el('zumHof').hidden=i!==2;
+    ansicht(i===3?'original':'hilfe');
     next.textContent=t(['Zum Drohnenbild','Ins Visier','Korrektur einspielen','Zur ersten Sichtung'],
       ['See aerial view','See visor','Show correction','First sighting'])[i];
     next.insertAdjacentHTML('beforeend',icon(i===3?'zuruecksetzen':'pfeil'));
@@ -88,7 +121,6 @@
       select(j);keys[j].focus();
     };
   });
-  hide.onclick=()=>outline(!root.classList.contains('ohne'));
   next.onclick=()=>select((shot+1)%4);
   // Bild, Sprecher und Zeitpunkt bleiben beim Wechsel in die Großansicht erhalten.
   const gross=el('bildGross'), rahmen=el('visierRahmen'), buehne=root.querySelector('.buehne');

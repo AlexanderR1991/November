@@ -32,7 +32,7 @@ const repo='https://github.com/AlexanderR1991/November';
 // Die Seite enthält nur die fertigen Hörproben. Text und Ton haben dieselbe ID.
 const texte=JSON.parse(read('funk/texte.json'));
 function hoerproben(lang){
-  return Object.fromEntries(Object.entries(texte).filter(([id])=>id!=='gruss').map(([id,paar])=>{
+  return Object.fromEntries(Object.entries(texte).filter(([id])=>id!=='gruss'&&id!=='hof').map(([id,paar])=>{
     if(!/^[a-z]+$/.test(id)||!paar[lang]||/[<>&"\n]/.test(paar[lang]))throw Error(id);
     return [id,{text:paar[lang],mp3:file('funk/'+lang+'-'+id+'.mp3').toString('base64')}];
   }));
@@ -51,7 +51,7 @@ function html(mil) {
   const root=mil?'../':'./';
   const page=mil?'militaer/':'';
   const title=mil?'Militärische Nutzung · November':'November · Architektur für zivile KI-Einsatzassistenz';
-  const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'Wir erweitern die Sinne des Menschen. Ein fiktiver Gebäudebrand zeigt, wie die Beobachtung einer Feuerwehrfrau ins Visier ihres Teams gelangen könnte.';
+  const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'Was sieht eine KI im Bild einer Helmkamera? Ein fiktiver Gebäudebrand zeigt den Weg vom Pixelraster bis zum Hinweis im Visier.';
   const nav=(href,de,en,selected)=>`<a href="${href}" ${selected?'aria-current="page"':''}>${both(de,en)}</a>`;
   const content=read(mil?'militaer.html':'zivil.html')
     .replace('<!--BRAND-->',()=>read('../brand/szene.html').replace('<!--ZEICHNUNG-->',brandbild))
@@ -132,7 +132,7 @@ ${read('../wirbel.js')}
 ${mil?'':read('linien.js')}
 ${read('avatar.js')}
 ${mil?'':'const funk=t('+JSON.stringify(hoerproben('de'))+','+JSON.stringify(hoerproben('en'))+');'}
-${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('ansicht.js')+'\n'+read('stimme.js')+'\n'+read('../brand/szene.js')}
+${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('ansicht.js')+'\n'+read('stimme.js')+'\n'+read('../brand/raster.js')+'\n'+read('../brand/raum.js')+'\n'+read('../brand/szene.js')}
 </script>
 <script type="text/plain" id="lizenz">${read('../schrift/inter.txt')}</script>
 </body></html>`;
