@@ -66,7 +66,7 @@
 .bprobe .line{border-color:#969e9f;border-radius:1px;min-height:40px}
 .bprobe .minor,.tonzeile .minor{font-size:14px;min-height:40px;gap:8px}
 .bildlegende{margin-top:19px}
-.bildlegende>p,.quellenBrand{font-size:13px}
+.quellenBrand{font-size:13px}
 :is(#brandTechnik,#projektion,#splatting){margin-top:18px;border-top:1px solid var(--line)}
 :is(#brandTechnik,#projektion,#splatting) summary{list-style:none;padding:20px 0 0;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--fg);font-size:clamp(17px,1.4vw,22px);letter-spacing:-.035em}
 :is(#brandTechnik,#projektion,#splatting) summary::-webkit-details-marker{display:none}
@@ -201,7 +201,6 @@ html:has(#visierRahmen[open]){overflow:hidden}
 #raumEnde{margin-top:12px;min-height:44px}
 .brandtext #raumEnde{gap:9px}
 .brandtext .tonzeile{margin-block:7px 10px}
-.brandfall .bildlegende>p{max-width:105ch}
 .brandfall .quellenBrand{margin-top:13px}
 @media(min-width:941px){
   .buehne,.brandauftakt{gap:clamp(26px,3.8vw,72px);grid-template-columns:minmax(0,1.87fr) minmax(0,1fr)}
@@ -354,3 +353,39 @@ html:has(#visierRahmen[open]){overflow:hidden}
 #splatting figcaption span{flex:1}
 #splatting .quellenBrand{font-size:14px;line-height:2}
 #splatting .quellenBrand a{display:inline-block}
+/* Der Nachweis beginnt im bestehenden Simulationshinweis. */
+#matheNachweis summary{display:block;list-style:none;padding:0;max-width:105ch;font-size:13px;color:var(--muted);line-height:1.65}
+#matheNachweis summary::-webkit-details-marker{display:none}
+#matheNachweis summary span{margin:0}
+#matheNachweis summary strong{display:inline-block;color:var(--accent);font-weight:500;text-underline-offset:3px}
+#matheNachweis summary:hover strong{text-decoration:underline}
+#matheNachweis summary strong:after{content:' +';font:15px var(--mono)}
+#matheNachweis[open] summary strong:after{content:' −'}
+#mathematik{scroll-margin-top:96px;margin:26px 0 34px;border-top:1px solid var(--line);padding-top:26px}
+#mathematik h3{margin:9px 0 12px;font-size:clamp(23px,2.1vw,34px);line-height:1.15;font-weight:500}
+#mathematik p{font-size:15px;line-height:1.55;max-width:78ch}
+.probeRaster{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,70px);margin-top:22px}
+.probeRaster>div{min-width:0}
+.probeText h4{margin:0 0 12px;font-size:20px;letter-spacing:-.03em;font-weight:500}
+.probeText p+p{margin-top:14px}
+#mathematik .gleichung{font:clamp(13px,1.1vw,17px)/1.5 var(--mono)}
+.probeWahl,.probeBilder,#mathematik dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.probeWahl{grid-template-columns:repeat(4,minmax(0,1fr))}
+.probeWahl button{min-height:44px;background:#1a2226;padding:6px;color:#cad3d9;font-size:14px}
+.probeWahl button[aria-pressed=true]{color:#ffb48e;box-shadow:inset 0 -2px var(--accent)}
+.probeWahl button:hover{background:#263239}
+.probeBilder figure{margin:0;padding:10px 0;background:#0c1317;text-align:center;color:#d7e5ed;font:clamp(11px,1vw,14px)/1.5 var(--mono)}
+.probeBilder canvas{width:100%;height:auto;display:block}
+.probeBilder output{display:block;white-space:nowrap;letter-spacing:-.04em}
+#mathematik .probeSchluessel{margin-top:12px;font-size:13px}
+#mathematik dl{grid-template-columns:1fr 1fr 1.65fr;border-block:1px solid var(--line);margin:16px 0;padding:14px 0;gap:10px}
+#mathematik dt{font-size:13px;color:var(--muted)}
+#mathematik dd{margin:5px 0 0;font:clamp(15px,1.23vw,20px)/1.3 var(--mono);color:#bfebff}
+#mathematik #probeHoehe{color:#ffb48e}
+#mathematik .quellenBrand a{display:inline-block;line-height:2}
+@media(max-width:1060px){.probeRaster{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+  .probeWahl,#mathematik dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mathematik dl div:last-child{grid-column:1/-1}
+  .probeBilder output{font-size:10px}
+}

@@ -213,7 +213,50 @@
       </div>
     </dialog>
     <div class="bildlegende">
-      <p>[[Simulation mit KI-Bildern und Novembers synthetischer Stimme. Der Browser berechnet die Bildkanten. Das 3D-Modell nutzt Beispieldaten. Handerkennung, Planabgleich und der Schalter an der persönlichen Schutzausrüstung (PSA) sind simuliert.|Simulation with AI-generated images and November’s synthetic voice. The browser computes image edges and 3D geometry with sample values. Hand detection, plan matching and the switch on the personal protective equipment (PPE) are simulated.]]</p>
+      <details id="matheNachweis">
+        <summary>[[Simulation mit KI-Bildern und Novembers synthetischer Stimme. Der Browser berechnet die Bildkanten. Das 3D-Modell nutzt Beispieldaten. Handerkennung, Planabgleich und der Schalter an der persönlichen Schutzausrüstung (PSA) sind simuliert.|Simulation with AI-generated images and November’s synthetic voice. The browser computes image edges and 3D geometry with sample values. Hand detection, plan matching and the switch on the personal protective equipment (PPE) are simulated.]] <strong>[[Die Mathematik liegt vor.|The mathematics is in place.]]</strong></summary>
+        <div id="mathematik">
+          <div class="sprechrolle">[[Fensterecke P · Rechenprobe|Window corner P · Worked example]]</div>
+          <h3>[[Können sich drei Kameras gemeinsam irren?|Can all three cameras be wrong together?]]</h3>
+          <p>[[Die Ecke liegt im Modell 7,10 m über dem Hof. Für diese Probe bleiben die Kameras fest. Verschiebe den markierten Punkt um zehn Pixel nach unten. Erst im Bild des Masts, dann in allen dreien.|The corner is 7.10 m above the courtyard in the model. The cameras stay fixed for this test. Move the marked point down ten pixels, first in the mast image, then in all three.]]</p>
+          <div class="probeRaster">
+            <div id="probeBedienung" hidden>
+              <div class="probeWahl" role="group" aria-labelledby="probeFrage">
+                <span id="probeFrage" class="sr">[[Bildpunkte verändern|Change image points]]</span>
+                <button type="button" data-probe="ideal">[[Ausgangslage|Baseline]]</button>
+                <button type="button" data-probe="mast">[[Mast +10 px|Mast +10 px]]</button>
+                <button type="button" data-probe="alle">[[Alle +10 px|All +10 px]]</button>
+                <button type="button" data-probe="helm">[[Nur Helm|Helmet only]]</button>
+              </div>
+              <div class="probeBilder">
+                <figure><figcaption>[[Helm|Helmet]]</figcaption><canvas width="196" height="148" aria-hidden="true"></canvas><output></output></figure>
+                <figure><figcaption>[[Drohne|Drone]]</figcaption><canvas width="196" height="148" aria-hidden="true"></canvas><output></output></figure>
+                <figure><figcaption>[[LF-Mast|Mast]]</figcaption><canvas width="196" height="148" aria-hidden="true"></canvas><output></output></figure>
+              </div>
+              <p class="probeSchluessel">[[Orange markiert die ursprüngliche Ecke, der weiße Ring die Eingabe. Der blaue Gaußfleck zeigt, wohin die Rechnung den Punkt im jeweiligen Bild setzt. Darunter stehen die Bildkoordinaten u und v in Pixeln.|Orange marks the original corner. The white ring is the input. The blue Gaussian shows where the calculation places the point in each image. The numbers below are image coordinates u and v in pixels.]]</p>
+              <div role="status" aria-atomic="true">
+                <dl>
+                  <div><dt>[[Höhe von P|Height of P]]</dt><dd id="probeHoehe"></dd></div>
+                  <div><dt>[[Bildfehler (RMS)|Image error (RMS)]]</dt><dd id="probeRms"></dd></div>
+                  <div><dt>[[Mögliche Tiefe bei ±1 px|Possible depth at ±1 px]]</dt><dd id="probeBand"></dd></div>
+                </dl>
+                <p data-befund="ideal">[[Die drei Bildpunkte passen zur selben Ecke. Bei einer Toleranz von einem Pixel je Koordinate bleibt für die Tiefe ein Bereich von rund sechs Zentimetern.|All three image points agree on the corner. Allowing one pixel per coordinate leaves a depth range about six centimetres wide.]]</p>
+                <p data-befund="mast" hidden>[[Der Mast widerspricht den beiden anderen Kameras. Kein Punkt passt innerhalb der Toleranz zu allen drei Bildern. Deshalb bleibt die Höhe offen.|The mast conflicts with the other two cameras. No point fits all three images within tolerance, so the height stays unknown.]]</p>
+                <p data-befund="alle" hidden>[[Alle drei Bilder passen wieder zusammen. Trotzdem liegt die berechnete Ecke 20 cm zu tief. Nur der Vergleich mit der bekannten Höhe verrät den gemeinsamen Fehler.|All three images agree again. Yet the calculated corner is 20 cm too low. Comparing it with the known height reveals the shared error.]]</p>
+                <p data-befund="helm" hidden>[[Vom Helm aus kennen wir nur die Richtung. Jeder Punkt auf demselben Sehstrahl landet im gleichen Pixel. Die Tiefe bleibt offen.|The helmet gives us a direction. Every point on the same viewing ray lands on the same pixel. Depth stays unknown.]]</p>
+              </div>
+            </div>
+            <div class="probeText">
+              <h4>[[Was ist nachgerechnet?|What can we verify?]]</h4>
+              <p>[[Aus den Bildpunkten berechnen wir einen Ort und projizieren ihn in die Bilder zurück. Der Bildfehler misst, wie weit die berechneten Punkte von den Eingaben abweichen. Ein gemeinsamer Versatz kann dabei unsichtbar bleiben.|We estimate a 3D position from the image points and project it back into each image. The image error measures how far these projections fall from the inputs. A shared shift can go undetected.]]</p>
+              <p class="gleichung">[[ΔH = −10 px × 12 m / 600 px = −0,20 m|ΔH = −10 px × 12 m / 600 px = −0.20 m]]</p>
+              <p>[[Bei 12 m Tiefe und 600 Pixeln Brennweite ergeben zehn Pixel nach unten genau diesen Höhenfehler. Der blaue Fleck entsteht aus einem vorgegebenen 3D-Ellipsoid. Seine Breite beschreibt die Form, nicht die Messgenauigkeit.|At 12 m depth and a focal length of 600 pixels, a ten-pixel shift down gives this height error. The blue patch comes from a specified 3D ellipsoid. Its width represents shape, not measurement accuracy.]]</p>
+              <p>[[Diese Rechnung gilt für ruhende Punkte und ideal ausgerichtete Kameras mit bekannten Positionen. Ob die Kameras dieselbe Ecke im Rauch erkennen und wie schnell ein Live-Modell entsteht, ist offen.|The calculation assumes stationary points and aligned cameras with known positions. Matching a corner through smoke and the time needed to build a live model remain open questions.]]</p>
+              <p class="quellenBrand"><a href="https://github.com/AlexanderR1991/November/blob/main/brand/MATHEMATIK.md" rel="noreferrer">[[Herleitung|Derivation]] ↗</a> · <a href="https://github.com/AlexanderR1991/November/blob/main/brand/mathematik.js" rel="noreferrer">[[Rechnung|Code]] ↗</a> · <a href="https://github.com/AlexanderR1991/November/blob/main/brand/mathematik.test.mjs" rel="noreferrer">[[Gegenproben|Tests]] ↗</a></p>
+            </div>
+          </div>
+        </div>
+      </details>
       <details id="projektion">
         <summary>[[Wie sitzt der Raum im Visier?|How does the room line up in the visor?]]</summary>
         <div class="perspektive">
