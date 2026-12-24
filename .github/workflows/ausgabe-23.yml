@@ -1,0 +1,67 @@
+name: November 23 · Startseite mit Helmkamera prüfen
+on:
+  push:
+    branches: ['release/november-23-20261224']
+    paths: ['.github/workflows/ausgabe-23.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 2ff8f6a08836e70a533f084b0b8bc6537f2e94dc
+          persist-credentials: false
+      - name: Ansichten vergleichen
+        run: |
+          set -eu
+          node lage/bauen.mjs
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          export CHROMIUM="$(command -v google-chrome)"
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const root=require('node:url').pathToFileURL(process.cwd()+'/dist/index.html').href;
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
+            try{
+              for(const width of [1366,390,320,768,1024,4500,690,941,980,1121,1720,1920]){
+                const p=await browser.newPage({viewport:{width,height:width===390?845:980},deviceScaleFactor:width>2000?.36:1,reducedMotion:'reduce'});
+                p.setDefaultTimeout(7500);
+                const q=s=>p.locator(s);
+                const snap=async(label,selector,fullPage=false)=>{
+                  const target=selector?q(selector):p;
+                  const b=await target.screenshot({fullPage,type:'jpeg',quality:74,animations:'disabled'});
+                  for(const part of b.toString('base64').match(/.{1,4096}/g))console.log('PLATE_'+label+' '+part);
+                };
+                p.on('pageerror',err=>console.log('JSERROR',err.message));
+                await p.goto(root+(width===320||width===1024?'?lang=en':''));
+                await p.evaluate(()=>document.fonts.ready);
+                await q('#rasterBrand').waitFor();
+                const clip=async n=>{if([1366,390].includes(width))await snap(n+width,'.bildfolge')};
+                const fit=async label=>console.log('FIT',width,label,JSON.stringify(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('#brand button,#brand .bildfolge,#brand h2,#brand .schwelle,#brand .glas')].filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.id||n.tagName,n.scrollWidth,n.clientWidth]))));
+                await fit('start');
+                if([1366,390,320].includes(width))await snap('start'+width,'#brand');
+                await q('#zumHof').click();
+                await fit('hof');
+                if(width===1366)await snap('hof'+width,'#brand');
+                if(width===390)await clip('hof');
+                await q('#rasterBrand').click();
+                await fit('raster');
+                await clip('raster');
+                await q('[data-akt="1"]').click();
+                if(width===1366)await clip('drohne');
+                await q('[data-akt="2"]').click();
+                await q('#rasterBrand').click();
+                if(width===1366)await clip('innen');
+                await q('#bildGross').click();
+                await fit('gross');
+                if(width===390)await snap('gross390');
+                await p.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
