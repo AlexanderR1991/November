@@ -251,7 +251,8 @@ html:has(#visierRahmen[open]){overflow:hidden}
   padding-inline:clamp(12px,1.5vw,25px);background:#101618;color:#dfe6e9;border-top:1px solid #30393c}
 #psaSchalter{min-height:44px;display:inline-flex;align-items:center;gap:.7em}
 #psaSchalter:focus-visible{outline:2px solid #ff9367;outline-offset:1px}
-#psaSchalter:hover{color:white}
+#psaSchalter:enabled:hover{color:white}
+#psaSchalter:disabled{color:#b2bfc4;cursor:default;opacity:1}
 .kipper{position:relative;width:32px;height:17px;border-radius:20px;box-shadow:inset 0 0 0 1px #98a2a4}
 .kipper::before{content:'';position:absolute;top:3px;left:3px;width:11px;height:11px;background:#ccd3d5;border-radius:50%}
 [aria-checked=true] .kipper{box-shadow:inset 0 0 0 1px #fb945e;background:#ff86411c}
@@ -301,7 +302,8 @@ html:has(#visierRahmen[open]){overflow:hidden}
 @media(max-width:390px){.raumDaten dt{font-size:10px}}
 
 #kurzmeldung{font-weight:500;text-wrap:balance}
-#kurzmeldung .stockwerk{white-space:nowrap}
+#helmgrenzen .rechenweg{max-width:100%;overflow-wrap:anywhere}
+#kurzmeldung{text-wrap:balance}
 #wortlaut{color:#bac7cb;min-width:0}
 #wortlaut summary{cursor:pointer;line-height:40px}
 #wortlaut summary:hover{color:white}

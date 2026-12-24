@@ -16,7 +16,7 @@ $$
 (X,Y,Z)=(y-3{,}02,\;3{,}20-x,\;6{,}60+z).
 $$
 
-Die linke untere Ecke im Hofbild entspricht dem näheren Pfosten im Visier. Der Punkt $(3{,}20,3{,}02,0{,}50)$ liegt dann bei $P=(0,0,7{,}10)$. Das Fenster ist im Modell $1{,}62$ m breit und $2{,}02$ m hoch. Die erhobene Hand erscheint im Gegenblick links. Das Symbol steht für die vergangene Sichtung. Bei 00:12 vergleichen wir dasselbe Standbild von 00:08 nach Rücknahme der Zuordnung.
+Die linke untere Ecke im Hofbild entspricht dem näheren Pfosten im Visier. Der Punkt $(3{,}20,3{,}02,0{,}50)$ liegt dann bei $P=(0,0,7{,}10)$. Das Fenster ist im Modell $1{,}62$ m breit und $2{,}02$ m hoch. Die Markierung gilt der Fensteröffnung im Plan. Nur die Kamera im Hof hat die Hand erfasst. Drohne und LF-Mast zeigen später die Ecke, aber keine Hand. Bei 00:12 vergleichen wir dasselbe Standbild von 00:08 nach Rücknahme der Zuordnung.
 
 ## Vom Grundriss zum Bildpunkt
 
@@ -81,9 +81,9 @@ $$
 
 Projizieren wir die Querrichtung mit derselben Drehung, ergibt sich $V_2\approx(1590,450)$ rechts außerhalb des Bildes. Die Bodenkante quer zum Flur läuft so fast waagerecht von $(356,464)$ nach $(542,462)$. Die längs zum Gang verlaufenden Linien zielen auf $V_1$. Der angenommene Grundriss reicht von $x=1{,}46$ bis $3{,}20$ m und von $y=2{,}10$ bis $4{,}75$ m. Die Deckenhöhe beträgt im Beispiel $2{,}70$ m.
 
-[Die Zeichnung](./projektion.js) tastet jede Kante in kurzen Abschnitten ab. Drei leicht versetzte Kameraposen mit Winkelabweichungen bis $0{,}12°$ erzeugen eine reproduzierbare Streuung. Die kleinen Lücken und der Lichtsaum sind Darstellungsentscheidungen. Die Figur ist ein aufrechtes Symbol für die frühere Sichtung. Haltung, Standort und Ring zeigen weder eine Messung noch ein statistisches Konfidenzintervall. Die genaue Position der Person bleibt offen.
+[Die Zeichnung](./projektion.js) tastet jede Kante in kurzen Abschnitten ab. Drei leicht versetzte Kameraposen mit Winkelabweichungen bis $0{,}12°$ erzeugen eine reproduzierbare Streuung. Die kleinen Lücken und der Lichtsaum sind Darstellungsentscheidungen. Die blauen Linien zeigen den angenommenen Raum. Der goldene Rahmen folgt der Fensteröffnung im Plan. Sein Leuchten sagt nichts über die Zuverlässigkeit der Zuordnung aus. Die aktuelle Flügelstellung, die Körperhaltung und der Standort der Person bleiben offen.
 
-Foto und Zeichnung werden mit demselben Ausschnitt skaliert. An der Tür und am Maskenrand laufen die Linien aus. „PSA · Raumhinweis“ schaltet die Einblendung im Browser um. Die Wahl bleibt beim Szenenwechsel erhalten. Die Korrektur bei 00:12 oder ein simulierter Ausfall der Ortung unter „Wie sitzt der Raum im Visier?“ unterdrücken sie auch bei eingeschaltetem Schalter.
+Foto und Zeichnung werden mit demselben Ausschnitt skaliert. An der Tür und am Maskenrand laufen die Linien aus. „PSA · Raumhinweis“ schaltet die Einblendung im Browser um. Der Schalter zeigt den tatsächlichen Zustand der Einblendung und ist nur bei verfügbarer Ortung in der KI-Sicht von 00:08 bedienbar. Die persönliche Wahl bleibt beim Szenenwechsel erhalten. Die Korrektur bei 00:12 oder ein simulierter Ausfall der Ortung unter „Wie sitzt der Raum im Visier?“ unterdrücken sie auch bei eingeschaltetem Schalter.
 
 ## Was die Kameras vom Gebäude sehen
 

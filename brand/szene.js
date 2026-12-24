@@ -18,7 +18,7 @@
     [12,t('Standbild · 00:08','Still frame · 00:08'),t('Fenster unklar','Window uncertain'),
      t('November · Korrektur','November · Correction'),
      zitat('korrektur'),
-     t('Ich nehme den Hinweis aus dem Visier. Zum Vergleich siehst du noch einmal das Flurbild von 00:08. Das Hofbild bleibt im Bericht. Trupp 2 ist offline. Ob die Korrektur dort ankam, weiß ich nicht.','I’ve removed the cue. Here’s the same corridor frame from 00:08 for comparison. The courtyard image stays on record. Crew 2 is offline. I can’t confirm they got the correction.')],
+     t('Die Einsatzleitung hat die Zuordnung zu Fenster B zurückgezogen. Im selben Flurbild von 00:08 fehlt jetzt die Markierung. Das Hofbild bleibt im Bericht. Trupp 2 ist offline. Ob die Korrektur dort ankam, weiß ich nicht.','Command has withdrawn the match to window B. The marker is gone from the same 00:08 corridor frame. The courtyard image stays on record. Crew 2 is offline. I can’t confirm they got the correction.')],
     [5,t('LF · Kameramast','Fire engine · Mast camera'),t('Fensterecke sichtbar','Window corner visible'),
      t('November · Bildabgleich','November · Image comparison'),
      t('Dieselbe Ecke. Keine Hand zu sehen.','Same corner. No hand in sight.'),
@@ -47,25 +47,32 @@
   raumHinweis();
   // Der Schalter gilt auch nach Szenenwechsel und im vergrößerten Bild.
   const schalter=el('psaSchalter');
-  let psa=true;
+  // Die persönliche Wahl bleibt erhalten. Der Schalter zeigt immer den Istzustand.
+  let gewuenscht=true;
   schalter.onclick=()=>{
-    psa=!psa;
-    ansicht(psa&&shot===2?'hilfe':root.dataset.ansicht);
+    gewuenscht=!gewuenscht;
+    ansicht('hilfe');
   };
   const ausfall=el('bezugFehlt');
-  ausfall.addEventListener('change',()=>ansicht(root.dataset.ansicht));
+  ausfall.addEventListener('change',()=>{
+    if(shot===2&&root.dataset.ansicht==='hilfe')ansicht('hilfe');
+  });
   root.querySelector('.psaZeile').hidden=false;
   const messen=bildraster(root), raum=raumbild(root);
   const modi=[...root.querySelectorAll('button[data-modus]')];
   function ansicht(modus){
     const original=modus==='original', raster=modus==='raster';
     root.dataset.ansicht=modus;
-    root.dataset.psa=psa&&!ausfall.checked?'an':'aus';
-    schalter.setAttribute('aria-checked',String(psa));
-    zeige('psaStand',psa?t('An','On'):t('Aus','Off'));
+    const imVisier=shot===2&&modus==='hilfe', verfuegbar=imVisier&&!ausfall.checked;
+    const aktiv=gewuenscht&&verfuegbar;
+    root.dataset.psa=aktiv?'an':'aus';
+    schalter.disabled=!verfuegbar;
+    schalter.setAttribute('aria-checked',String(aktiv));
+    zeige('psaStand',aktiv?t('An','On'):t('Aus','Off'));
     const quelle=[
       t('Hofbild','Courtyard'),t('Drohnenbild','Drone view'),
-      modus==='hilfe'?(ausfall.checked?t('Bezug fehlt','Tracking lost'):t('Hofbild · vor 8 s','Courtyard · 8 s ago')):t('Analyse','Analysis'),
+      !imVisier?t('Analyse','Analysis'):ausfall.checked?t('Ortung fehlt','Tracking lost'):
+        aktiv?t('Hofbild · vor 8 s','Courtyard · 8 s ago'):t('Nur Flurbild','Corridor only'),
       t('Zurückgezogen','Withdrawn'),t('LF-Mast','Engine mast')
     ];
     zeige('psaQuelle',quelle[shot]);
@@ -77,10 +84,10 @@
     if(raster){
       info=t('Jeder helle Punkt markiert einen Helligkeitssprung. Orange zeigt mindestens die doppelte Schwelle. Verschiebe den Regler und beobachte, welche Kanten übrig bleiben.','Each bright point marks a change in brightness. Orange means at least twice the threshold. Move the slider to see which edges remain.');
       beleg='250 × 150 px';
-    }else if(shot===2&&modus==='hilfe'&&ausfall.checked){
-      info=t('Ortung ausgefallen. Der Raumhinweis bleibt ausgeblendet. In „Wie sitzt der Raum im Visier?“ kannst du den Ausfall beenden.','Tracking lost. The overlay stays hidden. Restore tracking in “How does the room line up in the visor?”.');
+    }else if(imVisier&&ausfall.checked){
+      info=t('Die Ortung ist ausgefallen. Der Plan bleibt ausgeblendet. Die Hand war nur im Hofbild zu sehen.','Tracking lost. The plan stays hidden. Only the courtyard image showed the hand.');
       beleg=t('Bezug fehlt','Tracking lost');
-    }else if(shot===2&&modus==='hilfe'&&!psa){
+    }else if(imVisier&&!gewuenscht){
       info=t('Raumhinweis ausgeschaltet. Das Hofbild zeigt die Hand vor acht Sekunden. Die aktuelle Position bleibt offen.','Room overlay off. The courtyard image shows the hand eight seconds ago. The current position is unknown.');
       beleg=t('Einblendung aus','Overlay off');
     }else if(original&&shot===4){

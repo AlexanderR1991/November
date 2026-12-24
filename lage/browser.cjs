@@ -197,37 +197,58 @@ module.exports=async function pruefeLage(p,root){
         const hud=m.getBoundingClientRect(),bild=m.closest('.sicht').getBoundingClientRect();
         return hud.top>bild.top+bild.height*.80 && hud.right<=bild.right;
       }));
-      assert.equal((await outline.innerText()).trim(),lang==='de'?'Person in Fenster 2. Stock vermutet':'Possible person at window, floor 2');
+      const hinweis=lang==='de'?'Fenster B? · Sichtung vor 8 s':'Window B? · Seen 8 s ago';
+      assert.equal((await outline.innerText()).trim(),hinweis);
+      assert.equal((await q('#beleg').textContent()).trim(),hinweis);
+      assert.match(await q('#sichtText').innerText(),lang==='de'?/Hofbild.*Wand.*Plan.*Fenster B.*offen/:/courtyard image.*wall.*plan.*window B.*unknown/);
       assert(await q('.sicht .messwert').isHidden());
-      assert.equal(await q('#kurzmeldung').innerText(),(await outline.innerText()).trim());
+      assert.equal(await q('#kurzmeldung').innerText(),lang==='de'?'Eine Hand am Fenster':'A hand at the window');
       assert(await q('#brandwort').isHidden());
       await enter('#wortlaut summary');
       assert(await q('#brandwort').isVisible());
       await enter('#wortlaut summary');
       const linien=q('#raumKontur'),psa=q('#psaSchalter');
-      assert(await linien.isVisible());
+      const pruefeSchalter=async (an,gesperrt)=>{
+        assert.equal(await psa.isDisabled(),gesperrt);
+        assert.equal(await psa.getAttribute('aria-checked'),String(an));
+        assert.equal(await q('#psaStand').textContent(),lang==='de'?(an?'An':'Aus'):(an?'On':'Off'));
+        assert.equal(await linien.isVisible(),an);
+        assert.equal(await outline.isVisible(),an);
+      };
+      await pruefeSchalter(true,false);
       assert(await linien.evaluate(f=>{
         const rgba=f.getContext('2d').getImageData(0,0,f.width,f.height).data;
-        let n=0;
+        // Gold liegt nur am projizierten Fensterrahmen. Die Mitte und der Boden
+        // bleiben frei von einer vermeintlich georteten Person und Zielringen.
+        let n=0,gold=0;
         for(let i=3;i<rgba.length;i+=4)if(rgba[i]>8){
-          const x=(i>>2)%f.width/f.width;
+          const x=(i>>2)%f.width/f.width,y=Math.floor((i>>2)/f.width)/f.height;
           if(x<.35||x>.677)return false;
+          if(rgba[i]>90&&rgba[i-3]>rgba[i-1]+35){
+            if(x<.53||y>.74||(x>.58&&y>.36&&y<.64))return false;
+            gold++;
+          }
           n++;
         }
-        return n>2500&&n<f.width*f.height*.05;
+        return gold>300&&n>2500&&n<f.width*f.height*.05;
       }));
       await psa.press('Space');
-      assert.equal(await psa.getAttribute('aria-checked'),'false');
+      await pruefeSchalter(false,false);
       assert(await linien.isHidden()&&await outline.isHidden());
-      await enter('[data-akt="3"]');await enter('[data-akt="2"]');
-      assert(await linien.isHidden()&&await outline.isHidden());
+      await enter('[data-akt="3"]');
+      await pruefeSchalter(false,true);
+      await enter('[data-akt="2"]');
+      await pruefeSchalter(false,false);
       await enter('#psaSchalter');
       assert(await linien.isVisible()&&await outline.isVisible());
       await enter('#projektion summary');
       await q('#bezugFehlt').press('Space');
-      assert(await linien.isHidden()&&await outline.isHidden());
+      await pruefeSchalter(false,true);
+      assert(await q('#ausfallHinweis').isVisible()&&await q('#planHinweis').isHidden());
+      assert.match(await q('#psaQuelle').innerText(),lang==='de'?/Ortung fehlt/:/Tracking lost/);
       await q('#bezugFehlt').press('Space');
-      assert(await linien.isVisible()&&await outline.isVisible());
+      await pruefeSchalter(true,false);
+      assert(await q('#ausfallHinweis').isHidden()&&await q('#planHinweis').isVisible());
       await enter('#projektion summary');
       await enter('#raumStart');
       await p.waitForSelector('#raumBild:focus');
@@ -252,6 +273,11 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await q('#punktDrei').innerText(),drei);
       await enter('#sichtDrohne');
       assert.equal(await q('#punktDrei').innerText(),'0');
+      await enter('#projektion summary');
+      await q('#bezugFehlt').press('Space');
+      await q('#bezugFehlt').press('Space');
+      await enter('#projektion summary');
+      assert.equal(await q('#sichtDrohne').getAttribute('aria-pressed'),'false');
       assert.match(await q('#fensterTiefe').innerText(),/12[.,]0 m/);
       assert.match(await q('#versatz').innerText(),/831 px/);
       await enter('#sichtDrohne');
@@ -343,9 +369,13 @@ module.exports=async function pruefeLage(p,root){
       assert(await q('#visierRahmen[open] .sicht').isVisible());
       await frame(2,'08','flur');
       await enter('#gegenprobeBrand');
-      assert(await outline.isHidden());
+      await pruefeSchalter(false,true);
+      await enter('[data-modus="hilfe"]');
+      await pruefeSchalter(true,false);
       await enter('#weiterBrand');
       await frame(3,'12','flur');
+      await pruefeSchalter(false,true);
+      assert.match(await q('#psaQuelle').innerText(),lang==='de'?/Zurückgezogen/:/Withdrawn/);
       await p.keyboard.press('Escape');
       await p.waitForSelector('#bildGross:focus');
       assert(await q('#visierRahmen').isHidden());
@@ -447,6 +477,7 @@ module.exports=async function pruefeLage(p,root){
       await fit(name+' Flur');
       await q('#bezugFehlt').press('Space');
       assert.doesNotMatch(await q('#fluchtWerte').innerText(),/1590/);
+      assert(await q('#ausfallHinweis').isVisible()&&await q('#fotoHinweis').isHidden());
       await q('#bezugFehlt').press('Space');
       await enter('#fotoFlucht');
       assert(await q('#kopfWinkel').isVisible());
