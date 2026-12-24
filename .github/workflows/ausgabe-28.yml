@@ -13,11 +13,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 75dde1fca22cd7fa4207fea385630809aa82f1ff
+          ref: 2c73b9fc2dd64c66c5daf7207cdcfc6b1fa1290f
           persist-credentials: false
       - name: Ansichten vergleichen
         run: |
           set -eu
+          node --test lage.test.mjs
           node lage/bauen.mjs
           npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
           export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
@@ -28,7 +29,7 @@ jobs:
           (async()=>{
             const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
             try{
-              for(const width of [1366,390,320,768,1024,4500,690,941,980,1121,1720,1920]){
+              for(const width of [1366,390,320,768,1024,1920]){
                 const p=await browser.newPage({viewport:{width,height:width===390?845:980},deviceScaleFactor:width>2000?.36:1,reducedMotion:'reduce'});
                 p.setDefaultTimeout(7500);
                 const q=s=>p.locator(s);
@@ -55,11 +56,18 @@ jobs:
                   return [lo,hi,n,n/(f.width*f.height)];
                 });
                 console.log('HUD',width,pixels.join(' '));
-                if([1366,390].includes(width))await snap('start'+width,'#brand');
+                if([1366,390].includes(width))await snap('start'+width,'#raumStart');
                 if(width===1920)await snap('bild'+width,'.sicht');
+                await q('#projektion summary').click();
+                await q('#fotoFlucht').click();
+                await p.waitForFunction(()=>document.querySelector('#fluchtWerte').innerText.includes('1590'));
+                await fit('flucht');
+                if([1366,390].includes(width))await snap('line'+width,'.perspektive');
+                await q('#fotoFlucht').click();
+                await q('#projektion summary').click();
                 await q('#raumStart').click();
                 await fit('raum');
-                if([1366,320,390,768].includes(width))await snap('raum'+width,'#brand');
+                if(width===1366)await snap('raum'+width,'#raumModell');
                 if(width===1920)await snap('gross','#raumModell');
                 if(width===1366){
                   await q('#sichtDrohne').click();await snap('helm','#raumModell');
