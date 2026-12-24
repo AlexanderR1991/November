@@ -21,7 +21,7 @@ if(en)document.title='November · Architecture and costs';
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="../">@logo@ NOVEMBER</a>
-<nav><a href="#kosten">[[Kosten|Costs]]</a><a href="#architektur">[[Datenweg|Data flow]]</a><a href="#ki">[[Eigene KI|Local AI]]</a><a href="#geraete">[[Geräte|Devices]]</a><a href="#fahrplan">[[Erprobung|Trials]]</a></nav>
+<nav><a href="#kosten">[[Kosten|Costs]]</a><a href="#brandkosten">[[Gebäudebrand|Fire]]</a><a href="#architektur">[[Datenweg|Data flow]]</a><a href="#ki">[[Eigene KI|Local AI]]</a><a href="#geraete">[[Geräte|Devices]]</a><a href="#fahrplan">[[Erprobung|Trials]]</a></nav>
 <div class="tools"><a href="../vision/#ausbau">[[Paper|Paper]] ↗</a><a id="lang" href="?lang=en">[[EN|DE]]</a></div>
 </div></header>
 <main>
@@ -65,6 +65,8 @@ if(en)document.title='November · Architecture and costs';
  <label>[[€ je Knoten|€ per server]]<input id="preis" type="number" min="50000" max="500000" required></label>
  <label>[[Ø kW je Knoten|Mean kW per server]]<input id="leistung" type="number" min="0.5" max="10" step="0.1" required></label>
  </div>
+ <label id="brand-row"><input type="checkbox" id="brand">[[Bildversuch mit drei Kameras einrechnen|Include the three-camera fire trial]]</label>
+ <div id="brand-note"><span id="brand-delta"></span> <a href="#brandkosten">[[Aufwand und Preis je Einsatz berechnen|Estimate workload and cost per incident]] ↓</a></div>
  <label id="duty-row"><input type="checkbox" id="dienst">[[Eigener 24/7-IT-Platz je Gruppe|Dedicated 24/7 IT desk per group]]</label>
  </div>
  <details id="settings"><summary>[[Planwerte anpassen|Adjust assumptions]]</summary>
@@ -106,6 +108,86 @@ if(en)document.title='November · Architecture and costs';
  <p class="refs"><a href="https://www.bevoelkerungsschutz.sachsen.de/notfall-notruf-3974.html">Sachsen · 112</a> · <a href="https://oeffentlichevergabe.de/api/notices/3fb45313-8175-49df-b975-0f03ac2e2244?format=pdf">Universität Koblenz · 4-BS32-01/26</a> · <a href="https://www.dfg.de/resource/blob/368644/60-12-2026-de.pdf">DFG 2026</a> · <a href="https://dserver.bundestag.de/brd/2026/0255-26.pdf#page=54">Bundesrat · 255/26</a> · <a href="https://www.freelancermap.de/files/survey/freelancer-kompass-2026.pdf#page=17">Freelancer-Kompass 2026</a> · <a href="https://itc.drk.de/ueber-uns/spell-ki-in-der-vernetzten-leitstelle-der-zukunft">DRK · SPELL</a></p>
  </details>
 </div></section>
+<section id="brandkosten" class="wrap block">
+<div class="eyebrow">[[Gebäudebrand · Rechenbeispiel|Building fire · worked example]]</div>
+<h2>[[Was kostet eine Stunde an Fenster B?|What does one hour at window B cost?]]</h2>
+<p class="lead">[[Helm, Drohne und LF-Mast sehen dieselbe Fassade. Alle fünf Sekunden erhält das Modell je ein Bild und einen kurzen Lagebericht. Dazu kommt eine Stunde simulierter Funk auf einem Kanal.|A helmet, drone and fire engine mast face the same building. Every five seconds the model receives one image per camera and a short incident summary. One channel carries an hour of simulated radio traffic.]]</p>
+<p class="fine">[[Das sind die Startwerte für den Vergleich öffentlicher API-Tarife. Der Rechner läuft lokal. Er sendet keine Daten.|Starting assumptions for a comparison using public API rates. This calculator runs locally and sends no data.]]</p>
+<noscript>[[Für die Startwerte ergeben sich 4,00 USD mit GPT-5.4 mini oder 10,94 USD mit GPT-5.4 inklusive Transkription. Für Varianten bitte JavaScript einschalten.|At the defaults, including transcription, GPT-5.4 mini costs USD 4.00 and GPT-5.4 costs USD 10.94. Enable JavaScript to change assumptions.]]</noscript>
+<div id="fire-ui" hidden>
+<div class="fire-grid">
+<div class="fire-input">
+<div class="fire-options">
+<label>[[Einsatzdauer|Duration]]<select id="minutes"><option value="15">15 min</option><option value="30">30 min</option><option value="60" selected>60 min</option><option value="90">90 min</option><option value="120">120 min</option><option value="180">180 min</option></select></label>
+<label>[[Kameras|Cameras]]<select id="cameras"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></label>
+<label>[[Bild alle|Image every]]<select id="seconds"><option value="1">1 s</option><option value="2">2 s</option><option value="5" selected>5 s</option><option value="10">10 s</option><option value="30">30 s</option></select></label>
+<label>[[Texttokens je Anfrage|Text tokens per request]]<select id="context"><option value="1000" selected>1000</option><option value="4000">4000</option><option value="16000">16000</option></select></label>
+</div>
+<div class="fire-sample">
+<small>[[Gegenprobe · 12 Sekunden|Counterexample · 12 seconds]]</small>
+<h3 id="fire-hit" aria-live="polite"></h3>
+<p>[[Angenommen, eine Hand ist nur von Sekunde 1 bis kurz vor Sekunde 3 sichtbar. Trifft ein Aufnahmezeitpunkt das orange Zeitfenster? Ein Treffer garantiert noch keine Erkennung.|Suppose a hand appears at second 1 and disappears just before second 3. Does a sample fall in the orange interval? Even a sampled frame can go unrecognised.]]</p>
+<svg viewBox="0 0 380 55" aria-hidden="true">
+<path d="M10 21H370" stroke="var(--soft)"/>
+<rect x="40" y="7" width="60" height="28" fill="var(--orange)" fill-opacity=".26" stroke="var(--orange)" rx="2"/>
+<g id="fire-ticks"></g>
+<g fill="var(--soft)" text-anchor="middle" font-size="12" font-family="monospace"><text x="10" y="51">0</text><text x="100" y="51">3</text><text x="190" y="51">6</text><text x="280" y="51">9</text><text x="365" y="51">12 s</text></g>
+</svg>
+<p id="fire-wait"></p>
+</div>
+</div>
+<div class="fire-results" role="status" aria-atomic="true">
+<small>[[Pro Einsatz · inkl. Funktranskript|Per incident · includes transcription]]</small>
+<dl class="fire-prices">
+<div><dt>GPT-5.4 mini</dt><dd id="fire-mini"></dd></div>
+<div><dt>GPT-5.4</dt><dd id="fire-standard"></dd></div>
+</dl>
+<strong id="fire-requests"></strong>
+<dl class="fire-detail">
+<div><dt>[[Bild und Text · mini / 5.4|Image and text · mini / 5.4]]</dt><dd id="fire-vision"></dd></div>
+<div><dt>[[Funktranskript je Variante|Transcription per option]]</dt><dd id="fire-audio"></dd></div>
+<div><dt>[[Token · ein / aus|Tokens · in / out]]</dt><dd id="fire-tokens"></dd></div>
+<div><dt>[[Volle Videoströme|Full video streams]]</dt><dd id="fire-band"></dd></div>
+<div><dt>[[Last bei zehn Bränden|Load for ten fires]]</dt><dd id="fire-load"></dd></div>
+</dl>
+<p>[[Nur Modellaufrufe und Transkription. Kameras, lokale Bilderkennung, 3D-Rekonstruktion, Netz, Sprachausgabe und Prüfung kosten extra. Der Preis sagt nichts über die Zuverlässigkeit aus.|Model calls and transcription only. Cameras, local vision, 3D reconstruction, networking, voice output and review cost extra. Price says nothing about reliability.]]</p>
+</div>
+</div>
+</div>
+<details class="fold"><summary>[[So entstehen die Beträge · 24.12.2026|How the prices are calculated · 24 Dec 2026]]</summary>
+<p>[[Beide Modelle erhalten Einzelbilder mit 1.280 × 720 Pixeln in hoher Detailstufe. Aufgerundet sind das 40 × 23 Felder zu 32 × 32 Pixeln. Mit Faktor 1,2 ergeben sich 1.104 Eingabetoken pro Bild. Eine Anfrage bündelt die Kameras. Die Textmenge umfasst Anweisung, Lage, Zeit, Quellen und Funkauszüge. Für die Ausgabe nehmen wir insgesamt 200 abgerechnete Token an, einschließlich etwaiger interner Denkschritte.|Both models receive 1,280 × 720 stills at high detail. Rounding up gives 40 × 23 patches of 32 × 32 pixels. A factor of 1.2 yields 1,104 input tokens per image. Each request groups the cameras. The text budget includes instructions, incident state, timestamps, sources and radio excerpts. We assume 200 billed output tokens in total, including any reasoning tokens.]]</p>
+<p>[[Bei den Startwerten entstehen 720 Anfragen. Je Anfrage rechnen wir mit 3 × 1.104 + 1.000 = 4.312 Eingabetoken. Je Million Token für Eingabe und Ausgabe kostet mini 0,75 und 4,50 USD, GPT-5.4 kostet 2,50 und 15 USD. Dazu kommt je Minute 0,017 USD für gpt-live-transcribe. Wir runden erst die Summe. Standardtarife ohne Cache, Wiederholungen, weitere Historie, regionale Aufschläge oder Steuern.|The defaults yield 720 requests. Each takes 3 × 1,104 + 1,000 = 4,312 input tokens. Standard input and output rates per million are USD 0.75 and 4.50 for mini, USD 2.50 and 15 for GPT-5.4. Add USD 0.017 per minute for gpt-live-transcribe. Totals use unrounded prices. No caching, retries, extra history, regional surcharges or taxes.]]</p>
+<p>[[Für den Datenweg zum Fahrzeug nehmen wir je Kamera 2 Mbit/s ohne Protokollaufwand an. Drei Kameras liefern in einer Stunde 2,7 GB. Der Bildtakt betrifft erst die Auswahl für das Modell. Die Datenmenge ist keine Vorgabe zur Speicherung.|We assume 2 Mbit/s per camera to the vehicle before protocol overhead. Three cameras deliver 2.7 GB per hour. Sampling affects only the images selected for the model. This volume implies no retention requirement.]]</p>
+<p class="refs"><a href="https://developers.openai.com/api/docs/guides/images-vision">[[Bildtoken und Grenzen|Image tokens and limitations]]</a> · <a href="https://developers.openai.com/api/docs/models/gpt-5.4-mini">GPT-5.4 mini</a> · <a href="https://developers.openai.com/api/docs/models/gpt-5.4">GPT-5.4</a> · <a href="https://developers.openai.com/api/docs/models/gpt-live-transcribe">gpt-live-transcribe</a></p>
+</details>
+<div class="fire-story">
+<div class="eyebrow">[[Kontext · Fenster B|Context · window B]]</div>
+<h2>[[Drei Kameras. Eine Sichtung.|Three cameras. One sighting.]]</h2>
+<p class="lead">[[Im Visier um 00:08 zählt eine Frage. Wann haben wir die Hand zuletzt gesehen? Die Sichtung ist acht Sekunden alt. Das Mastbild ist neuer. Er zeigt nur den Rahmen.|At 00:08 one question matters. When did we last see the hand? The sighting is eight seconds old. The mast view is newer. It only shows the frame.]]</p>
+<div class="specs">
+<article><small>00:00 &nbsp; / &nbsp; [[Helm|Helmet]]</small><h3>[[Die Quelle behalten|Keep the source]]</h3>
+<p>[[Das Hofbild zeigt eine Hand. Aufnahmezeit, Eingang, Kamera, Blickfeld und Bildausschnitt bleiben am Beleg. Eine Funkwiederholung verweist auf dasselbe Bild und zählt einmal. Wer die Hand gezeigt hat, ist offen.|The courtyard image shows a hand. Keep capture and arrival times, camera, field of view and crop with the evidence. A radio relay of that same image counts once. Whose hand it was remains unknown.]]</p></article>
+<article><small>00:03 + 00:05 &nbsp; / &nbsp; [[Drohne und Mast|Drone and mast]]</small><h3>[[Den Ort prüfen|Check the location]]</h3>
+<p>[[Rauch verdeckt die Hand. Die Kameras sehen die Fensterecke. Erst Uhren, Kamerapositionen und Plan abgleichen. Bei zu großer Abweichung die Markierung ausblenden. Eine errechnete 3D-Ansicht liefert keinen weiteren Zeugen.|Smoke obscures the hand. The cameras see the corner. Align clocks, camera poses and floor plan first. Hide the marker if alignment is unreliable. A reconstructed 3D view adds no independent witness.]]</p></article>
+<article><small>00:12 &nbsp; / &nbsp; [[Korrektur|Correction]]</small><h3>[[Die Zuordnung lösen|Withdraw the match]]</h3>
+<p>[[Die Zuordnung zu Fenster B fällt weg. Die ursprüngliche Sichtung bleibt im Verlauf. Auf verbundenen Geräten müssen Hinweis und Ansage sofort stoppen, auch zwischen Modellaufrufen. Offline veraltete Hinweise sperren. Wo die Person ist, bleibt offen.|The match to window B is withdrawn. Keep the original sighting in the history. Connected devices must stop the cue and audio immediately, even between model calls. Suppress stale cues offline. The person’s whereabouts remain unknown.]]</p></article>
+</div>
+<p class="refs"><a href="../#brand">[[Die zwölf Sekunden im Visier nachspielen|Replay the twelve seconds in the visor]] ↗</a></p>
+</div>
+<details class="fold"><summary>[[Wie wir das Kontextverständnis prüfen würden|How we would test contextual understanding]]</summary>
+<p>[[Im Fahrzeug sollte ein schneller Bilddienst auch zwischen Stichproben auf Veränderungen achten. Ein kurzes Ereignis könnte eine zusätzliche Prüfung auslösen. Jede weitere Anfrage kostet extra. Der Lagekern trennt Beobachtungen, Vermutungen und Widersprüche. Das Sprachmodell darf nur belegte Entwürfe liefern oder offenlassen, was es nicht weiß. Verdeckte Bereiche bleiben unbekannt. Aus fehlender Erkennung darf niemals eine Entwarnung entstehen.|A local vision service on the vehicle should watch for changes between samples. A brief event could trigger extra review. Extra calls cost more. The incident store separates observations, hypotheses and conflicts. The language model may only draft statements with evidence or flag uncertainty. An obscured area remains unknown. A missed detection must never become an all-clear.]]</p>
+<p>[[Ein eigener Dienst prüft Einsatz, Quelle, Fassung, Empfänger und Gültigkeit. Ein Mensch prüft Originalbild und Wortlaut und gibt die Ausgabe gezielt frei. Widerrufe laufen direkt über den Lagekern. Nach Netzverlust muss zuerst die aktuelle Fassung eintreffen. Bei Ausfall bleiben Einsatzleitung und Funk unabhängig arbeitsfähig.|A separate service checks incident, source, revision, recipient and expiry. A human reviews the original image and wording and authorises each release. Withdrawals travel directly through the incident store. After a disconnect, restore the latest revision first. Command and radio must remain available independently.]]</p>
+<p>[[Zuerst ohne Ausgabe an die Einsatzkräfte testen. Fachleute markieren unabhängig die sichtbaren Zeitfenster und unklaren Fälle in zurückgehaltenen Übungen. Mit und ohne Assistenz dieselben Fälle vergleichen, auch mit Rauch, vertauschten Fenstern, Standbildern, Funklärm, verneinten Meldungen und verspäteten Kopien. Fehlalarme je Stunde, verpasste Sichtungen, falsche Entwarnungen, überhörte Funksprüche und Zeit bis zum Widerruf am letzten Gerät getrennt ausweisen.|Start with silent testing. Independent reviewers label visibility intervals and ambiguous cases in held-out exercises. Compare identical cases with and without assistance, including smoke, swapped windows, frozen frames, radio noise, negations and delayed copies. Report false alarms per hour, missed sightings, false all-clears, missed calls and time to withdrawal at the last device separately.]]</p>
+<p>[[Zehn parallele Brände nach Ausfall eines Standorts mit Bild, Sprache und Text einspielen. Bei synchronem Takt treffen zehn Anfragen auf einmal ein. Oben steht der Mittelwert. Warteschlangen, Verluste und Laufzeit von Aufnahme bis Anzeige mit Median, 95. Perzentil und Maximum messen. Falsche Entwarnung oder ein erneut ausgegebener widerrufener Hinweis stoppen den Versuch. Ergebnisse und Einsatzfreigabe stehen aus.|Replay ten concurrent fires with vision, audio and text after losing one site. Synchronised sampling creates bursts of ten requests. The display above shows averages. Measure queues, drops and capture-to-display latency including median, 95th percentile and maximum. Stop on any false all-clear or replay of a withdrawn cue. No field results or operational approval yet.]]</p>
+<p class="refs"><a href="https://hlfs.hessen.de/sites/hlfs.hessen.de/files/2022-09/FwDV%20100%20-%20Homepage.pdf#page=31">FwDV 100 · 3.3.1.3</a> · <a href="https://www.mdpi.com/1424-8220/23/17/7611">FirebotSLAM</a> · <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=34">NIST AI RMF · MEASURE</a></p>
+</details>
+<details class="fold" id="brandbudget"><summary>[[Was der eigene Bildversuch in Sachsen kosten könnte|What a local vision trial in Saxony might cost]]</summary>
+<p>[[Für einen Prüfstand mit drei simulierten Kameras und einem vorhandenen Modell veranschlagen wir zusätzlich 715.000 € netto über 24 Monate. Damit steigt der Landesversuch von 13.461.791 € auf 14.176.791 €. Davon entfallen 3.570.320 € auf die KI einschließlich Entwicklung und Prüfung. Die externen API-Preise oben dienen nur zum Vergleich und werden hier nicht addiert.|We allow an extra €715,000 before VAT over 24 months for one test bench with three simulated cameras and an existing model. This takes the trial from €13,461,791 to €14,176,791. AI accounts for €3,570,320 including development and testing. The external API prices above are a separate comparison and are excluded.]]</p>
+<p>[[Wir planen 500 Personentage zu 800 € für Zeitabgleich und Kalibrierung (120), Bildmodell und Belegzuordnung (160), beschriftete Übungsszenen (120) sowie Ausfalltests und Integration (100). Dazu kommen 20.000 € Labortechnik und 40.000 € externe Prüfung. Mit 25 % Reserve ergeben sich 575.000 € Aufbau. Eine halbe Stelle zu 65.000 € plus 5.000 € für Energie und Wartung kosten jährlich 70.000 €.|Allow 500 days at €800 for synchronisation and calibration (120), vision and evidence matching (160), labelled exercises (120), integration and failure tests (100). Add €20,000 for lab equipment and €40,000 for external evaluation. With 25% contingency this gives €575,000 setup. Half a full-time position at €65,000 plus €5,000 energy and service cost €70,000 per year.]]</p>
+<p>[[Das setzt freie Kapazität auf den vier geplanten Servern voraus. Braucht jeder Standort einen weiteren Server, ergeben sich beim gleichen Ansatz 14.669.451 € insgesamt. Erst der Lasttest kann den Bedarf klären. Kamerabeschaffung, Umbau von Fahrzeugen, Live-3D und Zulassung bleiben offen. Die Anzahl der Modellaufrufe verändert das feste Versuchsbudget nicht automatisch.|This assumes spare capacity on the four planned servers. With one additional server per site the same assumptions give €14,669,451 in total. Benchmark before sizing. Camera purchases, vehicle conversions, live 3D and certification are excluded. Changing the number of model calls does not automatically resize the fixed trial budget.]]</p>
+<p class="refs"><a id="fire-plan" href="?brand=1#kosten">[[Landesversuch mit Bildauswertung öffnen · Startwerte|Open the trial with vision enabled · default rates]] ↑</a></p>
+</details>
+</section>
 <section id="architektur" class="wrap block">
 <div class="eyebrow">02 &nbsp; / &nbsp; [[Server und Anbindung|Servers and integration]]</div>
 <h2>[[Der Weg einer Korrektur|How a correction travels]]</h2>
@@ -141,8 +223,8 @@ if(en)document.title='November · Architecture and costs';
 <p>[[Der Lagekern hält Einsätze und Berechtigungen auseinander. Nur freigegebene Ausschnitte gehen an das Modell. Ein Dienst prüft Quelle, Fassung, Empfänger und Ablaufzeit vor der Ausgabe erneut. Bei einer Lücke bleibt die Stimme still.|The incident store separates cases and permissions. Only approved extracts reach the model. A separate service rechecks source, revision, recipient and expiry before playback. Missing evidence keeps the voice silent.]]</p><p class="refs"><a href="https://github.com/AlexanderR1991/November/blob/main/ausbau/MODELLPROBE.md">[[Modellprobe|Test kit]]</a></p></article>
 <article><small>02 &nbsp; / &nbsp; GPU</small><h3>[[Vier Server, 16 GPUs|Four servers, 16 GPUs]]</h3>
 <p>[[Je Standort zwei Knoten mit je vier GPUs. Für Strom rechnen wir mit 2,5 kW je Knoten und 1,5 kW Basislast je Standort, jeweils × 8.760 Stunden × 1,4 für die gesamte Infrastruktur. Bei 0,25 €/kWh kostet allein der KI-Anteil 30.660 € im Jahr. Für Support und Ersatz reservieren wir jährlich 20 % des Serverpreises.|Two servers per site carry four GPUs each. We assume 2.5 kW per server and 1.5 kW base load per site, multiplied by 8,760 hours and a 1.4 facility overhead factor. At €0.25/kWh the AI electricity alone costs €30,660 per year. Service and renewal add 20% of server cost annually.]]</p></article>
-<article><small>03 &nbsp; / &nbsp; [[Lasttest|Load test]]</small><h3>[[Zehn parallele Einsätze|Ten concurrent incidents]]</h3>
-<p>[[Beispiel je Gruppe mit fünf Leitstellen und je zwei aktiven Fällen. Ein Entwurf alle zehn Sekunden pro Fall ergibt eine Anfrage pro Sekunde. Mit 800 Eingabe- und 80 Ausgabetoken je Anfrage muss ein verbleibender Standort bei Ausfall des anderen 800 Eingabe- und 80 Ausgabetoken pro Sekunde bewältigen. Das prüfen wir 30 Minuten lang und anschließend bei dreifacher Last.|Assume five centres with two active cases each. One draft every ten seconds per case gives one request per second. With 800 input and 80 output tokens each, a surviving site must process 800 input and 80 output tokens per second. Test for 30 minutes and repeat at three times the load.]]</p></article>
+<article><small>03 &nbsp; / &nbsp; [[Lasttest|Load test]]</small><h3>[[Zehn parallele Textfälle|Ten concurrent text cases]]</h3>
+<p>[[Beispiel je Gruppe mit fünf Leitstellen und je zwei aktiven Fällen. Ein Entwurf alle zehn Sekunden pro Fall ergibt eine Anfrage pro Sekunde. Mit 800 Eingabe- und 80 Ausgabetoken je Anfrage muss ein verbleibender Standort bei Ausfall des anderen 800 Eingabe- und 80 Ausgabetoken pro Sekunde bewältigen. Geplant sind 30 Minuten, dann dreifache Last. Die Bildverarbeitung braucht einen eigenen Lasttest.|Assume five centres with two active cases each. One draft every ten seconds per case gives one request per second. With 800 input and 80 output tokens each, a surviving site must process 800 input and 80 output tokens per second. Test for 30 minutes and repeat at three times the load. Benchmark vision separately.]]</p></article>
 </div>
 <details class="fold"><summary>[[Inferenz, Anpassung und Grundlagentraining|Inference, fine-tuning and pretraining]]</summary>
 <p>[[Eingerechnet sind der Betrieb eines verfügbaren Modells, Versionsprüfung und Rückkehr zur vorherigen Fassung. Vor jedem Wechsel vergleichen zwei Fachleute dieselben zurückgehaltenen Fälle. Falsche Bestätigungen, fehlende Quellen, Antwortzeit und Warteschlangen werden einzeln gezählt. Der Rechner unterstellt ein Modell ohne laufende Lizenzgebühr. Nutzungsrechte sind je Modellversion zu prüfen.|The budget includes operating an existing model, validating versions and rollback. Before each change two specialists compare the same held-out cases. Count false confirmations, missing sources, latency and queuing separately. Our budget assumes no recurring model licence fee. Check usage rights per release.]]</p>
@@ -151,7 +233,7 @@ if(en)document.title='November · Architecture and costs';
 <p class="refs"><a href="https://cloud.ionos.de/cloud-gpu-vm">IONOS H200 S</a> · <a href="https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct">Meta · Llama 3.1 8B</a></p>
 </details>
 <details class="fold"><summary>[[Sprache, Bilder und Bandbreite|Speech, images and bandwidth]]</summary>
-<p>[[Erst nach der Textprobe testen wir Spracherkennung mit eingesprochenen Übungssätzen, Dialekt, Lärm und verneinten Ortsangaben. Ein getrenntes Bildmodell bekommt ein freigegebenes Einzelbild. Beide Dienste brauchen eigene Messungen. Die Sprachintegration steckt im Aufbau. Nur die vertiefte Dialekt- und Lärmstudie und das Bildmodell benötigen hier ein Zusatzbudget. Fünf Kameras mit angenommenen 2 Mbit/s benötigen zusammen 10 Mbit/s und erzeugen in einer Stunde 4,5 GB vor Protokollaufwand. Zehn einzelne Fotos à 500 kB belegen zusammen 5 MB.|After text trials, test speech with staged phrases, accents, noise and negated locations. A separate vision model receives an approved still. Benchmark both services separately. Speech integration is in the setup budget. The additional study of accents and noise and the vision model need separate funding. Five cameras at an assumed 2 Mbit/s each require 10 Mbit/s and generate 4.5 GB per hour before overhead. Ten 500 kB photos total 5 MB.]]</p>
+<p>[[Erst nach der Textprobe testen wir Spracherkennung mit eingesprochenen Übungssätzen, Dialekt, Lärm und verneinten Ortsangaben. Die Sprachintegration ist im Grundbudget enthalten. Für die vertiefte Dialektstudie und die Bildauswertung planen wir getrennte Versuche. Der Rechner für den Gebäudebrand unterscheidet den laufenden Videostrom von den Bildern, die das Modell erhält.|After text trials, test speech with staged phrases, accents, noise and negated locations. The base budget includes speech integration. The in-depth dialect study and vision trial are separate. The fire calculator distinguishes full video streams from images sent to the model.]]</p>
 <p>[[Für die Basisdaten nehmen wir 20.000 strukturierte Ereignisse pro Gruppe und Tag mit je 10 kB an. Das sind 73 GB im Jahr vor Indizes, Replikaten und Sicherungen. Ein Speicherbudget ist keine Aufbewahrungsfrist. Daueraufzeichnung bleibt ausgeschaltet.|For sizing we assume 20,000 structured events per group per day at 10 kB each, or 73 GB per year before indexes, replicas and backups. Sizing does not set retention. Continuous recording stays off.]]</p></details>
 </div></section>
 <section id="geraete" class="wrap block">
@@ -169,7 +251,7 @@ if(en)document.title='November · Architecture and costs';
 <div><dt>[[Drohnenbild auf der Karte|Drone still on the map]]</dt><dd>[[50 PT + 16.000 € · Flugteam, Akkus, Testgelände und Ortsabgleich. Verdeckte Straßen bleiben ungeklärt.|50 days + €16,000 · Crew, batteries, training site and geolocation. Obscured roads remain unknown.]]</dd><dd>[[56.000 €|€56,000]]</dd></div>
 <div><dt>[[Körperkamera im Testnetz|Body camera on a test network]]</dt><dd>[[60 PT + 25.000 € · Zwei Kameras, Server und Lizenz als Platzhalter bis zum Angebot. Widerruf und Standbild erkennen.|60 days + €25,000 · Two cameras, server and licence pending a quote. Test revocation and frozen frames.]]</dd><dd>[[73.000 €|€73,000]]</dd></div>
 </dl>
-<p class="fine">[[Alle fünf Versuche zusammen ergeben 226.000 € vor Reserve. Eine spätere Serienausstattung, Bildmodelle und laufender Support erfordern eigene Angebote.|All five trials total €226,000 before contingency. Fleet purchases, vision models and ongoing support need separate quotes.]]</p>
+<p class="fine">[[Alle fünf Versuche zusammen ergeben 226.000 € vor Reserve. Der Brandversuch nutzt simulierte Kameras. Vor einer gemeinsamen Beschaffung überschneidende Arbeiten abziehen. Für die Serienausstattung und den laufenden Support fehlen Angebote.|All five trials total €226,000 before contingency. The fire trial uses simulated cameras. Deduct overlapping work before combining studies. Fleet purchases and ongoing support need separate quotes.]]</p>
 </section>
 <section class="zone" id="fahrplan"><div class="wrap">
 <div class="eyebrow">05 &nbsp; / &nbsp; [[Erprobung und Verantwortung|Evaluation and responsibility]]</div>

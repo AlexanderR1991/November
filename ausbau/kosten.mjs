@@ -7,13 +7,14 @@ export const stufen=[
 ];
 export function vorgabe(key){
   const [,de,en,zentren,wachen,wagen]=stufen.find(s=>s[0]===key);
-  return {key,de,en,zentren,wachen,wagen,dienst:false,satz:100,strom:0.25,reserve:25,
+  return {key,de,en,zentren,wachen,wagen,brand:false,dienst:false,satz:100,strom:0.25,reserve:25,
     knoten:2,preis:140000,leistung:2.5,stelle:130000};
 }
 export function kosten(p,lang='de'){
   const t=(de,en)=>lang==='en'?en:de;
   const {key,zentren:z,wachen:w,wagen:v,dienst,satz,strom,reserve,knoten,preis,leistung,stelle}=p;
   const pilot=key==='land',bund=key==='bund';
+  if((p.brand!==undefined&&typeof p.brand!=='boolean')||(p.brand&&!pilot))throw Error('Brandversuch');
   if(!stufen.some(s=>s[0]===key)||typeof dienst!=='boolean'||
     ![[z,bund?16:2,400],[w,0,30000],[v,0,120000],[satz,40,250],[reserve,0,60],
       [knoten,2,16],[preis,50000,500000],[stelle,80000,250000]]
@@ -44,6 +45,17 @@ export function kosten(p,lang='de'){
   prep('KI-Knoten komplett mit vier GPUs','Complete AI server with four GPUs',nodes,preis,units,true);
   prep('Standort · Cluster-Netz und Einbau','Site · cluster fabric and installation',sites,60000,units,true);
   prep('Verbund · Anbindung und Abnahme','Federation · interconnection and acceptance',r,130000);
+  // Ein zusätzlicher Laboraufbau, unabhängig von der Zahl der Übungsfahrzeuge.
+  if(p.brand){
+    pt('Brand · Zeitabgleich und Kamerakalibrierung','Fire · clock alignment and camera calibration',120,true);
+    pt('Brand · Bildmodell, Sichtverfolgung und Belege','Fire · vision model, tracking and evidence',160,true);
+    pt('Brand · Übungsszenen und unabhängige Beschriftung','Fire · staged scenes and independent labelling',120,true);
+    pt('Brand · Integration, Widerruf und Ausfalltests','Fire · integration, withdrawal and failure tests',100,true);
+    prep('Brand · Testrechner und Aufnahmegeräte','Fire · test computer and capture equipment',1,20000,units,true);
+    prep('Brand · externe Prüfung der Bildauswertung','Fire · external vision assessment',1,40000,units,true);
+    annual('Brand · Prüfung und Pflege des Bildmodells','Fire · vision evaluation and maintenance',0.5,stelle,fte,true);
+    annual('Brand · Energie und Wartung am Prüfstand','Fire · bench energy and servicing',1,5000,units,true);
+  }
   if(!pilot){
     pt('Betriebshandbuch, Migration, Freigabe und Rückbau','Operating procedures, migration, acceptance and exit',1200);
     prep('Verfahren der Länder und Vergleichstests','State procurement and validation',bund?16:1,800000);
@@ -74,4 +86,19 @@ export function kosten(p,lang='de'){
   const aiTotal=aiFirst+aiYear*years+ramp-Math.round((year-aiYear)*rampYears/2);
   return {rows,build,margin,first,year,years,rampYears,ramp,total,aiFirst,aiYear,aiTotal,
     groups:r,sites,nodes,gpus,hardware:nodes*preis,fte:rows.filter(l=>l.unit===fte).reduce((n,l)=>n+l.n,0)};
+}
+
+// Vergleichskosten in USD. Nur Rechenbeispiel, keine Verbindung zu einem Dienst.
+// Preise und Bildregeln vom 24.12.2026, Quellen und Abgrenzung in plan.html.
+export function brandlast({minutes,seconds,cameras,context}){
+  if(![15,30,60,90,120,180].includes(minutes)||![1,2,5,10,30].includes(seconds)||
+     ![1,2,3,4].includes(cameras)||![1000,4000,16000].includes(context))throw Error('Brandlast');
+  const calls=minutes*60/seconds, images=calls*cameras;
+  const imageTokens=Math.ceil(Math.ceil(1280/32)*Math.ceil(720/32)*1.2);
+  const input=images*imageTokens+calls*context,output=calls*200;
+  const price=(rateIn,rateOut)=>(input*rateIn+output*rateOut)/1e6;
+  const audio=minutes*0.017;
+  const mbps=cameras*2,gb=mbps*minutes*60/8000;
+  return {calls,images,imageTokens,input,output,mbps,gb,audio,
+    mini:price(0.75,4.50),standard:price(2.50,15)};
 }

@@ -200,3 +200,27 @@ td{white-space:nowrap;text-align:right}
  .columns{padding-top:10px}
  .devicebody p,.packs,.fine,.fold p{font-size:9.5pt}
 }
+#brand-note{margin:5px 0 0 28px;color:var(--soft);font-size:14px}
+#brand-note a{display:block}
+.fire-grid,.fire-options,.fire-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fire-grid{margin:30px 0 24px;gap:clamp(20px,4vw,60px);align-items:center}
+.fire-options label{display:grid;align-content:space-between;font-size:14px;color:var(--soft)}
+.fire-options select{font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid #536470;border-radius:4px;padding:8px;min-height:44px;width:100%;margin-top:5px;cursor:pointer}
+.fire-sample{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.fire-sample svg{display:block;width:100%;max-width:480px;margin:12px auto}
+#fire-hit{margin:6px 0;color:var(--mint)}
+#fire-hit.miss{color:var(--orange)}
+.fire-results{background:var(--panel);border-radius:7px;padding:clamp(18px,2.4vw,34px);border:1px solid var(--line)}
+.fire-results small,.fire-sample small{color:var(--soft)}
+.fire-grid p,.fire-detail{font-size:14px}
+.fire-prices{margin:16px 0 22px}
+.fire-prices dd{color:var(--mint);font-size:clamp(21px,2.3vw,34px);letter-spacing:-.04em;font-weight:600;line-height:1.2}
+.fire-prices dt{margin-bottom:5px}
+.fire-detail{margin:10px 0 18px}
+.fire-detail div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;border-top:1px solid var(--line);padding:7px 0}
+.fire-detail dt{color:var(--soft)}
+.fire-story{margin:clamp(36px,5vw,70px) 0 26px}
+.fire-story .specs{margin:26px 0 10px}
+@media screen and (max-width:940px){.fire-grid{grid-template-columns:1fr}.fire-input{display:contents}.fire-sample{order:1;margin-top:0}}
+@media(max-width:480px){.fire-prices{grid-template-columns:1fr;gap:8px}.fire-prices>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}.fire-options{gap:12px}}
+@media print{.fire-grid{display:block}.fire-input,.fire-results,.fire-story article{break-inside:avoid}.fire-grid p,.fire-detail,.fire-options label,.fire-options select{font-size:10pt}.fire-results{margin:10px 0;padding:12px}.fire-story{margin-top:20px}}
