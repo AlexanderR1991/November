@@ -903,6 +903,9 @@ html:has(#visierRahmen[open]){overflow:hidden}
 .modellLabel,#tiefenFormel{position:absolute;font:500 clamp(10px,1.9cqw,17px)/1.3 var(--mono);letter-spacing:.025em;background:#0a1217ce;padding:3px 6px}
 .modellLabel{top:4%;right:3%;color:var(--muted);text-transform:uppercase}
 #tiefenFormel{bottom:4%;left:3%;color:#bcf1ff}
+@container(max-width:365px){
+  #tiefenFormel{letter-spacing:0;word-spacing:-.28em;padding-inline:2px}
+}
 .flug{display:flex;align-items:center;gap:14px;min-height:63px;font:clamp(12px,1.9cqw,16px) var(--mono);padding:0 3%;background:#172125}
 .flug input{height:40px;flex:1;min-width:50px;accent-color:var(--accent);cursor:pointer}
 .flug output{min-width:6ch;text-align:right}
@@ -1974,7 +1977,7 @@ html:has(#visierRahmen[open]){overflow:hidden}
           <h3 id="raumTitel"><span data-en="Which cameras see the same corner?">Welche Kameras sehen dieselbe Ecke?</span></h3>
           <p id="scanTipp"><span data-en="Drag or use the arrow keys to rotate. Pinch or use + and − to zoom. Home returns to the courtyard.">Zieh am Modell oder nutze die Pfeiltasten zum Drehen. Mit zwei Fingern oder + und − zoomst du. Pos1 zeigt wieder den Hof.</span></p>
           <div id="stereoText">
-          <p id="sichtTitel"><span data-en="The fire engine’s mast camera looks at the middle window from 6.2 m above ground. Use just the helmet and mast cameras. Can they locate corner P?">Der Kameramast des Löschfahrzeugs (LF) blickt aus 6,2 m Höhe auf das mittlere Fenster. Aktiviere nur Helm und LF-Mast. Können die beiden Kameras die Ecke P verorten?</span></p>
+          <p id="sichtTitel"><span data-en="Switch the engine mast off and back on. Watch the right wall. From 6.2 m above ground, the fire engine’s camera can also see corner P on the middle window.">Schalte den LF-Mast aus und wieder ein. Achte auf die rechte Seitenwand. Aus 6,2 m Höhe sieht die Kamera des Löschfahrzeugs auch die Ecke P am mittleren Fenster.</span></p>
           <div class="gemeinsam">
             <span><span data-en="Two or more cameras">Mindestens zwei Kameras</span> <b id="punktPaar"></b></span>
             <span><span data-en="Of those, all three">Davon alle drei</span> <b id="punktDrei"></b></span>
@@ -5472,7 +5475,7 @@ function modellwolke(){
   for(const x of [-8.08,8.91])kasten(x,-2.91,-.14,.16,13.5,.14,166);
   for(let x=-13;x<14;x+=2.6)draht([x,-8.9,-.08],[x,-12.1,-.08],145,.6);
   for(let x of [-4.7,-2.64,4.2,6.3])kasten(x,-2.33,0,.115,.115,.85,188,11,490);
-  for(const [x,y,h] of [[-10.44,6.8,7.3],[11.3,3.8,6.3],[9.85,9.2,5.8],[-11.3,-1.9,4.2]]){
+  for(const [x,y,h] of [[-10.44,6.8,7.3],[12.6,6.7,6.3],[9.85,9.2,5.8],[-11.3,-1.9,4.2]]){
     kasten(x,y,-.1,.19,.19,h*.8,97,9);
     for(let i=0;i<17;i++){
       const a=r()*Math.PI*2,l=.5+1.45*r(),z=h-r()*2.9;
@@ -5563,10 +5566,12 @@ function scanPuffer(wolke,w,h,farbe=wolke.farbe){
   return {ebene,render,treffen};
 }
 
-// Alle drei entzerrten Kameras blicken parallel nach +Y. Der Regler b bewegt
-// nur die Drohne. Die Linse des Löschfahrzeugs bleibt 6,2 m über dem Hof.
+// Alle drei entzerrten Kameras blicken parallel nach +Y. Beim LF liegt
+// der Bildausschnitt links vom Hauptpunkt. Die Koordinaten von P für den
+// Tiefenfit bleiben auf den Hauptpunkt bezogen.
+const mastKamera={ort:[20,-12,6.2],mitteU:-600,bildP:[-1000,-45]};
 function aufnahmeorte(b){
-  return {helm:[-7,-12,1.7],drohne:[-7+.8*b,-12,1.7+.6*b],lf:[9,-12,6.2]};
+  return {helm:[-7,-12,1.7],drohne:[-7+.8*b,-12,1.7+.6*b],lf:mastKamera.ort};
 }
 
 // Für C=(X,Z) und q=(-u,v) gilt q=(f/Tiefe)·(C-P_XZ).
@@ -5596,26 +5601,26 @@ function tiefenFit(blicke,f=600){
 
 function triangulation(b,mitHelm,mitDrohne,mitLF){
   const {helm,drohne,lf}=aufnahmeorte(b), blicke=[];
-  // Synthetische Bildpunkte von P relativ zur Bildmitte, nicht aus den Fotos.
+  // Synthetische Bildpunkte von P relativ zum Hauptpunkt, nicht aus den Fotos.
   if(mitHelm)blicke.push([helm,350,-270]);
   if(mitDrohne&&b>0)blicke.push([drohne,350-40*b,-270+30*b]);
-  if(mitLF)blicke.push([lf,-450,-45]);
+  if(mitLF)blicke.push([lf,...mastKamera.bildP]);
   return tiefenFit(blicke);
 }
 
 // Sichtprüfung aus den Aufnahmeorten, unabhängig von der Mausansicht.
 // Pro 4 × 4 Bildpixel speichert der Tiefenpuffer den vordersten Rücklauf.
 // Die geschlossene Gebäudehülle verhindert Durchblicke zwischen Abtastpunkten.
-function kamerasicht(wolke,cx,cz){
+function kamerasicht(wolke,cx,cz,mitteU=0){
   // Jedes entzerrte Bildfeld umfasst in der Ausgangslage alle drei Fenster.
-  const {xyz,n}=wolke,w=328,h=198,f=150;
+  const {xyz,n}=wolke,w=328,h=198,f=150,u0=w/2-mitteU/4;
   const wand=cx< -6?-6:cx>7.4?7.4:null;
   const zbild=new Float32Array(w*h).fill(Infinity);
   const bildort=new Int32Array(n).fill(-1), sichtbar=new Uint8Array(n);
   for(let i=0;i<n;i++){
     const j=3*i,x=xyz[j],y=xyz[j+1],z=xyz[j+2],d=y+12;
     if(d<=.12)continue;
-    const u=w/2+f*(x-cx)/d,v=h/2+f*(cz-z)/d;
+    const u=u0+f*(x-cx)/d,v=h/2+f*(cz-z)/d;
     if(u<0||u>=w||v<0||v>=h)continue;
     if(y>.23){
       // Schnitt mit der vorderen Gebäudekante einschließlich Attika.
@@ -5650,8 +5655,8 @@ function kamerasicht(wolke,cx,cz){
 // synthetische Bestandsmodell. Ein Dreh am Modell erzeugt keine neue Messung.
 function belichtung(wolke){
   const {n,farbe}=wolke,orte=aufnahmeorte(0);
-  const sicht=([x,,z])=>kamerasicht(wolke,x,z);
-  const helm=sicht(orte.helm),lf=sicht(orte.lf);
+  const sicht=([x,,z],mitteU)=>kamerasicht(wolke,x,z,mitteU);
+  const helm=sicht(orte.helm),lf=sicht(orte.lf,mastKamera.mitteU);
   const rgb=new Uint32Array(n);
   let drohne,zuletzt;
   function mischen(b,mitHelm,mitDrohne,mitLF=false){
@@ -5972,8 +5977,10 @@ function einsatzModelle(){
     rohr(punkt(-.17),punkt(-.025),r*.85,gummi,14);
     rohr(punkt(-.025),linse,r*.63,ton,14);
   }
-  const lf=netz([0,0,6.2],0,()=>{
-    // Fahrgestell und Mannschaftskabine, Front Richtung −Y.
+  // Leicht eingelenkt. Die Optik bleibt unabhängig vom Fahrzeug auf P gerichtet.
+  const lenkung=8*Math.PI/180;
+  const lf=netz([0,0,6.2],lenkung,()=>{
+    // Fahrgestell und Mannschaftskabine, Front lokal Richtung −Y.
     box(0,.15,.68,2.1,7.37,.46,anthrazit);
     box(0,-2.02,1.35,2.38,2.87,1.43,rot);
     box(0,-2.02,1.78,2.40,2.89,.16,weiss);
@@ -6034,7 +6041,8 @@ function einsatzModelle(){
     }
     box(.16,-.21,6.16,.46,.39,.39,stahl);
     box(.16,-.21,6.37,.49,.41,.068,mint);
-    objektiv([0,0,6.2],[-9,12,.9],.145,mint);
+    const [x,y,z]=mastKamera.ort,c=Math.cos(lenkung),s=Math.sin(lenkung);
+    objektiv([0,0,6.2],[-x*c+y*s,-x*s-y*c,7.1-z],.145,mint);
   });
   const helm=netz([-.185,.167,1.70],Math.atan2(7,12),()=>{
     // Stiefel, Schutzanzug mit Reflexstreifen, Handschuhe und Pressluftatmer.
@@ -6178,7 +6186,9 @@ function raumbild(root){
     zeige('punktDrei',format.format(drei));
   }
   let wolke, puffer, mini, offen=false, frame=0, b=15, p=null, c;
-  let winkel=51, neigung=17, fokus=[1.1,-2,4.8], zoom=1, modus='gesamt';
+  // Blick von rechts vorn auf die Ostwand und den Mast.
+  const hof=[-37,12,[2.5,-2.8,5.25],1];
+  let [winkel,neigung,fokus,zoom]=hof, modus='gesamt';
   let messen=false, enden=[], kreuz=[500,300], tastatur=false;
   const finger=new Map();
   const begrenze=(v,min,max)=>Math.max(min,Math.min(v,max));
@@ -6223,7 +6233,7 @@ function raumbild(root){
     const rad=Math.PI/180;
     const nah=!vor&&detail;
     const massstab=nah?Math.min(26.6,detailMassstab(modelle[nah],fokus,winkel*rad,neigung*rad)/detailZoom):26.6;
-    const q=vor?projektion3D(50*rad,16*rad,[.95,-1.7,4.8],26):
+    const q=vor?projektion3D(hof[0]*rad,hof[1]*rad,hof[2],25):
       projektion3D(winkel*rad,neigung*rad,fokus,zoom*massstab);
     const pos=aufnahmeorte(b), aktiv={};
     if(mitHelm)aktiv.helm=pos.helm;
@@ -6281,7 +6291,7 @@ function raumbild(root){
             textmarke(x+dx,y+dy,name,ton,'center');
         };
         if(aktiv.helm)label(h,62,34,t('HELM','HELMET'),glut);
-        if(aktiv.drohne)label(d,0,-46,t('DROHNE','DRONE'),eis);
+        if(aktiv.drohne)label(d,d[0]>135?-64:0,-30,t('DROHNE','DRONE'),eis);
         if(aktiv.lf)label(m,61,24,t('LF','ENGINE'),mint);
       }
     }
@@ -6346,7 +6356,7 @@ function raumbild(root){
     nahansicht(null);
     modus=name;
     [winkel,neigung,fokus,zoom]=name==='dach'?[0,90,[.7,4.3,0],1.85]:
-      name==='fenster'?[0,4,[.6,0,5.52],1.70]:[51,17,[1.1,-2,4.8],1];
+      name==='fenster'?[0,4,[.6,0,5.52],1.70]:hof;
     zeichne();
   }
   function planen(){
@@ -6704,7 +6714,7 @@ const fensterProbe=(()=>{
   const f=600;
   function bildpunkte(fall){
     const {helm,drohne,lf}=aufnahmeorte(15);
-    const daten=[[helm,350,-270],[drohne,-250,180],[lf,-450,-45]];
+    const daten=[[helm,350,-270],[drohne,-250,180],[lf,...mastKamera.bildP]];
     if(fall==='helm')return daten.slice(0,1);
     if(fall==='mast')daten[2][2]+=10;
     if(fall==='alle')for(const bild of daten)bild[2]+=10;
