@@ -1,0 +1,104 @@
+name: November · Live-Prüfung nach PR 41
+on:
+  push:
+    branches: ['release/november-start-41-20261224']
+    paths: ['.github/workflows/start-live-41.yml']
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted && github.event.before == 'ab3fff1c775a4e141fbcd413102feb0e5a6a43fa' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Öffentliche Seiten und Downloads in zwei Sprachen prüfen
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          export CHROMIUM="$(command -v google-chrome)"
+          test -x "$CHROMIUM"
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          const {chromium}=require('playwright');
+          const {createHash}=require('node:crypto');
+          const root='https://alexanderr1991.github.io/November/';
+          const expected={"November-Doomsday-Leitfaden-Eilenburg.pdf":"8e203927e2c0e338e6d9e1658378044038bd7cdb","November-Entscheidungsvorlage.pdf":"d1444813ca90499cb3dc5312ab06a4524d5f5c6d","November-Halt-finden-Eilenburg.pdf":"8e203927e2c0e338e6d9e1658378044038bd7cdb","November-Quellcode.zip":"3e6748f50e15ef9bbead82484e71219ef4768a35","November-Soforthilfe-Deutschland.pdf":"bb8aa23056a13223a7e39a4f03319d6784a0b2d1","November-Soforthilfe-Eilenburg.pdf":"72a15cefd5352b85c9f1e6adf656855c30167be7","November-Vision.pdf":"c2c6f57201463a641a4fd069089ddf0a5b763d9d","November-Visionspapier.pdf":"586b77891800f70375275aae168e54228c0859ac","November.html":"d9657a9f75f4c4c05f0b350e052bf4cd50f90142","angebot/index.html":"19b8345c083eee1f46a410bac8d4269a90114735","aufmerksamkeit/index.html":"608f710de86c4e15b545d70b1ae8ce82fab0b461","ausbau/index.html":"63e1b66c75b8566405a9c7e24025fed7cc208b62","einsatz/index.html":"85c10078c61690ad9c6985f81d1c4cd7ee51b3ce","feuerwehr.html":"653abc2997d981b21f2020bfff90378c0ac59824","forschung/index.html":"9ea0f04da4ab66546d5f4fedd8ad344e20d74469","fragen.en.tsv":"2f2b73315e98085581b8692f21543db33f1b08f3","fragen.tsv":"4facf23f68c9c05674eb662ea6fd92b0d07ec24f","helm/index.html":"dfec3964a15206885df84d468c1e4e076747ca1c","index.html":"1d1134eeae7b59a956fca893a16c31e233951e0f","labor.html":"f7e811bc1ed5d24fd6fe26566bbadde57085d9b1","medizin/index.html":"1529c098b32bca7cac28b017cad3165dc4ad14ff","militaer/index.html":"ba4857c23d23c09dda779ef9cf04167fc9e167ef","schrift/cormorant-garamond.txt":"507d70f4565352dbfcf2dfc9b42eb092b57c0be8","schrift/inter.txt":"21f6aff961064c2e429f570995e446bcdd555422","soforthilfe/index.html":"246b68104daca93d57453a88a5ed20c73f9c5e2f","teilen.png":"914c529f7cac0316fefd398544f5bd7cb3efed96","vision/index.html":"10ffa30bc4873b3b03650b8bc55b28d8a3031da1","wache/LICENSE":"a3bc09d0c76363dee8781647c7479b21b23027f6"};
+          const digest=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+          const wait=t=>new Promise(r=>setTimeout(r,t));
+          async function asset(f){
+            for(let i=0;i<4;i++){
+              try{
+                const r=await fetch(root+f+'?release=41-'+i,{signal:AbortSignal.timeout(25000)});
+                assert.equal(r.status,200,f);
+                const b=Buffer.from(await r.arrayBuffer());
+                assert.equal(digest(b),expected[f],f);
+                console.log('OK',f,b.length);
+                return;
+              }catch(e){if(i===3)throw e;console.log('retry',f,e.message);await wait(6000)}
+            }
+          }
+          (async()=>{
+            const paths=Object.keys(expected);
+            for(let i=0;i<paths.length;i+=5)await Promise.all(paths.slice(i,i+5).map(asset));
+            console.log('Bestätigt',paths.length,'öffentliche Dateien');
+            const browser=await chromium.launch({executablePath:process.env.CHROMIUM,headless:true,args:['--enable-unsafe-swiftshader']});
+            try{
+              for(const width of [320,390,768,1280]){
+                const p=await browser.newPage({viewport:{width,height:width===320?568:850},reducedMotion:'reduce'});
+                const errors=[];
+                p.on('pageerror',e=>errors.push(e.message));
+                p.setDefaultTimeout(16000);
+                const q=s=>p.locator(s),enter=s=>q(s).first().press('Enter');
+                const fit=async()=>{await p.evaluate(()=>document.fonts.ready);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),p.url()+' '+width)};
+                for(const lang of ['de','en']){
+                  const go=async part=>{
+                    const r=await p.goto(root+part+'?lang='+lang+'&release=41');
+                    assert.equal(r.status(),200);
+                    assert.equal(digest(await r.body()),expected[part+'index.html'],part);
+                    assert.equal(await q('html').getAttribute('lang'),lang,part);
+                    await fit();
+                  };
+                  await go('');
+                  assert(await q('nav a[href="#pilot"]').isVisible());
+                  await q('.dreiklang button').first().press('ArrowRight');
+                  assert.equal(await q('#start').getAttribute('data-motiv'),'human');
+                  assert.equal(await q('#lang').getAttribute('href'),(lang==='de'?'?lang=en':'?lang=de')+'#human');
+                  await q('.dreiklang button').nth(1).press('Home');
+                  await enter('.intro a[href="#commander"]');
+                  await q('#cmMap').scrollIntoViewIfNeeded();
+                  await p.waitForFunction(()=>document.querySelector('#cmMap').width>100&&document.querySelector('#cmLoading').hidden);
+                  await q('#cmMap').press('Shift+ArrowRight');
+                  assert(await q('#cmCursor').isVisible());
+                  assert.match(await q('#cmProbe').textContent(),/° N .*° E .* m$/);
+                  await enter('#cmModes button:last-child');
+                  await enter('#cmOpp');
+                  await q('#cmYaw').fill('90');
+                  await enter('#cmFlyB');
+                  await p.waitForFunction(()=>document.querySelector('#cmStamp').textContent.startsWith('CAM B'));
+                  assert.equal(Number((await q('#cmMap').getAttribute('data-state')).split('/')[4]),270);
+                  await fit();
+                  await go('helm/');
+                  for(const d of await q('details').all())if(!await d.evaluate(n=>n.open))await d.locator(':scope > summary').press('Enter');
+                  assert.equal(await p.getByRole('slider').count(),12);
+                  assert(await p.getByRole('slider').evaluateAll(a=>a.every(n=>n.labels.length===1&&n.labels[0].htmlFor===n.id&&n.getAttribute('aria-valuetext'))));
+                  await fit();
+                  await go('ausbau/');
+                  assert.equal(Number((await q('#total').innerText()).replace(/\D/g,'')),13461791);
+                  await q('#wagen').fill('-1');
+                  assert(await q('#warning').isVisible());
+                  assert(await q('#range').isHidden());
+                  assert(await q('#save').isDisabled());
+                  assert(await q('#print').isDisabled());
+                  await q('#wagen').fill('22001');
+                  assert(await q('#range').isVisible());
+                  assert(await q('#save').isEnabled());
+                  await fit();
+                  await go('medizin/');
+                  assert.match(await q('aside.warning strong').innerText(),/112/);
+                  assert.deepEqual(errors,[]);
+                  console.log('LIVE',width,lang,'OK');
+                }
+                await p.close();
+              }
+            }finally{await browser.close()}
+          })().catch(err=>{console.error(err);process.exit(1)});
+          JS
