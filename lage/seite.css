@@ -53,9 +53,7 @@ h1{font-size:clamp(70px,6.5vw,110px);font-weight:700;letter-spacing:-.048em;marg
 #bewegung .i{height:17px;width:17px;stroke-width:2}
 .mil .avatar{width:min(44%,550px)}
 /* Interaktive Lagekarte */
-.movable{position:absolute;top:0;left:0;user-select:none;isolation:isolate}
-.base{position:absolute;inset:0;z-index:-1;background:#162127 url(data:image/svg+xml;base64,@stadt@) no-repeat center/100% 100%}
-#spot,.unit,#radius{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;box-shadow:0 4px 15px #0005}
+#spot,.unit{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;box-shadow:0 4px 15px #0005}
 #spot{color:#160e0a;background:var(--accent);top:50%;left:50%;width:51px;height:51px;display:grid;place-items:center;border:2px solid #ffba97;border-radius:50%;box-shadow:0 0 0 8px #f8653926,0 0 35px 9px #ed541a69}
 #spot .i{width:27px;height:27px;stroke-width:1.9}
 .unit{--c:#ced8e0;flex-direction:column;justify-content:center;gap:3px;font-size:11px;color:var(--c);transform:translate(-50%,-18px);box-shadow:none}
@@ -95,10 +93,8 @@ h2{font-size:clamp(34px,3.35vw,54px)}
 .scene{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(365px,1fr)}
 #map{position:relative;overflow:hidden;background:#19262e;isolation:isolate;min-height:398px;cursor:grab;touch-action:pan-y pinch-zoom}
 #map:active{cursor:grabbing}
-#radius{width:148px;height:148px;background:#ff784920;border:1px dashed var(--accent);border-radius:50%;box-shadow:inset 0 0 50px #fa724425;pointer-events:none}
 #spot{width:44px;height:44px}
 #spot:hover,#spot.past{background:#e8e8e8;color:#0b1014;border-color:#fff;box-shadow:0 0 0 6px #ffffff25}
-#radius.past{border-color:#ddd;background:#ffffff0b;box-shadow:none}
 .unit:is([aria-pressed=true],:hover) .i{color:#0d1317;background:var(--c);border-color:var(--c)}
 .mapCtrls{position:absolute;top:15px;left:15px;background:#0a1014ed;border:1px solid #44515b;border-radius:5px}
 .mapCtrls button+button{border-top:1px solid var(--line)}
@@ -264,7 +260,6 @@ footer{border-top:1px solid var(--line)}
   #map .mapInfo,#stats{font-size:9px;bottom:9px;top:auto;padding:5px 7px;letter-spacing:.04em}
   #map .mapInfo{left:9px;right:auto}
   #stats{right:9px}
-  #radius{width:98px;height:98px}
   .mapCtrls{top:9px;left:9px}
   .mapCtrls button{width:31px;height:31px}
   #map .unit .i{width:31px;height:31px}

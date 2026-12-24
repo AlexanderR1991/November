@@ -1,0 +1,121 @@
+/* Einsatzkarte · dieselbe Szene in Grundriss, Schrägsicht und Sichtprobe */
+.demo .lead{max-width:760px;text-wrap:pretty}
+#app .board{--panel:#13181c;--line:#323b40;--accent:#ff9058;--eis:#9fe9f3;background:var(--panel);border:0}
+#app .bar{height:51px;background:#101519;border-color:#323b40}
+#app .scene{grid-template-columns:minmax(0,1fr) clamp(350px,30%,440px)}
+#app #map{height:clamp(456px,36vw,610px);min-height:100%;background:#0b0f13;user-select:none;container-type:inline-size}
+#app.expanded #map{height:max(450px,100dvh - 365px)}
+#stadtbild,#lagefilm,#map:before{position:absolute;inset:0;width:100%;height:100%}
+#map:before{content:'';z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 49%,transparent 29%,#070b1040 74%,#06090caa 110%),linear-gradient(#05090c8c,transparent 23% 78%,#05090c99)}
+#map #stadtbild:focus-visible{outline-offset:-3px}
+#lagefilm{pointer-events:none;z-index:2}
+#map.misst #stadtbild{cursor:crosshair}
+#map #spot,#map .unit{z-index:3}
+#map #spot{
+  display:flex;align-items:center;gap:8px;justify-content:center;width:max-content;height:auto;min-height:33px;
+  max-width:min(235px,75%);padding:6px 11px 6px 9px;border-radius:2px;box-shadow:0 2px 18px #000b,0 0 20px #ff7d251a;
+  border:1px solid #ff985e;background:#231711f7;color:#ffaf7c;font:550 13px/1.35 Inter,Arial,sans-serif;white-space:normal
+}
+#map #spot.neu{color:var(--eis);border-color:#86d3e2;background:#0e2024f7}
+#map #spot.past{color:#c3ced4;text-decoration:line-through;border-color:#9cabb2;background:#141a1e}
+#map #spot:hover{background:#ff985e;color:#121415}
+#map #spot .i{height:17px;width:17px}
+#map .unit{gap:4px;transform:translate(-50%,-16px);--c:#e4e9ec}
+#map .unit .i{width:32px;height:32px;border-radius:50%;border:1px solid #d5e0e6aa;background:#0c1318ed;padding:6px}
+#map .unit[aria-pressed=true] .i,#map .unit:hover .i{background:var(--eis);color:#112125;border-color:var(--eis)}
+#map .unit.veraltet .i{background:#301e0f;color:var(--accent);border-color:var(--accent)}
+#map .unit.veraltet b{color:var(--accent)}
+#map .unit b{font-weight:500;box-shadow:0 2px 7px #0005}
+#map .unit.rand b{display:none}
+#map .kartenart,#map .mapCtrls,#map .mapInfo,#massstab,#messprobe,#nord,#bildhilfe{position:absolute;z-index:4}
+#map .kartenart,#map .mapCtrls{display:flex;border:1px solid #52616a;background:#0d1419ed;border-radius:3px}
+#map .mapCtrls{flex-direction:column;top:15px;left:15px}
+#map .mapCtrls button{color:#f3f6f7;width:34px;height:34px}
+#map .kartenart{top:15px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#map .kartenart button{font-size:13px;font-weight:550;padding:8px 15px}
+#map .kartenart button+button{border-left:1px solid var(--line)}
+#map :is(.kartenart,.mapCtrls) button:is([aria-pressed=true],:enabled:hover){color:#101518;background:#e8edee}
+#map .mapInfo,#massstab,#bildhilfe,#messprobe{bottom:15px;pointer-events:none;letter-spacing:.04em;font:11px/1.35 var(--mono);color:#eef2f4}
+#map .mapInfo{top:auto;left:15px;right:auto;border:0;background:#0b1115cc}
+#bildhilfe,#messprobe{left:50%;transform:translateX(-50%);background:#080c10c4;padding:6px 10px;white-space:nowrap}
+#massstab{right:18px;border:1px solid white;border-top:0;text-align:center;white-space:nowrap;text-shadow:0 1px 5px #000;line-height:1;padding-bottom:5px}
+#messprobe{background:#0b1014f5;color:var(--accent);white-space:normal;width:max-content;max-width:95%;text-align:center}
+#map.misst :is(.mapInfo,#bildhilfe,#massstab){display:none}
+#nord{display:block;transform-origin:50% 60%;top:17px;right:24px}
+#nord:after{width:13px;height:17px}
+.karte-rechts{min-width:0;border-left:1px solid var(--line)}
+#vorgang,.sonde-kopf,.flugweg,.sichtwert{font:500 11px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+#vorgang{color:#adb9c0;margin-bottom:25px;white-space:pre}
+#app .side{padding:clamp(18px,1.8vw,30px)}
+#app #message{font-size:clamp(16px,1.18vw,20px);line-height:1.45;letter-spacing:-.015em;color:#f6f8f8}
+#app .feed{margin-bottom:9px}
+#app .feed small{font-weight:600}
+#app #state[data-stand=gemeldet]{color:var(--accent)}
+#app #state[data-stand=korrigiert]{color:var(--eis)}
+#app #compare{color:#b4c0c6}
+#app #optional,#app #after{margin-top:24px;padding-top:20px}
+#app #role{padding:10px 12px;border-radius:2px}
+#app #suggestion{margin:14px 0}
+#app #delivery button{border-radius:2px}
+#sichtprobe{padding:18px 22px;background:#101c20;border-bottom:1px solid #324953}
+#sichtprobe:not([hidden])+.side{display:none}
+.kameraausschnitt{position:relative;margin:10px 0;overflow:hidden;height:clamp(150px,12.5vw,220px);background:#090f12}
+#sondenbild{position:absolute;width:100%;height:100%;object-fit:cover}
+.kameraausschnitt span{position:absolute;left:8px;bottom:7px;padding:3px 6px;background:#0a1014c7;font:11px var(--mono);letter-spacing:.04em;white-space:nowrap}
+#sichtprobe{min-height:100%}
+.kameraausschnitt:after{content:'';position:absolute;top:50%;left:50%;width:7px;height:7px;border:1px solid #ff985e;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 6px #ff7849}
+#zurLage{margin-top:12px}
+#kartenMathe{margin-top:24px;border-top:1px solid var(--line)}
+#kartenMathe summary{font-size:clamp(17px,1.35vw,22px);color:var(--fg);padding:16px 0;letter-spacing:-.03em}
+#kartenMathe>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px;padding:18px 0 30px}
+#kartenMathe h3{margin-bottom:10px;font-size:18px}
+#kartenMathe p{font-size:14px;line-height:1.55}
+#kartenMathe .formel{margin-top:15px;font:16px var(--mono);color:var(--fg)}
+#sichtprobe p{color:#cad6da;line-height:1.45;font-size:13px}
+.sonde-kopf,.flugweg,.sichtwert{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;color:var(--eis)}
+.sonde-kopf strong{font-size:15px;font-weight:500;letter-spacing:0;text-transform:none}
+#flug{display:block;width:100%;margin:2px 0;height:26px;accent-color:var(--eis);cursor:ew-resize}
+.flugweg{color:#c4cbd0;font-size:10px;margin-bottom:12px}
+.sichtwert{font-size:11px;letter-spacing:0}
+.pegel{background:#384852;margin:6px 0 10px;height:2px}
+#sichtanteil{height:100%;background:var(--eis)}
+#history #stats{position:static;background:none;font-size:11px;float:right;padding:0;line-height:21px;color:#becbd3}
+#history #count{display:none}
+#app .timeline{background:#141a1e}
+#app .timeline>button{border-radius:2px}
+@media(min-width:811px){
+  #vorgang{margin-bottom:16px}
+  #app .side:has(#compare:not([hidden])){padding-block:15px}
+  #app .side:has(#compare:not([hidden])) :is(#optional,#after){padding-top:12px;margin-top:12px}
+  #app .side:has(#compare:not([hidden])) #message{font-size:16px}
+  .karte-rechts{overflow:auto;max-height:clamp(456px,36vw,610px);scrollbar-width:thin;scrollbar-color:#58676f transparent}
+  .expanded .karte-rechts{max-height:max(450px,100dvh - 365px)}
+}
+@media(min-width:811px) and (max-width:1100px){
+  #app .scene{grid-template-columns:minmax(0,1fr) 315px}
+  #app #vorgang{margin-bottom:16px}
+}
+@media(max-width:810px){
+  .kameraausschnitt{height:clamp(125px,40vw,235px)}
+  #sichtprobe{padding:14px 16px}
+  #app #map{height:clamp(333px,78vw,438px);min-height:0}
+  #app.expanded #map{height:clamp(340px,59dvh,530px)}
+  .karte-rechts{border-left:0;border-top:1px solid var(--line)}
+  #app .side{padding:17px}
+  #app #vorgang{margin-bottom:12px}
+  #app #optional,#app #after{margin-top:15px;padding-top:14px}
+  #history #stats{display:none}
+  #history #count{display:block}
+}
+@container(max-width:555px){
+  #map .kartenart{top:10px}
+  #map .kartenart button{font-size:12px;padding:8px 11px}
+  #map .mapCtrls{top:10px;left:9px}
+  #map .mapCtrls button{width:30px;height:31px}
+  #map #spot{font-size:11px;padding:6px 8px;gap:5px}
+  #map .mapInfo{left:9px;bottom:10px;font-size:10px}
+  #map #bildhilfe{display:none}
+  #massstab{bottom:12px;right:12px}
+  #nord{right:15px;top:13px}
+}
+

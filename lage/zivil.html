@@ -87,9 +87,9 @@
   </div>
 </section>
 <section class="wrap demo">
-  <div id="lage" class="eyebrow">[[Interaktive Simulation|Interactive simulation]]</div>
+  <div id="lage" class="eyebrow">[[Einsatzsimulation · 3D|Incident simulation · 3D]]</div>
   <h2>[[Die Lagekarte der Einsatzleitung|The incident commander’s map]]</h2>
-  <p class="lead">[[Du entscheidest, wer welchen Hinweis bekommt. Ich zeige dir, was sich seit dem Notruf geändert hat und wer noch die alte Meldung vor sich haben könnte. Jeder kann meinen Hinweis ablehnen.|You decide who gets each update. I’ll show you what’s changed since the first call and who might still have the old report. Anyone can decline my message.]]</p>
+  <p class="lead">[[Was sieht die Person am anderen Ende der Leitung? Wechsle den Blickwinkel, verfolge den Weg einer Meldung und entscheide, wer eine Korrektur braucht.|What can the caller see? Change the viewing angle, trace a report back to its source and decide who needs an update.]]</p>
   <noscript>[[Die Übung benötigt JavaScript. Alle Kapitel des Visionspapiers sind ohne JavaScript lesbar.|This exercise needs JavaScript. You can read the entire paper without it.]]</noscript>
   <div id="app">
     <div id="cases"></div>
@@ -101,21 +101,43 @@
       </div>
       <div class="scene">
         <div id="map">
-          <div class="movable" id="plane">
-            <div class="base"></div>
-            <div id="radius"></div>
-            <button id="spot"></button>
-            <div id="units"></div>
+          <canvas id="stadtbild" width="1" height="1" tabindex="0" role="group" aria-describedby="stadtinfo"></canvas>
+          <canvas id="lagefilm" width="1" height="1" aria-hidden="true"></canvas>
+          <span id="stadtinfo" class="sr"></span>
+          <button id="spot"><span id="ortIcon"></span><span id="ortText"></span></button>
+          <div id="units"></div>
+          <div class="kartenart">
+            <button id="modusRaum">3D</button>
+            <button id="modusPlan">[[Plan|Plan]]</button>
+            <button id="modusSicht">[[Sichtprobe|Sight lines]]</button>
           </div>
           <div class="mapCtrls">
             <button id="zoomIn">{{zoom}}</button><button id="zoomOut">{{minus}}</button>
             <button id="resetView">{{mitte}}</button>
+            <button id="schieben">{{schieben}}</button>
+            <button id="messen">{{mass}}</button>
           </div>
-          <span class="north" aria-hidden="true">N</span>
+          <span id="nord" class="north" aria-hidden="true">N</span>
           <div class="mapInfo"><span class="led"></span> [[Simulation|Simulation]]</div>
-          <div id="stats"></div>
+          <span id="massstab"></span><span id="bildhilfe"></span>
+          <div id="messprobe" hidden><output id="strecke"></output></div>
         </div>
-        <div class="side">
+        <div class="karte-rechts">
+          <div id="sichtprobe" hidden>
+            <div class="sonde-kopf"><label for="flug">[[Virtuelle Kamera|Virtual camera]]</label><strong id="flughoehe"></strong></div>
+            <div class="kameraausschnitt">
+              <canvas id="sondenbild" width="513" height="513" role="img"></canvas>
+              <span>[[Kamerabild · Modell|Camera view · Model]]</span>
+            </div>
+            <input id="flug" type="range" min="0" max="100" step="1" value="0">
+            <div class="flugweg"><span>[[Boden|Ground]]</span><span>[[Drohne|Drone]]</span></div>
+            <div class="sichtwert"><span id="sichtzahl"></span><span id="sichtmeter"></span></div>
+            <div class="pegel"><div id="sichtanteil"></div></div>
+            <p>[[Bewege den Regler. Was die Kamera sieht, leuchtet auf der Karte hellblau. Lücken im Modell können den Blick durch eine Wand zulassen.|Move the slider. Points the camera sees light up in blue on the map. Gaps in the model may reveal points behind a wall.]]</p>
+            <button id="zurLage" class="line">{{zurueck}} [[Zur Meldung|Back to report]]</button>
+          </div>
+          <div class="side">
+          <div id="vorgang"></div>
           <div id="update" aria-live="polite" aria-atomic="true">
             <div class="feed"><small id="source"></small><small id="state"></small></div>
             <p id="message"></p><p id="compare" hidden></p>
@@ -135,7 +157,9 @@
             <a class="outlook" href="./vision/#robotik">[[Was Rettungsroboter aus Einsätzen lernen könnten|What rescue robots could learn from incidents]] {{extern}}</a>
           </div>
         </div>
+        </div>
       </div>
+      <div id="spuren"></div>
       <div class="timeline">
         <button id="play">{{play}}</button>
         <div id="steps"></div>
@@ -143,12 +167,24 @@
         <button id="next">[[Weiter|Next]] {{weiter}}</button>
       </div>
       <details id="history">
-        <summary><span>[[Meldungen und Entscheidungen|Reports and decisions]]</span><b id="count"></b></summary>
+        <summary><span>[[Meldungen und Entscheidungen|Reports and decisions]]</span><span id="stats"></span><b id="count"></b></summary>
         <ol id="log"></ol>
       </details>
     </div>
   </div>
-  <p class="note">[[Funktionsfähiger Browser-Prototyp mit fiktiven Daten und festen Regeln. Alle Freigaben bleiben in diesem Tab. Keine Verbindung zu Notruf, Funk oder Einsatzgeräten.|Working browser prototype with fictional data and fixed rules. All approvals stay in this tab. No connection to emergency calls, radios or field devices.]]</p>
+  <p class="note">[[Fiktive Übung. Alle Freigaben bleiben in diesem Tab. Keine Verbindung zu Notruf, Funk oder Einsatzgeräten.|Fictional exercise. All approvals stay in this tab. No connection to emergency calls, radios or field devices.]]</p>
+  <details id="kartenMathe">
+    <summary>[[Wie rechnet die Karte?|How does the map work?]]</summary>
+    <div>
+      <article><h3>[[Zwei Blickwinkel|Two viewpoints]]</h3>
+        <p>[[Öffne die Sichtprobe und bewege die Kamera vom Boden in die Luft. Drehe dann nur die Karte. Die hellblauen Punkte bleiben dieselben. Für jedes der 513 × 513 Bildfelder zählt die kleinste Tiefe mit 30 cm Spielraum. Die Vorschau zeigt einen Ausschnitt. Die Zahl vergleicht sichtbare Punkte mit allen Punkten im Bildfeld. Dicht abgetastete Flächen wiegen stärker.|Open Sight lines and move the camera from the ground into the air. Now rotate just the map. The same points stay blue. Each of the 513 × 513 pixels uses the nearest depth with a 30 cm tolerance. The preview shows a crop. The count compares visible points with all points in the field of view. Densely sampled surfaces carry more weight.]]</p></article>
+      <article><h3>[[Eine feste Strecke|A fixed distance]]</h3>
+        <p>[[Wähle das Lineal und markiere zwei Punkte. XY misst den Abstand im Grundriss, Δz den Höhenunterschied. Die Länge im Raum ergibt sich aus beiden. Drehe die Karte zur Probe. Mit den Pfeiltasten bewegst du das Fadenkreuz, mit der Eingabetaste setzt du einen Punkt.|Select the ruler and mark two points. XY measures their distance in plan view and Δz their height difference. Both determine the length in space. Rotate the map to check. Use the arrow keys to move the crosshair and Enter to set a point.]]</p>
+        <p class="formel">d = √(Δx² + Δy² + Δz²)</p></article>
+      <article><h3>[[Vier Kopien, ein Anruf|Four copies, one call]]</h3>
+        <p>[[Die Bögen unter der Karte führen die Kopien A1 bis A4 zum Anruf A zurück. Wähle eine Kopie, um Aufnahme und Eingang zu vergleichen. Auf der Karte verbinden Linien die Meldung mit den beteiligten Stellen. Ein Ausrufezeichen kennzeichnet eine früher angenommene Fassung. Die Ringe markieren den Ort der Meldung. Über die Größe einer Gefahr sagen sie nichts aus.|Arcs below the map trace copies A1 to A4 back to call A. Select a copy to compare the original time with its arrival. Lines on the map link the report to the teams involved. An exclamation mark flags an earlier version they accepted. Rings mark the reported location. They do not measure the extent of danger.]]</p></article>
+    </div>
+  </details>
   <details id="stimme">
     <summary>[[Sechs weitere Einsatzbeispiele|Six more incident scenarios]]</summary>
     <div class="beispiele">

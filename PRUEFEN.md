@@ -62,6 +62,10 @@ Baue mit `node seiten.mjs` die statische Ausgabe. Die Datei `dist/einsatz/index.
 
 ## Zivile Lagekarte und Visionspapier
 
+**Stadtbrücke, beide Sprachen.** Öffne direkt `#lage`. Die Brücke muss erkennbar sein. Wähle die Sichtprobe und vergleiche Westufer und Drohne. Die Menge sichtbarer Modellpunkte muss wechseln. Drehst du anschließend nur die Karte, muss sie gleich bleiben. Die Gegenprobe ist eine Wand mit einer Lücke. Im synthetischen Punktmodell können dahinterliegende Punkte durchscheinen. Der Test belegt weder Sicht unter Rauch noch eine Ortung.
+
+Mit dem Lineal zwei Punkte wählen und zwischen Plan und 3D wechseln. Abstand und Höhendifferenz bleiben gleich. Bei „Alarmierung“ einen Hinweis annehmen. „Vor Ort“ muss die frühere Fassung erkennbar bleiben. Bei „Korrektur“ führt auch die verspätete Kopie A4 auf den ursprünglichen Anruf zurück. Ihre Ankunft macht ihn nicht erneut gültig. Prüfe Zurückspulen und Tastatur auch bei 320 Pixel Breite und reduzierter Bewegung.
+
 `node --test lage.test.mjs` prüft die Trennung nach Einsatz-ID, die Zuordnung von Kopien, die Auswirkungen verspäteter Meldungen und die Bindung einer Freigabe an Fassung und Empfänger. Die vier Szenarien enthalten jeweils sechs verschiedene Ursprünge vor der Nachbesprechung. Im lokalen Stapeltest treffen absichtlich 976 zusätzliche Kopien ein. Eine schnelle Verarbeitung dieser vorstrukturierten Daten erlaubt keine Aussage über die Verzögerung im Testnetz.
 
 `node seiten-check.cjs` prüft über `lage/browser.cjs` alle vier Kartenfälle und sechs Perspektivwechsel auf Deutsch und Englisch, schmale Displays, Tastaturbedienung, reduzierte Bewegung, Rückwege, den lokalen Protokollexport, den Weg von der Nachbesprechung zur Rettungsrobotik und die Drucklänge von zwölf Seiten je Sprachfassung. Beim Wechsel der Übung bleibt der jeweilige Stand im geöffneten Tab. Der Sprung zu einem früheren Zeitpunkt verwirft spätere Entscheidungen dieser Übung. Nach dem Neuladen beginnt die Simulation von vorn.
