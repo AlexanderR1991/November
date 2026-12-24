@@ -525,6 +525,19 @@ module.exports=async function pruefeLage(p,root){
       await enter('#zoomIn');await enter('#zoomOut');await enter('#resetView');
       await q('#map').scrollIntoViewIfNeeded();
       await p.waitForFunction(()=>document.querySelector('#stadtbild').width>100);
+      const lageband=await q('.demo').evaluate(band=>{
+        const seite=document.documentElement;
+        const raender=[band,band.querySelector('.board')].map(n=>{
+          const r=n.getBoundingClientRect();
+          return [r.left,seite.clientWidth-r.right];
+        });
+        const rgb=farbe=>farbe.match(/\d+/g).map(Number);
+        return {raender,ueberstand:seite.scrollWidth-seite.clientWidth,
+          grund:rgb(getComputedStyle(band).backgroundColor),titel:rgb(getComputedStyle(band.querySelector('h2')).color)};
+      });
+      assert.equal(lageband.ueberstand,0,name+' · kein horizontales Scrollen');
+      assert(lageband.raender.flat().every(x=>Math.abs(x)<=1),name+' · Seitenabstände von Band und Karte '+lageband.raender);
+      assert(lageband.grund.length===3&&Math.max(...lageband.grund)<90&&Math.min(...lageband.titel)>170,name+' · heller Titel auf dunklem Band');
       await enter('#modusSicht');
       await p.waitForFunction(()=>document.querySelector('#sichtmeter').textContent.includes('/'));
       const amBoden=await q('#sichtmeter').textContent();

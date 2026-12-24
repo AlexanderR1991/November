@@ -86,21 +86,27 @@
     </div>
   </div>
 </section>
-<section class="wrap demo">
-  <div id="lage" class="eyebrow">[[Einsatzsimulation · 3D|Incident simulation · 3D]]</div>
-  <h2>[[Die Lagekarte der Einsatzleitung|The incident commander’s map]]</h2>
-  <div class="lageKopf" id="sichtspiel">
-    <p class="lead">[[Wo sieht eine zweite Kamera mehr? Zieh sie im Sichtspiel um den Einsatzort. Verfolge dann den Weg einer Meldung und entscheide, wer eine Korrektur braucht.|Where can a second camera see more? Drag it around the scene in the view challenge. Then trace a report and decide who needs an update.]]</p>
-    <a class="minor" href="#geodaten">[[Für Behörden · Offene Geodaten|For public agencies · Open geodata]] {{pfeil}}</a>
+<section class="demo" aria-labelledby="lageTitel">
+  <div class="wrap lageIntro" id="sichtspiel">
+    <div id="lage">
+      <div class="eyebrow">[[Einsatzsimulation · 3D|Incident simulation · 3D]]</div>
+      <h2 id="lageTitel">[[Die Lagekarte der Einsatzleitung|The incident commander’s map]]</h2>
+    </div>
+    <div class="lageKopf">
+      <p class="lead">[[Wo sieht eine zweite Kamera mehr? Zieh sie im Sichtspiel um den Einsatzort. Verfolge dann den Weg einer Meldung und entscheide, wer eine Korrektur braucht.|Where can a second camera see more? Drag it around the scene in the view challenge. Then trace a report and decide who needs an update.]]</p>
+      <a class="minor" href="#geodaten">[[Für Behörden · Offene Geodaten|For public agencies · Open geodata]] {{pfeil}}</a>
+    </div>
   </div>
   <noscript>[[Die Übung benötigt JavaScript. Alle Kapitel des Visionspapiers sind ohne JavaScript lesbar.|This exercise needs JavaScript. You can read the entire paper without it.]]</noscript>
   <div id="app">
-    <div id="cases"></div>
     <div class="board">
-      <div class="bar">
-        <div class="incident"><span class="led"></span><b id="caseID"></b><span id="place"></span></div>
-        <div class="time">{{uhr}} <span id="clock"></span></div>
-        <button id="expand">{{gross}}</button>
+      <div class="lageLeiste">
+        <div id="cases"></div>
+        <div class="bar">
+          <div class="incident"><span class="led"></span><b id="caseID"></b><span id="place"></span></div>
+          <div class="time">{{uhr}} <span id="clock"></span></div>
+          <button id="expand">{{gross}}</button>
+        </div>
       </div>
       <div class="scene">
         <div id="map">
@@ -197,8 +203,8 @@
       </details>
     </div>
   </div>
-  <p class="note">[[Fiktive Übung. Alle Freigaben bleiben in diesem Tab. Keine Verbindung zu Notruf, Funk oder Einsatzgeräten.|Fictional exercise. All approvals stay in this tab. No connection to emergency calls, radios or field devices.]]</p>
-  <details id="kartenMathe">
+  <p class="wrap note">[[Fiktive Übung. Alle Freigaben bleiben in diesem Tab. Keine Verbindung zu Notruf, Funk oder Einsatzgeräten.|Fictional exercise. All approvals stay in this tab. No connection to emergency calls, radios or field devices.]]</p>
+  <details class="wrap" id="kartenMathe">
     <summary>[[Wie rechnet die Karte?|How does the map work?]]</summary>
     <div>
       <article><h3>[[Zwei Kameras, ein Punkt|Two cameras, one point]]</h3>
@@ -213,7 +219,7 @@
         <p>[[Die Bögen unter der Karte führen die Kopien A1 bis A4 zum Anruf A zurück. Wähle eine Kopie, um Aufnahme und Eingang zu vergleichen. Auf der Karte verbinden Linien die Meldung mit den beteiligten Stellen. Ein Ausrufezeichen kennzeichnet eine früher angenommene Fassung. Die Ringe markieren den Ort der Meldung. Über die Größe einer Gefahr sagen sie nichts aus.|Arcs below the map trace copies A1 to A4 back to call A. Select a copy to compare the original time with its arrival. Lines on the map link the report to the teams involved. An exclamation mark flags an earlier version they accepted. Rings mark the reported location. They do not measure the extent of danger.]]</p></article>
     </div>
   </details>
-  <details id="stimme">
+  <details class="wrap" id="stimme">
     <summary>[[Sechs weitere Einsatzbeispiele|Six more incident scenarios]]</summary>
     <div class="beispiele">
       <div>
