@@ -779,7 +779,7 @@ footer{background:#11171a;color:white;border:0}
 .bprobe .line{border-color:#969e9f;border-radius:1px;min-height:40px}
 .bprobe .minor,.tonzeile .minor{font-size:14px;min-height:40px;gap:8px}
 .bildlegende{margin-top:19px}
-.bildlegende>p,.quellenBrand{font-size:13px}
+.quellenBrand{font-size:13px}
 :is(#brandTechnik,#projektion,#splatting){margin-top:18px;border-top:1px solid var(--line)}
 :is(#brandTechnik,#projektion,#splatting) summary{list-style:none;padding:20px 0 0;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--fg);font-size:clamp(17px,1.4vw,22px);letter-spacing:-.035em}
 :is(#brandTechnik,#projektion,#splatting) summary::-webkit-details-marker{display:none}
@@ -914,7 +914,6 @@ html:has(#visierRahmen[open]){overflow:hidden}
 #raumEnde{margin-top:12px;min-height:44px}
 .brandtext #raumEnde{gap:9px}
 .brandtext .tonzeile{margin-block:7px 10px}
-.brandfall .bildlegende>p{max-width:105ch}
 .brandfall .quellenBrand{margin-top:13px}
 @media(min-width:941px){
   .buehne,.brandauftakt{gap:clamp(26px,3.8vw,72px);grid-template-columns:minmax(0,1.87fr) minmax(0,1fr)}
@@ -1067,6 +1066,42 @@ html:has(#visierRahmen[open]){overflow:hidden}
 #splatting figcaption span{flex:1}
 #splatting .quellenBrand{font-size:14px;line-height:2}
 #splatting .quellenBrand a{display:inline-block}
+/* Der Nachweis beginnt im bestehenden Simulationshinweis. */
+#matheNachweis summary{display:block;list-style:none;padding:0;max-width:105ch;font-size:13px;color:var(--muted);line-height:1.65}
+#matheNachweis summary::-webkit-details-marker{display:none}
+#matheNachweis summary span{margin:0}
+#matheNachweis summary strong{display:inline-block;color:var(--accent);font-weight:500;text-underline-offset:3px}
+#matheNachweis summary:hover strong{text-decoration:underline}
+#matheNachweis summary strong:after{content:' +';font:15px var(--mono)}
+#matheNachweis[open] summary strong:after{content:' −'}
+#mathematik{scroll-margin-top:96px;margin:26px 0 34px;border-top:1px solid var(--line);padding-top:26px}
+#mathematik h3{margin:9px 0 12px;font-size:clamp(23px,2.1vw,34px);line-height:1.15;font-weight:500}
+#mathematik p{font-size:15px;line-height:1.55;max-width:78ch}
+.probeRaster{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,70px);margin-top:22px}
+.probeRaster>div{min-width:0}
+.probeText h4{margin:0 0 12px;font-size:20px;letter-spacing:-.03em;font-weight:500}
+.probeText p+p{margin-top:14px}
+#mathematik .gleichung{font:clamp(13px,1.1vw,17px)/1.5 var(--mono)}
+.probeWahl,.probeBilder,#mathematik dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.probeWahl{grid-template-columns:repeat(4,minmax(0,1fr))}
+.probeWahl button{min-height:44px;background:#1a2226;padding:6px;color:#cad3d9;font-size:14px}
+.probeWahl button[aria-pressed=true]{color:#ffb48e;box-shadow:inset 0 -2px var(--accent)}
+.probeWahl button:hover{background:#263239}
+.probeBilder figure{margin:0;padding:10px 0;background:#0c1317;text-align:center;color:#d7e5ed;font:clamp(11px,1vw,14px)/1.5 var(--mono)}
+.probeBilder canvas{width:100%;height:auto;display:block}
+.probeBilder output{display:block;white-space:nowrap;letter-spacing:-.04em}
+#mathematik .probeSchluessel{margin-top:12px;font-size:13px}
+#mathematik dl{grid-template-columns:1fr 1fr 1.65fr;border-block:1px solid var(--line);margin:16px 0;padding:14px 0;gap:10px}
+#mathematik dt{font-size:13px;color:var(--muted)}
+#mathematik dd{margin:5px 0 0;font:clamp(15px,1.23vw,20px)/1.3 var(--mono);color:#bfebff}
+#mathematik #probeHoehe{color:#ffb48e}
+#mathematik .quellenBrand a{display:inline-block;line-height:2}
+@media(max-width:1060px){.probeRaster{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+  .probeWahl,#mathematik dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mathematik dl div:last-child{grid-column:1/-1}
+  .probeBilder output{font-size:10px}
+}
 
 /* Einsatzkarte · dieselbe Szene in Grundriss, Schrägsicht und Sichtprobe */
 .demo .lead{max-width:760px;text-wrap:pretty}
@@ -1673,7 +1708,50 @@ html:has(#visierRahmen[open]){overflow:hidden}
       </div>
     </dialog>
     <div class="bildlegende">
-      <p><span data-en="Simulation with AI-generated images and November’s synthetic voice. The browser computes image edges and 3D geometry with sample values. Hand detection, plan matching and the switch on the personal protective equipment (PPE) are simulated.">Simulation mit KI-Bildern und Novembers synthetischer Stimme. Der Browser berechnet die Bildkanten. Das 3D-Modell nutzt Beispieldaten. Handerkennung, Planabgleich und der Schalter an der persönlichen Schutzausrüstung (PSA) sind simuliert.</span></p>
+      <details id="matheNachweis">
+        <summary><span data-en="Simulation with AI-generated images and November’s synthetic voice. The browser computes image edges and 3D geometry with sample values. Hand detection, plan matching and the switch on the personal protective equipment (PPE) are simulated.">Simulation mit KI-Bildern und Novembers synthetischer Stimme. Der Browser berechnet die Bildkanten. Das 3D-Modell nutzt Beispieldaten. Handerkennung, Planabgleich und der Schalter an der persönlichen Schutzausrüstung (PSA) sind simuliert.</span> <strong><span data-en="The mathematics is in place.">Die Mathematik liegt vor.</span></strong></summary>
+        <div id="mathematik">
+          <div class="sprechrolle"><span data-en="Window corner P · Worked example">Fensterecke P · Rechenprobe</span></div>
+          <h3><span data-en="Can all three cameras be wrong together?">Können sich drei Kameras gemeinsam irren?</span></h3>
+          <p><span data-en="The corner is 7.10 m above the courtyard in the model. The cameras stay fixed for this test. Move the marked point down ten pixels, first in the mast image, then in all three.">Die Ecke liegt im Modell 7,10 m über dem Hof. Für diese Probe bleiben die Kameras fest. Verschiebe den markierten Punkt um zehn Pixel nach unten. Erst im Bild des Masts, dann in allen dreien.</span></p>
+          <div class="probeRaster">
+            <div id="probeBedienung" hidden>
+              <div class="probeWahl" role="group" aria-labelledby="probeFrage">
+                <span id="probeFrage" class="sr"><span data-en="Change image points">Bildpunkte verändern</span></span>
+                <button type="button" data-probe="ideal"><span data-en="Baseline">Ausgangslage</span></button>
+                <button type="button" data-probe="mast"><span data-en="Mast +10 px">Mast +10 px</span></button>
+                <button type="button" data-probe="alle"><span data-en="All +10 px">Alle +10 px</span></button>
+                <button type="button" data-probe="helm"><span data-en="Helmet only">Nur Helm</span></button>
+              </div>
+              <div class="probeBilder">
+                <figure><figcaption><span data-en="Helmet">Helm</span></figcaption><canvas width="196" height="148" aria-hidden="true"></canvas><output></output></figure>
+                <figure><figcaption><span data-en="Drone">Drohne</span></figcaption><canvas width="196" height="148" aria-hidden="true"></canvas><output></output></figure>
+                <figure><figcaption><span data-en="Mast">LF-Mast</span></figcaption><canvas width="196" height="148" aria-hidden="true"></canvas><output></output></figure>
+              </div>
+              <p class="probeSchluessel"><span data-en="Orange marks the original corner. The white ring is the input. The blue Gaussian shows where the calculation places the point in each image. The numbers below are image coordinates u and v in pixels.">Orange markiert die ursprüngliche Ecke, der weiße Ring die Eingabe. Der blaue Gaußfleck zeigt, wohin die Rechnung den Punkt im jeweiligen Bild setzt. Darunter stehen die Bildkoordinaten u und v in Pixeln.</span></p>
+              <div role="status" aria-atomic="true">
+                <dl>
+                  <div><dt><span data-en="Height of P">Höhe von P</span></dt><dd id="probeHoehe"></dd></div>
+                  <div><dt><span data-en="Image error (RMS)">Bildfehler (RMS)</span></dt><dd id="probeRms"></dd></div>
+                  <div><dt><span data-en="Possible depth at ±1 px">Mögliche Tiefe bei ±1 px</span></dt><dd id="probeBand"></dd></div>
+                </dl>
+                <p data-befund="ideal"><span data-en="All three image points agree on the corner. Allowing one pixel per coordinate leaves a depth range about six centimetres wide.">Die drei Bildpunkte passen zur selben Ecke. Bei einer Toleranz von einem Pixel je Koordinate bleibt für die Tiefe ein Bereich von rund sechs Zentimetern.</span></p>
+                <p data-befund="mast" hidden><span data-en="The mast conflicts with the other two cameras. No point fits all three images within tolerance, so the height stays unknown.">Der Mast widerspricht den beiden anderen Kameras. Kein Punkt passt innerhalb der Toleranz zu allen drei Bildern. Deshalb bleibt die Höhe offen.</span></p>
+                <p data-befund="alle" hidden><span data-en="All three images agree again. Yet the calculated corner is 20 cm too low. Comparing it with the known height reveals the shared error.">Alle drei Bilder passen wieder zusammen. Trotzdem liegt die berechnete Ecke 20 cm zu tief. Nur der Vergleich mit der bekannten Höhe verrät den gemeinsamen Fehler.</span></p>
+                <p data-befund="helm" hidden><span data-en="The helmet gives us a direction. Every point on the same viewing ray lands on the same pixel. Depth stays unknown.">Vom Helm aus kennen wir nur die Richtung. Jeder Punkt auf demselben Sehstrahl landet im gleichen Pixel. Die Tiefe bleibt offen.</span></p>
+              </div>
+            </div>
+            <div class="probeText">
+              <h4><span data-en="What can we verify?">Was ist nachgerechnet?</span></h4>
+              <p><span data-en="We estimate a 3D position from the image points and project it back into each image. The image error measures how far these projections fall from the inputs. A shared shift can go undetected.">Aus den Bildpunkten berechnen wir einen Ort und projizieren ihn in die Bilder zurück. Der Bildfehler misst, wie weit die berechneten Punkte von den Eingaben abweichen. Ein gemeinsamer Versatz kann dabei unsichtbar bleiben.</span></p>
+              <p class="gleichung"><span data-en="ΔH = −10 px × 12 m / 600 px = −0.20 m">ΔH = −10 px × 12 m / 600 px = −0,20 m</span></p>
+              <p><span data-en="At 12 m depth and a focal length of 600 pixels, a ten-pixel shift down gives this height error. The blue patch comes from a specified 3D ellipsoid. Its width represents shape, not measurement accuracy.">Bei 12 m Tiefe und 600 Pixeln Brennweite ergeben zehn Pixel nach unten genau diesen Höhenfehler. Der blaue Fleck entsteht aus einem vorgegebenen 3D-Ellipsoid. Seine Breite beschreibt die Form, nicht die Messgenauigkeit.</span></p>
+              <p><span data-en="The calculation assumes stationary points and aligned cameras with known positions. Matching a corner through smoke and the time needed to build a live model remain open questions.">Diese Rechnung gilt für ruhende Punkte und ideal ausgerichtete Kameras mit bekannten Positionen. Ob die Kameras dieselbe Ecke im Rauch erkennen und wie schnell ein Live-Modell entsteht, ist offen.</span></p>
+              <p class="quellenBrand"><a href="https://github.com/AlexanderR1991/November/blob/main/brand/MATHEMATIK.md" rel="noreferrer"><span data-en="Derivation">Herleitung</span> ↗</a> · <a href="https://github.com/AlexanderR1991/November/blob/main/brand/mathematik.js" rel="noreferrer"><span data-en="Code">Rechnung</span> ↗</a> · <a href="https://github.com/AlexanderR1991/November/blob/main/brand/mathematik.test.mjs" rel="noreferrer"><span data-en="Tests">Gegenproben</span> ↗</a></p>
+            </div>
+          </div>
+        </div>
+      </details>
       <details id="projektion">
         <summary><span data-en="How does the room line up in the visor?">Wie sitzt der Raum im Visier?</span></summary>
         <div class="perspektive">
@@ -5081,6 +5159,147 @@ function raumbild(root){
   select(2);
 })();
 
+// Nachrechenbare Probe zu P. Dieselbe entzerrte Kamerageometrie wie im Hof.
+// Die drei Bildpunkte sind Eingaben. Die Sollhöhe kommt im Fit nicht vor.
+const fensterProbe=(()=>{
+  const f=600;
+  function bildpunkte(fall){
+    const {helm,drohne,lf}=aufnahmeorte(15);
+    const daten=[[helm,350,-270],[drohne,-250,180],[lf,-450,-45]];
+    if(fall==='helm')return daten.slice(0,1);
+    if(fall==='mast')daten[2][2]+=10;
+    if(fall==='alle')for(const bild of daten)bild[2]+=10;
+    return daten;
+  }
+
+  // Für jedes Paar muss |Δq − s·Δc| ≤ 2e auf beiden Achsen gelten.
+  // Das ist hier auch hinreichend: Die Intervalle für den gemeinsamen
+  // Achsenabschnitt haben dann einen nichtleeren Schnitt. Nur s > 0.
+  function tiefenbereich(blicke,e=1){
+    if(!Number.isFinite(e)||e<0)throw RangeError('e');
+    if(blicke.length<2)return {status:'offen'};
+    let unten=0,oben=Infinity;
+    for(let i=0;i<blicke.length;i++){
+      const [[x,y,z],u,v]=blicke[i];
+      if(![x,y,z,u,v].every(Number.isFinite)||y!==blicke[0][0][1])throw RangeError('Kameramodell');
+      for(let j=0;j<i;j++){
+        const [[a,,b],h,k]=blicke[j];
+        for(const [dc,dq] of [[x-a,h-u],[z-b,v-k]]){
+          if(dc===0){
+            if(Math.abs(dq)>2*e)return {status:'widerspruch'};
+            continue;
+          }
+          const mitte=dq/dc,rand=2*e/Math.abs(dc);
+          unten=Math.max(unten,mitte-rand);
+          oben=Math.min(oben,mitte+rand);
+        }
+      }
+    }
+    // Geschlossene Intervalle können sich exakt in einem Punkt berühren.
+    // 10.7 − 6.2 ist binär gerundet. Nur Rundungsabstände zusammenführen.
+    if(unten>oben&&unten-oben<=16*Number.EPSILON*Math.max(unten,Math.abs(oben))){
+      unten=oben=(unten+oben)/2;
+    }
+    if(oben<=0||unten>oben)return {status:'widerspruch'};
+    if(unten<=0)return {status:'offen'};
+    return {status:'passend',min:f/oben,max:f/unten};
+  }
+
+  // Kameraachsen rechts, unten, vorwärts. Radien in Metern beschreiben
+  // die Form des Splats, keine Messunsicherheit. S = J diag(r²) Jᵀ.
+  function projektion([x,y,z],[cx,cy,cz],radien=[.04,.02,.012]){
+    const t=y-cy;
+    if(!(t>0)||radien.length!==3||!radien.every(r=>Number.isFinite(r)&&r>0))return null;
+    const u=f*(x-cx)/t,v=f*(cz-z)/t;
+    const [rx,ry,rz]=radien;
+    const a=(f*rx/t)**2+(u*rz/t)**2,b=u*v*(rz/t)**2,c=(f*ry/t)**2+(v*rz/t)**2;
+    const det=a*c-b*b;
+    if(!(det>0)||!Number.isFinite(det))return null;
+    return {u,v,t,a,b,c,det};
+  }
+  function alpha({a,b,c,det},dx,dy){
+    return .8*Math.exp(-.5*(c*dx*dx-2*b*dx*dy+a*dy*dy)/det);
+  }
+  // Ein Farbkanal, in Tiefenreihenfolge von vorn nach hinten.
+  function mischen(schichten,grund){
+    let rest=1,wert=0;
+    for(const [deckung,farbe] of schichten){
+      wert+=rest*deckung*farbe;
+      rest*=1-deckung;
+    }
+    return wert+rest*grund;
+  }
+
+  function rechnen(fall){
+    const daten=bildpunkte(fall),bereich=tiefenbereich(daten);
+    const fit=tiefenFit(daten,f);
+    if(!fit)return {daten,bereich,fit:null,bilder:[],rms:null};
+    const bilder=daten.map(([kamera])=>projektion(fit.ort,kamera));
+    const summe=bilder.reduce((s,p,i)=>s+(p.u-daten[i][1])**2+(p.v-daten[i][2])**2,0);
+    const rms=Math.sqrt(summe/daten.length);
+    // Ein unpassender Fit darf die Bildfehler erklären, aber keine
+    // Ortsangabe liefern. Jeder einzelne Rückprojektionsfehler zählt.
+    const passt=bereich.status==='passend'&&bilder.every((p,i)=>
+      Math.max(Math.abs(p.u-daten[i][1]),Math.abs(p.v-daten[i][2]))<=1+1e-10);
+    return {daten,bereich,fit:passt?fit:null,bilder,rms};
+  }
+  return {bildpunkte,tiefenbereich,projektion,alpha,mischen,rechnen};
+})();
+
+function zeigeFensterProbe(){
+  const feld=el('mathematik'),tasten=[...feld.querySelectorAll('button[data-probe]')];
+  const nullpunkte=fensterProbe.bildpunkte('ideal');
+  const zahl=(x,n)=>x.toFixed(n).replace('.',t(',','.'));
+  function lupe(canvas,i,resultat){
+    const bild=resultat.daten[i],p=resultat.bilder[i];
+    const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+    const x0=w/2,y0=h/2-5*6,schritt=6; // Vergrößerung um Faktor sechs
+    const [,u,v]=nullpunkte[i];
+    c.clearRect(0,0,w,h);
+    canvas.parentElement.querySelector('output').textContent=bild?bild[1]+' / '+bild[2]:'—';
+    if(!bild)return;
+    const pixel=c.createImageData(w,h);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const a=p?fensterProbe.alpha(p,(x-x0)/schritt+u-p.u,(y-y0)/schritt+v-p.v):0;
+      const j=4*(y*w+x);
+      pixel.data[j]=fensterProbe.mischen([[a,177]],12);
+      pixel.data[j+1]=fensterProbe.mischen([[a,232]],19);
+      pixel.data[j+2]=fensterProbe.mischen([[a,255]],23);
+      pixel.data[j+3]=255;
+    }
+    c.putImageData(pixel,0,0);
+    c.strokeStyle='#ffae72';c.lineWidth=2;
+    c.beginPath();
+    for(const d of [-1,1]){
+      c.moveTo(x0+d*10,y0);c.lineTo(x0+d*23,y0);
+      c.moveTo(x0,y0+d*10);c.lineTo(x0,y0+d*23);
+    }
+    c.stroke();c.strokeStyle='#fff';c.beginPath();
+    c.arc(x0+(bild[1]-u)*schritt,y0+(bild[2]-v)*schritt,7,0,2*Math.PI);c.stroke();
+  }
+  function wahl(fall){
+    const r=fensterProbe.rechnen(fall);
+    for(const b of tasten)b.setAttribute('aria-pressed',String(b.dataset.probe===fall));
+    for(const info of feld.querySelectorAll('[data-befund]'))info.hidden=info.dataset.befund!==fall;
+    feld.querySelectorAll('canvas').forEach((canvas,i)=>lupe(canvas,i,r));
+    zeige('probeHoehe',r.fit?zahl(r.fit.ort[2],2)+' m':t('offen','unknown'));
+    zeige('probeRms',r.rms===null?'—':zahl(r.rms,2)+' px');
+    zeige('probeBand',r.bereich.status==='passend'?zahl(r.bereich.min,3)+' – '+zahl(r.bereich.max,3)+' m':
+      r.bereich.status==='offen'?t('offen','unknown'):t('kein Schnitt','no overlap'));
+  }
+  for(const taste of tasten)taste.onclick=()=>wahl(taste.dataset.probe);
+  // Erst beim Öffnen zeichnen. Der Direktlink kann das Element selbst öffnen.
+  const nachweis=el('matheNachweis');
+  function starten(){
+    if(!nachweis.open||!el('probeBedienung').hidden)return;
+    wahl('ideal');
+    el('probeBedienung').hidden=false;
+  }
+  nachweis.addEventListener('toggle',starten);
+  starten();
+}
+
+zeigeFensterProbe();
 </script>
 <script type="text/plain" id="lizenz">Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
