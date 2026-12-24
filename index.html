@@ -780,12 +780,12 @@ footer{background:#11171a;color:white;border:0}
 .bprobe .minor,.tonzeile .minor{font-size:14px;min-height:40px;gap:8px}
 .bildlegende{margin-top:19px}
 .bildlegende>p,.quellenBrand{font-size:13px}
-:is(#brandTechnik,#projektion){margin-top:18px;border-top:1px solid var(--line)}
-:is(#brandTechnik,#projektion) summary{list-style:none;padding:20px 0 0;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--fg);font-size:clamp(17px,1.4vw,22px);letter-spacing:-.035em}
-:is(#brandTechnik,#projektion) summary::-webkit-details-marker{display:none}
-:is(#brandTechnik,#projektion) summary:hover,.quellenBrand a:hover{color:var(--accent)}
-:is(#brandTechnik,#projektion) summary:after{content:'+';font:22px var(--mono)}
-:is(#brandTechnik,#projektion)[open] summary:after{content:'−'}
+:is(#brandTechnik,#projektion,#splatting){margin-top:18px;border-top:1px solid var(--line)}
+:is(#brandTechnik,#projektion,#splatting) summary{list-style:none;padding:20px 0 0;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--fg);font-size:clamp(17px,1.4vw,22px);letter-spacing:-.035em}
+:is(#brandTechnik,#projektion,#splatting) summary::-webkit-details-marker{display:none}
+:is(#brandTechnik,#projektion,#splatting) summary:hover,.quellenBrand a:hover{color:var(--accent)}
+:is(#brandTechnik,#projektion,#splatting) summary:after{content:'+';font:22px var(--mono)}
+:is(#brandTechnik,#projektion,#splatting)[open] summary:after{content:'−'}
 .erklaert{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;margin:32px 0}
 .erklaert h3{margin-bottom:10px;font-size:19px}
 .erklaert p{font-size:15px}
@@ -855,7 +855,7 @@ footer{background:#11171a;color:white;border:0}
 .brandtext .bprobe{margin-top:10px;padding-top:12px;gap:8px 16px}
 #zumHof{border:1px solid #829096;border-radius:0;padding-inline:12px}
 #weiterBrand .i{color:var(--accent)}
-:is(#brandTechnik,#projektion) summary{padding-inline:0}
+:is(#brandTechnik,#projektion,#splatting) summary{padding-inline:0}
 #visierRahmen{background:#090d0f;color:var(--fg);width:100vw;max-width:none;height:100vh;height:100dvh;
   max-height:none;margin:0;border:0;padding:0 0 24px;overscroll-behavior:contain}
 #visierRahmen::backdrop{background:#090d0f}
@@ -1043,6 +1043,20 @@ html:has(#visierRahmen[open]){overflow:hidden}
 #fotoFlucht:before{content:'';width:11px;height:11px;border:1px solid #ffa263}
 #fotoFlucht[aria-pressed=true]:before{background:#ffa263;box-shadow:inset 0 0 0 2px #172125}
 #fotoFlucht[hidden],#projektionsWerkzeug .flug[hidden]{display:none}
+/* Das Beispiel gehört zur Szene und bleibt auch in der Großansicht erreichbar. */
+@media(min-width:941px){.brandfall .buehne{row-gap:0}}
+#splatting{grid-column:1/-1}
+#visierRahmen #splatting{margin-inline:clamp(14px,3vw,44px)}
+#gaussian-splatting{border-top:0;padding:0;scroll-margin-top:100px;margin-bottom:24px}
+#gaussian-splatting h3{margin:8px 0 12px;font-size:clamp(20px,1.8vw,26px);font-weight:500;line-height:1.2}
+#gaussian-splatting p+h3{margin-top:24px}
+#splatting figure{margin:18px 0;padding:14px 0;background:#0b1114}
+#splatting figure svg,#splatting figcaption{width:min(100%,440px);margin:auto}
+#splatting figure svg{display:block}
+#splatting figcaption{display:flex;text-align:center;color:#c5d1d6;font:12px/1.5 var(--mono);margin-top:6px}
+#splatting figcaption span{flex:1}
+#splatting .quellenBrand{font-size:14px;line-height:2}
+#splatting .quellenBrand a{display:inline-block}
 
 /* Einsatzkarte · dieselbe Szene in Grundriss, Schrägsicht und Sichtprobe */
 .demo .lead{max-width:760px;text-wrap:pretty}
@@ -1566,6 +1580,59 @@ html:has(#visierRahmen[open]){overflow:hidden}
           <button id="weiterBrand" type="button" class="minor"><span data-en="Show correction">Korrektur einspielen</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></button>
         </div>
       </div>
+      <details id="splatting">
+        <summary><span data-en="Gaussian splatting · Can the 3D model grow in real time?">Gaussian Splatting · Kann das 3D-Modell live mitwachsen?</span></summary>
+        <div class="praxisBrand" id="gaussian-splatting">
+          <div>
+            <div class="sprechrolle"><span data-en="Concept · 3D command map">Konzept · 3D-Lagekarte</span></div>
+            <h3><span data-en="The drone rounds the corner.">Die Drohne fliegt um die Ecke.</span></h3>
+            <p><span data-en="The back of the building could now come into view on the command map. A computer on the fire engine would synchronise footage from the helmet, mast and drone, then align the views using shared features such as window corner P.">Mit jedem neuen Blick könnte die Lagekarte ein Stück der Rückseite zeigen. Ein Rechner im Löschfahrzeug würde die Bilder von Helm, Kameramast und Drohne zeitlich abgleichen. Gemeinsame Merkmale wie die Fensterecke P helfen, die Ansichten räumlich auszurichten.</span></p>
+            <figure>
+              <svg viewBox="0 0 400 148" aria-hidden="true">
+                <defs>
+                  <radialGradient id="gaussLicht">
+                    <stop stop-color="#e4f6ff"/><stop offset=".33" stop-color="#c5e8ff" stop-opacity=".61"/>
+                    <stop offset=".67" stop-color="#a1d6fa" stop-opacity=".13"/><stop offset="1" stop-color="#a1d6fa" stop-opacity="0"/>
+                  </radialGradient>
+                  <ellipse id="gaussFleck" rx="17" ry="6" fill="url(#gaussLicht)"/>
+                  <g id="gaussReihe">
+                    <use href="#gaussFleck"/><use href="#gaussFleck" x="10"/><use href="#gaussFleck" x="20"/>
+                    <use href="#gaussFleck" x="30"/><use href="#gaussFleck" x="40"/><use href="#gaussFleck" x="50"/>
+                  </g>
+                  <g id="gaussKante"><use href="#gaussReihe"/><use href="#gaussReihe" x="60"/></g>
+                  <g id="gaussP">
+                    <circle r="5" fill="#101819" stroke="#ffac70" stroke-width="2.5"/>
+                    <text x="-22" y="6" fill="#ffb57d" font-family="monospace" font-size="17">P</text>
+                  </g>
+                </defs>
+                <g transform="translate(55 129) skewY(-9) scale(.8 1)">
+                  <path d="M0 0V-100H110V0ZM55 0V-100M0-68H110" fill="none" stroke="#cef0ff" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 6"/>
+                  <use href="#gaussP"/>
+                </g>
+                <path d="M179 74h42m-9-9 9 9-9 9" stroke="#ffac70" fill="none" stroke-width="1.7"/>
+                <g transform="translate(255 129) skewY(-9) scale(.8 1)">
+                  <use href="#gaussKante"/><use href="#gaussKante" y="-100"/><use href="#gaussKante" y="-68"/>
+                  <g transform="rotate(-90) scale(.909 1)">
+                    <use href="#gaussKante"/><use href="#gaussKante" y="55"/><use href="#gaussKante" y="110"/>
+                  </g>
+                  <use href="#gaussP"/>
+                </g>
+              </svg>
+              <figcaption><span><span data-en="Point cloud">Punktwolke</span></span><span><span data-en="Gaussian splats">Gauß-Ellipsen</span></span></figcaption>
+            </figure>
+            <p><span data-en="On the left you see separate points. On the right, soft patches of colour overlap. Each patch is the projection of a small 3D ellipsoid. As you change viewpoint, the patches change shape and overlap.">Links siehst du einzelne Punkte. Beim Gaussian Splatting beschreiben kleine, farbige Ellipsoide die Szene. Im Bild erscheinen sie als weich auslaufende Flecken. Je nach Blickwinkel ändern sich ihre Form und Überlappung.</span></p>
+          </div>
+          <div>
+            <h3><span data-en="How close can we get to real time?">Wie nah kommen wir an Echtzeit?</span></h3>
+            <p><span data-en="The PreF3R team expanded a model at 20 frames per second from one image sequence on an NVIDIA H100. MAGS-SLAM shows how to combine multiple camera views into a shared map.">PreF3R verarbeitete im Labor auf einer NVIDIA H100 eine Folge von 20 Bildern pro Sekunde und baute dabei das Modell schrittweise auf. MAGS-SLAM zeigt, wie sich mehrere Kameraperspektiven zu einer Karte verbinden lassen.</span></p>
+            <p><span data-en="We would need a fire test to measure the delay from capture across all three cameras through radio transmission to display. Even a model that rotates smoothly can show old imagery.">Auch ein veraltetes Modell lässt sich flüssig drehen. Wie viel Zeit von der Aufnahme über die Funkübertragung bis zur Anzeige vergeht, müssten wir mit allen drei Kameras im Brandversuch messen.</span></p>
+            <h3><span data-en="The corner is still visible. What about the hand?">Die Ecke bleibt sichtbar. Und die Hand?</span></h3>
+            <p><span data-en="At 00:03 smoke hides the hand in the drone view. A sharp view of the frame tells us nothing about the person’s current position. Each observation should therefore retain its source, age and uncertainty.">Bei 00:03 verdeckt Rauch die Hand im Drohnenbild. Eine scharfe Ansicht des Rahmens sagt nichts darüber aus, wo die Person jetzt ist. Deshalb soll jede Sichtung ihre Quelle, ihr Alter und ihre Unsicherheit behalten.</span></p>
+            <p><span data-en="This simulation uses a prebuilt point cloud. The 7.1 m height comes from the geometry in the worked example. Areas outside all camera views stay dark. The demo does not reconstruct live footage.">Die Simulation nutzt eine vorbereitete Punktwolke. Die Höhe von 7,1 m folgt aus der Geometrie im Rechenbeispiel. Was keine Kamera sieht, bleibt dunkel. Eine Live-Rekonstruktion läuft hier noch nicht.</span></p>
+            <p class="quellenBrand"><a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/" rel="noreferrer">3D Gaussian Splatting ↗</a> · <a href="https://computationalrobotics.seas.harvard.edu/PreF3R/" rel="noreferrer">PreF3R ↗</a> · <a href="https://mags-slam.github.io/" rel="noreferrer">MAGS-SLAM ↗</a></p>
+          </div>
+        </div>
+      </details>
     </div>
     <dialog id="visierRahmen" aria-labelledby="grossTitel">
       <div class="brandkopf">
