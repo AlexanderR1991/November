@@ -74,8 +74,10 @@ module.exports=async function pruefeLage(p,root){
       await perspektive.nth(1).press('End');
       assert.equal(await q('#start').getAttribute('data-motiv'),'rescue');
       await enter('.intro .primary');
+      assert.equal(new URL(p.url()).hash,'#bergbeispiel');
       assert(await q('#stimme[open] #bergbeispiel[open]').isVisible());
       await enter('#stimme > summary');
+      assert.equal(await q('#stimme').evaluate(d=>d.open),false);
       await perspektive.last().press('Home');
       assert.equal(await q('#start').getAttribute('data-motiv'),'math');
       assert.equal(await q('.intro .primary').getAttribute('href'),'#brand');

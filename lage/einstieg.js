@@ -5,7 +5,7 @@
   const links={
     math:['#brand','Helmkamera','Helmet camera'],
     human:['./medizin/'+(en?'?lang=en':''),'Übergabe','Handover'],
-    rescue:['#stimme','Bergrettung','Mountain rescue']
+    rescue:['#bergbeispiel','Bergrettung','Mountain rescue']
   };
   const sprung=start.querySelector('.primary');
   function zeigeMotiv(button){
@@ -28,11 +28,14 @@
       motive[j].focus();zeigeMotiv(motive[j]);
     };
   }
+  // Vor dem nativen Sprung öffnen, damit genau das Beispiel im Bild liegt.
+  function bergrettung(){
+    document.getElementById('stimme').open=true;
+    document.getElementById('bergbeispiel').open=true;
+  }
+  if(location.hash==='#bergbeispiel')bergrettung();
   sprung.addEventListener('click',()=>{
-    if(start.dataset.motiv==='rescue'){
-      document.getElementById('stimme').open=true;
-      document.getElementById('bergbeispiel').open=true;
-    }
+    if(start.dataset.motiv==='rescue')bergrettung();
   });
   wahl.setAttribute('aria-label',t('Perspektive wechseln','Switch perspective'));
   function verlinktesMotiv(){
