@@ -17,8 +17,8 @@ export function signatur(html,file){
   const teile=zeichen.map((marke,i)=>{
     const ziel=['#math','#human','#rescue'][i];
     if(file==='November.html')return '<span lang="en">'+marke+'</span>';
-    return '<a lang="en" class="nvs-de" href="'+root+ziel+'">'+marke+'</a>'+
-      '<a lang="en" class="nvs-en" href="'+root+'?lang=en'+ziel+'">'+marke+'</a>';
+    return '<a lang="en-GB" class="nvs-de" href="'+root+ziel+'">'+marke+'</a>'+
+      '<a lang="en-GB" class="nvs-en" href="'+root+'?lang=en'+ziel+'">'+marke+'</a>';
   });
   const fuss='<div class="nvs">'+teile.join('')+'</div>';
   return html.replace(/<\/head>/i,()=>'<style>'+stil+'</style>\n</head>')
