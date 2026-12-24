@@ -61,8 +61,10 @@ function einsatzModelle(){
     rohr(punkt(-.17),punkt(-.025),r*.85,gummi,14);
     rohr(punkt(-.025),linse,r*.63,ton,14);
   }
-  const lf=netz([0,0,6.2],0,()=>{
-    // Fahrgestell und Mannschaftskabine, Front Richtung −Y.
+  // Leicht eingelenkt. Die Optik bleibt unabhängig vom Fahrzeug auf P gerichtet.
+  const lenkung=8*Math.PI/180;
+  const lf=netz([0,0,6.2],lenkung,()=>{
+    // Fahrgestell und Mannschaftskabine, Front lokal Richtung −Y.
     box(0,.15,.68,2.1,7.37,.46,anthrazit);
     box(0,-2.02,1.35,2.38,2.87,1.43,rot);
     box(0,-2.02,1.78,2.40,2.89,.16,weiss);
@@ -123,7 +125,8 @@ function einsatzModelle(){
     }
     box(.16,-.21,6.16,.46,.39,.39,stahl);
     box(.16,-.21,6.37,.49,.41,.068,mint);
-    objektiv([0,0,6.2],[-9,12,.9],.145,mint);
+    const [x,y,z]=mastKamera.ort,c=Math.cos(lenkung),s=Math.sin(lenkung);
+    objektiv([0,0,6.2],[-x*c+y*s,-x*s-y*c,7.1-z],.145,mint);
   });
   const helm=netz([-.185,.167,1.70],Math.atan2(7,12),()=>{
     // Stiefel, Schutzanzug mit Reflexstreifen, Handschuhe und Pressluftatmer.

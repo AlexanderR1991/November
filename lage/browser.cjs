@@ -322,10 +322,18 @@ module.exports=async function pruefeLage(p,root){
       await p.waitForSelector('#raumBild:focus');
       assert(await q('#raumBild').isVisible());
       assert(await q('#messbild').isHidden());
-      assert.match(await q('#versatz').innerText(),/946[.,]5 px/);
+      assert.match(await q('#versatz').innerText(),/1425[.,]7 px/);
       assert.notEqual(await q('#punktDrei').innerText(),'0');
       assert.match(await q('#abweichung').innerText(),/ 1 cm/);
       const drei=await q('#punktDrei').innerText();
+      // Die Übersicht zeigt die rechte Wand. Nur der Mast liefert dort Mint.
+      const wandMint=()=>q('#raumBild').evaluate(c=>{
+        const d=c.getContext('2d').getImageData(.67*c.width,.32*c.height,.08*c.width,.22*c.height).data;
+        let n=0;
+        for(let i=0;i<d.length;i+=4)if(d[i+1]>d[i]+28&&d[i+1]>d[i+2]+9)n++;
+        return n/(d.length/4);
+      });
+      assert(await wandMint()>.1);
       for(const id of ['helm','drohne','lf']){
         await enter('[data-detail="'+id+'"]');
         assert(await q('#raumBild').evaluate(c=>{
@@ -347,9 +355,10 @@ module.exports=async function pruefeLage(p,root){
       await enter('#projektion summary');
       assert.equal(await q('#sichtDrohne').getAttribute('aria-pressed'),'false');
       assert.match(await q('#fensterTiefe').innerText(),/12[.,]0 m/);
-      assert.match(await q('#versatz').innerText(),/831 px/);
+      assert.match(await q('#versatz').innerText(),/1368[.,]6 px/);
       await enter('#sichtDrohne');
       await enter('#sichtLF');
+      assert(await wandMint()<.01);
       assert.equal(await q('#versatz').innerText(),'750 px');
       assert.match(await q('#eckenHoehe').innerText(),/7[.,]1 m/);
       assert.match(await q('#abweichung').innerText(),/ 2 cm/);
@@ -383,7 +392,7 @@ module.exports=async function pruefeLage(p,root){
         assert.equal(await wert('#probeBand'),band);
         await fit(name+' P '+fall);
       };
-      const offen=lang==='de'?'offen':'unknown',bereich='11.970 – 12.030 m';
+      const offen=lang==='de'?'offen':'unknown',bereich='11.982 – 12.018 m';
       await pruefeP('mast',offen,'4.71 px',lang==='de'?'kein Schnitt':'no overlap');
       await pruefeP('alle','6.90 m','0.00 px',bereich);
       await pruefeP('helm',offen,'—',offen);

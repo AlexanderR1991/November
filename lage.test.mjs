@@ -164,13 +164,11 @@ test('Sichtkegel · Kameras, Attika, Verdeckung und getrennte Bilder',()=>{
 });
 
 test('Brandfolge · alle drei Modellkameras umfassen alle drei Fenster im zweiten Stock',()=>{
-  const {kamerasicht}=runInNewContext(readFileSync('brand/punktwolke.js','utf8')+'\n;({kamerasicht})');
+  const {belichtung}=runInNewContext(readFileSync('brand/punktwolke.js','utf8')+'\n;({belichtung})');
   const ecken=[];
   for(const a of [-4,0,4])for(const x of [a,a+1.62])for(const z of [7.1,9.12])ecken.push([x,0,z]);
-  const probe={xyz:ecken.flat(),n:ecken.length};
-  for(const [x,z] of [[-7,1.7],[5,10.7],[9,6.2]]){
-    assert.ok(kamerasicht(probe,x,z).every(v=>v>0));
-  }
+  const probe=belichtung({xyz:ecken.flat(),n:ecken.length,farbe:ecken.map(()=>0xb0b0b0)});
+  assert.equal(probe.mischen(15,true,true,true).drei,ecken.length);
   // Mit der Hofwand rechts entspricht +y im Flur der Richtung +X der Fassade.
   // Deshalb liegen Hand und Feuer bei gleicher Tiefe im Gegenblick weiter links.
   const bild=runInNewContext(readFileSync('brand/projektion.js','utf8')+'\nflurbild()');

@@ -4,8 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const quelle=readFileSync(new URL('./punktwolke.js',import.meta.url),'utf8');
-const {aufnahmeorte,tiefenFit,triangulation,kamerasicht,belichtung}=runInNewContext(
-  quelle+'\n;({aufnahmeorte,tiefenFit,triangulation,kamerasicht,belichtung})');
+const {mastKamera,aufnahmeorte,tiefenFit,triangulation,kamerasicht,belichtung}=runInNewContext(
+  quelle+'\n;({mastKamera,aufnahmeorte,tiefenFit,triangulation,kamerasicht,belichtung})');
 const nah=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} ≠ ${b}`);
 const wolke=punkte=>({n:punkte.length,xyz:punkte.flat(),farbe:punkte.map(()=>0xc8c8c8)});
 
@@ -44,14 +44,14 @@ test('Stereopaar ohne Basis oder Versatz, ein Pixel Abweichung und andere Brennw
 
 test('Dritter Bildpunkt beeinflusst die Ausgleichsrechnung auch abseits von P',()=>{
   const {helm,drohne,lf}=aufnahmeorte(15);
-  const blicke=[[helm,330,-39],[drohne,-30,231],[lf,-150,96]];
+  const blicke=[[helm,330,-39],[drohne,-30,231],[lf,-480,96]];
   const p=tiefenFit(blicke);
   nah(p.tiefe,20);nah(p.ort[0],4);nah(p.ort[1],8);nah(p.ort[2],3);
   // Ein Pixel nach rechts nur im Mastbild. Summe der zentrierten
-  // Kameraquadrate = (15² + 16² + 4,5² + 4² + 4,5²) / 3.
-  const versetzt=[blicke[0],blicke[1],[lf,-149,96]];
+  // Kameraquadrate = (15² + 27² + 4,5² + 15² + 4,5²) / 3.
+  const versetzt=[blicke[0],blicke[1],[lf,-479,96]];
   const q=tiefenFit(versetzt);
-  nah(q.tiefe,600/(30-(9-7/3)/(537.5/3)));
+  nah(q.tiefe,600/(30-(20-6)/406.5));
   nah(tiefenFit(versetzt.reverse()).tiefe,q.tiefe);
 });
 
@@ -59,13 +59,13 @@ test('Alle Fenster liegen im Mastbild, die Ostwand sperrt den Durchblick',()=>{
   const {lf,helm}=aufnahmeorte(15);
   const ecken=[];
   for(const a of [-4,0,4])for(const x of [a,a+1.62])for(const z of [7.1,9.12])ecken.push([x,0,z]);
-  assert.ok(kamerasicht(wolke(ecken),lf[0],lf[2]).every(v=>v>0));
-  const sichtbar=([x,,z],punkt)=>kamerasicht(wolke([punkt]),x,z)[0]>0;
+  assert.ok(kamerasicht(wolke(ecken),lf[0],lf[2],mastKamera.mitteU).every(v=>v>0));
+  const sichtbar=([x,,z],punkt)=>kamerasicht(wolke([punkt]),x,z,x===lf[0]?mastKamera.mitteU:0)[0]>0;
   assert.ok(sichtbar(lf,[7.4,4,5]));
   assert.ok(!sichtbar(lf,[7,8,5]));
   assert.ok(!sichtbar(helm,[-5.6,8,5]));
   assert.ok(!sichtbar(lf,[0,8.6,7.1]));
-  assert.ok(!sichtbar(lf,[9,-13,6.2]));
+  assert.ok(!sichtbar(lf,[20,-13,6.2]));
 });
 
 test('Überlappungen zählen jeden Modellpunkt nur einmal, auch beim Zuschalten des LF',()=>{
@@ -90,7 +90,7 @@ test('Überlappungen zählen jeden Modellpunkt nur einmal, auch beim Zuschalten 
 
 test('Drei räumliche Modelle mit Blickwechsel und gegenseitiger Verdeckung',()=>{
   const {einsatzModelle,zeichneModelle}=runInNewContext(
-    readFileSync(new URL('./miniaturen.js',import.meta.url),'utf8')+'\n;({einsatzModelle,zeichneModelle})');
+    quelle+'\n'+readFileSync(new URL('./miniaturen.js',import.meta.url),'utf8')+'\n;({einsatzModelle,zeichneModelle})');
   const netze=einsatzModelle(),orte=aufnahmeorte(15);
   const bild=(id,winkel,grenze=Infinity)=>{
     const w=260,h=260,pixel=new Uint32Array(w*h),tiefe=new Float32Array(w*h).fill(grenze);

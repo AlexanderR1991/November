@@ -87,15 +87,17 @@ Foto und Zeichnung werden mit demselben Ausschnitt skaliert. An der Tür und am 
 
 ## Was die Kameras vom Gebäude sehen
 
-[Das Hofmodell](./raum.js) verwendet ein eigenes Koordinatensystem in Metern. Hier zeigt $X$ entlang der Fassade, $Y$ ins Haus und $Z$ nach oben. Der Helm liegt bei $H=(-7,-12,1{,}7)$, die Drohne bei $D=H+B(0{,}8,0,0{,}6)$. Die Kamera am Mast des Löschfahrzeugs liegt bei $L=(9,-12,6{,}2)$. Alle drei virtuellen Bilder sind auf die Richtung $+Y$ ausgerichtet. Der Regler verändert nur den Abstand $B$ zwischen Helm und Drohne. Das Drehen des Modells bewegt nur die Ansicht.
+[Das Hofmodell](./raum.js) verwendet ein eigenes Koordinatensystem in Metern. Hier zeigt $X$ entlang der Fassade, $Y$ ins Haus und $Z$ nach oben. Der Helm liegt bei $H=(-7,-12,1{,}7)$, die Drohne bei $D=H+B(0{,}8,0,0{,}6)$. Die Kamera am Mast des Löschfahrzeugs liegt bei $L=(20,-12,6{,}2)$. Von dort sieht der Mast die rechte Seitenwand und die Fensterecke P an der Vorderseite. Alle drei virtuellen Bilder sind auf die Richtung $+Y$ ausgerichtet. Der Regler verändert nur den Abstand $B$ zwischen Helm und Drohne. Das Drehen des Modells bewegt nur die Ansicht.
 
-Die [Punktwolke](./punktwolke.js) ist ein synthetisches Bestandsmodell. Die virtuellen Kameras liefern ein entzerrtes Rechenbeispiel. Die drei KI-Bilder sind separat gestaltete Ausschnitte. Ihr Pixelversatz ist kein Messwert für die Triangulation. Für jeden Modellpunkt $Q$ rechnen wir in jeder Ansicht mit $t=Q_y+12$ und den folgenden Bildkoordinaten relativ zur Bildmitte.
+Die [Punktwolke](./punktwolke.js) ist ein synthetisches Bestandsmodell. Die virtuellen Kameras liefern ein entzerrtes Rechenbeispiel. Die drei KI-Bilder sind separat gestaltete Ausschnitte. Ihr Pixelversatz ist kein Messwert für die Triangulation. Für jeden Modellpunkt $Q$ rechnen wir in jeder Ansicht mit $t=Q_y+12$ und den folgenden Bildkoordinaten relativ zum Hauptpunkt der entzerrten Kamera.
 
 $$
 (u,v)=600\left(\frac{Q_x-C_x}{t},\frac{C_z-Q_z}{t}\right)
 $$
 
-Nur Punkte vor der jeweiligen Kamera und im angenommenen Bildfeld von 1312 × 792 Pixeln kommen infrage. Die Gebäudehülle sperrt Strahlen, die durch das Haus liefen. Ein Tiefenpuffer behält je Rasterzelle von 4 × 4 Pixeln die nächste Tiefe. Bis 20 cm dahinter akzeptiert das Modell noch Punkte derselben Oberfläche. Das ist eine Heuristik für die Punktdichte. An der Bildgrenze und bei streifendem Blick auf die Seitenwand wird die Darstellung schwächer.
+Nur Punkte vor der jeweiligen Kamera und im Bildausschnitt von 1312 × 792 Pixeln kommen infrage. Bei Helm und Drohne liegt die Mitte des Ausschnitts im Hauptpunkt, beim Mast bei $(u,v)=(-600,0)$ px. So bleiben alle drei Fenster im Bild. Für die Triangulation zählt weiterhin der Hauptpunkt als Ursprung.
+
+Die Gebäudehülle sperrt Strahlen, die durch das Haus liefen. Ein Tiefenpuffer behält je Rasterzelle von 4 × 4 Pixeln die nächste Tiefe. Bis 20 cm dahinter akzeptiert das Modell noch Punkte derselben Oberfläche. Das ist eine Heuristik für die Punktdichte. An der Bildgrenze und bei streifendem Blick auf die Seitenwand wird die Darstellung schwächer.
 
 - Orange zeigt den alleinigen Beitrag der Helmkamera, Eisblau den der Drohne und Mintgrün den des LF-Masts.
 - Weiß markiert gemeinsame Modellpunkte. Wir zählen jeden Punkt, den mindestens zwei Kameras erreichen, genau einmal. Der zweite Zähler weist davon die Punkte aus, die alle drei erreichen. Ein Bildabgleich mit echten Aufnahmen müsste die Übereinstimmung erst prüfen.
@@ -104,7 +106,7 @@ Nur Punkte vor der jeweiligen Kamera und im angenommenen Bildfeld von 1312 × 79
 
 ## Was bringt der dritte Blick?
 
-Für die linke untere Fensterecke $P=(0,0,7{,}1)$ ergeben sich bei $B=15$ m die Bildpunkte $(350,-270)$ am Helm, $(-250,180)$ an der Drohne und $(-450,-45)$ am Mast. Helm und Drohne liefern $d=750$ Pixel und $t=fB/d=12$ m. Fällt die Drohne aus, liefern Helm und Mast mit $B≈16{,}62$ m und $d≈831{,}04$ Pixel dieselbe Tiefe. Bei Reglerstand null entfällt die Drohne als eigener Blickwinkel. Erst unter zwei verschiedenen Standorten bleibt die Tiefe offen.
+Für die linke untere Fensterecke $P=(0,0,7{,}1)$ ergeben sich bei $B=15$ m die Bildpunkte $(350,-270)$ am Helm, $(-250,180)$ an der Drohne und $(-1000,-45)$ am Mast. Helm und Drohne liefern $d=750$ Pixel und $t=fB/d=12$ m. Fällt die Drohne aus, liefern Helm und Mast mit $B≈27{,}37$ m und $d≈1368{,}62$ Pixel dieselbe Tiefe. Bei Reglerstand null entfällt die Drohne als eigener Blickwinkel. Erst unter zwei verschiedenen Standorten bleibt die Tiefe offen.
 
 Für drei Kameras setzen wir $c_i=(C_{ix},C_{iz})$ und $q_i=(-u_i,v_i)$. Nach Abzug der Mittelwerte bleibt die gemeinsame Steigung $s=f/t$. Wir passen sie nach der Methode der kleinsten Quadrate an.
 
@@ -114,7 +116,7 @@ s=\frac{\sum_i(c_i-\bar c)\cdot(q_i-\bar q)}{A},\qquad
 B_\mathrm{eff}=\sqrt{2A},\qquad d_\mathrm{eff}=s B_\mathrm{eff}.
 $$
 
-Damit gilt $t=f B_\mathrm{eff}/d_\mathrm{eff}$. Bei zwei Kameras entspricht die effektive Basis genau ihrem Abstand. Bei drei Blicken im Ausgangsbild zeigt die Oberfläche gerundet 18,93 m und 946,5 Pixel. Ein Pixel weniger **effektiver Versatz** verschiebt die Tiefe um rund 1,27 cm. Das ist eine Störprobe der Formel. Rauch, eine falsche Fensterzuordnung oder ein gemeinsamer Kalibrierfehler können auch drei Ansichten täuschen.
+Damit gilt $t=f B_\mathrm{eff}/d_\mathrm{eff}$. Bei zwei Kameras entspricht die effektive Basis genau ihrem Abstand. Bei drei Blicken im Ausgangsbild zeigt die Oberfläche gerundet 28,51 m und 1425,7 Pixel. Ein Pixel weniger **effektiver Versatz** verschiebt die Tiefe um rund 0,84 cm. Das ist eine Störprobe der Formel. Rauch, eine falsche Fensterzuordnung oder ein gemeinsamer Kalibrierfehler können auch drei Ansichten täuschen.
 
 Die [3D-Modelle](./miniaturen.js) für Einsatzkraft, Drohne und Löschfahrzeug haben ihren lokalen Ursprung an der jeweiligen Linse. Sie teilen den Tiefenpuffer der Hofansicht. In der Nahansicht lassen sie sich einzeln drehen. Beim Messen bleiben nur die Punkte des Bestandsmodells. Die Miniaturen sind illustrative Entwürfe. Ihre Abmessungen, die Kamerahöhen und die Bewegung der Drohne sind fiktiv.
 
