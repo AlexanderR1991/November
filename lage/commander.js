@@ -11,7 +11,7 @@
   const desk=$('Desk');
   let ready=false,begun=false,visible=false,req=0,timer=0,large=false;
   let terrain,hydro,engine,frame,snapshot,profile,stand,ab;
-  let mode=0,layer=0,valley=true,wire=true,answer=false,lock='',drag=null;
+  let mode=0,layer=0,valley=true,wire=true,answer=false,lock='',drag=null,moved=false,probe=null;
   let zoom=1,lon,lat,yaw,tilt;
   function home(){
     const narrow=canvas.clientWidth<590;
@@ -69,7 +69,9 @@
   }
   function camera(name){
     const target=engine.welt(terrain[1],...stand.kamm);
-    return {lon:target[0],lat:target[1],yaw:name==='A'?80:val('Yaw'),tilt:name==='A'?32:val('Tilt'),span:name==='A'?14:val('Alt')*2,
+    // Kompasswinkel im Uhrzeigersinn, im Geländeraster dreht die Blickrichtung gegenläufig.
+    const bearing=name==='A'?280:val('Yaw');
+    return {lon:target[0],lat:target[1],yaw:(360-bearing)%360,tilt:name==='A'?32:val('Tilt'),span:name==='A'?14:val('Span'),
       valley:true,exag:34,layer,count:true,hub:val('Rise'),time:val('Time'),lag:val('Lag')};
   }
   function cameras(){
@@ -83,7 +85,7 @@
     for(const i of a)ab[i]=1;
     for(const i of b){if(!ab[i])gain++;ab[i]|=2}
     write('Gain','+ '+fmt(gain));
-    write('Deg',val('Yaw')+'°');write('Ang',val('Tilt')+'°');write('Km',val('Alt')+' km');
+    write('Deg',val('Yaw')+'°');write('Ang',val('Tilt')+'°');write('Km',val('Span')+' km');
   }
   function draw(){
     const cw=canvas.clientWidth,ch=canvas.clientHeight;
@@ -101,7 +103,7 @@
     const key=[w,h,opt.lon,opt.lat,opt.yaw,opt.tilt,opt.span,valley,layer].join('/');
     if(key!==snapshot){
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-      frame=engine.raster(ctx,opt);snapshot=key;write('Probe','');
+      frame=engine.raster(ctx,opt);snapshot=key;probe=null;$('Cursor').hidden=true;write('Probe','');
     }
     frame.wasser(stand.maske,mode===2&&!lock?ab:null);
     engine.marken(ctx,frame,opt,stand,ratio,!!lock);
@@ -155,7 +157,7 @@
     schedule();
   };
   $('Time').oninput=()=>{stop();schedule()};
-  for(const name of ['Rise','Lag','Yaw','Tilt','Alt'])$(name).oninput=schedule;
+  for(const name of ['Rise','Lag','Yaw','Tilt','Span'])$(name).oninput=schedule;
   for(const name of ['Date','Weight'])$(name).oninput=()=>{answer=false;day()};
   $('Reveal').onclick=()=>{answer=!answer;day()};
   $('Check').onclick=()=>{tab(1);buttons[1].focus()};
@@ -166,30 +168,52 @@
     if(canvas.clientWidth<900)canvas.scrollIntoView({block:'center'});
   };
   $('Both').onclick=home;
-  $('Same').onclick=()=>{$('Yaw').value=80;$('Tilt').value=32;$('Alt').value=7;schedule()};
-  $('Opp').onclick=()=>{$('Yaw').value=260;$('Tilt').value=32;$('Alt').value=7;schedule()};
+  $('Same').onclick=()=>{$('Yaw').value=280;$('Tilt').value=32;$('Span').value=14;schedule()};
+  $('Opp').onclick=()=>{$('Yaw').value=100;$('Tilt').value=32;$('Span').value=14;schedule()};
   canvas.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0||!ready)return;
-    releaseCamera();canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,yaw,tilt};
+    moved=false;canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};
   };
   canvas.onpointermove=e=>{
     if(!drag||!e.isPrimary)return;
+    if(!moved){
+      if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4)return;
+      moved=true;releaseCamera();Object.assign(drag,{yaw,tilt});
+    }
     yaw=drag.yaw+(e.clientX-drag.x)*.34;tilt=clamp(drag.tilt+(e.clientY-drag.y)*.24,15,90);schedule();
   };
   canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>{drag=null};
-  canvas.onclick=e=>{
-    if(!frame||drag||e.detail>1)return;
-    const p=frame.an(e.offsetX*canvas.width/canvas.clientWidth,e.offsetY*canvas.height/canvas.clientHeight);
-    if(!p)return;
-    const d=terrain[valley?1:0],z=engine.hoehe(d,...engine.xy(d,...p));
-    write('Probe',fmt(p[1],3)+'° N · '+fmt(p[0],3)+'° E · ≈ '+fmt(z,0)+' m');
-  };
-  canvas.ondblclick=e=>{
+  function messen(x,y){
     if(!frame)return;
-    const p=frame.an(e.offsetX*canvas.width/canvas.clientWidth,e.offsetY*canvas.height/canvas.clientHeight);
-    if(p){lon=p[0];lat=p[1];lock='';changeZoom(1.4)}
-  };
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    x=clamp(x,0,w-1);y=clamp(y,0,h-1);
+    const p=frame.an(x*canvas.width/w,y*canvas.height/h);
+    probe={x,y,p};
+    const cursor=$('Cursor');
+    cursor.style.left=x+'px';cursor.style.top=y+'px';cursor.hidden=false;
+    if(!p){write('Probe',t('Außerhalb des Geländes','Outside the terrain'));return}
+    const d=frame.cam.d,z=engine.hoehe(d,...engine.xy(d,...p));
+    write('Probe',fmt(p[1],3)+'° N · '+fmt(p[0],3)+'° E · ≈ '+fmt(z,0)+' m');
+  }
+  function zentrieren(){
+    if(!probe?.p)return;
+    releaseCamera();[lon,lat]=probe.p;changeZoom(1.4);
+  }
+  canvas.onclick=e=>{if(!moved&&e.detail===1)messen(e.offsetX,e.offsetY)};
+  canvas.ondblclick=e=>{if(!moved){messen(e.offsetX,e.offsetY);zentrieren()}};
   canvas.onkeydown=e=>{
+    const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(e.shiftKey&&dir){
+      e.preventDefault();stop();
+      const step=e.altKey?1:10;
+      messen((probe?.x??canvas.clientWidth/2)+dir[0]*step,(probe?.y??canvas.clientHeight/2)+dir[1]*step);
+      return;
+    }
+    if(e.key==='Enter'){
+      e.preventDefault();
+      if(probe)zentrieren();else messen(canvas.clientWidth/2,canvas.clientHeight/2);
+      return;
+    }
     const f={ArrowRight:()=>yaw+=8,ArrowLeft:()=>yaw-=8,ArrowUp:()=>tilt=clamp(tilt+5,15,90),
       ArrowDown:()=>tilt=clamp(tilt-5,15,90),Home:home,'+':()=>changeZoom(1.25),'-':()=>changeZoom(.8)};
     if(Object.hasOwn(f,e.key)){e.preventDefault();releaseCamera();f[e.key]();schedule()}

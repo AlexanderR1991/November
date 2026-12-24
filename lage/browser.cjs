@@ -64,6 +64,7 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await q('.wort').isVisible(),lang==='de');
       assert.equal(await q('.wort [aria-hidden=true]').textContent(),'r');
       assert(await q('header .pilot-link').isVisible());
+      assert(await q('nav a[href="#pilot"]').isVisible());
       assert.equal(await q('header .pilot-link').getAttribute('href'),'./ausbau/'+suffix);
       assert.equal(await q('#vision h2').innerText(),lang==='de'?'Wer fehlt im Lagebild?':'Who’s missing from the picture?');
       assert(await q('#brand .helm img').evaluate(async img=>{
@@ -80,9 +81,12 @@ module.exports=async function pruefeLage(p,root){
       assert.deepEqual(await perspektive.allTextContents().then(labels=>labels.map(a=>a.trim())),['We are Math','We are Human','We are Rescue']);
       await perspektive.first().press('ArrowRight');
       assert.equal(await q('#start').getAttribute('data-motiv'),'human');
+      assert.equal(new URL(p.url()).hash,'#human');
+      assert.equal(await q('#lang').getAttribute('href'),(lang==='de'?'?lang=en':'?lang=de')+'#human');
       assert.equal(await q('.intro .primary').getAttribute('href'),'./medizin/'+suffix);
       await perspektive.nth(1).press('End');
       assert.equal(await q('#start').getAttribute('data-motiv'),'rescue');
+      assert.equal(new URL(p.url()).hash,'#rescue');
       await enter('.intro .primary');
       assert.equal(new URL(p.url()).hash,'#bergbeispiel');
       assert(await q('#stimme[open] #bergbeispiel[open]').isVisible());
@@ -119,6 +123,7 @@ module.exports=async function pruefeLage(p,root){
         await enter('nav a[href="#blatt-4"]');
         assert.equal(new URL(p.url()).hash,'#blatt-4');
         assert.match(await q('#blatt-4').innerText(),/03423.685594/);
+        assert.deepEqual(await q('#blatt-4 a[href^="tel:"]').evaluateAll(list=>list.map(a=>a.getAttribute('href'))),['tel:+4935179994100','tel:+4935179994400']);
         await Promise.all([p.waitForURL(root+'#halt-finden'),enter('header a')]);
       }
       // Commander Map · alle Schalter mit der Tastatur, in beiden Sprachen.
@@ -127,9 +132,13 @@ module.exports=async function pruefeLage(p,root){
       await q('#cmMap').scrollIntoViewIfNeeded();
       await p.waitForFunction(()=>document.querySelector('#cmMap').width>100&&document.querySelector('#cmLoading').hidden);
       const zustand=()=>q('#cmMap').getAttribute('data-state');
+      await q('#cmMap').press('Shift+ArrowRight');
+      assert(await q('#cmCursor').isVisible());
+      assert.match(await q('#cmProbe').textContent(),/° N .*° E .* m$/);
       const vorherKarte=await zustand();
       await q('#cmMap').press('ArrowRight');
       await p.waitForFunction(s=>document.querySelector('#cmMap').dataset.state!==s,vorherKarte);
+      assert(await q('#cmCursor').isHidden());
       await enter('#cmSax');
       await p.waitForFunction(()=>document.querySelector('#cmSax').getAttribute('aria-pressed')==='true');
       await enter('#cmVal');
@@ -152,6 +161,13 @@ module.exports=async function pruefeLage(p,root){
       await p.waitForFunction(()=>document.querySelector('#cmGain').textContent==='+ 0');
       await enter('#cmOpp');
       await p.waitForFunction(()=>document.querySelector('#cmGain').textContent!=='+ 0');
+      assert.equal(await q('#cmSpan').inputValue(),'14');
+      await q('#cmYaw').fill('90');
+      await enter('#cmFlyB');
+      await p.waitForFunction(()=>document.querySelector('#cmStamp').textContent.startsWith('CAM B'));
+      assert.equal(Number((await zustand()).split('/')[4]),270);
+      await enter('#cmBoth');
+      await p.waitForFunction(()=>!document.querySelector('#cmStamp').textContent.startsWith('CAM'));
       await fit(name+' Kamera');
       await enter('#cmFull');assert(await q('#cmDesk.cmMax').count());
       await p.keyboard.press('Escape');

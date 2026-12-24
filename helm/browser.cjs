@@ -29,6 +29,10 @@ module.exports=async function pruefeHelm(p,root){
         assert(await d.evaluate(n=>n.open));
       }
       await fit(name+' Details');
+      const sliders=p.getByRole('slider');
+      assert.equal(await sliders.count(),12);
+      assert.equal(await p.getByRole('slider',{name:de?'Verzögerung':'Latency',exact:true}).count(),1);
+      assert(await sliders.evaluateAll(list=>list.every(n=>n.labels.length===1&&n.labels[0].htmlFor===n.id&&n.getAttribute('aria-valuetext'))));
       const defaults=async()=>{
         for(const [id,n] of [['#delay',100],['#distance',5],['#speed',60]])assert.equal(Number(await q(id).inputValue()),n,id);
         assert.equal(await text('#offset'),de?'52,6 cm':'52.6 cm');
