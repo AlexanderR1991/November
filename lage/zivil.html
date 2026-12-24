@@ -89,7 +89,10 @@
 <section class="wrap demo">
   <div id="lage" class="eyebrow">[[Einsatzsimulation · 3D|Incident simulation · 3D]]</div>
   <h2>[[Die Lagekarte der Einsatzleitung|The incident commander’s map]]</h2>
-  <p class="lead">[[Was sieht die Person am anderen Ende der Leitung? Wechsle den Blickwinkel, verfolge den Weg einer Meldung und entscheide, wer eine Korrektur braucht.|What can the caller see? Change the viewing angle, trace a report back to its source and decide who needs an update.]]</p>
+  <div class="lageKopf" id="sichtspiel">
+    <p class="lead">[[Wo sieht eine zweite Kamera mehr? Zieh sie im Sichtspiel um den Einsatzort. Verfolge dann den Weg einer Meldung und entscheide, wer eine Korrektur braucht.|Where can a second camera see more? Drag it around the scene in the view challenge. Then trace a report and decide who needs an update.]]</p>
+    <a class="minor" href="#geodaten">[[Für Behörden · Offene Geodaten|For public agencies · Open geodata]] {{pfeil}}</a>
+  </div>
   <noscript>[[Die Übung benötigt JavaScript. Alle Kapitel des Visionspapiers sind ohne JavaScript lesbar.|This exercise needs JavaScript. You can read the entire paper without it.]]</noscript>
   <div id="app">
     <div id="cases"></div>
@@ -110,6 +113,7 @@
             <button id="modusRaum">3D</button>
             <button id="modusPlan">[[Plan|Plan]]</button>
             <button id="modusSicht">[[Sichtprobe|Sight lines]]</button>
+            <button id="modusSpiel" aria-controls="blickspiel"><svg viewBox="0 0 32 22" width="27" height="19" aria-hidden="true"><circle cx="11" cy="11" r="9" stroke="#ff975f" fill="#ff975f38"/><circle cx="21" cy="11" r="9" stroke="#81efff" fill="#81efff5a"/></svg>[[Sichtspiel|View challenge]]</button>
           </div>
           <div class="mapCtrls">
             <button id="zoomIn">{{zoom}}</button><button id="zoomOut">{{minus}}</button>
@@ -120,9 +124,30 @@
           <span id="nord" class="north" aria-hidden="true">N</span>
           <div class="mapInfo"><span class="led"></span> [[Simulation|Simulation]]</div>
           <span id="massstab"></span><span id="bildhilfe"></span>
+          <div id="plusB" hidden><span>[[Nur B|B only]]</span> <strong id="gewinn"></strong></div>
           <div id="messprobe" hidden><output id="strecke"></output></div>
         </div>
         <div class="karte-rechts">
+          <div id="blickspiel" hidden>
+            <div class="sonde-kopf"><strong>[[Was sieht B zusätzlich?|What can B add?]]</strong><span id="kreiswert"></span></div>
+            <p>[[Zieh B um den Kreis. Finde den Blick, der die meisten neuen Punkte zeigt.|Drag B around the ring. Find the angle that reveals the most new points.]]</p>
+            <div class="paar" aria-hidden="true">
+              <div><canvas id="kameraA" width="513" height="513"></canvas><span id="markeA"></span></div>
+              <div><canvas id="kameraB" width="513" height="513"></canvas><span id="markeB"></span></div>
+            </div>
+            <div class="sichtwert">[[Sichtbar im Kreis|Visible in circle]] <output id="sichtSumme"></output></div>
+            <div class="verteilung" aria-hidden="true"><i id="nurABalken"></i><i id="beideBalken"></i><i id="nurBBalken"></i><i id="offenBalken"></i></div>
+            <div class="vergleich">
+              <span>[[Nur A|A only]]<b id="nurA"></b></span><span>[[Beide|Both]]<b id="beide"></b></span>
+              <span>[[Nur B|B only]]<b id="nurB"></b></span><span>[[Verdeckt|Unseen]]<b id="offen"></b></span>
+            </div>
+            <label>[[Winkel B|B angle]] <input id="bWinkel" type="range" min="0" max="359" step="1"><span id="bGrad"></span></label>
+            <label>[[Höhe B|B height]] <input id="bHoehe" type="range" min="40" max="82" step="1"><span id="bMeter"></span></label>
+            <div class="versuch"><button id="deckung">B = A</button><button id="gegenblick">[[Gegenseite|Opposite]]</button>
+              <button id="bester">[[Bestwert|Best]] <b id="bestwert"></b></button></div>
+            <p>[[Gezählt werden Modellpunkte. Dichte Dächer zählen stärker. Auch eine helle Stelle kann vor Ort verdeckt sein.|The count favours densely sampled roofs. Even bright points may be hidden in real life.]]</p>
+            <button id="spielEnde" class="line">{{zurueck}} [[Zur Meldung|Back to report]]</button>
+          </div>
           <div id="sichtprobe" hidden>
             <div class="sonde-kopf"><label for="flug">[[Virtuelle Kamera|Virtual camera]]</label><strong id="flughoehe"></strong></div>
             <div class="kameraausschnitt">
@@ -176,6 +201,9 @@
   <details id="kartenMathe">
     <summary>[[Wie rechnet die Karte?|How does the map work?]]</summary>
     <div>
+      <article><h3>[[Zwei Kameras, ein Punkt|Two cameras, one point]]</h3>
+        <p>[[Drücke im Sichtspiel B = A. Der Zugewinn ist null. Wechsle die Seite. Türkis leuchtet, was B allein sieht. Weiß bleibt, was beide sehen. Orange gehört A allein. Die kleinen Striche am Ring zeigen deine Versuche. Jede Kamera prüft die Tiefe im eigenen Bild, dann zählen wir im selben Kreis.|Choose B = A in the view challenge. The gain is zero. Switch sides. Cyan marks points only B sees. White marks shared points. Orange belongs to A alone. The ticks on the ring trace your attempts. Each camera checks depth in its own image. Both counts use the same circle.]]</p>
+        <p class="formel">|A ∪ B| = |A| + |B ∖ A|</p></article>
       <article><h3>[[Zwei Blickwinkel|Two viewpoints]]</h3>
         <p>[[Öffne die Sichtprobe und bewege die Kamera vom Boden in die Luft. Drehe dann nur die Karte. Die hellblauen Punkte bleiben dieselben. Für jedes der 513 × 513 Bildfelder zählt die kleinste Tiefe mit 30 cm Spielraum. Die Vorschau zeigt einen Ausschnitt. Die Zahl vergleicht sichtbare Punkte mit allen Punkten im Bildfeld. Dicht abgetastete Flächen wiegen stärker.|Open Sight lines and move the camera from the ground into the air. Now rotate just the map. The same points stay blue. Each of the 513 × 513 pixels uses the nearest depth with a 30 cm tolerance. The preview shows a crop. The count compares visible points with all points in the field of view. Densely sampled surfaces carry more weight.]]</p></article>
       <article><h3>[[Eine feste Strecke|A fixed distance]]</h3>
@@ -242,6 +270,7 @@
     </div>
   </details>
 </section>
+<!--GEODATEN-->
 <section class="more">
   <div class="wrap columns">
     <div><div class="eyebrow">[[So arbeitet November|How November works]]</div>

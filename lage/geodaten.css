@@ -1,0 +1,77 @@
+#geodaten{border-top:1px solid var(--line);padding-block:clamp(48px,5vw,94px);scroll-margin-top:28px}
+#geoTitel{font-weight:600;letter-spacing:-.043em}
+.geoVorspann,.geoSchluss,.geoKopf{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap}
+.geoVorspann{margin-bottom:30px}
+.geoVorspann p,.geoPilot>p{max-width:785px;font-size:clamp(15px,1.15vw,18px)}
+#geodaten .minor{gap:9px;min-height:44px;font-size:14px}
+#geoDruck{border:1px solid #939b9e;padding:9px 16px}
+.geoModell{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(28px,5vw,110px);align-items:center}
+.geoModell figure{margin:0;position:relative;display:grid;align-content:center;min-height:100%;isolation:isolate;padding:42px 10px 34px;background:radial-gradient(ellipse at 42% 60%,#1d3039,#0d1318 80%);color:#e0e9ec}
+.geoModell figure:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#89aeb136 1px,transparent 1px) 0 0/24px 24px}
+.geoKopf,.geoModell figcaption{position:absolute;left:20px;right:20px;font:11px/1.45 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+.geoKopf{top:16px}
+#geoNr{color:#ff9e65}
+.geoModell figcaption{bottom:13px;font-size:10px;color:#b8c5c9}
+#geoSchema{display:block;width:100%;max-height:455px;overflow:visible}
+#geoSchema [data-lage]{opacity:.56;cursor:pointer;transition:opacity .28s,transform .28s}
+#geoSchema [data-lage]:is(.aktiv,:hover){opacity:1;transform:translateY(-7px)}
+.geoListe{border-top:1px solid #aeb5b6;min-height:396px}
+.geoListe article{border-bottom:1px solid #b9bfc1}
+.geoListe button{display:flex;align-items:center;gap:clamp(10px,1.45vw,22px);width:100%;text-align:left;padding-block:20px;min-height:61px;font:550 clamp(16px,1.42vw,23px)/1.25 Inter,Arial,sans-serif;letter-spacing:-.035em}
+.geoListe button i{font:13px var(--mono);color:#505c61}
+.geoListe button[aria-expanded=true] i{color:#b64311}
+.geoListe button:after{content:'+';font:22px/1 var(--mono);margin-left:auto}
+.geoListe button[aria-expanded=true]:after{content:'−';color:#b64311}
+.geoListe article>div{padding:0 12px 22px calc(16px + clamp(10px,1.45vw,22px))}
+.geoListe p,.geoRechte p,.geoPilot li{font-size:clamp(14px,1.02vw,16px);line-height:1.6}
+.geoListe article>div>div{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
+#geodaten a{display:inline;color:var(--fg);text-decoration:underline;text-decoration-color:#8f999c;text-underline-offset:3px}
+#geodaten a:hover{color:#a7350b;text-decoration-color:currentColor}
+#geodaten a .i{height:13px;width:13px;display:inline;vertical-align:-1px}
+.geoListe a{font-size:14px}
+.geoRechte{margin:28px auto clamp(35px,4.6vw,80px);display:grid;grid-template-columns:1fr 2.85fr;gap:18px 32px}
+.geoRechte h3{font-size:clamp(19px,1.4vw,25px);font-weight:550;line-height:1.3}
+.geoRechte p+p{margin-top:9px}
+.geoPilot{padding-top:clamp(28px,3vw,54px);border-top:1px solid #aab3b4}
+.geoPilot h3{font-size:clamp(25px,2.4vw,39px);margin:13px 0;font-weight:550}
+.geoPilot ol{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.8vw,72px);padding:0;margin:30px 0 22px;list-style:none;counter-reset:pilot}
+.geoPilot li{color:var(--muted);border-top:1px solid #aeb4b6;padding-top:16px;counter-increment:pilot}
+.geoPilot li b{display:block;font-weight:550;color:var(--fg);font-size:18px;margin-bottom:7px;letter-spacing:-.02em}
+.geoPilot li b:before{content:'0' counter(pilot);font:13px var(--mono);color:#ad3b0a;margin-right:14px}
+.geoSchluss{border-top:1px solid #aeb4b6;padding-top:14px}
+.geoSchluss>span{font-size:13px;color:var(--muted);line-height:1.55;max-width:500px}
+@media(max-width:900px){
+  .geoModell,.geoRechte{grid-template-columns:1fr}
+  .geoModell{gap:16px}
+  #geoSchema{max-height:350px}
+  .geoListe button{padding-block:14px;min-height:51px}
+  .geoListe article>div{padding:0 0 18px}
+  .geoRechte{margin-top:22px;gap:8px}
+  .geoPilot ol{grid-template-columns:1fr;gap:18px}
+  .geoPilot li{padding-top:12px}
+  .geoVorspann{margin-bottom:20px}
+  .geoKopf,.geoModell figcaption{left:12px;right:12px;font-size:10px}
+  .geoModell figcaption{font-size:9px;letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){#geoSchema [data-lage]{transition:none}}
+.geoQuelle{display:none}
+@media print{
+  body.kurzvorlage{background:white;color:black;--fg:black;--muted:#222}
+  .kurzvorlage :is(header,footer,.skip,main>:not(#geodaten),#geodaten .minor,.geoModell figure,#geodaten .i),.kurzvorlage .geoListe button:after{display:none!important}
+  .kurzvorlage .geoQuelle{display:block;font:9pt var(--mono);border-top:1px solid #999;padding-top:5pt;margin-top:8pt}
+  .kurzvorlage .geoSchluss>span{max-width:none}
+  .kurzvorlage #geodaten{padding:0;width:100%;margin:0;border:none}
+  .kurzvorlage #geoTitel{font-size:21pt;margin:6pt 0}
+  .kurzvorlage #geodaten :is(.eyebrow,p,li,a,.geoSchluss>span){font-size:9.5pt;line-height:1.32}
+  .kurzvorlage .geoVorspann{margin-bottom:9pt}
+  .kurzvorlage .geoModell,.kurzvorlage .geoRechte{display:block;margin:0}
+  .kurzvorlage .geoListe{min-height:0}
+  .kurzvorlage .geoListe article>div{display:block!important;padding:0 0 5pt}
+  .kurzvorlage .geoListe article>div>div{margin:2pt 0 0}
+  .kurzvorlage .geoListe button,.kurzvorlage .geoPilot li b{min-height:0;font-size:11pt;padding:4pt 0 2pt;margin:0}
+  .kurzvorlage .geoRechte h3,.kurzvorlage .geoPilot h3{font-size:13pt;margin:7pt 0 3pt}
+  .kurzvorlage .geoPilot{margin-top:9pt;padding-top:8pt}
+  .kurzvorlage .geoPilot ol{display:block;margin:4pt 0}
+  .kurzvorlage .geoPilot li{padding:0;border:none}
+  .kurzvorlage .geoRechte p+p,.kurzvorlage .geoSchluss{margin-top:4pt;padding-top:2pt}
+}

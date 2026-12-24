@@ -506,6 +506,33 @@ module.exports=async function pruefeLage(p,root){
       assert(await q('#sondenbild').evaluate(n=>n.getContext('2d').getImageData(0,0,n.width,n.height).data.some((v,i)=>i%4===1&&v>140)));
       await fit(name+' Sichtprobe');
       await enter('#zurLage');
+      await enter('#modusSpiel');
+      await p.waitForFunction(()=>document.querySelector('#gewinn').textContent.length>1);
+      assert(await q('.karte-rechts .side').isHidden());
+      await enter('#deckung');
+      await p.waitForFunction(()=>document.querySelector('#gewinn').textContent==='+0');
+      assert.equal(await q('#nurA').textContent(),'0');
+      await enter('#gegenblick');
+      await p.waitForFunction(()=>document.querySelector('#gewinn').textContent!=='+0');
+      const hoehe=Number(await q('#bHoehe').inputValue());
+      await q('#stadtbild').press('ArrowUp');
+      await p.waitForFunction(h=>Number(document.querySelector('#bHoehe').value)>h,hoehe);
+      await enter('#bester');
+      await p.waitForFunction(()=>document.querySelector('#gewinn').textContent===document.querySelector('#bestwert').textContent);
+      await fit(name+' Sichtspiel');
+      await enter('#spielEnde');
+      await enter('.lageKopf a');
+      assert.equal(new URL(p.url()).hash,'#geodaten');
+      for(const nr of [1,2,3,4]){
+        await enter('[data-ebene="'+nr+'"]');
+        assert(await q('#geo'+nr).isVisible());
+        assert.equal(await q('.geoListe button[aria-expanded=true]').count(),1);
+        assert.equal(await q('#geoSchema .aktiv').getAttribute('data-lage'),String(nr));
+        await fit(name+' Geo '+nr);
+      }
+      await enter('#geoFall');
+      assert.equal(await q('#caseID').textContent(),'NV–249');
+      await q('#cases button').first().press('Enter');
       await enter('#messen');
       const karte=q('#stadtbild');
       await karte.press('Enter');
