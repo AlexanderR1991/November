@@ -151,14 +151,14 @@ function strecke3D(a,b){
   const plan=Math.hypot(a[0]-b[0],a[1]-b[1]),hoehe=Math.abs(a[2]-b[2]);
   return {plan,hoehe,laenge:Math.hypot(plan,hoehe)};
 }
-function scanPuffer(wolke,w,h){
+function scanPuffer(wolke,w,h,farbe=wolke.farbe){
   const ebene=document.createElement('canvas');
   ebene.width=w;ebene.height=h;
   const ctx=ebene.getContext('2d',{alpha:false});
   const bild=ctx.createImageData(w,h), pixel=new Uint32Array(bild.data.buffer);
   const index=new Int32Array(w*h), tiefe=new Float32Array(w*h);
   const klein=w<1200;
-  const {xyz,farbe,n}=wolke;
+  const {xyz,n}=wolke;
   function render({x,y,u,v,s,c,k},bewegt){
     const sk=w/1000, z=k*sk, tx=x*sk, ty=(y-(klein?50:0))*sk;
     pixel.fill(0xff14100c);tiefe.fill(Infinity);index.fill(-1);
@@ -198,4 +198,73 @@ function scanPuffer(wolke,w,h){
     return id<0?null:Array.from(xyz.subarray(id*3,id*3+3));
   }
   return {ebene,render,treffen};
+}
+
+// Sichtprüfung aus den beiden Aufnahmeorten, unabhängig von der Mausansicht.
+// Pro 4 × 4 Bildpixel speichert der Tiefenpuffer den vordersten Rücklauf.
+// Die geschlossene Gebäudehülle verhindert Durchblicke zwischen Abtastpunkten.
+function kamerasicht(wolke,cx,cz){
+  const {xyz,n}=wolke,w=240,h=168,f=150;
+  const zbild=new Float32Array(w*h).fill(Infinity);
+  const bildort=new Int32Array(n).fill(-1), sichtbar=new Uint8Array(n);
+  for(let i=0;i<n;i++){
+    const j=3*i,x=xyz[j],y=xyz[j+1],z=xyz[j+2],d=y+12;
+    if(d<=.12)continue;
+    const u=w/2+f*(x-cx)/d,v=h/2+f*(cz-z)/d;
+    if(u<0||u>=w||v<0||v>=h)continue;
+    if(y>.23){
+      // Schnitt mit der vorderen Gebäudekante einschließlich Attika.
+      const t=12/d, sx=cx+(x-cx)*t, sz=cz+(z-cz)*t;
+      if(sx>=-6.02&&sx<=7.42&&sz>=-.15&&sz<=10.40)continue;
+      // Am Eck vorbei, dann durch die westliche Wand?
+      if(cx< -6&&x> -5.8){
+        const r=(-6-cx)/(x-cx), sy=-12+r*d;
+        if(sy>=0&&sy<=8.6&&cz+r*(z-cz)<=10.4)continue;
+      }
+    }
+    const a=(u|0)+(v|0)*w;
+    bildort[i]=a;
+    if(d<zbild[a])zbild[a]=d;
+  }
+  for(let i=0;i<n;i++){
+    const a=bildort[i];if(a<0)continue;
+    const j=3*i,x=xyz[j],y=xyz[j+1],z=xyz[j+2];
+    if(y+12>zbild[a]+.20)continue;
+    // Senkrechte Fläche bei fast streifendem Blick nur schwach abbilden.
+    const seite=y>.22&&y<8.6&&z>0&&z<=10.4&&(Math.abs(x+6)<.24||Math.abs(x-7.4)<.24);
+    sichtbar[i]=seite?Math.min(255,255*Math.abs(x-cx)/(y+12)):255;
+  }
+  return sichtbar;
+}
+
+// Punkte behalten ihre Identität. Die Einzelansichten färben nur das
+// synthetische Bestandsmodell. Ein Dreh am Modell erzeugt keine neue Messung.
+function belichtung(wolke){
+  const {n,farbe}=wolke, helm=kamerasicht(wolke,-7,1.7);
+  const rgb=new Uint32Array(n);
+  let drohne,zuletzt;
+  function mischen(b,mitHelm,mitDrohne){
+    if(zuletzt!==b){
+      drohne=b>0?kamerasicht(wolke,-7+.8*b,1.7+.6*b):null;
+      zuletzt=b;
+    }
+    let gesehen=0,paar=0;
+    for(let i=0;i<n;i++){
+      const h=mitHelm?helm[i]:0,d=mitDrohne&&drohne?drohne[i]:0;
+      const l=(farbe[i]>>>8)&255;
+      const staerke=Math.max(h,d)/255;
+      if(staerke)gesehen++;
+      if(h&&d)paar++;
+      // Dunkles Graphit für reine Planpunkte. Die Farbsättigung trägt
+      // die Quelle, die lokale Struktur kommt aus der Originalwolke.
+      const grund=9+l*.145;
+      let r=grund,g=grund+4,b=grund+9;
+      if(h&&d){r+=l*staerke*1.04;g+=l*staerke*1.07;b+=l*staerke*1.07}
+      else if(d){r+=l*staerke*.53;g+=l*staerke*.81;b+=l*staerke*.96}
+      else if(h){r+=l*staerke*.96;g+=l*staerke*.64;b+=l*staerke*.38}
+      rgb[i]=Math.min(255,r)|(Math.min(255,g)<<8)|(Math.min(255,b)<<16)|0xff000000;
+    }
+    return {gesehen,paar};
+  }
+  return {rgb,mischen};
 }

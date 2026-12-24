@@ -12,8 +12,17 @@ function raumbild(root){
   const vorschau=el('raumStart'), mess=el('massStart'), hinweis=el('messText');
   const helm=[-7,-12,1.7], eis='#c0efff', glut='#ffad69', weiss='#edf6f7';
   const zahl=(x,n=1)=>x.toFixed(n).replace('.',t(',','.'));
+  const schalterH=el('sichtHelm'),schalterD=el('sichtDrohne');
+  let licht,mitHelm=true,mitDrohne=true;
+  const format=new Intl.NumberFormat(t('de-DE','en-US'));
+  function deckung(){
+    if(!licht)return;
+    const {gesehen,paar}=licht.mischen(b,mitHelm,mitDrohne);
+    zeige('punktAnzahl',format.format(gesehen)+t(' im Blick',' in view'));
+    zeige('punktPaar',format.format(paar));
+  }
   let wolke, puffer, mini, offen=false, frame=0, b=15, p=null, c;
-  let winkel=24, neigung=21, fokus=[.65,.5,4.2], zoom=1, modus='gesamt';
+  let winkel=51, neigung=17, fokus=[1.1,-2,4.8], zoom=1, modus='gesamt';
   let messen=false, enden=[], kreuz=[500,300], tastatur=false;
   const finger=new Map();
   const begrenze=(v,min,max)=>Math.max(min,Math.min(v,max));
@@ -31,20 +40,67 @@ function raumbild(root){
     c.lineWidth=7;c.strokeStyle='#0b1114';c.strokeText(name,x,y);
     c.fillStyle=farbe;c.fillText(name,x,y);
   }
-  function strahl(p,q,farbe){
-    linie(p,q,farbe+'15',15);linie(p,q,farbe+'48',6);linie(p,q,farbe,2.4);
-    kreis(p,11,'#081012');kreis(p,11,farbe,2);kreis(p,4.2,farbe);
+  // Schnittzeichnung der Sensoren, bewusst größer als der Modellmaßstab.
+  // Die Linse jedes Symbols sitzt auf dem projizierten Kamerazentrum.
+  function sensor(a,f,d,vor){
+    const ton=d?eis:glut,dx=f[0]-a[0],dy=f[1]-a[1],l=Math.hypot(dx,dy);
+    if(l<32)return;
+    const nx=-dy/l,ny=dx/l,b=vor?14:19;
+    const schein=c.createLinearGradient(...a,...f);
+    schein.addColorStop(0,ton+'05');schein.addColorStop(.83,ton+'23');schein.addColorStop(1,ton+'32');
+    c.beginPath();c.moveTo(...a);c.lineTo(f[0]+nx*b,f[1]+ny*b);
+    c.lineTo(f[0]-nx*b,f[1]-ny*b);c.closePath();c.fillStyle=schein;c.fill();
+    linie(a,f,ton+'38',6);linie(a,f,ton,vor?2.45:1.9);
+    linie(a,[f[0]+nx*b,f[1]+ny*b],ton+'77',1,[4,6]);
+    linie(a,[f[0]-nx*b,f[1]-ny*b],ton+'68',1,[4,6]);
+    const rechts=dx<0?1:-1,k=vor?1.26:1;
+    c.save();c.translate(...a);c.scale(k*rechts,k);c.lineJoin='round';c.lineCap='round';
+    function form(pfad,fill='#111d23',w=1.8,f=ton){
+      const pf=new Path2D(pfad);c.fillStyle=fill;c.strokeStyle=f;c.lineWidth=w;
+      if(fill)c.fill(pf);c.stroke(pf);
+    }
+    if(d){
+      // Vier Ausleger, Rotoren auf zwei Ebenen und das abgesetzte Gimbal.
+      form('M19 -24L-7 -40H-18V-36L12 -18 M26 -22L48 -38H56L55 -34L34 -16','#233842',1.45,'#82acbd');
+      for(const [x,y] of [[-13,-42],[51,-40],[-24,-27],[68,-27]]){
+        c.beginPath();c.ellipse(x,y,18,2,0,0,Math.PI*2);c.strokeStyle=eis;c.lineWidth=1.55;c.stroke();
+        c.fillStyle=eis;c.fillRect(x-2.6,y-2,5.2,6);
+      }
+      form('M13 -14L9 0H20 M29 -14L37 1H46 M39 -17L50 -5H55',null);
+      form('M-29 -22L-18 -22L-16 -19L4 -17L11 -26L32 -26L41 -18L62 -19L63 -23H73L70 -15L40 -11L31 -9L10 -10L4 -13L-26 -15Z');
+      form('M5 -15L3 -8L-3 -5L-4 3L6 4L11 -2L9 -8L13 -12Z','#15252e');
+      form('M13 -25H31L35 -21H10Z','#9cd1df',1);
+      linie([16,-16],[28,-16],eis,1.5);
+    }else{
+      // Helmschale, Visier, Atemschutz und Kameramodul.
+      form('M10 6L6 20L9 31L16 38L13 43L-1 48L-6 54H57L51 44L43 38L48 25L47 8Z');
+      form('M4 3Q4 -18 25 -19Q46 -20 51 3L55 18L45 22L37 18L35 3L25 -2L11 5Z','#293037');
+      form('M7 8L10 22L18 28L27 17L31 7L22 5Z','#37281e',1.5);
+      form('M11 24L3 31L7 38L15 37L24 28L19 24Z','#182124',1.7);
+      form('M2 -4L21 -6L24 1L4 5L-3 3Z','#091318',1.8);
+      form('M23 -11Q42 -11 46 2 M15 43L29 37L47 41 M26 26L37 20L43 28',null,2.6);
+      linie([15,12],[13,17],glut,1.5);
+    }
+    c.shadowColor=ton;c.shadowBlur=9;
+    kreis([0,0],4.6,ton);kreis([0,0],2.1,weiss);c.restore();
+    if(!vor){
+      const anker=a[0]+rechts*26;
+      if(anker>72&&anker<922&&a[1]>88&&a[1]<514){
+        textmarke(anker,a[1]+(d?34:-32),d?t('DROHNE','DRONE'):t('HELM','HELMET'),ton,'center');
+      }
+    }
   }
   function zeichne(vor=false,bewegt=false,neu=true){
     if(!wolke){
       wolke=modellwolke();
-      zeige('punktAnzahl',wolke.n.toLocaleString(t('de-DE','en-US'))+t(' Punkte',' points'));
+      licht=belichtung(wolke);
+      deckung();
     }
     const canvas=vor?klein:ziel;
     c=canvas.getContext('2d');
-    const scan=vor?(mini??=scanPuffer(wolke,klein.width,klein.height)):(puffer??=scanPuffer(wolke,ziel.width,ziel.height));
+    const scan=vor?(mini??=scanPuffer(wolke,klein.width,klein.height,licht.rgb)):(puffer??=scanPuffer(wolke,ziel.width,ziel.height,licht.rgb));
     const rad=Math.PI/180;
-    const q=vor?projektion3D(29*rad,24*rad,[.6,2.1,5],28.3):
+    const q=vor?projektion3D(50*rad,16*rad,[.95,-1.7,4.8],26):
       projektion3D(winkel*rad,neigung*rad,fokus,zoom*26.6);
     if(neu)scan.render(q,bewegt);
     const {ort}=q;
@@ -74,17 +130,11 @@ function raumbild(root){
     }
     if(!vor&&(Math.cos(winkel*rad)<.2||neigung>68))return;
     const f=ort([0,0,7.1]),h=ort(helm);
-    if(!p){
-      if(!vor){linie(h,f,glut,2,[7,6]);kreis(h,8,glut);textmarke(h[0]-19,h[1]+8,t('HELM','HELMET'),glut,'right')}
-      return;
+    if(vor||modus!=='fenster'){
+      if(mitDrohne&&b>0)sensor(ort([-7+.8*b,-12,1.7+.6*b]),f,true,vor);
+      if(mitHelm)sensor(h,f,false,vor);
     }
-    if(!vor&&modus!=='fenster'){
-      const d=ort([-7+.8*b,-12,1.7+.6*b]);
-      linie(h,d,'#d7e8efae',1.8,[7,7]);
-      strahl(d,f,eis);strahl(h,f,glut);
-      textmarke(h[0]-17,h[1]+6,t('HELM','HELMET'),glut,'right');
-      textmarke(d[0]+17,d[1]+7,t('DROHNE','DRONE'),eis);
-    }
+    if(!p)return;
     const fuss=ort([0,0,0]);
     if(vor||modus==='fenster'||(neigung<44&&zoom<1.6)){
       linie(f,fuss,glut,2,[5,6]);
@@ -99,9 +149,13 @@ function raumbild(root){
     // Modellwerte bei B = 15 m: Helm (350, −270), Drohne (−250, 180).
     // Gleichförmige Verschiebung der Kamera vor der festen Fassade.
     const u=350-40*b, v=-270+30*b, d=Math.hypot(350-u,-270-v);
-    p=fensterpunkt(b,d);
+    p=mitHelm&&mitDrohne?fensterpunkt(b,d):null;
+    deckung();
+    schalterH.setAttribute('aria-pressed',String(mitHelm));
+    schalterD.setAttribute('aria-pressed',String(mitDrohne&&b>0));
+    schalterD.disabled=b===0;
     el('basisWert').value=zahl(b)+' m';
-    zeige('versatz',Math.round(d)+' px');
+    zeige('versatz',p||!b?Math.round(d)+' px':'—');
     zeige('fensterTiefe',p?zahl(p.tiefe)+' m':t('offen','unknown'));
     zeige('eckenHoehe',p?zahl(p.ort[2])+' m':'—');
     zeige('tiefenFormel',p?'Z = 600 × '+zahl(b)+' / '+Math.round(d)+' = '+zahl(p.tiefe)+' m':'Z = f · B / d');
@@ -110,13 +164,14 @@ function raumbild(root){
     zeige('abweichung',p?
       t('Ein Pixel weniger Versatz verschiebt die berechnete Tiefe um rund '+cm+' cm. '+(b<8?'Vergrößere den Kameraabstand und vergleiche.':'Schieb die Drohne näher zum Helm und vergleiche.'),
         'One pixel less disparity shifts the calculated depth by about '+cm+' cm. '+(b<8?'Move the drone farther from the helmet and compare.':'Move the drone closer to the helmet and compare.')):
+      b>0||!mitHelm?t('Für die Tiefe von P braucht es zwei verschiedene Blicke auf dieselbe Ecke. Dunkle Flächen stammen nur aus dem Bestandsmodell.','Depth at P needs two different views of the same corner. Dark surfaces show only the prior model.'):
       t('Beide Kameras am selben Ort. Der Lichtstrahl gibt nur die Richtung vor. Verschiebe die Drohne für einen zweiten Blickwinkel.',
         'Both cameras share a viewpoint. The ray only gives a direction. Move the drone to get a second angle.'));
   }
   function ansicht(name){
     modus=name;
     [winkel,neigung,fokus,zoom]=name==='dach'?[0,90,[.7,4.3,0],1.85]:
-      name==='fenster'?[0,4,[.6,0,4.1],1.98]:[24,21,[.65,.5,4.2],1];
+      name==='fenster'?[0,4,[.6,0,4.1],1.98]:[51,17,[1.1,-2,4.8],1];
     zeichne();
   }
   function planen(){
@@ -217,10 +272,13 @@ function raumbild(root){
       else ansicht(k);
     };
   }
-  regler.oninput=()=>{
+  function neuBelichten(){
     aktualisieren();
-    if(modus!=='gesamt')ansicht('gesamt');else zeichne(false,false,false);
-  };
+    zeichne();
+  }
+  schalterH.onclick=()=>{mitHelm=!mitHelm;neuBelichten()};
+  schalterD.onclick=()=>{mitDrohne=!mitDrohne;neuBelichten()};
+  regler.oninput=neuBelichten;
   const vorschaubild=()=>{
     if(!offen&&!vorschau.hidden)zeichne(true);
   };
@@ -237,6 +295,7 @@ function raumbild(root){
     vorschau.hidden=modusBild!=='hilfe'||i===3;
     el('raumTaste').disabled=i===3;
     finger.clear();start=null;
+    mitHelm=mitDrohne=true;
     regler.value=i===0?'0':'15';aktualisieren();
     if(offen){messmodus(false);ansicht('gesamt')}
     else if(bereit)vorschaubild();
