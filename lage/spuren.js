@@ -76,7 +76,10 @@ function zeichneSpuren(s,bild){
     punkt.textContent=name;
     b.append(punkt);
     b.tabIndex=i===0?0:-1;
-    b.onfocus=()=>knoepfe.forEach((n,j)=>n.tabIndex=i===j?0:-1);
+    b.onfocus=()=>{
+      pause();
+      knoepfe.forEach((n,j)=>n.tabIndex=i===j?0:-1);
+    };
     b.onclick=()=>waehle(offen===i?-1:i);
     b.onkeydown=e=>{
       const ende=journal.length-1;

@@ -192,7 +192,9 @@ function zeichnen(){
   zeige('compare',vergleich);
   zeige('state',ende?t('Rückblick','Review'):zustaende[bild.stand]);
   el('state').dataset.stand=bild.stand;
-  zeige('stats',bild.journal.length+(bild.journal.length===1?t(' Eingang · ',' entry · '):t(' Eingänge · ',' entries · '))+bild.journal.filter(m=>m.kopie).length+t(' Kopien',' copies'));
+  const kopien=bild.journal.filter(m=>m.kopie).length;
+  zeige('stats',bild.journal.length+(bild.journal.length===1?t(' Eingang · ',' entry · '):t(' Eingänge · ',' entries · '))+
+    kopien+(kopien===1?t(' Kopie',' copy'):t(' Kopien',' copies')));
   el('optional').hidden=ende;
   el('after').hidden=!ende;
   el('back').disabled=schritt===0;el('next').disabled=ende;

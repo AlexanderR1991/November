@@ -17,31 +17,32 @@
     </g>
     <g id="bAusschnitt">
       <!-- Originalpixel des Hofbilds, nur auf Wunsch in der Hofansicht vergrößert. -->
-      <svg width="200" height="228" viewBox="436 282 130 148" preserveAspectRatio="none" overflow="hidden">
+      <svg width="240" height="270" viewBox="428 280 160 180" preserveAspectRatio="none" overflow="hidden">
         <use href="#bAussen" y="-2"/>
       </svg>
-      <rect width="200" height="228" fill="none" stroke="#ffdda5" stroke-width="1" opacity=".55"/>
-      <path d="M0 26V0H26M174 0H200V26M0 202V228H26M174 228H200V202" class="ecken" fill="none" stroke="#ffd294" stroke-width="2.5"/>
+      <rect width="240" height="270" fill="none" stroke="#ffdda5" stroke-width="1" opacity=".55"/>
+      <path d="M0 26V0H26M214 0H240V26M0 244V270H26M214 270H240V244" class="ecken" fill="none" stroke="#ffd294" stroke-width="2.5"/>
     </g>
   </defs>
   <g data-szene="hof">
     <use href="#bAussen" y="-2"/>
     <g class="messung">
-      <path d="M455 278H440V293M496 278H511V293M440 327V342H455M496 342H511V327M521 407H509V419M546 407H558V419M509 431V443H521M558 431V443H546" class="ecken"/>
-      <use href="#bPunkt" x="434" y="430"/>
-      <path d="M511 278L613 177H670" class="bezug"/>
-      <use href="#bAusschnitt" x="670" y="177"/>
-      <g class="etikett" transform="translate(670 137)">
-        <rect width="200" height="40"/><text x="100" y="27">×1.54 · 00:00</text>
+      <!-- Erst die erhobene Hand, dann die Finger auf dem Sims. -->
+      <path d="M544 284H529V299M569 284H584V299M529 336V351H544M569 351H584V336M451 418H439V430M467 418H479V430M439 442V454H451M467 454H479V442" class="ecken"/>
+      <use href="#bPunkt" x="400" y="440"/>
+      <path d="M529 284L441 196H350" class="bezug"/>
+      <use href="#bAusschnitt" x="110" y="176"/>
+      <g class="etikett" transform="translate(110 446)">
+        <rect width="176" height="40"/><text x="88" y="27">×1.5 · 00:00</text>
       </g>
     </g>
   </g>
   <g data-szene="dach">
     <use href="#bAussen" y="-607.6"/>
     <g class="messung">
-      <path class="ecken" d="M428 290L426 263L452 262M544 258L576 257L576 283M434 418L435 447L463 446M546 441L575 440L575 412"/>
-      <use href="#bPunkt" x="436" y="437"/>
-      <g class="etikett" transform="translate(438 206)">
+      <path class="ecken" d="M413 240L412 214L438 213M545 209L571 208L570 234M418 415L419 441L445 440M542 436L568 435L569 409"/>
+      <use href="#bPunkt" x="420" y="434"/>
+      <g class="etikett" transform="translate(428 158)">
         <rect width="126" height="40"/><text x="63" y="27">02 / B ?</text>
       </g>
     </g>
