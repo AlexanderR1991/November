@@ -1,4 +1,4 @@
-name: November 26 · Satz, drei Perspektiven und Leitfäden prüfen
+name: November 26 · Alle Einstiege und weitere Ansichten vergleichen
 on:
   push:
     branches: ['release/november-26-20261224']
@@ -13,24 +13,22 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 5016e37355d0adafe9bf83173827a9518ac01578
+          ref: ee70b19c4c2c2bbdf4341cb67fb2603171a74901
           persist-credentials: false
       - name: Ansichten vergleichen
         run: |
           set -eu
-          node lage/bauen.mjs
+          node seiten.mjs
           npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
           export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
           export CHROMIUM="$(command -v google-chrome)"
-          node titel.mjs --social
           node <<'JS'
-          for(const [id,path] of [['titel','titel.svg'],['teilen','teilen.png']])for(const part of require('node:fs').readFileSync(path).toString('base64').match(/.{1,4096}/g))console.log('PLATE_'+id+' '+part);
           const {chromium}=require('playwright');
           const root=require('node:url').pathToFileURL(process.cwd()+'/dist/index.html').href;
           (async()=>{
             const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
             try{
-              for(const width of [1366,390,320,768,1024,4500,690,941,980,1121,1720,1920]){
+              for(const width of [320,390,1366]){
                 const p=await browser.newPage({viewport:{width,height:width===390?845:980},deviceScaleFactor:width>2000?.36:1,reducedMotion:'reduce'});
                 p.setDefaultTimeout(7500);
                 const q=s=>p.locator(s);
@@ -40,24 +38,26 @@ jobs:
                   for(const part of b.toString('base64').match(/.{1,4096}/g))console.log('PLATE_'+label+' '+part);
                 };
                 p.on('pageerror',err=>console.log('JSERROR',err.message));
-                await p.goto(root+(width===320||width===1024?'?lang=en':''));
-                await p.evaluate(()=>document.fonts.ready);
-                await q('#rasterBrand').waitFor();
-                const fit=async label=>console.log('FIT',width,label,JSON.stringify(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('#start button,#start a,#start h1,#halt-finden a,#lernen svg,.abschluss p')].filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.id||n.tagName,n.scrollWidth,n.clientWidth]))));
-                await fit('start');
-                const errors=await p.evaluate(()=>Array.from(document.querySelectorAll('body *')).filter(n=>n.getBoundingClientRect().right>innerWidth+2&&n.clientWidth>0).slice(0,8).map(n=>n.tagName+' '+n.className+' '+n.clientWidth));
-                if(errors.length)console.log('BREITE',width,errors);
-                if([390].includes(width)){
-                  await snap('hero'+width,'#start');
-                  await snap('buch'+width,'#halt-finden');
-                }
-                for(const n of ['human','rescue','math']){
-                  await q('[data-wahl="'+n+'"]').click();
-                  await fit(n);
-                  if(n!=='math'&&[320].includes(width))await snap(n+width,'#start');
-                }
-                if([320,390].includes(width)){
-                  await snap('more'+width,'.more');
+                const path=require('node:path');
+                const fs=require('node:fs');
+                const urls=["November.html","angebot/index.html","aufmerksamkeit/index.html","ausbau/index.html","einsatz/index.html","feuerwehr.html","forschung/index.html","index.html","labor.html","medizin/index.html","militaer/index.html","soforthilfe/index.html","vision/index.html"];
+                for(const file of urls){
+                  const url=require('node:url').pathToFileURL(process.cwd()+'/dist/'+file).href;
+                  await p.goto(url+(width===390?'?lang=en':''));
+                  await p.evaluate(()=>document.fonts.ready);
+                  const show=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth,document.querySelector('.nvs')?.getBoundingClientRect().width,document.querySelector('.nvs')?.innerText?.slice(0,95),document.querySelector('.nvs')?.getBoundingClientRect().bottom<=document.documentElement.scrollHeight+2]);
+                  console.log('VIEW',width,file,JSON.stringify(show));
+                  if(file==='index.html'){
+                    for(const id of ['human','rescue','math']){
+                      await p.goto(url+(width===390?'?lang=en':'')+'#'+id);
+                      await p.waitForFunction(k=>document.querySelector('#start').dataset.motiv===k,id);
+                      console.log('LANDING',width,id,await q('.intro .primary').getAttribute('href'));
+                    }
+                    if(width===1366)await snap('strip','#halt-finden');
+                  }
+                  if(file==='soforthilfe/index.html'||file==='medizin/index.html'||file==='vision/index.html'||file==='militaer/index.html'){
+                    if(await q('.nvs').isVisible())await snap(file.split('/')[0]+width,'.nvs');
+                  }
                 }
                 await p.close();
               }
