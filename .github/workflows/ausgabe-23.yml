@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 2ff8f6a08836e70a533f084b0b8bc6537f2e94dc
+          ref: 2978e1b5ae4f5e28eb0bf04cb02dab75129b227c
           persist-credentials: false
       - name: Ansichten vergleichen
         run: |
