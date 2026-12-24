@@ -137,7 +137,13 @@ module.exports=async function pruefeLage(p,root){
         const hud=m.getBoundingClientRect(),bild=m.closest('.sicht').getBoundingClientRect();
         return hud.top>bild.top+bild.height*.80 && hud.right<=bild.right;
       }));
-      assert.equal((await outline.innerText()).trim(),lang==='de'?'Person in Fenster 2. Stock vermutet':'Person suspected at a second-floor window');
+      assert.equal((await outline.innerText()).trim(),lang==='de'?'Person in Fenster 2. Stock vermutet':'Possible person at window, floor 2');
+      assert(await q('.sicht .messwert').isHidden());
+      assert.equal(await q('#kurzmeldung').innerText(),(await outline.innerText()).trim());
+      assert(await q('#brandwort').isHidden());
+      await enter('#wortlaut summary');
+      assert(await q('#brandwort').isVisible());
+      await enter('#wortlaut summary');
       const linien=q('#raumKontur'),psa=q('#psaSchalter');
       assert(await linien.isVisible());
       assert(await linien.evaluate(f=>{

@@ -113,6 +113,11 @@
     zeige('leitungBrand',command);zeige('einsBrand',own);zeige('zweiBrand',other);
     for(const key of keys)key.setAttribute('aria-pressed',String(+key.dataset.akt===i));
     zeige('zeitbild',time(sec*1000));zeige('blick',view);zeige('sprechrolle',role);
+    const wortlaut=el('wortlaut'),meldung=el('kurzmeldung');
+    wortlaut.open=false;
+    wortlaut.hidden=meldung.hidden=i!==2;
+    if(i===2)wortlaut.append(el('brandwort'));
+    else meldung.after(el('brandwort'));
     zeige('brandwort',quote);
     root.querySelector('.brandtext .tonzeile').hidden=i===0;
     el('zumHof').hidden=i!==2;

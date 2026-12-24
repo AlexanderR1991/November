@@ -22,10 +22,10 @@
           <canvas width="1800" height="1080" id="raumKontur" aria-hidden="true"></canvas>
           <span class="messwert" aria-hidden="true">|∇I| ≥ 16</span>
           <div class="glas oben"><span id="blick">[[Visier · Innen|Visor · Inside]]</span><span id="zeitbild">00:08</span></div>
-          <div class="glas unten"><span id="beleg">[[Person in Fenster 2. Stock vermutet|Person suspected at a second-floor window]]</span><span>[[Simulation|Simulation]]</span></div>
+          <div class="glas unten"><span id="beleg">[[Person in Fenster 2. Stock vermutet|Possible person at window, floor 2]]</span><span>[[Simulation|Simulation]]</span></div>
           <div class="messung" id="bKontur" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 16V3h14v13M1 17h18M3 8h14m-7 0v9"/></svg>
-            <span>[[Person in Fenster 2. Stock vermutet|Person suspected at a second-floor window]]</span>
+            <span>[[Person in Fenster 2. Stock vermutet|Possible person at window, floor 2]]</span>
           </div>
         </div>
         <div id="raumModell" hidden>
@@ -115,13 +115,16 @@
           <button type="button" id="raumEnde" class="minor">[[Zurück zum Bild|Back to image]] {{pfeil}}</button>
         </div>
         <div aria-live="polite" aria-atomic="true" id="brandsatz">
-          <div class="sprechrolle" id="sprechrolle">[[November · Sprachhinweis|November · Voice cue]]</div>
-          <blockquote id="brandwort">@zitat:visier@</blockquote>
-          <p id="sichtText">[[Vor acht Sekunden war im Hofbild eine Hand zu sehen. Die blauen Linien zeigen den angenommenen Raum hinter der Wand. Die Figur steht für die Sichtung am Fenster. Wo die Person jetzt ist, bleibt offen.|Eight seconds ago, a hand appeared in the courtyard image. Blue lines show a possible room behind the wall. The figure marks the sighting at the window. The person’s current location is unknown.]]</p>
+          <div class="sprechrolle" id="sprechrolle">[[November · Letzte Sichtung|November · Last sighting]]</div>
+          <h3 id="kurzmeldung">[[Person in Fenster 2. Stock vermutet|Possible person at window, floor 2]]</h3>
+          <p id="sichtText">[[Im Hofbild war vor acht Sekunden eine Hand zu sehen. Die Linien zeigen, wo das Zimmer liegen könnte. Die Figur markiert die frühere Sichtung. Wo die Person jetzt ist, bleibt offen.|A hand appeared in the courtyard image eight seconds ago. The lines show where the room might be. The figure marks the earlier sighting. The person’s current location is unknown.]]</p>
         </div>
         <div class="tonzeile">
           <button type="button" id="brandTon" class="minor" hidden>{{ton}} [[Anhören|Listen]]</button>
           <label class="tonwahl" hidden>[[Stimme|Voice]] <select></select></label>
+          <details id="wortlaut"><summary>[[Wortlaut|Transcript]]</summary>
+            <blockquote id="brandwort">@zitat:visier@</blockquote>
+          </details>
           <span id="brandTonInfo" role="status"></span>
         </div>
         <div class="bprobe" hidden>

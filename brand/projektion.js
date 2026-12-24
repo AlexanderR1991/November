@@ -83,7 +83,7 @@ function raumHinweis(){
     c.stroke();
   }
   const vorn=1.65,hinten=3.65,links=4.05,rechts=1.34,hoch=2.34;
-  const eis='#ceefffba',fern='#d1f5ff8a',licht='#e2f6ffdf',gold='#ffd598';
+  const eis='#bceaffb0',fern='#c4eeff8a',licht='#d5f3ffd5',gold='#ffd598';
   const umriss=(x,z)=>[[x,links,z],[x,rechts,z]];
   // Schmale Außenkanten, sparsame Bodenlinien und der Fensterrahmen.
   for(let i=1;i<5;i++){
@@ -98,6 +98,8 @@ function raumHinweis(){
   }
   for(const x of [vorn,hinten]){
     for(const y of [links,rechts]){
+      // Die vordere rechte Kante würde mitten durch das Fenster laufen.
+      if(x===vorn&&y===rechts)continue;
       zug([[x,y,0],[x,y,hoch]],fern,1.55,x===vorn?[8,6]:[]);
       for(const z of [0,hoch]){
         zug([[x,y+(y===links?-.11:.11),z],[x,y,z],[x,y,z+(z===0?.1:-.1)]],licht,2);

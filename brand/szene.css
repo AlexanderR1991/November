@@ -22,7 +22,7 @@
 .sicht{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:5/3;container-type:inline-size}
 .sicht>svg{display:block;width:100%;height:100%}
 .glas{position:absolute;inset-inline:4%;display:flex;align-items:center;justify-content:space-between;font:500 clamp(10px,1.55cqw,17px)/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase;text-shadow:0 1px 5px #000}
-#messbild[hidden]+.messwert{display:none}
+#messbild[hidden]~.messwert{display:none}
 .messwert{position:absolute;top:calc(6% + max(19px,2.65cqw));left:4%;font:500 clamp(10px,1.66cqw,17px)/1.4 var(--mono);letter-spacing:.03em;color:#bcf1ff;background:#061118ba;padding:2px 6px;pointer-events:none}
 [data-ansicht="raster"] .glas span{background:#071115c9;padding:2px 6px}
 .glas.oben{top:5.7%}.glas.unten{bottom:5.5%}
@@ -56,7 +56,7 @@
   .filmtasten button[data-akt="0"]{font-size:clamp(10px,2.7vw,14px)}
 }
 .sprechrolle{color:var(--accent);font:500 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
-.brandtext blockquote{margin:.5em 0;font-size:clamp(23px,2.05vw,38px);letter-spacing:-.036em;line-height:1.2;text-wrap:pretty}
+.brandtext :is(blockquote,#kurzmeldung){margin:.5em 0;font-size:clamp(23px,2.05vw,38px);letter-spacing:-.036em;line-height:1.2;text-wrap:pretty}
 .brandtext p{font-size:clamp(15px,1.15vw,19px);line-height:1.58}
 .tonzeile,.bprobe{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
 .tonzeile{font-size:13px;color:var(--muted);margin:10px 0}
@@ -103,11 +103,11 @@
   #formelBrand{display:block}
 }
 @media(min-width:941px) and (max-width:1120px){
-  .brandtext{padding:0}.brandtext blockquote{font-size:21px}
+  .brandtext{padding:0}.brandtext :is(blockquote,#kurzmeldung){font-size:21px}
 }
 @media(max-width:940px){
   .buehne{grid-template-columns:minmax(0,1fr);gap:24px}
-  .brandtext blockquote{font-size:clamp(21px,4vw,30px)}
+  .brandtext :is(blockquote,#kurzmeldung){font-size:clamp(21px,4vw,30px)}
   .erklaert{grid-template-columns:1fr;gap:23px;margin:24px 0}
 }
 @media(max-width:520px){
@@ -146,12 +146,12 @@
 #visierRahmen::backdrop{background:#090d0f}
 html:has(#visierRahmen[open]){overflow:hidden}
 #visierRahmen .brandkopf{background:#090d0f;position:sticky;top:0;z-index:2;min-height:48px;padding-inline:clamp(14px,3vw,56px)}
-#visierRahmen .buehne{display:block;width:min(100%,max(620px,calc((100dvh - 128px)*5/3)));margin:auto}
+#visierRahmen .buehne{display:block;width:min(100%,max(620px,calc((100dvh - 170px)*5/3)));margin:auto}
 #visierRahmen .bildfolge{margin:0}
 #visierRahmen .sicht{aspect-ratio:5/3}
 #visierRahmen .brandteam,#visierRahmen .brandtext{padding:18px clamp(14px,3vw,44px) 0}
 #visierRahmen .brandtext{max-width:none}
-#visierRahmen .brandtext blockquote{font-size:clamp(22px,2.3vw,36px);margin:10px 0}
+#visierRahmen .brandtext :is(blockquote,#kurzmeldung){font-size:clamp(22px,2.3vw,36px);margin:10px 0}
 #visierRahmen .brandtext p{max-width:74ch}
 @media(max-width:520px){
   .brandkopf .minor{gap:6px;font-size:11px}
@@ -213,7 +213,7 @@ html:has(#visierRahmen[open]){overflow:hidden}
 @media(min-width:600px) and (max-width:940px){
   .brandtext:has(#raumStart:not([hidden])){display:grid;grid-template-columns:1fr 1.1fr;gap:0 23px}
   #raumStart{grid-row:1/4;align-self:start;margin:0}
-  .brandtext:has(#raumStart:not([hidden])) blockquote{font-size:22px}
+  .brandtext:has(#raumStart:not([hidden])) :is(blockquote,#kurzmeldung){font-size:22px}
 }
 @media(max-width:1120px){
   #analyseTitel{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
@@ -298,3 +298,10 @@ html:has(#visierRahmen[open]){overflow:hidden}
  .raumDaten dt{font-size:10px}
 }
 @media(max-width:390px){.raumDaten dt{font-size:10px}}
+
+#kurzmeldung{font-weight:500;text-wrap:balance}
+#wortlaut{color:#bac7cb;min-width:0}
+#wortlaut summary{cursor:pointer;line-height:40px}
+#wortlaut summary:hover{color:white}
+#wortlaut[open]{flex-basis:100%}
+#brand #wortlaut blockquote{margin:0 0 .75em;font-size:16px;line-height:1.5;letter-spacing:-.01em}
