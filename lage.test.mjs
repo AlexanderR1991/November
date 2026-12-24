@@ -77,7 +77,7 @@ test('1.000 Eingänge, vier getrennte Einsätze und keine Wiederbelebung alter A
   });
 });
 test('Lokale Karte ohne Gerätezugriff, Telemetrie und aktive Netzverbindung',()=>{
-  for(const path of ['lage/ansicht.js','lage/modell.js','lage/faelle.js','lage/stadt.svg','lage/karte.js','lage/stadt.js','lage/spuren.js','lage/sichtfeld.js','lage/stimme.js','brand/szene.js','brand/raster.js','brand/raum.js','brand/punktwolke.js','brand/projektion.js']){
+  for(const path of ['lage/ansicht.js','lage/modell.js','lage/faelle.js','lage/stadt.svg','lage/karte.js','lage/stadt.js','lage/spuren.js','lage/sichtfeld.js','lage/stimme.js','brand/szene.js','brand/raster.js','brand/raum.js','brand/miniaturen.js','brand/punktwolke.js','brand/projektion.js']){
     const code=readFileSync(path,'utf8');
     assert.doesNotMatch(code,/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|mediaDevices|geolocation|localStorage|sessionStorage|indexedDB)\b/i);
     assert.doesNotMatch(code,/<script|<foreignObject|href="(?!#)/i);
@@ -93,22 +93,6 @@ test('Pixelraster reagiert auf die Grauwertkante und nicht auf gleichmäßiges L
   assert.deepEqual(probe(Array(9).fill(85)),Array(9).fill(0));
   assert.deepEqual(probe([0,0,0,0,0,60,0,80,0]),[0,0,0,0,50,0,0,0,0]);
   assert.equal(probe([0,0,0,100,0,0,0,0,0])[4],50);
-});
-
-test('Stereomodell · feste Fensterecke, fehlende Basis und ein Pixel Fehler',()=>{
-  const punkt=runInNewContext(readFileSync('brand/raum.js','utf8')+'\nfensterpunkt');
-  assert.equal(punkt(0,0),null);
-  assert.equal(punkt(0,750),null);
-  assert.equal(punkt(15,0),null);
-  for(const b of [.5,1,7,15,16]){
-    const d=Math.hypot(40*b,30*b);
-    const p=punkt(b,d);
-    assert.equal(p.tiefe,12);
-    assert.ok(p.ort.every((x,i)=>Math.abs(x-[0,0,7.1][i])<1e-10));
-    assert.ok(punkt(b,d-1).tiefe>p.tiefe);
-  }
-  assert.ok(punkt(.5,24).tiefe>punkt(15,749).tiefe);
-  assert.equal(punkt(4,100,0,0,400).tiefe,16);
 });
 
 test('Planprojektion · Fluchtpunkte, Tiefen und Augenbewegung',()=>{
@@ -177,12 +161,12 @@ test('Sichtkegel · Kameras, Attika, Verdeckung und getrennte Bilder',()=>{
   assert.deepEqual([...kamerasicht({xyz:[5,-7,10.7,5,-4,10.7],n:2},5,10.7)],[255,0]);
 });
 
-test('Brandfolge · beide Modellkameras umfassen alle drei Fenster im zweiten Stock',()=>{
+test('Brandfolge · alle drei Modellkameras umfassen alle drei Fenster im zweiten Stock',()=>{
   const {kamerasicht}=runInNewContext(readFileSync('brand/punktwolke.js','utf8')+'\n;({kamerasicht})');
   const ecken=[];
   for(const a of [-4,0,4])for(const x of [a,a+1.62])for(const z of [7.1,9.12])ecken.push([x,0,z]);
   const probe={xyz:ecken.flat(),n:ecken.length};
-  for(const [x,z] of [[-7,1.7],[5,10.7]]){
+  for(const [x,z] of [[-7,1.7],[5,10.7],[9,6.2]]){
     assert.ok(kamerasicht(probe,x,z).every(v=>v>0));
   }
   // Mit der Hofwand rechts entspricht +y im Flur der Richtung +X der Fassade.

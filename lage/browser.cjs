@@ -134,9 +134,10 @@ module.exports=async function pruefeLage(p,root){
         await img.decode();
         return [img.naturalWidth,img.naturalHeight];
       })));
-      assert.equal(fotos.length,2);
-      const [[wa,ha],[wi,hi]]=fotos;
+      assert.equal(fotos.length,3);
+      const [[wa,ha],[wm,hm],[wi,hi]]=fotos;
       assert(wa>=1000 && Math.abs(wa/(ha/2)-5/3)<0.01);
+      assert(wm>=1000 && Math.abs(wm/hm-5/3)<0.01);
       assert(wi>=1000 && Math.abs(wi/hi-5/3)<0.01);
       // Regressionsprobe für diesen Bildschnitt. Vergleicht helle, warme
       // Bildpunkte in drei Fenstern, ohne Markierungen oder Vordergrundhelm.
@@ -157,6 +158,23 @@ module.exports=async function pruefeLage(p,root){
           return n;
         }));
       });
+      reihen.push(await q('#bMast').evaluate(async node=>{
+        const img=new Image();
+        img.src=node.getAttribute('href');
+        await img.decode();
+        const canvas=document.createElement('canvas');
+        canvas.width=250;canvas.height=150;
+        const c=canvas.getContext('2d',{willReadFrequently:true});
+        c.drawImage(img,0,0,250,150);
+        return [39,91,165].map(x=>{
+          const pixel=c.getImageData(x,73,30,44).data;
+          let n=0;
+          for(let i=0;i<pixel.length;i+=4){
+            if(pixel[i]>220&&pixel[i+1]>80&&pixel[i]-pixel[i+2]>90)n++;
+          }
+          return n;
+        });
+      }));
       for(const [links,mitte,rechts] of reihen){
         assert.ok(rechts>80&&links<10&&mitte<10,JSON.stringify(reihen));
       }
@@ -215,6 +233,29 @@ module.exports=async function pruefeLage(p,root){
       await p.waitForSelector('#raumBild:focus');
       assert(await q('#raumBild').isVisible());
       assert(await q('#messbild').isHidden());
+      assert.match(await q('#versatz').innerText(),/946[.,]5 px/);
+      assert.notEqual(await q('#punktDrei').innerText(),'0');
+      assert.match(await q('#abweichung').innerText(),/ 1 cm/);
+      const drei=await q('#punktDrei').innerText();
+      for(const id of ['helm','drohne','lf']){
+        await enter('[data-detail="'+id+'"]');
+        assert(await q('#raumBild').evaluate(c=>{
+          const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+          let n=0;
+          for(let i=0;i<d.length;i+=4)if(d[i]>30||d[i+1]>40||d[i+2]>45)n++;
+          return n>10000;
+        }));
+        await q('#raumBild').press('ArrowRight');
+        await fit(name+' Detail '+id);
+      }
+      await q('#raumBild').press('Home');
+      assert.equal(await q('#punktDrei').innerText(),drei);
+      await enter('#sichtDrohne');
+      assert.equal(await q('#punktDrei').innerText(),'0');
+      assert.match(await q('#fensterTiefe').innerText(),/12[.,]0 m/);
+      assert.match(await q('#versatz').innerText(),/831 px/);
+      await enter('#sichtDrohne');
+      await enter('#sichtLF');
       assert.equal(await q('#versatz').innerText(),'750 px');
       assert.match(await q('#eckenHoehe').innerText(),/7[.,]1 m/);
       assert.match(await q('#abweichung').innerText(),/ 2 cm/);
@@ -233,6 +274,9 @@ module.exports=async function pruefeLage(p,root){
       assert(await q('#sichtDrohne').isDisabled());
       assert.equal(await q('#punktPaar').innerText(),'0');
       assert.equal(await q('#eckenHoehe').innerText(),'—');
+      await enter('#sichtLF');
+      assert.match(await q('#eckenHoehe').innerText(),/7[.,]1 m/);
+      await enter('#sichtLF');
       await q('#abstandBrand').press('ArrowRight');
       assert.match(await q('#abweichung').innerText(),/ 50 cm/);
       await fit(name+' 3D');
@@ -327,7 +371,22 @@ module.exports=async function pruefeLage(p,root){
       await q('[data-akt="0"]').press('ArrowRight');
       await frame(1,'03','dach');
       assert.match(await q('#sichtText').innerText(),lang==='de'?/Rauch.*mittlere/:/Smoke.*middle/);
-      await enter('[data-akt="2"]');
+      await q('[data-akt="1"]').press('ArrowRight');
+      await frame(4,'05','mast');
+      assert(await q('#brandTon').isHidden());
+      assert.match(await q('#sichtText').innerText(),lang==='de'?/Löschfahrzeugs/:/fire engine/);
+      const punkt=q('[data-szene="mast"] use[href="#bPunktOben"]');
+      assert(await punkt.isVisible());
+      await enter('#gegenprobeBrand');
+      assert(await punkt.isHidden());
+      await enter('#rasterBrand');
+      assert(await q('#messbild').isVisible());
+      await enter('[data-modus="hilfe"]');
+      await enter('#raumTaste');
+      assert.equal(await q('#punktDrei').innerText(),drei);
+      await enter('#raumEnde');
+      await frame(4,'05','mast');
+      await enter('#weiterBrand');
       await frame(2,'08','flur');
       await enter('#zumHof');
       await frame(0,'00','hof');
