@@ -181,13 +181,24 @@ module.exports=async function pruefeLage(p,root){
       assert(await q('#messbild').isVisible());
       const treffer=()=>q('#punktzahl').evaluate(n=>parseInt(n.value,10));
       await q('#minKante').press('Home');
+      // Orange bedeutet mindestens die doppelte Schwelle. Bei 60 kann
+      // selbst die stärkste Kante im Foto unter 120 bleiben.
+      const hatFarbe=(r,g,b)=>q('#messbild').evaluate((c,[r,g,b])=>{
+        const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+        for(let i=0;i<d.length;i+=4)if(d[i]===r&&d[i+1]===g&&d[i+2]===b)return true;
+        return false;
+      },[r,g,b]);
       const viele=await treffer();
+      assert(await hatFarbe(255,172,98));
+      assert.equal(await q('.messwert').innerText(),'|∇I| ≥ 4');
       await q('#minKante').press('End');
       assert(viele>await treffer() && await treffer()>0);
-      assert(await q('#messbild').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===0&&v===255)));
+      assert(await hatFarbe(188,241,255));
+      assert.equal(await q('.messwert').innerText(),'|∇I| ≥ 60');
       await fit(name+' Raster');
       await enter('#gegenprobeBrand');
       assert(await q('#messbild').isHidden());
+      assert(await q('.messwert').isHidden());
       await q('[data-akt="0"]').press('ArrowRight');
       await frame(1,'03','dach');
       await enter('[data-akt="2"]');

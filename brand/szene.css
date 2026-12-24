@@ -22,6 +22,9 @@
 .sicht{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:5/3;container-type:inline-size}
 .sicht>svg{display:block;width:100%;height:100%}
 .glas{position:absolute;inset-inline:4%;display:flex;align-items:center;justify-content:space-between;font:500 clamp(10px,1.55cqw,17px)/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase;text-shadow:0 1px 5px #000}
+#messbild[hidden]+.messwert{display:none}
+.messwert{position:absolute;top:calc(6% + max(19px,2.65cqw));left:4%;font:500 clamp(10px,1.66cqw,17px)/1.4 var(--mono);letter-spacing:.03em;color:#bcf1ff;background:#061118ba;padding:2px 6px;pointer-events:none}
+[data-ansicht="raster"] .glas span{background:#071115c9;padding:2px 6px}
 .glas.oben{top:5.7%}.glas.unten{bottom:5.5%}
 #zeitbild{font-size:1.24em;letter-spacing:.025em}
 #blick:before{content:'';display:inline-block;width:.58em;height:.58em;margin-right:.8em;background:#fa7340}
@@ -114,6 +117,7 @@
   .brandfall .bildfolge{margin-inline:calc(-1 * var(--pad))}
   .brandfall h2{font-size:clamp(30px,8.5vw,40px)}
   .sicht{aspect-ratio:1.52}
+  .messwert{left:5%}
   .glas{letter-spacing:.045em;font-size:10px;inset-inline:5%}
   .filmtasten{grid-template-columns:44px repeat(4,minmax(0,1fr))}
   .filmtasten button{padding:10px 0 12px;text-align:center;font-size:clamp(11px,3vw,14px)}

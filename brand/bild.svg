@@ -14,7 +14,7 @@
         <use href="#bAussen" y="-2"/>
       </svg>
       <rect width="200" height="228" fill="none" stroke="#ffdda5" stroke-width="1" opacity=".55"/>
-      <path d="M0 26V0H26M174 0H200V26M0 202V228H26M174 228H200V202" class="ecken"/>
+      <path d="M0 26V0H26M174 0H200V26M0 202V228H26M174 228H200V202" class="ecken" fill="none" stroke="#ffd294" stroke-width="2.5"/>
     </g>
   </defs>
   <g data-szene="hof">
@@ -47,7 +47,5 @@
     <g class="etikett" transform="translate(0 -40)">
       <rect width="200" height="40"/><text x="100" y="27">02 / B · −8 s</text>
     </g>
-    <path d="M200 37H226L268 4" class="bezug" stroke-dasharray="6 5"/>
-    <circle cx="268" cy="4" r="4" fill="#ffda91"/>
   </g>
 </svg>

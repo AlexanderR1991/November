@@ -38,6 +38,7 @@ function bildraster(root){
     anzeige.hidden=!feld||modus==='original';
     root.querySelector('.schwelle').hidden=!raster||!feld;
     if(anzeige.hidden)return;
+    root.querySelector('.messwert').textContent='|∇I| ≥ '+(raster?limit:16);
     const c=kontext;
     c.setTransform(1.5,0,0,1.5,0,0);
     c.clearRect(0,0,1000,600);
@@ -60,12 +61,14 @@ function bildraster(root){
         c.fillRect(x+.3,y+.3,3.35,3.35);
       }else if(v>=16){
         const relevant=szene===0?x>433&&x<565&&y>274&&y<449:
-          szene===1?x>417&&x<586&&y>250&&y<454:x>692&&x<757&&y>156&&y<224;
-        // Niemals Messpunkte der Flurwand über dem archivierten Hofbild.
+          szene===1&&x>417&&x<586&&y>250&&y<454;
+        // Bildausschnitte und Türschild von Hintergrundpunkten freihalten.
+        if(szene===0&&x>=666&&x<=870&&y>=133&&y<=405)continue;
+        if(szene===2&&x>=692&&x<=757&&y>=155&&y<224)continue;
         if(szene===2&&x>=428&&x<=632&&y>=140&&y<=412)continue;
         c.fillStyle=relevant?'#b9f4ff':'#c6e8ed';
-        c.globalAlpha=relevant?.9:Math.min(.5,v/155);
-        c.fillRect(x+.5,y+.5,relevant?3:2,relevant?3:2);
+        c.globalAlpha=relevant ? .70 : Math.min(.38,v/180);
+        c.fillRect(x+.5,y+.5,relevant?2.45:2,relevant?2.45:2);
       }
     }
     c.globalAlpha=1;
@@ -86,8 +89,8 @@ function bildraster(root){
     for(let y=70;y<=107;y++)for(let x=109;x<=141;x++){
       const v=bilder[0].staerke[y*w+x];
       c.fillStyle=v>=16?'#bcf1ff':'#b0d7dc';
-      c.globalAlpha=v>=16?.85:.13;
-      const size=v>=16?2.45:.85;
+      c.globalAlpha=v>=16 ? .65 : .13;
+      const size=v>=16 ? 1.95 : .85;
       c.fillRect(x*4+2-size/2,y*4+2-size/2,size,size);
     }
     c.restore();

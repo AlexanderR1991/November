@@ -6,8 +6,8 @@
   const frames=[
     [0,t('Helmkamera · Hof','Helmet cam · Courtyard'),t('2. OG · Fenster offen','Floor 02 · Open window'),
      t('November · KI-Bildanalyse','November · AI image analysis'),
-     t('Eine Hand hebt sich aus dem Rauch.','A hand rises through the smoke.'),
-     t('Die Helmkamera des Feuerwehrmanns erfasst im mittleren Fenster eine offene Hand. Eine zweite liegt auf dem Sims. Die KI markiert die beiden Stellen im Bild. Wie viele Menschen dort sind, bleibt offen.','The firefighter’s helmet camera captures an open hand in the middle window. Another rests on the sill. AI marks both areas in the frame. The number of people is unknown.')],
+     t('Eine Hand im Rauch. Eine zweite am Sims.','One hand in the smoke. Another on the sill.'),
+     t('Die Helmkamera des Feuerwehrmanns erfasst das mittlere Fenster im zweiten Stock. Die KI markiert die Umrisse beider Hände. Ob sie zu einer oder zwei Personen gehören, bleibt offen.','The firefighter’s helmet camera captures the middle window on the second floor. AI marks the outlines of both hands. It’s unclear whether they belong to one person or two.')],
     [3,t('Drohne · Fassade','Drone · Façade'),t('Sichtkontakt verloren','Visual contact lost'),
      t('Einsatzleitung · Zuordnung','Command · Matching the window'),
      zitat('drohne'),
