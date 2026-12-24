@@ -40,13 +40,55 @@ $$
 
 Der zweite Fluchtpunkt liegt rechts außerhalb des Bildes. Die senkrechten Kanten bleiben parallel. Blickt man genau den Gang hinunter, wandert der erste Fluchtpunkt in die Bildmitte. Die Querkanten verlaufen dann parallel im Bild.
 
-## Was über der Wand von Zimmer 214 liegt
+## Die Flucht im Bild von Zimmer 214
 
-In der [Visieransicht bei 00:08](https://alexanderr1991.github.io/November/#brand) läuft die gleiche Rechnung mit einem anderen Beispielsatz. Der Winkel beträgt 37,5°, die Augenhöhe 1,16 m. Die Fluchtpunkte liegen bei etwa 101 und 1178 Pixeln. Die markierte Wand liegt bei $x=1{,}65$ m. Die angenommene Außenwand mit Fenster liegt bei $x=3{,}65$ m. Der Grundriss reicht von $y=1{,}34$ bis $y=4{,}05$ m. Die Raumhöhe beträgt 2,34 m. Diese Maße sind für das Standbild gewählt und stammen aus keiner Vermessung.
+Unter [„Wie sitzt der Raum im Visier?“](https://alexanderr1991.github.io/November/#projektion) kannst du die Flucht direkt im Visierbild prüfen. In der Skizze kannst du die Blickrichtung ändern. Im Standbild ist die Perspektive fest. Die markanten Kanten eines KI-generierten Bildes können voneinander abweichen. Eine exakte Kamerakalibrierung lässt sich daraus nicht ableiten.
 
-Die Funktion `raumHinweis` projiziert die Kanten und einen Kreis auf dem Boden. Aus dem Kreis wird im Bild eine Ellipse. Die Figur am angenommenen Fenster ist ein Symbol. Sie steht für die acht Sekunden alte Beobachtung, ihre Pose ist frei gewählt. Weder der Punkt noch der Radius des Rings geben eine gemessene Position oder ein statistisches Konfidenzintervall an. Eine Außenaufnahme allein liefert keinen Grundriss.
+Wir schätzen die Gangrichtung aus dem Verlauf der Sockelleiste und der gegenüberliegenden Bodenlinie. Auf der Bildebene von 1000 × 600 liegt der erste Fluchtpunkt bei etwa $V_1=(158,345)$. Die Türpfosten kippen im Bild leicht nach links unten. Für die virtuelle Kamera nehmen wir eine Rollung von $4{,}2°$, eine Augenhöhe von $0{,}81$ m und eine Brennweite von $605$ Pixeln an. Diese Werte gelten nur für das Visierbild.
 
-Foto und Zeichnung werden mit demselben Ausschnitt skaliert. An der Tür und am Maskenrand laufen die Linien aus. „PSA · Raumhinweis“ schaltet die gesamte Einblendung im Browser um. Die Wahl bleibt beim Szenenwechsel erhalten. Die Korrektur bei 00:12 oder ein simulierter Ausfall der Ortung unter „Wie sitzt der Raum im Visier?“ unterdrücken sie auch bei eingeschaltetem Schalter.
+Mit $r$ als Rollwinkel drehen wir den Vektor vom Hauptpunkt zu $V_1$ zurück. Die verbleibenden Komponenten ergeben Nickwinkel $\beta$ und Gierwinkel $\alpha$.
+
+$$
+\begin{aligned}
+(d_x,d_y)^T &= R(-r)\,(V_1-(500,300))^T,\\
+\beta &= \arctan(d_y/f),\\
+\alpha &= \arctan(-d_x\cos\beta/f).
+\end{aligned}
+$$
+
+Nach der Gierdrehung aus dem ersten Abschnitt werden $Y_c$ und $Z_c$ um den Nickwinkel korrigiert. Der letzte Schritt rollt die Bildebene um den Hauptpunkt.
+
+$$
+\begin{aligned}
+Y' &= Y_c\cos\beta+Z_c\sin\beta, & Z' &= Z_c\cos\beta-Y_c\sin\beta,\\
+(u,v)^T &= (500,300)^T + \frac{f}{Z'}R(r)(X_c,Y')^T.
+\end{aligned}
+$$
+
+Projizieren wir die Querrichtung mit derselben Drehung, ergibt sich $V_2\approx(1590,450)$ rechts außerhalb des Bildes. Die Bodenkante quer zum Flur läuft so fast waagerecht von $(356,464)$ nach $(542,462)$. Die längs zum Gang verlaufenden Linien zielen auf $V_1$. Der angenommene Grundriss reicht von $x=1{,}46$ bis $3{,}20$ m und von $y=2{,}10$ bis $4{,}75$ m. Die Deckenhöhe beträgt im Beispiel $2{,}45$ m.
+
+[Die Zeichnung](./projektion.js) tastet jede Kante in kurzen Abschnitten ab. Drei leicht versetzte Kameraposen mit Winkelabweichungen bis $0{,}12°$ erzeugen eine reproduzierbare Streuung. Die kleinen Lücken und der Lichtsaum sind Darstellungsentscheidungen. Die Figur ist ein aufrechtes Symbol für die frühere Sichtung. Haltung, Standort und Ring zeigen weder eine Messung noch ein statistisches Konfidenzintervall. Die genaue Position der Person bleibt offen.
+
+Foto und Zeichnung werden mit demselben Ausschnitt skaliert. An der Tür und am Maskenrand laufen die Linien aus. „PSA · Raumhinweis“ schaltet die Einblendung im Browser um. Die Wahl bleibt beim Szenenwechsel erhalten. Die Korrektur bei 00:12 oder ein simulierter Ausfall der Ortung unter „Wie sitzt der Raum im Visier?“ unterdrücken sie auch bei eingeschaltetem Schalter.
+
+## Was die Kameras vom Gebäude sehen
+
+[Das Hofmodell](./raum.js) verwendet ein eigenes Koordinatensystem in Metern. Hier zeigt $X$ entlang der Fassade, $Y$ ins Haus und $Z$ nach oben. Der Helm liegt bei $H=(-7,-12,1{,}7)$, die Drohne bei $D=H+B(0{,}8,0,0{,}6)$. Beide Kameras blicken in Richtung $+Y$. Der Regler verändert den Abstand $B$. Das Drehen des Modells bewegt nur die Ansicht.
+
+Die [Punktwolke](./punktwolke.js) ist ein synthetisches Bestandsmodell. Für jeden Modellpunkt $Q$ rechnen wir in beiden Ansichten mit $t=Q_y+12$ und den folgenden Bildkoordinaten relativ zur Bildmitte.
+
+$$
+(u,v)=600\left(\frac{Q_x-C_x}{t},\frac{C_z-Q_z}{t}\right)
+$$
+
+Nur Punkte vor der jeweiligen Kamera und im angenommenen Bildfeld von 960 × 672 Pixeln kommen infrage. Die Gebäudehülle sperrt Strahlen, die durch das Haus liefen. Ein Tiefenpuffer behält je Rasterzelle von 4 × 4 Pixeln die nächste Tiefe. Bis 20 cm dahinter akzeptiert das Modell noch Punkte derselben Oberfläche. Das ist eine Heuristik für die Punktdichte. An der Bildgrenze und bei streifendem Blick auf die Seitenwand wird die Darstellung schwächer.
+
+- Orange zeigt den Beitrag der Helmkamera, Eisblau den der Drohne.
+- Weiß markiert gemeinsame Modellpunkte. Der Zähler gibt an, wie viele Punkte geometrisch in beiden Ansichten sichtbar sind. Ein Bildabgleich mit echten Aufnahmen müsste die Übereinstimmung erst prüfen.
+- Graphit zeigt den übrigen Bestand. Bei $B=15$ m liegt die Drohne auf $10{,}7$ m. Die vordere Dachkante mit $10{,}40$ m verdeckt die flache Dachfläche mit $10{,}04$ m. Höhere Aufbauten können sichtbar bleiben.
+- Die Messfunktion greift auch auf dunkle Modellflächen zu. Sie liefert Modellmaße.
+
+Für die linke untere Fensterecke $P=(0,0,7{,}1)$ unterscheiden sich die Bildpunkte bei $B=15$ m um $(600,-450)$ Pixel. Daraus folgen $d=750$ Pixel und $t=fB/d=12$ m. Bei ausgeschalteter Kamera oder $B=0$ bleibt die Tiefe offen. Bei sehr kleinem Abstand sitzt das Drohnensymbol aus Platzgründen am Ende einer gestrichelten Hilfslinie. Der Sehstrahl beginnt weiterhin im tatsächlichen Modellpunkt.
 
 ## Wann die Einblendung verschwinden muss
 

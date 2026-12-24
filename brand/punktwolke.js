@@ -151,22 +151,32 @@ function strecke3D(a,b){
   const plan=Math.hypot(a[0]-b[0],a[1]-b[1]),hoehe=Math.abs(a[2]-b[2]);
   return {plan,hoehe,laenge:Math.hypot(plan,hoehe)};
 }
-function scanPuffer(wolke,w,h){
+function scanPuffer(wolke,w,h,farbe=wolke.farbe){
   const ebene=document.createElement('canvas');
   ebene.width=w;ebene.height=h;
   const ctx=ebene.getContext('2d',{alpha:false});
   const bild=ctx.createImageData(w,h), pixel=new Uint32Array(bild.data.buffer);
   const index=new Int32Array(w*h), tiefe=new Float32Array(w*h);
   const klein=w<1200;
-  const {xyz,farbe,n}=wolke;
+  const {xyz,n}=wolke;
   function render({x,y,u,v,s,c,k},bewegt){
     const sk=w/1000, z=k*sk, tx=x*sk, ty=(y-(klein?50:0))*sk;
     pixel.fill(0xff14100c);tiefe.fill(Infinity);index.fill(-1);
     // Während des Drehens nur eine gleichmäßig verteilte Teilmenge zeichnen.
     const sprung=bewegt?4:1;
     const gross=bewegt||z>47;
+    // Sicht vom Betrachter aus, separat von der Aufnahme. Den Kern des
+    // Hauses darf auch ein Strahl durch eine Lücke der Punktwolke nicht queren.
+    const rx=1/(-v*c||1e-10),ry=1/(-u*c||1e-10),rz=1/(s||1e-10);
+    const x0=rx>0?-5.78:7.18,x1=rx>0?7.18:-5.78;
+    const y0=ry>0?.22:8.38,y1=ry>0?8.38:.22;
     for(let i=0;i<n;i+=sprung){
       const xx=xyz[3*i],yy=xyz[3*i+1],zz=xyz[3*i+2];
+      if(zz<9.96){
+        const ein=Math.max(0,(x0-xx)*rx,(y0-yy)*ry,(.08-zz)*rz);
+        const aus=Math.min((x1-xx)*rx,(y1-yy)*ry,(9.96-zz)*rz);
+        if(ein<aus)continue;
+      }
       const q=xx*v+yy*u;
       const a=(tx+(xx*u-yy*v)*z)|0,b=(ty-(q*s+zz*c)*z)|0;
       if(a<=1||a>=w-2||b<=1||b>=h-2)continue;
@@ -198,4 +208,75 @@ function scanPuffer(wolke,w,h){
     return id<0?null:Array.from(xyz.subarray(id*3,id*3+3));
   }
   return {ebene,render,treffen};
+}
+
+// Sichtprüfung aus den beiden Aufnahmeorten, unabhängig von der Mausansicht.
+// Pro 4 × 4 Bildpixel speichert der Tiefenpuffer den vordersten Rücklauf.
+// Die geschlossene Gebäudehülle verhindert Durchblicke zwischen Abtastpunkten.
+function kamerasicht(wolke,cx,cz){
+  const {xyz,n}=wolke,w=240,h=168,f=150;
+  const zbild=new Float32Array(w*h).fill(Infinity);
+  const bildort=new Int32Array(n).fill(-1), sichtbar=new Uint8Array(n);
+  for(let i=0;i<n;i++){
+    const j=3*i,x=xyz[j],y=xyz[j+1],z=xyz[j+2],d=y+12;
+    if(d<=.12)continue;
+    const u=w/2+f*(x-cx)/d,v=h/2+f*(cz-z)/d;
+    if(u<0||u>=w||v<0||v>=h)continue;
+    if(y>.23){
+      // Schnitt mit der vorderen Gebäudekante einschließlich Attika.
+      const t=12/d, sx=cx+(x-cx)*t, sz=cz+(z-cz)*t;
+      if(sx>=-6.02&&sx<=7.42&&sz>=-.15&&sz<=10.40)continue;
+      // Am Eck vorbei, dann durch die westliche Wand?
+      if(cx< -6&&x> -5.8){
+        const r=(-6-cx)/(x-cx), sy=-12+r*d;
+        if(sy>=0&&sy<=8.6&&cz+r*(z-cz)<=10.4)continue;
+      }
+    }
+    const a=(u|0)+(v|0)*w;
+    bildort[i]=a;
+    if(d<zbild[a])zbild[a]=d;
+  }
+  for(let i=0;i<n;i++){
+    const a=bildort[i];if(a<0)continue;
+    const j=3*i,x=xyz[j],y=xyz[j+1],z=xyz[j+2];
+    if(y+12>zbild[a]+.20)continue;
+    // Senkrechte Fläche bei fast streifendem Blick nur schwach abbilden.
+    const seite=y>.22&&y<8.6&&z>0&&z<=10.4&&(Math.abs(x+6)<.24||Math.abs(x-7.4)<.24);
+    const winkel=seite?Math.min(1,Math.abs(x-cx)/(y+12)):1;
+    // Zum äußeren Rand wirkt der Beitrag einer Kamera schwächer.
+    const rand=Math.min(a%w+.5,w-a%w-.5,(a/w|0)+.5,h-(a/w|0)-.5);
+    sichtbar[i]=Math.max(1,Math.floor(255*winkel*Math.min(1,rand/5)));
+  }
+  return sichtbar;
+}
+
+// Punkte behalten ihre Identität. Die Einzelansichten färben nur das
+// synthetische Bestandsmodell. Ein Dreh am Modell erzeugt keine neue Messung.
+function belichtung(wolke){
+  const {n,farbe}=wolke, helm=kamerasicht(wolke,-7,1.7);
+  const rgb=new Uint32Array(n);
+  let drohne,zuletzt;
+  function mischen(b,mitHelm,mitDrohne){
+    if(zuletzt!==b){
+      drohne=b>0?kamerasicht(wolke,-7+.8*b,1.7+.6*b):null;
+      zuletzt=b;
+    }
+    let gesehen=0,paar=0;
+    for(let i=0;i<n;i++){
+      const h=mitHelm?helm[i]:0,d=mitDrohne&&drohne?drohne[i]:0;
+      const l=(farbe[i]>>>8)&255;
+      const he=h/255,dr=d/255,gemeinsam=Math.min(he,dr);
+      if(h||d)gesehen++;
+      if(h&&d)paar++;
+      // Dunkles Graphit für reine Planpunkte. Die Farbsättigung trägt
+      // die Quelle, die lokale Struktur kommt aus der Originalwolke.
+      const grund=9+l*.145;
+      const r=grund+l*(.96*he+.53*dr-.45*gemeinsam);
+      const g=grund+4+l*(.64*he+.81*dr-.38*gemeinsam);
+      const b=grund+9+l*(.38*he+.96*dr-.27*gemeinsam);
+      rgb[i]=Math.min(255,r)|(Math.min(255,g)<<8)|(Math.min(255,b)<<16)|0xff000000;
+    }
+    return {gesehen,paar};
+  }
+  return {rgb,mischen};
 }

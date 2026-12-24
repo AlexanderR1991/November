@@ -177,7 +177,7 @@ html:has(#visierRahmen[open]){overflow:hidden}
 /* Ein Modell, zwei Maßstäbe. Der Bildvergleich bleibt frei von der Skizze. */
 #raumStart{display:block;position:relative;width:100%;margin-bottom:20px;overflow:hidden;background:#0b1114}
 #raumStart canvas,#raumBild{display:block;width:100%;height:auto}
-#raumStart>span{position:absolute;white-space:nowrap;background:#0b1114d9;padding:4px 6px;display:flex;align-items:center;gap:7px;bottom:7%;right:4%;font:11px var(--mono);letter-spacing:.025em;color:#e5efef}
+#raumStart>span{position:absolute;white-space:nowrap;background:#0b1114d9;padding:4px 6px;display:flex;align-items:center;gap:7px;bottom:5%;left:3%;font:11px var(--mono);letter-spacing:.025em;color:#e5efef}
 #raumStart .i{height:14px;width:14px;color:var(--accent)}
 #raumStart:hover span{color:var(--accent)}
 #raumStart:hover{outline:1px solid #6f888f}
@@ -308,3 +308,25 @@ html:has(#visierRahmen[open]){overflow:hidden}
 #wortlaut summary:hover{color:white}
 #wortlaut[open]{flex-basis:100%}
 #brand #wortlaut blockquote{margin:0 0 .75em;font-size:16px;line-height:1.5;letter-spacing:-.01em}
+
+.sichtQuellen{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 6px;padding:0 2.5%;border-bottom:1px solid var(--line);font-size:clamp(11px,2.1cqw,16px)}
+.sichtQuellen>*{min-height:44px;display:inline-flex;gap:.55em;align-items:center}
+.sichtQuellen>*:before{content:'';width:.7em;height:.7em;box-sizing:border-box;background:currentColor;border:1px solid currentColor}
+#sichtHelm{color:#ffb877}
+#sichtDrohne{color:#a6e3ff}
+.sichtQuellen button[aria-pressed=false]:before{background:none}
+.sichtQuellen button[aria-pressed=false]{text-decoration:line-through}
+.sichtQuellen button:disabled{opacity:.55}
+.sichtQuellen span:last-child{color:#adb8bf}
+.sichtQuellen span:last-child:before{background:#2b3841;border-color:#53616b}
+#raumText .gemeinsam{display:flex;justify-content:space-between;align-items:center;padding:11px 0;margin:13px 0;font:13px/1.3 var(--mono);color:#e2ebef;border-block:1px solid var(--line)}
+#punktPaar{font-size:17px}
+@container(max-width:365px){
+  .sichtQuellen{padding:0 1%;gap:0 4px;font-size:clamp(10px,3.55cqw,12px)}
+  .sichtQuellen>*{gap:4px}
+}
+
+#fotoFlucht{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px;width:100%;padding:0 3%;background:#172125;color:#ecf4f6}
+#fotoFlucht:before{content:'';width:11px;height:11px;border:1px solid #ffa263}
+#fotoFlucht[aria-pressed=true]:before{background:#ffa263;box-shadow:inset 0 0 0 2px #172125}
+#fotoFlucht[hidden],#projektionsWerkzeug .flug[hidden]{display:none}

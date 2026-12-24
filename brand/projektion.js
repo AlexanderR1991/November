@@ -14,6 +14,15 @@ function visorKamera(winkel,auge=[0,0,1.15]){
 function visierProbe(){
   const feld=el('planProjektion'),c=feld.getContext('2d');
   const winkel=el('kopfWinkel'), verlust=el('bezugFehlt'), weiss='#c4d5da',eis='#9addf5',gold='#ffb270';
+  const taste=el('fotoFlucht'),bild=new Image();
+  let foto=false;
+  bild.onload=()=>{if(foto)zeichne()};
+  bild.onerror=()=>{foto=false;taste.hidden=true;zeichne()};
+  taste.onclick=()=>{
+    foto=!foto;
+    if(foto&&!bild.src)bild.src=document.querySelector('[data-szene="flur"] image').getAttribute('href');
+    zeichne();
+  };
   function zeichne(){
     const a=Number(winkel.value),{punkt,flur,quer}=visorKamera(a);
     const ok=!verlust.checked;
@@ -30,6 +39,44 @@ function visierProbe(){
     }
     function wort(x,y,text,farbe,seite='left'){
       c.fillStyle=farbe;c.textAlign=seite;c.font='500 27px monospace';c.fillText(text,x,y);
+    }
+    taste.setAttribute('aria-pressed',String(foto));
+    winkel.closest('.flug').hidden=foto;
+    el('planHinweis').hidden=foto;
+    el('fotoHinweis').hidden=!foto;
+    el('planFormel').hidden=foto;
+    el('fluchtWerte').setAttribute('for',foto?'fotoFlucht bezugFehlt':'kopfWinkel bezugFehlt');
+    if(foto){
+      if(bild.naturalWidth){
+        const k=Math.max(1000/bild.naturalWidth,600/bild.naturalHeight);
+        const w=k*bild.naturalWidth,h=k*bild.naturalHeight;
+        c.drawImage(bild,(1000-w)/2,(600-h)/2,w,h);
+        c.fillStyle='#06121955';c.fillRect(0,0,1000,600);
+      }
+      const cam=flurbild();
+      el('fluchtWerte').value=ok?'V₁ ≈ ('+cam.flur.map(Math.round).join(', ')+') · V₂ ≈ ('+cam.quer.map(Math.round).join(', ')+')':t('Plan ausgeblendet','Plan hidden');
+      if(!ok)return;
+      const {vorn,hinten,links,rechts,hoch}=zimmer214;
+      const p=cam.punkt;
+      linie(cam.flur,cam.quer,'#ffffff8e',1.45,[6,9]);
+      for(const x of [vorn,hinten]){
+        for(const z of [0,hoch]){
+          const a=p([x,links,z]),b=p([x,rechts,z]);
+          linie(cam.flur,a,eis+'b5',1.9,[6,7]);
+          linie(a,b,eis,2.4);
+        }
+        linie(p([x,links,0]),p([x,links,hoch]),weiss,2);
+      }
+      for(const z of [0,hoch]){
+        const a=p([vorn,links,z]),b=p([hinten,links,z]);
+        linie(a,b,gold,2.6);linie(b,cam.quer,gold,2,[8,7]);
+        ring(a,gold);ring(b,gold);
+      }
+      ring(cam.flur,eis);
+      wort(cam.flur[0]-14,cam.flur[1]-16,'V₁',eis,'right');
+      wort(970,387,'V₂ →',gold,'right');
+      wort(28,48,t('FLUR · NÄHERUNG','CORRIDOR · ESTIMATE'),weiss);
+      return;
     }
     // Graue, vom Plan unabhängige Referenzlinien des Flurs.
     for(const x of [-1.4,1.5]){
@@ -69,70 +116,117 @@ function visierProbe(){
   zeichne();
 }
 
-// Festes Standbild. Die Linien werden in derselben 1000 × 600-Bildebene
-// wie das Foto berechnet. Der Ausschnitt hält Gang und Tür frei.
+const zimmer214={vorn:1.46,hinten:3.20,links:4.75,rechts:2.10,hoch:2.45};
+function flurbild(gier=0,neigung=0,rollen=0){
+  // Näherung fürs Standbild. Der Fluchtpunkt des Gangs liegt bei (158,345).
+  // Zwei Koordinaten und die angenommene Brennweite ergeben Nick- und Gierwinkel.
+  const f=605,rad=Math.PI/180,r=4.2*rad, dx=158-500,dy=345-300;
+  const beta=Math.atan2(dy*Math.cos(r)-dx*Math.sin(r),f);
+  const a=Math.atan2(-(dx*Math.cos(r)+dy*Math.sin(r))*Math.cos(beta),f)+gier*rad;
+  const s=Math.sin(a),k=Math.cos(a),sb=Math.sin(beta+neigung*rad),cb=Math.cos(beta+neigung*rad);
+  const sr=Math.sin(r+rollen*rad),cr=Math.cos(r+rollen*rad);
+  function bild(x,y,h){
+    const seitlich=x*k-y*s, vor=x*s+y*k;
+    const hoch=h*cb+vor*sb, tiefe=vor*cb-h*sb;
+    if(tiefe<=1e-6)return null;
+    return [500+f*(seitlich*cr-hoch*sr)/tiefe,300+f*(seitlich*sr+hoch*cr)/tiefe];
+  }
+  return {punkt:([x,y,z])=>bild(x,y,.81-z),flur:bild(0,1,0),quer:bild(1,0,0)};
+}
+
+// Proben benachbarter Posen, einmalig berechnet. Kein Flimmern im Standbild.
 function raumHinweis(){
   const feld=el('raumKontur'),c=feld.getContext('2d');
   if(!c)return;
-  const {punkt}=visorKamera(37.5,[0,0,1.16]);
-  c.setTransform(feld.width/1000,0,0,feld.height/600,0,0);
+  const faktor=feld.width/1000;
+  c.setTransform(faktor,0,0,faktor,0,0);
   c.lineCap=c.lineJoin='round';
-  function zug(punkte,farbe,breite,muster=[]){
-    c.beginPath();c.setLineDash(muster);c.lineWidth=breite;c.strokeStyle=farbe;
-    punkte.map(punkt).forEach(([u,v],i)=>i?c.lineTo(u,v):c.moveTo(u,v));
-    c.stroke();
+  const {punkt}=flurbild(),posen=[flurbild(.11,-.06,.08),flurbild(-.09,.1,-.12),flurbild(.03,.08,.04)];
+  let saat=214;
+  const zufall=()=>((saat=Math.imul(saat,1664525)+1013904223>>>0)/4294967296);
+  // Kurze Abschnitte einer Kante teilen sich einen Lagefehler. Der dünne
+  // Kern folgt dem Mittel, einzelne Streupunkte den versetzten Projektionen.
+  function spur(linie,ton,breite,deckung,licht=0){
+    c.save();
+    const kern=new Path2D(),staub=new Path2D();
+    let laenge=0,stift=false;
+    for(let i=1;i<linie.length;i++){
+      const a=linie[i-1],b=linie[i],p=punkt(a),q=punkt(b);
+      const n=Math.max(1,Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/1.1));
+      for(let j=0;j<n;j++,laenge++){
+        const ort=a.map((w,k)=>w+(b[k]-w)*j/n);
+        const [u,v]=punkt(ort),[x,y]=posen[Math.floor(laenge/9)%3].punkt(ort);
+        const w=.23+.19*Math.sin(laenge*.29);
+        const px=u+(x-u)*w,py=v+(y-v)*w;
+        if(stift)kern.lineTo(px,py);else kern.moveTo(px,py);
+        stift=zufall()<deckung;
+        if(zufall()<deckung*.72){
+          const d=.45+zufall()*.86;
+          staub.rect(x+(zufall()-.5)*2.6,y+(zufall()-.5)*2.6,d,d);
+        }
+      }
+    }
+    c.fillStyle=ton;c.globalAlpha=.52;c.fill(staub);
+    c.strokeStyle=ton;c.lineWidth=breite;c.globalAlpha=1;
+    if(licht){
+      c.shadowColor=licht;c.shadowBlur=6*faktor;
+      c.globalAlpha=.53;c.lineWidth=breite*1.9;c.stroke(kern);
+      c.shadowBlur=2.2*faktor;c.globalAlpha=1;c.lineWidth=breite;
+    }
+    c.stroke(kern);c.restore();
   }
-  const vorn=1.65,hinten=3.65,links=4.05,rechts=1.34,hoch=2.34;
-  const eis='#bceaffb0',fern='#c4eeff8a',licht='#d5f3ffd5',gold='#ffd598';
+  const {vorn,hinten,links,rechts,hoch}=zimmer214;
+  const eis='#cbecff9c',fern='#b8e4ff62',licht='#d2efffc4',gold='#ffdea2';
   const umriss=(x,z)=>[[x,links,z],[x,rechts,z]];
-  // Schmale Außenkanten, sparsame Bodenlinien und der Fensterrahmen.
   for(let i=1;i<5;i++){
     const x=vorn+(hinten-vorn)*i/5,y=rechts+(links-rechts)*i/5;
-    zug(umriss(x,0),'#caefff68',1.25,[1,5]);
-    zug([[vorn,y,0],[hinten,y,0]],'#caefff68',1.25,[1,5]);
+    spur(umriss(x,0),fern,.94,.33);
+    spur([[vorn,y,0],[hinten,y,0]],fern,.94,.33);
   }
   for(const z of [0,hoch]){
-    zug(umriss(vorn,z),eis,1.6,[9,5]);
-    zug(umriss(hinten,z),eis,1.65);
-    for(const y of [links,rechts])zug([[vorn,y,z],[hinten,y,z]],eis,1.8);
+    spur(umriss(vorn,z),eis,1.35,.61);
+    spur(umriss(hinten,z),eis,1.48,.78);
+    for(const y of [links,rechts])spur([[vorn,y,z],[hinten,y,z]],eis,1.52,.79);
   }
   for(const x of [vorn,hinten]){
     for(const y of [links,rechts]){
-      // Die vordere rechte Kante würde mitten durch das Fenster laufen.
       if(x===vorn&&y===rechts)continue;
-      zug([[x,y,0],[x,y,hoch]],fern,1.55,x===vorn?[8,6]:[]);
+      spur([[x,y,0],[x,y,hoch]],eis,1.32,x===vorn?.61:.82);
       for(const z of [0,hoch]){
-        zug([[x,y+(y===links?-.11:.11),z],[x,y,z],[x,y,z+(z===0?.1:-.1)]],licht,2);
+        spur([[x,y+(y===links?-.11:.11),z],[x,y,z],[x,y,z+(z===0?.1:-.1)]],licht,1.72,.96);
       }
     }
   }
   const fenster=(y,z)=>[hinten,y,z];
-  for(const z of [.85,1.77,2.07])zug([fenster(3.76,z),fenster(2.56,z)],licht,1.8);
-  for(const y of [3.76,3.16,2.56])zug([fenster(y,.85),fenster(y,y===3.16?1.77:2.07)],licht,1.7);
-  zug([[3.57,3.8,.85],[3.57,2.52,.85]],fern,1.6);
-  // Symbol am angenommenen Fenster. Der Ring ist keine Fehlerschranke.
-  const x=3.15,y=3.04;
+  for(const z of [.85,1.77,2.07])spur([fenster(4.57,z),fenster(3.37,z)],licht,1.48,.82);
+  for(const y of [4.57,3.97,3.37])spur([fenster(y,.85),fenster(y,y===3.97?1.77:2.07)],licht,1.35,.78);
+  spur([[3.12,4.61,.85],[3.12,3.33,.85]],fern,1.25,.68);
+  // Aufrechter Stellvertreter der früheren Sichtung, keine rekonstruierte Pose.
+  const x=2.92,y=3.85;
   const ring=r=>Array.from({length:97},(_,i)=>{
     const a=2*Math.PI*i/96;
-    return [x+r*Math.cos(a),y+r*Math.sin(a),.015];
+    return [x+r*Math.cos(a),y+r*Math.sin(a),.018];
   });
-  zug(ring(.45),'#ffce87cf',2,[5,6]);
-  zug(ring(.35),'#ffce878a',1.4);
-  // Die gestrichelte Silhouette ist ein aufrechtes Piktogramm.
-  // Nur Lage und Maßstab folgen aus der Projektion des Fußpunkts.
-  const [u,v]=punkt([x,y,0]),h=v-punkt([x,y,1.68])[1];
-  c.save();
-  c.translate(u,v);c.scale(h/168,h/168);
-  const figur=new Path2D('M-16 -1 L-11 -7 -12 -42 Q-17 -69 -14 -86 L-15 -106 -24 -87 -24 -69 -30 -68 -32 -90 -25 -121 Q-24 -133 -9 -137 L-7 -143 Q-14 -149 -12 -160 Q-10 -170 1 -168 Q13 -167 11 -154 L9 -146 6 -142 8 -136 18 -133 32 -153 38 -177 38 -186 43 -194 48 -189 48 -177 44 -148 24 -114 18 -89 Q23 -75 16 -45 L16 -8 24 -3 24 0 7 0 5 -40 0 -66 -2 -39 -3 0 Z');
-  c.setLineDash([1.2,3.1]);c.lineWidth=2;c.strokeStyle=gold;
-  c.shadowBlur=3;c.shadowColor='#492207';c.stroke(figur);
-  c.fillStyle='#ffae5012';c.fill(figur);
-  c.restore();
-  // Weicher Anschnitt am Türrahmen und am unteren Maskenrand.
+  spur(ring(.34),'#ffce87ac',1.45,.59);
+  spur(ring(.27),'#ffce8784',.98,.54);
+  // Profil in cm. Die Ebene blickt zur Kamera, ihre Hochachse bleibt lotrecht.
+  const figur=[[-18,1],[-18,4],[-14,8],[-15,33],[-14,43],[-19,70],[-17,88],[-17,108],
+    [-24,91],[-26,79],[-25,73],[-29,68],[-32,74],[-32,82],[-31,93],[-28,110],
+    [-25,127],[-21,132],[-9,137],[-8,142],[-12,151],[-12,160],[-8,166],[-3,168],
+    [5,167],[10,164],[12,158],[11,152],[13,149],[10,147],[9,143],[6,140],[7,135],
+    [15,133],[24,144],[32,155],[36,174],[35,181],[32,185],[36,184],[38,194],
+    [40,188],[43,196],[44,188],[47,193],[46,184],[49,188],[46,177],[44,173],
+    [43,156],[40,149],[25,122],[19,111],[16,94],[19,82],[17,64],[16,45],[18,33],
+    [16,8],[23,4],[24,1],[9,1],[7,8],[5,32],[3,42],[-1,67],[-4,43],[-5,29],[-6,6],[-8,1],[-18,1]];
+  const profil=figur.map(([a,h])=>[x+a*.008,y-a*.006,h/100]);
+  spur(profil,gold,1.72,.76,'#ffb251');
+  // Das Referenzbild bleibt durchgehend sichtbar. Auslauf vor Schlauch,
+  // Türrahmen und Atemschutzmaske. Die Gesamtfläche bleibt frei von Füllungen.
   c.globalCompositeOperation='destination-in';
-  for(const [x0,y0,x1,y1] of [[626,0,676,0],[0,470,0,536],[0,120,0,54]]){
+  for(const [x0,y0,x1,y1] of [[365,0,350,0],[633,0,676,0],[0,486,0,535],[0,134,0,74]]){
     const g=c.createLinearGradient(x0,y0,x1,y1);
     g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');
     c.fillStyle=g;c.fillRect(0,0,1000,600);
   }
+  c.globalCompositeOperation='source-over';
 }
