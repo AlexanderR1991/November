@@ -262,6 +262,18 @@ module.exports=async function pruefeLage(p,root){
       const gemeinsam=await q('#punktPaar').innerText();
       assert.match(gemeinsam,/\d/);
       assert.notEqual(gemeinsam,'0');
+      // Die Erläuterung darf den Kamerastand und die Messwerte nicht ändern.
+      const skizze=q('#gaussian-splatting');
+      assert(await skizze.isHidden());
+      await enter('#splatting summary');
+      assert(await skizze.isVisible());
+      assert.match(await skizze.innerText(),lang==='de'?/20 Bildern pro Sekunde/:/20 frames per second/);
+      assert.match(await skizze.innerText(),lang==='de'?/Live-Rekonstruktion läuft hier noch nicht/:/does not reconstruct live footage/);
+      assert.equal(await skizze.locator('a[rel="noreferrer"]').count(),3);
+      await fit(name+' Gaussian Splatting');
+      await q('#splatting summary').press('Space');
+      assert(await skizze.isHidden());
+      assert.equal(await q('#punktPaar').innerText(),gemeinsam);
       await enter('#sichtHelm');
       assert.equal(await q('#punktPaar').innerText(),'0');
       assert.equal(await q('#eckenHoehe').innerText(),'—');
