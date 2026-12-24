@@ -18,7 +18,7 @@ function raumbild(root){
   function deckung(){
     if(!licht)return;
     const {gesehen,paar}=licht.mischen(b,mitHelm,mitDrohne);
-    zeige('punktAnzahl',format.format(gesehen)+t(' im Blick',' in view'));
+    zeige('punktAnzahl',format.format(gesehen)+t(' Punkte',' points'));
     zeige('punktPaar',format.format(paar));
   }
   let wolke, puffer, mini, offen=false, frame=0, b=15, p=null, c;
@@ -42,7 +42,7 @@ function raumbild(root){
   }
   // Schnittzeichnung der Sensoren, bewusst größer als der Modellmaßstab.
   // Die Linse jedes Symbols sitzt auf dem projizierten Kamerazentrum.
-  function sensor(a,f,d,vor){
+  function sensor(a,f,d,vor,marke=a){
     const ton=d?eis:glut,dx=f[0]-a[0],dy=f[1]-a[1],l=Math.hypot(dx,dy);
     if(l<32)return;
     const nx=-dy/l,ny=dx/l,b=vor?14:19;
@@ -53,7 +53,12 @@ function raumbild(root){
     linie(a,f,ton+'38',6);linie(a,f,ton,vor?2.45:1.9);
     linie(a,[f[0]+nx*b,f[1]+ny*b],ton+'77',1,[4,6]);
     linie(a,[f[0]-nx*b,f[1]-ny*b],ton+'68',1,[4,6]);
-    const rechts=dx<0?1:-1,k=vor?1.26:1;
+    if(marke!==a){
+      kreis(a,5,ton);
+      linie(a,marke,ton+'c8',1.6,[5,5]);
+      a=marke;
+    }
+    const rechts=f[0]<a[0]?1:-1,k=vor?1.26:1;
     c.save();c.translate(...a);c.scale(k*rechts,k);c.lineJoin='round';c.lineCap='round';
     function form(pfad,fill='#111d23',w=1.8,f=ton){
       const pf=new Path2D(pfad);c.fillStyle=fill;c.strokeStyle=f;c.lineWidth=w;
@@ -131,7 +136,13 @@ function raumbild(root){
     if(!vor&&(Math.cos(winkel*rad)<.2||neigung>68))return;
     const f=ort([0,0,7.1]),h=ort(helm);
     if(vor||modus!=='fenster'){
-      if(mitDrohne&&b>0)sensor(ort([-7+.8*b,-12,1.7+.6*b]),f,true,vor);
+      if(mitDrohne&&b>0){
+        const d=ort([-7+.8*b,-12,1.7+.6*b]);
+        // Bei kurzer Basis die Zeichnung absetzen, nicht den Strahlursprung.
+        const nah=mitHelm&&Math.abs(d[0]-h[0])<143&&Math.abs(d[1]-h[1])<137;
+        const marke=nah?[begrenze(h[0]+(h[0]<760?173:-173),94,903),begrenze(h[1]-97,130,436)]:d;
+        sensor(d,f,true,vor,marke);
+      }
       if(mitHelm)sensor(h,f,false,vor);
     }
     if(!p)return;

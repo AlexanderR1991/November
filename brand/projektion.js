@@ -14,6 +14,15 @@ function visorKamera(winkel,auge=[0,0,1.15]){
 function visierProbe(){
   const feld=el('planProjektion'),c=feld.getContext('2d');
   const winkel=el('kopfWinkel'), verlust=el('bezugFehlt'), weiss='#c4d5da',eis='#9addf5',gold='#ffb270';
+  const taste=el('fotoFlucht'),bild=new Image();
+  let foto=false;
+  bild.onload=()=>{if(foto)zeichne()};
+  bild.onerror=()=>{foto=false;taste.hidden=true;zeichne()};
+  taste.onclick=()=>{
+    foto=!foto;
+    if(foto&&!bild.src)bild.src=document.querySelector('[data-szene="flur"] image').getAttribute('href');
+    zeichne();
+  };
   function zeichne(){
     const a=Number(winkel.value),{punkt,flur,quer}=visorKamera(a);
     const ok=!verlust.checked;
@@ -30,6 +39,44 @@ function visierProbe(){
     }
     function wort(x,y,text,farbe,seite='left'){
       c.fillStyle=farbe;c.textAlign=seite;c.font='500 27px monospace';c.fillText(text,x,y);
+    }
+    taste.setAttribute('aria-pressed',String(foto));
+    winkel.closest('.flug').hidden=foto;
+    el('planHinweis').hidden=foto;
+    el('fotoHinweis').hidden=!foto;
+    el('planFormel').hidden=foto;
+    el('fluchtWerte').setAttribute('for',foto?'fotoFlucht bezugFehlt':'kopfWinkel bezugFehlt');
+    if(foto){
+      if(bild.naturalWidth){
+        const k=Math.max(1000/bild.naturalWidth,600/bild.naturalHeight);
+        const w=k*bild.naturalWidth,h=k*bild.naturalHeight;
+        c.drawImage(bild,(1000-w)/2,(600-h)/2,w,h);
+        c.fillStyle='#06121955';c.fillRect(0,0,1000,600);
+      }
+      const cam=flurbild();
+      el('fluchtWerte').value=ok?'V₁ ≈ ('+cam.flur.map(Math.round).join(', ')+') · V₂ ≈ ('+cam.quer.map(Math.round).join(', ')+')':t('Plan ausgeblendet','Plan hidden');
+      if(!ok)return;
+      const {vorn,hinten,links,rechts,hoch}=zimmer214;
+      const p=cam.punkt;
+      linie(cam.flur,cam.quer,'#ffffff8e',1.45,[6,9]);
+      for(const x of [vorn,hinten]){
+        for(const z of [0,hoch]){
+          const a=p([x,links,z]),b=p([x,rechts,z]);
+          linie(cam.flur,a,eis+'b5',1.9,[6,7]);
+          linie(a,b,eis,2.4);
+        }
+        linie(p([x,links,0]),p([x,links,hoch]),weiss,2);
+      }
+      for(const z of [0,hoch]){
+        const a=p([vorn,links,z]),b=p([hinten,links,z]);
+        linie(a,b,gold,2.6);linie(b,cam.quer,gold,2,[8,7]);
+        ring(a,gold);ring(b,gold);
+      }
+      ring(cam.flur,eis);
+      wort(cam.flur[0]-14,cam.flur[1]-16,'V₁',eis,'right');
+      wort(970,387,'V₂ →',gold,'right');
+      wort(28,48,t('FLUR · NÄHERUNG','CORRIDOR · ESTIMATE'),weiss);
+      return;
     }
     // Graue, vom Plan unabhängige Referenzlinien des Flurs.
     for(const x of [-1.4,1.5]){
@@ -69,6 +116,7 @@ function visierProbe(){
   zeichne();
 }
 
+const zimmer214={vorn:1.46,hinten:3.20,links:4.75,rechts:2.10,hoch:2.45};
 function flurbild(gier=0,neigung=0,rollen=0){
   // Näherung fürs Standbild. Der Fluchtpunkt des Gangs liegt bei (158,345).
   // Zwei Koordinaten und die angenommene Brennweite ergeben Nick- und Gierwinkel.
@@ -127,7 +175,7 @@ function raumHinweis(){
     }
     c.stroke(kern);c.restore();
   }
-  const vorn=1.46,hinten=3.20,links=4.75,rechts=2.10,hoch=2.45;
+  const {vorn,hinten,links,rechts,hoch}=zimmer214;
   const eis='#cbecff9c',fern='#b8e4ff62',licht='#d2efffc4',gold='#ffdea2';
   const umriss=(x,z)=>[[x,links,z],[x,rechts,z]];
   for(let i=1;i<5;i++){

@@ -177,7 +177,7 @@ html:has(#visierRahmen[open]){overflow:hidden}
 /* Ein Modell, zwei Maßstäbe. Der Bildvergleich bleibt frei von der Skizze. */
 #raumStart{display:block;position:relative;width:100%;margin-bottom:20px;overflow:hidden;background:#0b1114}
 #raumStart canvas,#raumBild{display:block;width:100%;height:auto}
-#raumStart>span{position:absolute;white-space:nowrap;background:#0b1114d9;padding:4px 6px;display:flex;align-items:center;gap:7px;bottom:7%;right:4%;font:11px var(--mono);letter-spacing:.025em;color:#e5efef}
+#raumStart>span{position:absolute;white-space:nowrap;background:#0b1114d9;padding:4px 6px;display:flex;align-items:center;gap:7px;bottom:5%;left:3%;font:11px var(--mono);letter-spacing:.025em;color:#e5efef}
 #raumStart .i{height:14px;width:14px;color:var(--accent)}
 #raumStart:hover span{color:var(--accent)}
 #raumStart:hover{outline:1px solid #6f888f}
@@ -325,3 +325,8 @@ html:has(#visierRahmen[open]){overflow:hidden}
   .sichtQuellen{padding:0 1%;gap:0 4px;font-size:clamp(10px,3.55cqw,12px)}
   .sichtQuellen>*{gap:4px}
 }
+
+#fotoFlucht{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px;width:100%;padding:0 3%;background:#172125;color:#ecf4f6}
+#fotoFlucht:before{content:'';width:11px;height:11px;border:1px solid #ffa263}
+#fotoFlucht[aria-pressed=true]:before{background:#ffa263;box-shadow:inset 0 0 0 2px #172125}
+#fotoFlucht[hidden],#projektionsWerkzeug .flug[hidden]{display:none}

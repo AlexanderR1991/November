@@ -141,3 +141,37 @@ test('Punktwolke · Messung bleibt beim Wechsel der Ansicht ortsfest',()=>{
   assert.notDeepEqual([...x.ort(a)],[...y.ort(a)]);
   assert.equal(strecke3D(a,b).laenge,messung.laenge);
 });
+
+test('Zimmer 214 · Gangflucht, Querrichtung und geneigter Türrahmen',()=>{
+  const {punkt,flur,quer}=runInNewContext(readFileSync('brand/projektion.js','utf8')+'\nflurbild()');
+  assert.deepEqual([...flur].map(Math.round),[158,345]);
+  assert.deepEqual([...quer].map(Math.round),[1590,450]);
+  const vorn=punkt([1.46,4.75,0]),hinten=punkt([3.2,4.75,0]);
+  assert.ok(Math.hypot(vorn[0]-356,vorn[1]-464)<2);
+  assert.ok(Math.abs(vorn[1]-hinten[1])<3);
+  assert.ok(punkt([1.46,4.75,2.45])[0]>vorn[0]+25);
+  for(const z of [0,.85,2.45]){
+    const [x,y]=punkt([1.46,4.75,z]);
+    for(const [end,v] of [[[1.46,2.1,z],flur],[[3.2,4.75,z],quer]]){
+      const [u,w]=punkt(end);
+      assert.ok(Math.abs((x-v[0])*(w-v[1])-(y-v[1])*(u-v[0]))<1e-6);
+    }
+  }
+});
+
+test('Sichtkegel · Kameras, Attika, Verdeckung und getrennte Bilder',()=>{
+  const {kamerasicht,belichtung}=runInNewContext(readFileSync('brand/punktwolke.js','utf8')+'\n;({kamerasicht,belichtung})');
+  const punkte=[[0,0,7.1],[0,8.6,7.1],[0,4.4,10.04],[-6,4,5],[0,0,10.35],[0,0,0]];
+  const wolke={xyz:punkte.flat(),n:punkte.length,farbe:punkte.map(()=>0xb0b0b0)};
+  const h=kamerasicht(wolke,-7,1.7),d=kamerasicht(wolke,5,10.7);
+  assert.deepEqual([...h],[255,0,0,15,0,255]);
+  assert.deepEqual([...d],[255,0,0,0,255,0]);
+  const probe=belichtung(wolke);
+  assert.equal(probe.mischen(15,true,true).paar,1);
+  assert.equal(probe.mischen(0,true,true).paar,0);
+  assert.equal(probe.mischen(15,false,true).paar,0);
+  assert.equal(probe.mischen(15,false,false).gesehen,0);
+  assert.equal(probe.mischen(15,true,true).gesehen,4);
+  // Zwei Proben auf demselben Strahl vor der Fassade.
+  assert.deepEqual([...kamerasicht({xyz:[5,-7,10.7,5,-4,10.7],n:2},5,10.7)],[255,0]);
+});
