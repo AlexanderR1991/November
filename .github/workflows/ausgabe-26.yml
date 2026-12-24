@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 99bb054939550f6e958f7b8cc26c215ebe93ae5c
+          ref: 5016e37355d0adafe9bf83173827a9518ac01578
           persist-credentials: false
       - name: Ansichten vergleichen
         run: |
@@ -45,22 +45,19 @@ jobs:
                 await q('#rasterBrand').waitFor();
                 const fit=async label=>console.log('FIT',width,label,JSON.stringify(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('#start button,#start a,#start h1,#halt-finden a,#lernen svg,.abschluss p')].filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.id||n.tagName,n.scrollWidth,n.clientWidth]))));
                 await fit('start');
-                if([1366,390,320,1024,768].includes(width)){
+                const errors=await p.evaluate(()=>Array.from(document.querySelectorAll('body *')).filter(n=>n.getBoundingClientRect().right>innerWidth+2&&n.clientWidth>0).slice(0,8).map(n=>n.tagName+' '+n.className+' '+n.clientWidth));
+                if(errors.length)console.log('BREITE',width,errors);
+                if([390].includes(width)){
                   await snap('hero'+width,'#start');
                   await snap('buch'+width,'#halt-finden');
                 }
                 for(const n of ['human','rescue','math']){
                   await q('[data-wahl="'+n+'"]').click();
                   await fit(n);
-                  if(n!=='math'&&[1366,390,320,1024,768].includes(width))await snap(n+width,'#start');
+                  if(n!=='math'&&[320].includes(width))await snap(n+width,'#start');
                 }
-                if([1366,390].includes(width)){
-                  await snap('ort'+width,'#lernen');
-                  await snap('ende'+width,'.abschluss');
+                if([320,390].includes(width)){
                   await snap('more'+width,'.more');
-                  await snap('brand'+width,'#brand');
-                  await p.goto(require('node:url').pathToFileURL(process.cwd()+'/soforthilfe/index.html').href);
-                  await snap('sofort'+width);
                 }
                 await p.close();
               }
