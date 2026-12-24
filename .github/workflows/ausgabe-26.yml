@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 93aad8779db94a38964a985ca694df8cbb1049a1
+          ref: 8755a05e8897f095e550d2e4bf26cf9d326609d8
           persist-credentials: false
       - name: Ansichten vergleichen
         run: |
@@ -58,6 +58,19 @@ jobs:
                       console.log('LANDING',width,id,await q('.intro .primary').getAttribute('href'));
                     }
                     if(width===1366)await snap('strip','#halt-finden');
+                    for(let i=0;i<10;i++){
+                      await q('[data-wahl=rescue]').press('Enter');
+                      await q('.intro .primary').press('Enter');
+                      if(new URL(p.url()).hash!=='#bergbeispiel'||!await q('#stimme[open] #bergbeispiel[open]').isVisible())throw Error('Ziel fehlt');
+                      await q('#stimme > summary').press('Enter');
+                      await q('[data-wahl=math]').press('Enter');
+                      await q('.intro .primary').press('Enter');
+                      if(await q('#stimme').evaluate(d=>d.open))throw Error('Beispiel blieb offen');
+                      await q('#stimme > summary').press('Enter');
+                      if(!await q('#stimme').evaluate(d=>d.open))throw Error('Beispiel blieb zu');
+                      await q('#stimme > summary').press('Enter');
+                    }
+                    console.log('BERG',width,'10x OK');
                   }
                   if(file==='soforthilfe/index.html'||file==='medizin/index.html'||file==='vision/index.html'||file==='militaer/index.html'){
                     if(await q('.nvs').isVisible())await snap(file.split('/')[0]+width,'.nvs');
