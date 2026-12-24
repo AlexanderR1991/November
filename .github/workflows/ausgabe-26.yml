@@ -1,83 +1,49 @@
-name: November 26 · Alle Einstiege und weitere Ansichten vergleichen
+name: November 26 · geprüfte Pages-Dateien bereitstellen
 on:
   push:
     branches: ['release/november-26-20261224']
     paths: ['.github/workflows/ausgabe-26.yml']
 permissions:
-  contents: read
+  actions: read
+  contents: write
 jobs:
-  preview:
-    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted
+  prepare:
+    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted && github.event.before == '0f5fce6b4cf08a185a36795439d8114fe3ed5b56'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: 8755a05e8897f095e550d2e4bf26cf9d326609d8
-          persist-credentials: false
-      - name: Ansichten vergleichen
+      - name: Geprüftes Archiv aus Lauf 51482818036 verifizieren und ausschließlich Dateiobjekte bereitstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          node seiten.mjs
-          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
-          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          export CHROMIUM="$(command -v google-chrome)"
-          node <<'JS'
-          const {chromium}=require('playwright');
-          const root=require('node:url').pathToFileURL(process.cwd()+'/dist/index.html').href;
-          (async()=>{
-            const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
-            try{
-              for(const width of [320,390,1366]){
-                const p=await browser.newPage({viewport:{width,height:width===390?845:980},deviceScaleFactor:width>2000?.36:1,reducedMotion:'reduce'});
-                p.setDefaultTimeout(7500);
-                const q=s=>p.locator(s);
-                const snap=async(label,selector,fullPage=false)=>{
-                  const target=selector?q(selector):p;
-                  const b=await target.screenshot({fullPage,type:'jpeg',quality:74,animations:'disabled'});
-                  for(const part of b.toString('base64').match(/.{1,4096}/g))console.log('PLATE_'+label+' '+part);
-                };
-                p.on('pageerror',err=>console.log('JSERROR',err.message));
-                const path=require('node:path');
-                const fs=require('node:fs');
-                const urls=["November.html","angebot/index.html","aufmerksamkeit/index.html","ausbau/index.html","einsatz/index.html","feuerwehr.html","forschung/index.html","index.html","labor.html","medizin/index.html","militaer/index.html","soforthilfe/index.html","vision/index.html"];
-                for(const file of urls){
-                  const url=require('node:url').pathToFileURL(process.cwd()+'/dist/'+file).href;
-                  await p.goto(url+(width===390?'?lang=en':''));
-                  await p.evaluate(()=>document.fonts.ready);
-                  const show=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth,document.querySelector('.nvs')?.getBoundingClientRect().width,document.querySelector('.nvs')?.innerText?.slice(0,95),document.querySelector('.nvs')?.getBoundingClientRect().bottom<=document.documentElement.scrollHeight+2]);
-                  console.log('VIEW',width,file,JSON.stringify(show));
-                  const links=await q('.nvs a:visible').evaluateAll(ns=>ns.map(n=>n.getAttribute('href')));
-                  console.log('LINKS',width,file,JSON.stringify(links));
-                  if(file!=='index.html'&&file!=='November.html'&&links.length!==3)throw Error('Fehlende Signatur '+file);
-                  if(show[0]>width+1)throw Error('Überbreite '+file);
-                  if(file==='index.html'){
-                    for(const id of ['human','rescue','math']){
-                      await p.goto(url+(width===390?'?lang=en':'')+'#'+id);
-                      await p.waitForFunction(k=>document.querySelector('#start').dataset.motiv===k,id);
-                      console.log('LANDING',width,id,await q('.intro .primary').getAttribute('href'));
-                    }
-                    if(width===1366)await snap('strip','#halt-finden');
-                    for(let i=0;i<10;i++){
-                      await q('[data-wahl=rescue]').press('Enter');
-                      await q('.intro .primary').press('Enter');
-                      if(new URL(p.url()).hash!=='#bergbeispiel'||!await q('#stimme[open] #bergbeispiel[open]').isVisible())throw Error('Ziel fehlt');
-                      await q('#stimme > summary').press('Enter');
-                      await q('[data-wahl=math]').press('Enter');
-                      await q('.intro .primary').press('Enter');
-                      if(await q('#stimme').evaluate(d=>d.open))throw Error('Beispiel blieb offen');
-                      await q('#stimme > summary').press('Enter');
-                      if(!await q('#stimme').evaluate(d=>d.open))throw Error('Beispiel blieb zu');
-                      await q('#stimme > summary').press('Enter');
-                    }
-                    console.log('BERG',width,'10x OK');
-                  }
-                  if(file==='soforthilfe/index.html'||file==='medizin/index.html'||file==='vision/index.html'||file==='militaer/index.html'){
-                    if(await q('.nvs').isVisible())await snap(file.split('/')[0]+width,'.nvs');
-                  }
-                }
-                await p.close();
-              }
-            }finally{await browser.close()}
-          })().catch(e=>{console.error(e);process.exitCode=1});
-          JS
+          gh api repos/AlexanderR1991/November/actions/artifacts/17725923933/zip > "$RUNNER_TEMP/November.zip"
+          cd "$RUNNER_TEMP"
+          echo '05723d57d221c73215982cae9cdbd82bb19adf79259c5f4d212a9c6cf654c129  November.zip' | sha256sum --check
+          python3 - <<'PY'
+          # Only the approved public pages. No checkout, no execution of archive
+          # files, no branch updates and no deployment by the workflow.
+          from base64 import b64encode
+          from hashlib import sha256, sha1
+          from subprocess import check_output
+          from zipfile import ZipFile
+          from json import dumps, loads
+          files = [".nojekyll","November-Doomsday-Leitfaden-Eilenburg.pdf","November-Entscheidungsvorlage.pdf","November-Halt-finden-Eilenburg.pdf","November-Quellcode.zip","November-Soforthilfe-Deutschland.pdf","November-Soforthilfe-Eilenburg.pdf","November-Vision.pdf","November-Visionspapier.pdf","November.html","angebot/index.html","aufmerksamkeit/index.html","ausbau/index.html","einsatz/index.html","feuerwehr.html","forschung/index.html","fragen.en.tsv","fragen.tsv","index.html","labor.html","medizin/index.html","militaer/index.html","schrift/cormorant-garamond.txt","schrift/inter.txt","soforthilfe/index.html","teilen.png","vision/index.html","wache/LICENSE"]
+          old = {".nojekyll":"8b137891791fe96927ad78e64b0aad7bded08bdc","November-Doomsday-Leitfaden-Eilenburg.pdf":"","November-Entscheidungsvorlage.pdf":"119f05d6fd3a231320745134b8ff1900d013d281","November-Halt-finden-Eilenburg.pdf":"f66c48a2bede5a52a6476e113523fe3a8d752bfd","November-Quellcode.zip":"3c2b4dc1060e676bcb0e4033363e20cfb533491b","November-Soforthilfe-Deutschland.pdf":"2c749e8388a59e68fd3842432f850d44ea0b03da","November-Soforthilfe-Eilenburg.pdf":"ea35c6fd5af0c8befa8a43cbd0c1f69f1e34d408","November-Vision.pdf":"c1e0f0433a67586dc20327f89f6f7612613f2aa7","November-Visionspapier.pdf":"297aeb9f69be14f069fcef7af7641fb70f662c71","November.html":"b7f99eeab3fe2b3fa22d4bdf2b13a51d8fb170f6","angebot/index.html":"27c648319369922c509aabdf347683ff32aa5f7c","aufmerksamkeit/index.html":"397f4bc0d674743aaf94f4df9e1ae95e57df5701","ausbau/index.html":"d00815f5337dc875019283ed1dbbb896724704e3","einsatz/index.html":"3c784a6b5d249b21d61f416b3f92b8baeed5bf2c","feuerwehr.html":"5561895abf52f7416ae903b7b4a7300e8c4224e5","forschung/index.html":"5c7ed1e3339c8dd6306266fac293e3b874728434","fragen.en.tsv":"2f2b73315e98085581b8692f21543db33f1b08f3","fragen.tsv":"4facf23f68c9c05674eb662ea6fd92b0d07ec24f","index.html":"a0f3008d966a30f15a6e207e07457e3473fbe17f","labor.html":"7f920462ddfedb666da90efff54351def5323522","medizin/index.html":"c21e84fde06198cd89e043768756d52990f8f8c2","militaer/index.html":"c6541e173076680bb11724dae5282684cb53ce8c","schrift/cormorant-garamond.txt":"507d70f4565352dbfcf2dfc9b42eb092b57c0be8","schrift/inter.txt":"21f6aff961064c2e429f570995e446bcdd555422","soforthilfe/index.html":"139c6bf4e5aeee18d1a05cb825f70501c0a1cafb","teilen.png":"7bec1c56020015479b307611208c7fd7d8d01acb","vision/index.html":"32d7b214c187fa961d9fde35a4e13238a2a6c7c4","wache/LICENSE":"a3bc09d0c76363dee8781647c7479b21b23027f6"}
+          verified = {"November-Quellcode.zip":"48ecf067c4ab98821dd47a22af76d1cb32836273","index.html":"8eabda234a6e398b414de9eb6a932c6c042dc4cb","November.html":"d9657a9f75f4c4c05f0b350e052bf4cd50f90142","angebot/index.html":"19b8345c083eee1f46a410bac8d4269a90114735","feuerwehr.html":"03790350543268ab5efb5011390626f754aab311","November-Soforthilfe-Eilenburg.pdf":"72a15cefd5352b85c9f1e6adf656855c30167be7","November-Soforthilfe-Deutschland.pdf":"bb8aa23056a13223a7e39a4f03319d6784a0b2d1","November-Halt-finden-Eilenburg.pdf":"8e203927e2c0e338e6d9e1658378044038bd7cdb","November-Doomsday-Leitfaden-Eilenburg.pdf":"8e203927e2c0e338e6d9e1658378044038bd7cdb","teilen.png":"914c529f7cac0316fefd398544f5bd7cb3efed96"}
+          with ZipFile('November.zip') as archive:
+              hashes = {p: d for d,p in (s.split('  ',1) for s in archive.read('SHA256SUMS').decode().splitlines())}
+              for path in files:
+                  filename = 'November/' + path
+                  data = archive.read(filename)
+                  assert sha256(data).hexdigest() == hashes[filename]
+                  oid = sha1(b'blob %d\0'%len(data) + data).hexdigest()
+                  if path in verified:
+                      assert verified[path] == oid, path
+                  if oid != old[path]:
+                      assert path in ["November-Doomsday-Leitfaden-Eilenburg.pdf","November-Entscheidungsvorlage.pdf","November-Halt-finden-Eilenburg.pdf","November-Quellcode.zip","November-Soforthilfe-Deutschland.pdf","November-Soforthilfe-Eilenburg.pdf","November-Vision.pdf","November-Visionspapier.pdf","November.html","angebot/index.html","aufmerksamkeit/index.html","ausbau/index.html","einsatz/index.html","feuerwehr.html","forschung/index.html","index.html","labor.html","medizin/index.html","militaer/index.html","soforthilfe/index.html","teilen.png","vision/index.html"], path
+                      obj = dumps(dict(content=b64encode(data).decode(),encoding='base64')).encode()
+                      uploaded = loads(check_output(['gh','api','repos/AlexanderR1991/November/git/blobs','--input','-'], input=obj))
+                      assert oid == uploaded['sha']
+                  print('PAGES26',oid,len(data),path,flush=True)
+          PY
