@@ -300,6 +300,7 @@ html:has(#visierRahmen[open]){overflow:hidden}
 @media(max-width:390px){.raumDaten dt{font-size:10px}}
 
 #kurzmeldung{font-weight:500;text-wrap:balance}
+#kurzmeldung .stockwerk{white-space:nowrap}
 #wortlaut{color:#bac7cb;min-width:0}
 #wortlaut summary{cursor:pointer;line-height:40px}
 #wortlaut summary:hover{color:white}
