@@ -29,7 +29,7 @@ function beispiele(t) {
       zeiten:[0,1,2,6,10,35].map(zeit)};
   };
   return [
-    fall(7,t('Verkehrsunfall','Road collision'),t('Stadtbrücke','City Bridge'),[600,400],'auto',
+    fall(7,t('Verkehrsunfall','Road collision'),t('Stadtbrücke','City Bridge'),[0,0,1.3],'auto',
       [t('Feuerwehr','Fire service'),t('Rettungsdienst','Ambulance service')],t([
       '„Auf der Stadtbrücke ist ein Auto verunglückt. Ich glaube, da sind zwei Menschen drin. Einer kommt nicht raus.“',
       'Die Anruferin steht am Westufer. Von dort sieht sie nur die Fahrerseite.',
@@ -55,7 +55,7 @@ function beispiele(t) {
       ['Keep both accounts on record. One sighting does not resolve the second person.','One person visible. The second may have been outside the car.','One person confirmed at the car. The second remains unaccounted for.'],
       ['The second person was on foot. The earlier count is outdated.','The second person was outside. The previous note has been withdrawn.','One occupant. The second person was a witness.']
       ])),
-    fall(8,t('Gebäudebrand','Building fire'),t('Lindenhof 8','8 Linden Court'),[374,284],'feuer',
+    fall(8,t('Gebäudebrand','Building fire'),t('Lindenhof 8','8 Linden Court'),[-167,104,18],'feuer',
       [t('Feuerwehr','Fire service'),t('Betreuung','Welfare team')],t([
       '„Rauch im Hinterhaus. Die Nachbarin aus der Dachwohnung müsste noch oben sein.“',
       'Im Haus gibt es zwei Eingänge. Beide tragen die Hausnummer 8.',
@@ -81,7 +81,7 @@ function beispiele(t) {
       ['Two possible flats. The entry is still ambiguous.','One resident is outside. This does not confirm an empty building.','The register does not distinguish front from rear.'],
       ['The report about this resident is resolved.','The neighbour is outside. Other flats remain unaccounted for.','The building is confirmed. No name is needed for this update.']
       ])),
-    fall(9,t('Hochwasser','Flooding'),t('Uferwiese','River Meadow'),[587,522],'wasser',
+    fall(9,t('Hochwasser','Flooding'),t('Uferwiese','River Meadow'),[-70,-98,1],'wasser',
       [t('Wasserrettung','Water rescue'),t('Technisches Hilfswerk','Technical relief')],t([
       '„Der Sammelplatz an der Uferwiese ist erreichbar. Wir sind gerade rübergekommen.“',
       'Auf der Karte führen ein Steg und eine Straße zur Wiese. Der Anruf nennt keinen Zugang.',
@@ -107,7 +107,7 @@ function beispiele(t) {
       ['The accounts could concern different paths. Overall access remains unclear.','Water on the road. No current observation of the footbridge.','A group arrived. How they travelled is unclear.'],
       ['The earlier report concerned pedestrians at the time of the call only.','The crossing and road are separate. Current footbridge conditions are unknown.','Water confirmed on the road. No clearance for vehicles.']
       ])),
-    fall(10,t('Vermisstensuche','Missing person'),t('Stadtwald','City Woods'),[813,259],'suche',
+    fall(10,t('Vermisstensuche','Missing person'),t('Stadtwald','City Woods'),[135,98,2],'suche',
       [t('Rettungshunde','Search dogs'),t('Polizei','Police')],t([
       '„Die vermisste Person war gerade am Waldrand. Das Foto ist eben in unserer Gruppe angekommen.“',
       'Das Foto ist mehrfach weitergeleitet worden. Bekannt ist nur der Zeitpunkt des Empfangs.',

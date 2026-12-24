@@ -367,6 +367,31 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await q('#app.expanded').count(),0);
       await enter('#play');await enter('#play');
       await enter('#zoomIn');await enter('#zoomOut');await enter('#resetView');
+      await q('#map').scrollIntoViewIfNeeded();
+      await p.waitForFunction(()=>document.querySelector('#stadtbild').width>100);
+      await enter('#modusSicht');
+      await p.waitForFunction(()=>document.querySelector('#sichtmeter').textContent.includes('/'));
+      const amBoden=await q('#sichtmeter').textContent();
+      await q('#flug').press('End');
+      await p.waitForFunction(a=>document.querySelector('#sichtmeter').textContent!==a,amBoden);
+      const inDerLuft=await q('#sichtmeter').textContent();
+      await q('#stadtbild').press('ArrowRight');
+      await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+      assert.equal(await q('#sichtmeter').textContent(),inDerLuft);
+      assert(await q('#sondenbild').evaluate(n=>n.getContext('2d').getImageData(0,0,n.width,n.height).data.some((v,i)=>i%4===1&&v>140)));
+      await fit(name+' Sichtprobe');
+      await enter('#zurLage');
+      await enter('#messen');
+      const karte=q('#stadtbild');
+      await karte.press('Enter');
+      for(let j=0;j<4;j++)await karte.press('ArrowRight');
+      await karte.press('Enter');
+      const distanz=await q('#strecke').textContent();
+      assert.match(distanz,/3D .*Δz .*XY/);
+      await enter('#modusPlan');
+      await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+      assert.equal(await q('#strecke').textContent(),distanz);
+      await enter('#resetView');
       for(let i=0;i<4;i++){
         await q('#cases button').nth(i).press('Enter');
         assert.equal(await q('#caseID').textContent(),'NV–'+(247+i));
@@ -381,6 +406,14 @@ module.exports=async function pruefeLage(p,root){
         await enter('#next');
         assert.equal(await q('#state').getAttribute('data-stand'),'offen');
         assert(await q('#compare').isVisible());
+        await p.waitForFunction(()=>document.querySelector('#units .team2.veraltet'));
+        assert(await q('#spot').evaluate(n=>{
+          const a=n.getBoundingClientRect();
+          return [...document.querySelectorAll('#units .unit .i')].every(e=>{
+            const b=e.getBoundingClientRect();
+            return b.right<=a.left||a.right<=b.left||b.bottom<=a.top||a.bottom<=b.top;
+          });
+        }));
         await fit(name+' vor Ort');
         await q('#units button').nth(1).press('Enter');
         assert.equal(await q('#role').inputValue(),'1');
@@ -388,6 +421,10 @@ module.exports=async function pruefeLage(p,root){
         await q('#delivery button').nth(1).press('Enter');
         await enter('#next');
         assert.equal(await q('#state').getAttribute('data-stand'),'korrigiert');
+        assert.equal(await q('#spuren button.spur-anruf.spur-alt').count(),5);
+        await q('#spuren button').first().press('End');
+        assert.equal(await q('#spuren button:focus').innerText(),'A4');
+        await enter('#spuren button:focus');
         assert.equal(await q('#delivery button').count(),1);
         await fit(name+' Korrektur');
         await enter('#delivery button');

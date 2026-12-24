@@ -12,19 +12,17 @@ const zustaende={
   angenommen:t('Angenommen','Accepted'), abgelehnt:t('Abgelehnt','Declined'),
   zurueck:t('Zurückgezogen','Withdrawn')
 };
-const stationen=[
-  [[470,313],[360,420],[833,489]],
-  [[470,313],[311,413],[215,273]],
-  [[470,313],[524,535],[714,589]],
-  [[693,177],[753,300],[919,307]]
-];
 const symbole=[['wagen','kreuz'],['wagen','raum'],['wasser','wagen'],['suche','schutz']];
 const sitzungen=faelle.map(f=>Lage.start(f));
 let aktuelle=0, s=sitzungen[0], timer=null;
-let zoom=1, dx=0, dy=0, drag=null;
+
 label('zoomIn','Vergrößern','Zoom in');
 label('zoomOut','Verkleinern','Zoom out');
 label('resetView','Karte zentrieren','Centre map');
+label('schieben','Karte verschieben','Pan map');
+label('messen','Abstand zwischen zwei Punkten messen','Measure between two points');
+label('stadtbild','Drehbares Stadtmodell','Rotatable city model');
+label('sondenbild','Ausschnitt aus Sicht der virtuellen Kamera','View from the virtual camera, cropped');
 label('back','Voriger Schritt','Previous step');
 label('expand','Große Ansicht','Expand view');
 function knopf(parent,html,fn){
@@ -48,41 +46,7 @@ const einheiten=[0,1,2].map(i=>{
   b.className='unit team'+i;
   return b;
 });
-function ort(node,[x,y]){
-  node.style.left=(x/12)+'%';
-  node.style.top=(y/8)+'%';
-}
-function karte(){
-  const map=el('map'),plane=el('plane');
-  const w=map.clientWidth,h=map.clientHeight;
-  const scale=Math.max(w/1200,h/800, Math.min(1.16,w/600)*zoom);
-  const [x,y]=s.fall.punkt;
-  const links=w/2-x*scale, oben=h/2-y*scale;
-  dx=Math.min(0,Math.max(w-1200*scale,links+dx))-links;
-  dy=Math.min(0,Math.max(h-800*scale,oben+dy))-oben;
-  plane.style.width=1200*scale+'px';
-  plane.style.height=800*scale+'px';
-  plane.style.transform='translate('+(links+dx)+'px,'+(oben+dy)+'px)';
-  el('zoomIn').disabled=zoom>=2.25;
-  el('zoomOut').disabled=zoom<=0.75;
-}
-function zentrieren(){dx=dy=0;zoom=1;karte()}
-el('zoomIn').onclick=()=>{zoom+=.25;karte()};
-el('zoomOut').onclick=()=>{zoom-=.25;karte()};
-el('resetView').onclick=zentrieren;
-el('spot').onclick=()=>{zentrieren();el('history').open=true;el('history').querySelector('summary').focus()};
-const map=el('map');
-new ResizeObserver(karte).observe(map);
-map.addEventListener('pointerdown',e=>{
-  if(e.target.closest('button')||e.button!==0||drag)return;
-  drag={id:e.pointerId,x:e.clientX-dx,y:e.clientY-dy};
-  map.setPointerCapture(e.pointerId);
-});
-map.addEventListener('pointermove',e=>{
-  if(!drag||drag.id!==e.pointerId)return;
-  dx=e.clientX-drag.x;dy=e.clientY-drag.y;karte();
-});
-map.addEventListener('lostpointercapture',()=>{drag=null});
+const tafel=kommandokarte();
 function gross(){
   const app=el('app'), expanded=app.classList.toggle('expanded');
   document.body.classList.toggle('big',expanded);
@@ -106,13 +70,9 @@ function wechsel(i, neu=false){
     b.title=r;
     b.setAttribute('aria-label',r);
     b.innerHTML=icon(k?symbole[i][k-1]:'funkturm')+'<b>'+r+'</b>';
-    ort(b,stationen[i][k]);
   });
-  ort(el('spot'),s.fall.punkt);ort(el('radius'),s.fall.punkt);
-  el('spot').innerHTML=icon(s.fall.symbol);
-  label('spot',s.fall.ort+' · Meldungen ansehen',s.fall.ort+' · View reports');
   el('history').open=false;
-  zentrieren();zeichnen();
+  tafel.neu();zeichnen();
 }
 function aktion(art,wert){
   pause();
@@ -211,15 +171,21 @@ function freigabe(bild){
     if(status==='angenommen')option('Zurückziehen','Withdraw','zurueck');
   }
 }
+function hatAlteFassung(s,bild,i){
+  const letzte=s.aktionen.findLast(a=>a.rolle===i&&a.art==='angenommen');
+  return !!letzte&&letzte.revision!==bild.revision&&
+    s.aktionen.findLast(a=>a.rolle===i&&a.revision===letzte.revision).art==='angenommen';
+}
 function zeichnen(){
   const {fall,schritt,rolle}=s;
+  zeige('vorgang',String(schritt+1).padStart(2,'0')+' / 06   ·   '+phasen[schritt]);
   const bild=Lage.sicht(fall,schritt);
   const ende=schritt===5;
   const neu=bild.journal.filter(m=>m.phase===schritt&&!m.kopie);
   zeige('caseID',fall.id);zeige('place',fall.ort);zeige('clock',fall.zeiten[schritt]);
   zeige('source',neu.map(m=>m.quelle).join(' + '));
   zeige('message',neu.map(m=>m.text).join(' '));
-  const vorher=s.fall.rollen.filter((r,i)=>s.aktionen.some(a=>a.rolle===i&&a.revision!==bild.revision&&a.art==='angenommen'));
+  const vorher=s.fall.rollen.filter((r,i)=>hatAlteFassung(s,bild,i));
   const vergleich=schritt===3?t('Erster Anruf · ','First call · ')+bild.journal[0].text
     : schritt===4&&vorher.length?t('Frühere Fassung angenommen · ','Earlier version accepted · ')+vorher.join(', '):'';
   el('compare').hidden=!vergleich;
@@ -231,8 +197,6 @@ function zeichnen(){
   el('after').hidden=!ende;
   el('back').disabled=schritt===0;el('next').disabled=ende;
   if(!timer)pause();
-  el('radius').classList.toggle('past',ende||(aktuelle===3&&schritt===4));
-  el('spot').classList.toggle('past',ende||(aktuelle===3&&schritt===4));
   einheiten.forEach((b,i)=>{
     b.hidden=ende||(i>0&&schritt<2);
     b.disabled=schritt===0;
@@ -243,6 +207,8 @@ function zeichnen(){
     if(i===schritt)b.setAttribute('aria-current','step');
     else b.removeAttribute('aria-current');
   });
+  tafel.zeige(bild);
+  zeichneSpuren(s,bild);
   freigabe(bild);
   verlauf(bild);
   if(ende){

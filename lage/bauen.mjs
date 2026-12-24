@@ -3,6 +3,8 @@ import {readFileSync as file, writeFileSync, mkdirSync} from 'node:fs';
 process.chdir(import.meta.dirname);
 const read = path => file(path,'utf8');
 const paths = {
+  mass:'m3 16 13-13 5 5-13 13zM7 12l2 2m1-5 3 3m0-6 2 2',
+  schieben:'M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m14-6 3 3-3 3M9 19l3 3 3-3',
   ton:'M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19',
   pfeil:'M4 12h16m-7-7 7 7-7 7', weiter:'m9 6 6 6-6 6', zurueck:'m15 6-6 6 6 6',
   extern:'M5 19 19 5M6 5h13v13', karte:'m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16',
@@ -95,8 +97,8 @@ if(en)document.title='${mil?'Military use · November':'November · AI architect
 </script>
 <style>
 @font-face{font-family:Inter;src:url(data:font/woff;base64,${file('../schrift/inter.woff').toString('base64')}) format('woff');font-display:swap}
-${read('seite.css').replace('@stadt@',()=>mil?'':file('stadt.svg').toString('base64'))}
-${mil?'':read('licht.css').replace('@fluss@',()=>file('fluss.jpg').toString('base64'))+'\n'+read('../brand/szene.css')+'\n'+read('november.css').replace(/@(human|rescue)@/g,(_,name)=>file(name+'.jpg').toString('base64'))}
+${read('seite.css')}
+${mil?'':read('licht.css').replace('@fluss@',()=>file('fluss.jpg').toString('base64'))+'\n'+read('../brand/szene.css')+'\n'+read('karte.css')+'\n'+read('spuren.css')+'\n'+read('november.css').replace(/@(human|rescue)@/g,(_,name)=>file(name+'.jpg').toString('base64'))}
 </style>
 </head>
 <body${mil?' class="mil"':''}>
@@ -133,7 +135,7 @@ ${mil?'':read('linien.js')}
 ${read('avatar.js')}
 ${mil?'':read('einstieg.js')}
 ${mil?'':'const funk=t('+JSON.stringify(hoerproben('de'))+','+JSON.stringify(hoerproben('en'))+');'}
-${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('ansicht.js')+'\n'+read('stimme.js')+'\n'+read('../brand/raster.js')+'\n'+read('../brand/punktwolke.js')+'\n'+read('../brand/projektion.js')+'\n'+read('../brand/raum.js')+'\n'+read('../brand/szene.js')}
+${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('stadt.js')+'\n'+read('sichtfeld.js')+'\n'+read('karte.js')+'\n'+read('spuren.js')+'\n'+read('ansicht.js')+'\n'+read('stimme.js')+'\n'+read('../brand/raster.js')+'\n'+read('../brand/punktwolke.js')+'\n'+read('../brand/projektion.js')+'\n'+read('../brand/raum.js')+'\n'+read('../brand/szene.js')}
 </script>
 <script type="text/plain" id="lizenz">${read('../schrift/inter.txt')}</script>
 </body></html>`;

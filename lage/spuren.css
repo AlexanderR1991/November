@@ -1,0 +1,43 @@
+#spuren{
+  --spur-orange:#ff9358;--spur-eis:#94e5ee;
+  display:grid;grid-template-columns:auto minmax(0,1.15fr) minmax(0,1fr);
+  align-items:center;gap:clamp(12px,1.8vw,32px);padding:8px clamp(14px,1.7vw,28px);
+  background:#11161a;color:#c0ccd1;border-top:1px solid var(--line)
+}
+.spur-menge,.spur-text strong{
+  font:500 11px/1.45 var(--mono);letter-spacing:.085em;text-transform:uppercase
+}
+.spur-menge strong{display:block;color:var(--spur-orange);font:500 21px/1.4 var(--mono);letter-spacing:0}
+.spur-text strong{display:block;color:#f1f5f7;overflow-wrap:anywhere}
+.spur-text p{margin:4px 0 0;color:#bdc9ce;font-size:13px;line-height:1.45}
+.spur-netz{position:relative;height:80px}
+.spur-netz svg{width:100%;height:100%;fill:none}
+.spur-netz path{vector-effect:non-scaling-stroke}
+.spur-achse{stroke:#768992;stroke-dasharray:1.5 4;opacity:.7}
+.spur-ast{stroke:var(--spur-orange);stroke-opacity:.8}
+.spur-alt .spur-ast{stroke:#9ca8af;stroke-dasharray:3 3}
+#spuren button{
+  --tinte:#afbac0;position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;
+  height:34px;width:min(36px,14%);border-radius:50%;font:600 12px/1 var(--mono);color:var(--tinte)
+}
+#spuren .spur-anruf{--tinte:var(--spur-orange)}
+#spuren .spur-befund{--tinte:var(--spur-eis)}
+#spuren button.spur-alt{--tinte:#a8b2ba;text-decoration:line-through}
+#spuren button span{
+  display:grid;place-items:center;background:#11161a;border:1px solid currentColor;
+  width:24px;height:24px;border-radius:50%
+}
+#spuren button:is(:hover,:focus-visible,[aria-pressed=true]) span{
+  border-color:var(--tinte);background:var(--tinte);color:#10161a;box-shadow:0 0 12px #aee4fc35
+}
+#spuren button:focus-visible{outline-offset:-1px}
+@media(max-width:810px){
+  #spuren{grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:8px 14px 14px}
+  .spur-text{grid-column:1/-1}
+}
+@media(max-width:420px){
+  #spuren{gap:4px 8px;padding-inline:9px}
+  .spur-menge{font-size:10px;letter-spacing:0}
+  .spur-menge strong{font-size:17px}
+  #spuren button span{width:22px;height:22px;font-size:11px}
+}
