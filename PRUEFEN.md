@@ -70,7 +70,7 @@ Zur Brandvision auf der Startseite gehört eine Gegenprobe. Wechsle bei 00:08 zw
 
 Die [Sprachausgabe](lage/stimme.js) startet nur auf Wunsch. Der Browser spielt in jeder Sprache alle neun [Hörproben](lage/funk/README.md) an, vergleicht den sichtbaren Wortlaut und die ausgewählte Aufnahme und springt ans Ende, um die Rückkehr zur Ruhetaste zu prüfen. Spiele bei 00:08 den Ton ab und wähle während der Ansage „Korrektur einspielen“. Die alte Aufnahme muss sofort abbrechen. Auch Escape beendet die Wiedergabe. Die Oberfläche bleibt ohne Ton lesbar.
 
-Eine wählbare Gerätestimme muss als lokal gemeldet sein und zur Seitensprache passen. Die Wahl gilt bis zum Neuladen. Der Test prüft mit simulierten Stimmen Satzfolge, Pausen, Sprecherwechsel und Abbruch. Nur eine Hörprobe kann zeigen, ob „acht Sekunden“ verständlich ist oder ob der Funkklang einzelne Wörter verschluckt.
+Eine wählbare Gerätestimme muss als lokal gemeldet sein und zur Seitensprache passen. Die Wahl gilt bis zum Neuladen. Der Test prüft mit simulierten Stimmen Satzfolge, Pausen, Stimmwahl und Abbruch. Höre die neun Aufnahmen pro Sprache an. November spricht auch die Meldungen der Einsatzleitung selbst. Bleiben die Quelle, „acht Sekunden“ und die Rücknahme der Zuordnung beim ersten Hören verständlich?
 
 ## Architektur und Kosten
 

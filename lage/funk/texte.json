@@ -8,39 +8,39 @@
     "en": "I see someone! Two floors up, middle window. One hand raised."
   },
   "drohne": {
-    "de": "Fenster B. Auf dem Drohnenbild sehe ich niemanden.",
-    "en": "Window B. I can’t see anyone in the drone image."
+    "de": "Die Einsatzleitung vermutet Fenster B. Im Drohnenbild verdeckt Rauch die Hand.",
+    "en": "Command suspects window B. Smoke hides the hand in the drone footage."
   },
   "visier": {
-    "de": "Fenster B. Person vor acht Sekunden gesehen. Position unklar.",
-    "en": "Window B. Last seen eight seconds ago. Current position unknown."
+    "de": "Fenster B unbestätigt. Vor acht Sekunden hatte ich die Hand im Bild.",
+    "en": "Window B unconfirmed. I last saw the hand eight seconds ago."
   },
   "korrektur": {
-    "de": "Moment. Ich bin mir beim Fenster nicht mehr sicher.",
-    "en": "Correction. I’m no longer sure which window it was."
+    "de": "Korrektur der Einsatzleitung. Zuordnung zu Fenster B zurückgezogen. Trupp zwei ist offline.",
+    "en": "Correction from command. The match to window B has been withdrawn. Crew two is offline."
   },
   "brand": {
-    "de": "Alle Gäste draußen. Wer hat die Nachtschicht der Wäscherei gesehen?",
-    "en": "All guests are outside. Has anyone seen the laundry night crew?"
+    "de": "Die Gästeliste stimmt. Mir fehlt die Nachtschicht. Wer hat die Leute aus der Wäscherei gesehen?",
+    "en": "The guest list checks out. I’m missing the night shift. Has anyone seen the laundry crew?"
   },
   "polizei": {
-    "de": "Ihre Familie soll wissen, dass sie lebt. Ihre Adresse möchte sie für sich behalten.",
-    "en": "She’s alive. She wants her family to know. She wants her address kept private."
+    "de": "Ich hab noch mal hingehört. Ihr Vater soll wissen, dass sie lebt. Die Adresse soll er nicht erfahren.",
+    "en": "I listened again. She wants her father to know she’s alive. She doesn’t want him to have her address."
   },
   "thw": {
-    "de": "Der Sammelplatz liegt laut Hochwasserplan auf einer Rückhaltefläche.",
-    "en": "The flood plan puts the meeting point in a flood storage area."
+    "de": "Ich hab beide Karten verglichen. Euer Sammelplatz liegt mitten in der Rückhaltefläche West.",
+    "en": "I checked both maps. Your assembly point is right in the middle of the western flood storage area."
   },
   "rettung": {
-    "de": "Acht Uhr zehn. Da hat seine Tochter es bemerkt. Beginn unklar.",
-    "en": "Eight ten. That’s when his daughter noticed. Onset unknown."
+    "de": "Moment. Acht Uhr zehn kam die Tochter rein. Da sprach er schon so. Der Beginn ist offen.",
+    "en": "Wait. His daughter got there at eight ten. His speech had already changed. Onset unknown."
   },
   "berg": {
-    "de": "Das ist sein Handy. Sein Begleiter sagt, er hat beide Telefone bei sich.",
-    "en": "That dot is his phone. His companion says he’s carrying both phones."
+    "de": "Ja, der Punkt bewegt sich. Aber sein Begleiter sagt, er hat beide Handys.",
+    "en": "Yes, the dot’s moving. But his hiking partner says he’s carrying both phones."
   },
   "see": {
-    "de": "Drei gerettet. Einer sagt, er kam vom Nachbarboot. Sind alle von der Yacht erfasst?",
-    "en": "Three rescued. One says he came from the other boat. Is everyone from the yacht accounted for?"
+    "de": "Die Zahl stimmt. Die Besatzung vielleicht nicht. Einer sagt, er kam vom Nachbarboot.",
+    "en": "The numbers match. The crew might not. One says he came from the other boat."
   }
 }
