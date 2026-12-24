@@ -1225,6 +1225,149 @@ html:has(#visierRahmen[open]){overflow:hidden}
 }
 
 
+.lageKopf{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 34px;flex-wrap:wrap}
+.lageKopf .lead{margin:0;max-width:740px}
+.lageKopf .minor{font-size:14px;min-height:32px;gap:7px;border-bottom:1px solid #989e9f}
+.lageKopf .i{transform:rotate(90deg)}
+#map #modusSpiel{display:flex;align-items:center;gap:7px;border-left:1px solid #4d6068;color:#b1eef5}
+#map #modusSpiel:is([aria-pressed=true],:hover){background:#173238;color:#c5f9ff}
+#map[data-modus=spiel] #stadtbild{cursor:crosshair;touch-action:none}
+#map[data-modus=spiel] #stadtbild:active{cursor:grabbing}
+#plusB{position:absolute;z-index:3;bottom:15px;left:15px;pointer-events:none;display:flex;align-items:center;gap:9px;color:var(--eis);background:#091217ec;border-left:2px solid currentColor;padding:7px 10px;font:12px var(--mono);letter-spacing:.03em;text-transform:uppercase}
+#plusB strong{font:500 19px/1 var(--mono)}
+#map[data-modus=spiel] .mapInfo,#blickspiel:not([hidden])~.side{display:none}
+#blickspiel{padding:18px 20px;min-height:100%;background:linear-gradient(150deg,#14252b,#10181d 56%);--a:#ffa470;--b:#89f1fc;--ab:#fff;--aus:#8f9daa}
+#blickspiel .sonde-kopf strong{font-size:17px;letter-spacing:-.03em;color:white}
+#blickspiel p{margin:5px 0 11px;font-size:13px;color:#cbd5da;line-height:1.42}
+#blickspiel p:last-of-type{margin:10px 0 8px;font-size:12px;color:#b6c1ca}
+.paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:12px}
+.paar>div{height:clamp(94px,7vw,138px);position:relative;background:#0b0f14}
+.paar canvas{width:100%;height:100%;object-fit:cover}
+.paar>div:first-child canvas{filter:grayscale(1) sepia(.75) saturate(1.75) hue-rotate(-19deg)}
+.paar span{position:absolute;left:4px;bottom:4px;font:11px/1.2 var(--mono);color:var(--b);background:#070e12e8;padding:3px 4px;white-space:nowrap}
+.paar #markeA{color:var(--a)}
+#blickspiel .sichtwert{color:white;letter-spacing:.035em}
+.verteilung{display:flex;gap:0;height:5px;margin:6px 0;background:#384552}
+#nurABalken{background:var(--a)}
+#nurBBalken{background:var(--b)}
+#beideBalken{background:var(--ab)}
+.vergleich{display:grid;grid-template-columns:repeat(4,1fr);margin:7px 0 12px;color:white;font:11px/1.5 var(--mono)}
+.vergleich span:first-child{color:var(--a)}
+.vergleich span:nth-child(3){color:var(--b)}
+.vergleich span:last-child{text-align:right;color:#b9c3cf}
+.vergleich b{display:block;font:500 13px/1.4 var(--mono)}
+#blickspiel label{display:grid;grid-template-columns:66px 1fr 40px;align-items:center;font-size:13px;gap:6px;color:#edf4f6}
+#blickspiel label span{font:13px var(--mono);color:var(--b);text-align:right}
+#blickspiel input{width:100%;min-width:0;height:29px;accent-color:var(--b);margin:0;cursor:ew-resize}
+.versuch{margin-top:9px;display:grid;grid-template-columns:auto auto 1fr;gap:5px}
+.versuch button{font-size:12px;padding:7px 6px;border:1px solid #43505a;min-height:35px}
+.versuch #bester{background:#1b3035;color:var(--b);border-color:#42666e}
+.versuch #bester b{font:12px var(--mono);white-space:nowrap}
+.versuch button:is(:hover,:focus-visible),.versuch #bester:hover{background:#a1edf8;color:#11171a}
+#blickspiel .line{min-height:28px;padding:4px 0;border:none;color:white}
+@media(min-width:811px) and (max-width:1380px){
+  #blickspiel{padding:13px 15px}
+  .paar>div{height:88px}
+  #blickspiel :is(.paar,p,.vergleich){margin-bottom:7px}
+}
+@media(max-width:810px){
+  #blickspiel{padding:14px}
+  .paar>div{height:clamp(100px,31vw,172px)}
+}
+@container(max-width:480px){
+  #map .kartenart button{font-size:12px;padding:8px}
+  #map #modusSpiel{gap:4px}
+  #map #modusSpiel svg{width:20px}
+  #map .mapCtrls{top:57px}
+  #plusB{bottom:9px;left:9px;font-size:10px}
+  #plusB strong{font-size:15px}
+}
+@container(max-width:385px){
+  #map .kartenart{left:10px;transform:none}
+  #map .kartenart button{font-size:11.5px;padding:8px 7px}
+  #map #modusSpiel svg{display:none}
+  #map #nord{right:12px;top:56px}
+}
+
+
+#geodaten{border-top:1px solid var(--line);padding-block:clamp(48px,5vw,94px);scroll-margin-top:28px}
+#geoTitel{font-weight:600;letter-spacing:-.043em}
+.geoVorspann,.geoSchluss,.geoKopf{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap}
+.geoVorspann{margin-bottom:30px}
+.geoVorspann p,.geoPilot>p{max-width:785px;font-size:clamp(15px,1.15vw,18px)}
+#geodaten .minor{gap:9px;min-height:44px;font-size:14px}
+#geoDruck{border:1px solid #939b9e;padding:9px 16px}
+.geoModell{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(28px,5vw,110px);align-items:center}
+.geoModell figure{margin:0;position:relative;display:grid;align-content:center;min-height:100%;isolation:isolate;padding:42px 10px 34px;background:radial-gradient(ellipse at 42% 60%,#1d3039,#0d1318 80%);color:#e0e9ec}
+.geoModell figure:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#89aeb136 1px,transparent 1px) 0 0/24px 24px}
+.geoKopf,.geoModell figcaption{position:absolute;left:20px;right:20px;font:11px/1.45 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+.geoKopf{top:16px}
+#geoNr{color:#ff9e65}
+.geoModell figcaption{bottom:13px;font-size:10px;color:#b8c5c9}
+#geoSchema{display:block;width:100%;max-height:455px;overflow:visible}
+#geoSchema [data-lage]{opacity:.56;cursor:pointer;transition:opacity .28s,transform .28s}
+#geoSchema [data-lage]:is(.aktiv,:hover){opacity:1;transform:translateY(-7px)}
+.geoListe{border-top:1px solid #aeb5b6;min-height:396px}
+.geoListe article{border-bottom:1px solid #b9bfc1}
+.geoListe button{display:flex;align-items:center;gap:clamp(10px,1.45vw,22px);width:100%;text-align:left;padding-block:20px;min-height:61px;font:550 clamp(16px,1.42vw,23px)/1.25 Inter,Arial,sans-serif;letter-spacing:-.035em}
+.geoListe button i{font:13px var(--mono);color:#505c61}
+.geoListe button[aria-expanded=true] i{color:#b64311}
+.geoListe button:after{content:'+';font:22px/1 var(--mono);margin-left:auto}
+.geoListe button[aria-expanded=true]:after{content:'−';color:#b64311}
+.geoListe article>div{padding:0 12px 22px calc(16px + clamp(10px,1.45vw,22px))}
+.geoListe p,.geoRechte p,.geoPilot li{font-size:clamp(14px,1.02vw,16px);line-height:1.6}
+.geoListe article>div>div{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
+#geodaten a{display:inline;color:var(--fg);text-decoration:underline;text-decoration-color:#8f999c;text-underline-offset:3px}
+#geodaten a:hover{color:#a7350b;text-decoration-color:currentColor}
+#geodaten a .i{height:13px;width:13px;display:inline;vertical-align:-1px}
+.geoListe a{font-size:14px}
+.geoRechte{margin:28px auto clamp(35px,4.6vw,80px);display:grid;grid-template-columns:1fr 2.85fr;gap:18px 32px}
+.geoRechte h3{font-size:clamp(19px,1.4vw,25px);font-weight:550;line-height:1.3}
+.geoRechte p+p{margin-top:9px}
+.geoPilot{padding-top:clamp(28px,3vw,54px);border-top:1px solid #aab3b4}
+.geoPilot h3{font-size:clamp(25px,2.4vw,39px);margin:13px 0;font-weight:550}
+.geoPilot ol{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.8vw,72px);padding:0;margin:30px 0 22px;list-style:none;counter-reset:pilot}
+.geoPilot li{color:var(--muted);border-top:1px solid #aeb4b6;padding-top:16px;counter-increment:pilot}
+.geoPilot li b{display:block;font-weight:550;color:var(--fg);font-size:18px;margin-bottom:7px;letter-spacing:-.02em}
+.geoPilot li b:before{content:'0' counter(pilot);font:13px var(--mono);color:#ad3b0a;margin-right:14px}
+.geoSchluss{border-top:1px solid #aeb4b6;padding-top:14px}
+.geoSchluss>span{font-size:13px;color:var(--muted);line-height:1.55;max-width:500px}
+@media(max-width:900px){
+  .geoModell,.geoRechte{grid-template-columns:1fr}
+  .geoModell{gap:16px}
+  #geoSchema{max-height:350px}
+  .geoListe button{padding-block:14px;min-height:51px}
+  .geoListe article>div{padding:0 0 18px}
+  .geoRechte{margin-top:22px;gap:8px}
+  .geoPilot ol{grid-template-columns:1fr;gap:18px}
+  .geoPilot li{padding-top:12px}
+  .geoVorspann{margin-bottom:20px}
+  .geoKopf,.geoModell figcaption{left:12px;right:12px;font-size:10px}
+  .geoModell figcaption{font-size:9px;letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){#geoSchema [data-lage]{transition:none}}
+.geoQuelle{display:none}
+@media print{
+  body.kurzvorlage{background:white;color:black;--fg:black;--muted:#222}
+  .kurzvorlage :is(header,footer,.skip,main>:not(#geodaten),#geodaten .minor,.geoModell figure,#geodaten .i),.kurzvorlage .geoListe button:after{display:none!important}
+  .kurzvorlage .geoQuelle{display:block;font:9pt var(--mono);border-top:1px solid #999;padding-top:5pt;margin-top:8pt}
+  .kurzvorlage .geoSchluss>span{max-width:none}
+  .kurzvorlage #geodaten{padding:0;width:100%;margin:0;border:none}
+  .kurzvorlage #geoTitel{font-size:21pt;margin:6pt 0}
+  .kurzvorlage #geodaten :is(.eyebrow,p,li,a,.geoSchluss>span){font-size:9.5pt;line-height:1.32}
+  .kurzvorlage .geoVorspann{margin-bottom:9pt}
+  .kurzvorlage .geoModell,.kurzvorlage .geoRechte{display:block;margin:0}
+  .kurzvorlage .geoListe{min-height:0}
+  .kurzvorlage .geoListe article>div{display:block!important;padding:0 0 5pt}
+  .kurzvorlage .geoListe article>div>div{margin:2pt 0 0}
+  .kurzvorlage .geoListe button,.kurzvorlage .geoPilot li b{min-height:0;font-size:11pt;padding:4pt 0 2pt;margin:0}
+  .kurzvorlage .geoRechte h3,.kurzvorlage .geoPilot h3{font-size:13pt;margin:7pt 0 3pt}
+  .kurzvorlage .geoPilot{margin-top:9pt;padding-top:8pt}
+  .kurzvorlage .geoPilot ol{display:block;margin:4pt 0}
+  .kurzvorlage .geoPilot li{padding:0;border:none}
+  .kurzvorlage .geoRechte p+p,.kurzvorlage .geoSchluss{margin-top:4pt;padding-top:2pt}
+}
+
 #spuren{
   --spur-orange:#ff9358;--spur-eis:#94e5ee;
   display:grid;grid-template-columns:auto minmax(0,1.15fr) minmax(0,1fr);
@@ -1863,7 +2006,10 @@ html:has(#visierRahmen[open]){overflow:hidden}
 <section class="wrap demo">
   <div id="lage" class="eyebrow"><span data-en="Incident simulation · 3D">Einsatzsimulation · 3D</span></div>
   <h2><span data-en="The incident commander’s map">Die Lagekarte der Einsatzleitung</span></h2>
-  <p class="lead"><span data-en="What can the caller see? Change the viewing angle, trace a report back to its source and decide who needs an update.">Was sieht die Person am anderen Ende der Leitung? Wechsle den Blickwinkel, verfolge den Weg einer Meldung und entscheide, wer eine Korrektur braucht.</span></p>
+  <div class="lageKopf" id="sichtspiel">
+    <p class="lead"><span data-en="Where can a second camera see more? Drag it around the scene in the view challenge. Then trace a report and decide who needs an update.">Wo sieht eine zweite Kamera mehr? Zieh sie im Sichtspiel um den Einsatzort. Verfolge dann den Weg einer Meldung und entscheide, wer eine Korrektur braucht.</span></p>
+    <a class="minor" href="#geodaten"><span data-en="For public agencies · Open geodata">Für Behörden · Offene Geodaten</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></a>
+  </div>
   <noscript><span data-en="This exercise needs JavaScript. You can read the entire paper without it.">Die Übung benötigt JavaScript. Alle Kapitel des Visionspapiers sind ohne JavaScript lesbar.</span></noscript>
   <div id="app">
     <div id="cases"></div>
@@ -1884,6 +2030,7 @@ html:has(#visierRahmen[open]){overflow:hidden}
             <button id="modusRaum">3D</button>
             <button id="modusPlan"><span data-en="Plan">Plan</span></button>
             <button id="modusSicht"><span data-en="Sight lines">Sichtprobe</span></button>
+            <button id="modusSpiel" aria-controls="blickspiel"><svg viewBox="0 0 32 22" width="27" height="19" aria-hidden="true"><circle cx="11" cy="11" r="9" stroke="#ff975f" fill="#ff975f38"/><circle cx="21" cy="11" r="9" stroke="#81efff" fill="#81efff5a"/></svg><span data-en="View challenge">Sichtspiel</span></button>
           </div>
           <div class="mapCtrls">
             <button id="zoomIn"><svg aria-hidden="true" class="i"><use href="#nv-zoom"/></svg></button><button id="zoomOut"><svg aria-hidden="true" class="i"><use href="#nv-minus"/></svg></button>
@@ -1894,9 +2041,30 @@ html:has(#visierRahmen[open]){overflow:hidden}
           <span id="nord" class="north" aria-hidden="true">N</span>
           <div class="mapInfo"><span class="led"></span> <span data-en="Simulation">Simulation</span></div>
           <span id="massstab"></span><span id="bildhilfe"></span>
+          <div id="plusB" hidden><span><span data-en="B only">Nur B</span></span> <strong id="gewinn"></strong></div>
           <div id="messprobe" hidden><output id="strecke"></output></div>
         </div>
         <div class="karte-rechts">
+          <div id="blickspiel" hidden>
+            <div class="sonde-kopf"><strong><span data-en="What can B add?">Was sieht B zusätzlich?</span></strong><span id="kreiswert"></span></div>
+            <p><span data-en="Drag B around the ring. Find the angle that reveals the most new points.">Zieh B um den Kreis. Finde den Blick, der die meisten neuen Punkte zeigt.</span></p>
+            <div class="paar" aria-hidden="true">
+              <div><canvas id="kameraA" width="513" height="513"></canvas><span id="markeA"></span></div>
+              <div><canvas id="kameraB" width="513" height="513"></canvas><span id="markeB"></span></div>
+            </div>
+            <div class="sichtwert"><span data-en="Visible in circle">Sichtbar im Kreis</span> <output id="sichtSumme"></output></div>
+            <div class="verteilung" aria-hidden="true"><i id="nurABalken"></i><i id="beideBalken"></i><i id="nurBBalken"></i><i id="offenBalken"></i></div>
+            <div class="vergleich">
+              <span><span data-en="A only">Nur A</span><b id="nurA"></b></span><span><span data-en="Both">Beide</span><b id="beide"></b></span>
+              <span><span data-en="B only">Nur B</span><b id="nurB"></b></span><span><span data-en="Unseen">Verdeckt</span><b id="offen"></b></span>
+            </div>
+            <label><span data-en="B angle">Winkel B</span> <input id="bWinkel" type="range" min="0" max="359" step="1"><span id="bGrad"></span></label>
+            <label><span data-en="B height">Höhe B</span> <input id="bHoehe" type="range" min="40" max="82" step="1"><span id="bMeter"></span></label>
+            <div class="versuch"><button id="deckung">B = A</button><button id="gegenblick"><span data-en="Opposite">Gegenseite</span></button>
+              <button id="bester"><span data-en="Best">Bestwert</span> <b id="bestwert"></b></button></div>
+            <p><span data-en="The count favours densely sampled roofs. Even bright points may be hidden in real life.">Gezählt werden Modellpunkte. Dichte Dächer zählen stärker. Auch eine helle Stelle kann vor Ort verdeckt sein.</span></p>
+            <button id="spielEnde" class="line"><svg aria-hidden="true" class="i"><use href="#nv-zurueck"/></svg> <span data-en="Back to report">Zur Meldung</span></button>
+          </div>
           <div id="sichtprobe" hidden>
             <div class="sonde-kopf"><label for="flug"><span data-en="Virtual camera">Virtuelle Kamera</span></label><strong id="flughoehe"></strong></div>
             <div class="kameraausschnitt">
@@ -1950,6 +2118,9 @@ html:has(#visierRahmen[open]){overflow:hidden}
   <details id="kartenMathe">
     <summary><span data-en="How does the map work?">Wie rechnet die Karte?</span></summary>
     <div>
+      <article><h3><span data-en="Two cameras, one point">Zwei Kameras, ein Punkt</span></h3>
+        <p><span data-en="Choose B = A in the view challenge. The gain is zero. Switch sides. Cyan marks points only B sees. White marks shared points. Orange belongs to A alone. The ticks on the ring trace your attempts. Each camera checks depth in its own image. Both counts use the same circle.">Drücke im Sichtspiel B = A. Der Zugewinn ist null. Wechsle die Seite. Türkis leuchtet, was B allein sieht. Weiß bleibt, was beide sehen. Orange gehört A allein. Die kleinen Striche am Ring zeigen deine Versuche. Jede Kamera prüft die Tiefe im eigenen Bild, dann zählen wir im selben Kreis.</span></p>
+        <p class="formel">|A ∪ B| = |A| + |B ∖ A|</p></article>
       <article><h3><span data-en="Two viewpoints">Zwei Blickwinkel</span></h3>
         <p><span data-en="Open Sight lines and move the camera from the ground into the air. Now rotate just the map. The same points stay blue. Each of the 513 × 513 pixels uses the nearest depth with a 30 cm tolerance. The preview shows a crop. The count compares visible points with all points in the field of view. Densely sampled surfaces carry more weight.">Öffne die Sichtprobe und bewege die Kamera vom Boden in die Luft. Drehe dann nur die Karte. Die hellblauen Punkte bleiben dieselben. Für jedes der 513 × 513 Bildfelder zählt die kleinste Tiefe mit 30 cm Spielraum. Die Vorschau zeigt einen Ausschnitt. Die Zahl vergleicht sichtbare Punkte mit allen Punkten im Bildfeld. Dicht abgetastete Flächen wiegen stärker.</span></p></article>
       <article><h3><span data-en="A fixed distance">Eine feste Strecke</span></h3>
@@ -2016,6 +2187,111 @@ html:has(#visierRahmen[open]){overflow:hidden}
     </div>
   </details>
 </section>
+<section id="geodaten" aria-labelledby="geoTitel" class="wrap">
+  <div class="eyebrow"><span data-en="November · For public agencies · Saxony example">November · Für Behörden · Beispiel Sachsen</span></div>
+  <h2 id="geoTitel"><span data-en="An incident map built from public geodata">Eine Lagekarte aus öffentlichen Geodaten</span></h2>
+  <div class="geoVorspann">
+    <p><span data-en="A footbridge and a road lead to River Meadow. “We got through,” a group reports. Could a vehicle get through too? Four map layers help narrow down the follow-up question.">Ein Steg und eine Straße führen zur Uferwiese. „Wir sind durchgekommen“, meldet eine Gruppe. Gilt das auch für ein Fahrzeug? Vier Kartenebenen helfen, die Rückfrage zu präzisieren.</span></p>
+    <button id="geoDruck" class="minor" hidden><svg aria-hidden="true" class="i"><use href="#nv-papier"/></svg> <span data-en="Print briefing">Kurzvorlage drucken</span></button>
+  </div>
+  <div class="geoModell">
+    <figure>
+      <div class="geoKopf"><span>NOVEMBER &nbsp; / &nbsp; <span data-en="Layers">Schichten</span></span><span id="geoNr">01 – 04</span></div>
+      <svg xmlns="http://www.w3.org/2000/svg" id="geoSchema" viewBox="0 0 520 410" aria-hidden="true">
+<defs>
+<linearGradient id="geo-base" x2="0" y2="1"><stop stop-color="#111b21"/><stop offset="1" stop-color="#233642"/></linearGradient>
+<linearGradient id="geo-water" x2="0" y2="1"><stop stop-color="#216d88"/><stop offset="1" stop-color="#52c1cf"/></linearGradient>
+<pattern id="geo-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".65" fill="#607780"/></pattern>
+<pattern id="geo-field" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M1 0v10m3-10v10m4-10v10" stroke="#799386" stroke-width="1.3"/><path d="M0 5H14" stroke="#384945" stroke-width=".8"/></pattern>
+<pattern id="geo-hatch" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><path d="M1 0v6" stroke="#65cada" stroke-width="1"/></pattern>
+<g id="geo-grove" stroke="#1b2c2d" stroke-width=".6"><path d="M-5 0Q-5-7 0-5T6 0Q6 6 0 5T-5 0" fill="#263e3c"/><circle cx="-2" cy="1" r="3" fill="#547063"/><circle cx="1" cy="-2" r="3.5" fill="#3c5950"/><circle cx="3" cy="2" r="2.6" fill="#71907a"/></g>
+<path d="M0 0L200 40 0 80 -200 40Z" id="geo-plane"/>
+<path d="M81 0C115 56 53 131 90 200H119C82 131 144 56 110 0Z" id="geo-river"/>
+<path d="M65 0C90 49 67 70 56 97S45 163 64 200H139C119 148 132 131 148 96L142 89Q126 73 140 51T132 0Z" id="geo-corridor"/>
+<path d="M31 0v200M65 0v200M136 0v200M169 0v200M0 51H65M136 51H200M0 155H65M136 155H200M0 104H200" id="geo-roads"/>
+<path d="M0 27H65M136 27H200M0 81H65M136 81H200M0 130H65M136 130H200M0 181H65M136 181H200" id="geo-secondary"/>
+<path d="M8,7h14v21h-14ZM5,29h21v13h-21ZM5,62h21v13h-21ZM7,81h21v13h-21ZM40,59h14v21h-14ZM37,81h21v13h-21ZM5,116h21v13h-21ZM7,135h21v13h-21ZM142,6h21v13h-21ZM40,113h14v21h-14ZM5,162h21v13h-21ZM37,135h21v13h-21ZM148,28h21v13h-21ZM178,7h14v21h-14ZM11,180h21v13h-21ZM37,162h21v13h-21ZM175,29h21v13h-21ZM39,179h21v13h-21ZM175,62h21v13h-21ZM145,113h14v21h-14ZM177,81h21v13h-21ZM142,135h21v13h-21ZM178,113h14v21h-14ZM142,162h21v13h-21ZM175,135h21v13h-21ZM144,179h21v13h-21Z" id="geo-buildings"/>
+<g id="geo-bridge" fill="none"><path d="M65 104H136" stroke="#15212b" stroke-width="14"/><path d="M65 104H136" stroke="#88969d" stroke-width="9"/><path d="M65 98H136M65 110H136" stroke="#dcecf2" stroke-width="1.4"/><path d="M65 104H136" stroke="#10161a" stroke-dasharray="5 3" stroke-width="1.5"/></g>
+<g id="geo-streets" fill="none" stroke="#738791"><use href="#geo-secondary" stroke-width="2" opacity=".45"/><use href="#geo-roads" stroke-width="6"/><use href="#geo-roads" stroke="#18242c" stroke-width="4"/></g>
+<g id="geo-low" stroke="#bcd1da" stroke-width=".58" stroke-linejoin="round"><path d="M-13 2.6L8 6.8v-7l-21-4.2Z" fill="#233440"/><path d="M8 6.8L21 4.2v-7l-6.5-1.7L8 -0.2Z" fill="#42535e"/><g transform="translate(0 -7)"><path d="M-13 2.6L8 6.8 14.5 2.5 -6.5 -1.7Z" fill="#506470"/><path d="M-6.5 -1.7L14.5 2.5 21 4.2 0 0Z" fill="#364550"/></g><path d="M-11 0l17 3.4m4 0l9-1.8" stroke-width="1.25" fill="none" stroke-dasharray="2 2" opacity=".8"/></g>
+<g id="geo-high" stroke="#bcd1da" stroke-width=".58" stroke-linejoin="round"><path d="M-13 2.6L8 6.8v-12l-21-4.2Z" fill="#233440"/><path d="M8 6.8L21 4.2v-12l-6.5-2.7L8 -5.2Z" fill="#42535e"/><g transform="translate(0 -12)"><path d="M-13 2.6L8 6.8 14.5 1.5 -6.5 -2.7Z" fill="#7b8d97"/><path d="M-6.5 -2.7L14.5 1.5 21 4.2 0 0Z" fill="#364550"/></g><path d="M-11 0l17 3.4m4 0l9-1.8M-11-3l17 3.4m4 0l9-1.8M-11-6l17 3.4m4 0l9-1.8" stroke-width="1.25" fill="none" stroke-dasharray="2 2" opacity=".8"/></g>
+<g id="geo-rev"><use href="#geo-high" transform="scale(-1 1)"/></g>
+</defs>
+<rect width="520" height="410" fill="#10161a"/>
+<rect width="520" height="410" fill="url(#geo-dots)" opacity=".42"/>
+<path d="M28 52V343M428 52V340" stroke="#576a76" stroke-dasharray="2 4" stroke-width=".85"/>
+<g data-lage="1"><g transform="translate(228 310)">
+<path d="M-200,33.4 -190,36.8 -180,37.6 -170,37.5 -160,38.7 -150,42.7 -140,47.6 -130,50.9 -120,53.1 -110,56.3 -100,61 -90,64 -80,64.4 -70,63.4 -60,64.1 -50,65.3 -40,65.3 -30,64.5 -20,66.2 -10,70.6 0,75.7 L0 88 -200 48ZM200,30.3 190,34.2 180,38 170,41.3 160,43.8 150,45.4 140,46.2 130,46.3 120,46 110,45.9 100,46.3 90,47.5 80,49.8 70,53 60,57.1 50,61.6 40,66 30,69.9 20,73 10,74.9 0,75.7 L0 88 200 48Z" fill="#1a2a34" stroke="#647581" stroke-width=".75"/><path d="M-200,33.4L-200,48M200,30.3L200,48 M-190,36.8L-190,50M190,34.2L190,50 M-180,37.6L-180,52M180,38L180,52 M-170,37.5L-170,54M170,41.3L170,54 M-160,38.7L-160,56M160,43.8L160,56 M-150,42.7L-150,58M150,45.4L150,58 M-140,47.6L-140,60M140,46.2L140,60 M-130,50.9L-130,62M130,46.3L130,62 M-120,53.1L-120,64M120,46L120,64 M-110,56.3L-110,66M110,45.9L110,66 M-100,61L-100,68M100,46.3L100,68 M-90,64L-90,70M90,47.5L90,70 M-80,64.4L-80,72M80,49.8L80,72 M-70,63.4L-70,74M70,53L70,74 M-60,64.1L-60,76M60,57.1L60,76 M-50,65.3L-50,78M50,61.6L50,78 M-40,65.3L-40,80M40,66L40,80 M-30,64.5L-30,82M30,69.9L30,82 M-20,66.2L-20,84M20,73L20,84 M-10,70.6L-10,86M10,74.9L10,86 M0,75.7L0,88M0,75.7L0,88" stroke="#536671" stroke-width=".5"/><path d="M0,-9 10,-11.2 20,-10.9 30,-7.6 40,-1.4 50,3.8 60,7.1 70,10.2 80,14.7 90,19.3 100,21.9 110,22.1 120,22.5 130,23.3 140,22.4 150,20.2 160,18.7 170,21.7 180,26.1 190,29.3 200,30.3L200,30.3 190,34.2 180,38 170,41.3 160,43.8 150,45.4 140,46.2 130,46.3 120,46 110,45.9 100,46.3 90,47.5 80,49.8 70,53 60,57.1 50,61.6 40,66 30,69.9 20,73 10,74.9 0,75.7L0,75.7 -10,70.6 -20,66.2 -30,64.5 -40,65.3 -50,65.3 -60,64.1 -70,63.4 -80,64.4 -90,64 -100,61 -110,56.3 -120,53.1 -130,50.9 -140,47.6 -150,42.7 -160,38.7 -170,37.5 -180,37.6 -190,36.8 -200,33.4L-200,33.4 -190,30.4 -180,27.3 -170,24.3 -160,21.5 -150,19 -140,17 -130,15.3 -120,13.9 -110,12.6 -100,11.2 -90,9.7 -80,8 -70,6 -60,3.9 -50,1.7 -40,-0.6 -30,-2.8 -20,-5 -10,-7 0,-9Z" fill="url(#geo-base)"/><g transform="matrix(1 .2 -1 .2 0 0)"><use href="#geo-river" fill="#214a5b" transform="translate(2 2)"/></g><path d="M0,-9 10,-11.2 20,-10.9 30,-7.6 40,-1.4 50,3.8 60,7.1 70,10.2 80,14.7 90,19.3 100,21.9 110,22.1 120,22.5 130,23.3 140,22.4 150,20.2 160,18.7 170,21.7 180,26.1 190,29.3 200,30.3M0,-9 -10,-7 -20,-5 -30,-2.8 -40,-0.6 -50,1.7 -60,3.9 -70,6 -80,8 -90,9.7 -100,11.2 -110,12.6 -120,13.9 -130,15.3 -140,17 -150,19 -160,21.5 -170,24.3 -180,27.3 -190,30.4 -200,33.4 M-10,-7 0,-9.2 10,-9.7 20,-6.9 30,-0.5 40,5.9 50,9.9 60,12.7 70,16.3 80,20.9 90,24 100,24.5 110,24.5 120,25.3 130,24.7 140,22.2 150,19.7 160,21.6 170,26.6 180,31.4 190,34.2M10,-11.2 0,-9.2 -10,-6.5 -20,-3 -30,0.9 -40,4.9 -50,8.7 -60,11.8 -70,14 -80,15.3 -90,15.7 -100,15.6 -110,15.3 -120,15.2 -130,15.8 -140,17.3 -150,19.9 -160,23.5 -170,27.8 -180,32.4 -190,36.8 M-20,-5 -10,-6.5 0,-7.2 10,-5.1 20,0.7 30,8 40,12.7 50,15.3 60,18.2 70,22.6 80,26 90,26.8 100,26.5 110,27 120,26.8 130,24.6 140,21.8 150,22.5 160,27.6 170,33.6 180,38M20,-10.9 10,-9.7 0,-7.2 -10,-3.6 -20,0.9 -30,5.9 -40,10.7 -50,14.8 -60,17.8 -70,19.6 -80,20.1 -90,19.6 -100,18.7 -110,17.8 -120,17.5 -130,18.3 -140,20.3 -150,23.6 -160,27.9 -170,32.7 -180,37.6 M-30,-2.8 -20,-3 -10,-3.6 0,-2.2 10,2.6 20,9.9 30,15.1 40,17.8 50,20.2 60,24.3 70,27.9 80,29.1 90,28.6 100,28.7 110,28.9 120,27.5 130,24.8 140,24.7 150,29.3 160,35.7 170,41.3M30,-7.6 20,-6.9 10,-5.1 0,-2.2 -10,1.7 -20,6.1 -30,10.7 -40,14.9 -50,18.3 -60,20.7 -70,22 -80,22.4 -90,22.3 -100,21.9 -110,21.9 -120,22.5 -130,24 -140,26.4 -150,29.7 -160,33.5 -170,37.5 M-40,-0.6 -30,0.9 -20,0.9 -10,1.7 0,5.1 10,11.7 20,17 30,20 40,22.2 50,26.2 60,29.9 70,31.2 80,30.6 90,30.2 100,30.9 110,30.5 120,28.7 130,28 140,31.6 150,37.7 160,43.8M40,-1.4 30,-0.5 20,0.7 10,2.6 0,5.1 -10,8 -20,11.1 -30,14.2 -40,17 -50,19.5 -60,21.6 -70,23.4 -80,24.9 -90,26.3 -100,27.7 -110,29.1 -120,30.5 -130,32.2 -140,34.2 -150,36.4 -160,38.7 M-50,1.7 -40,4.9 -30,5.9 -20,6.1 -10,8 0,13.2 10,18.3 20,21.8 30,24.2 40,28.1 50,31.9 60,33.2 70,32.4 80,31.8 90,32.8 100,33.7 110,33 120,32.2 130,34.6 140,39.5 150,45.4M50,3.8 40,5.9 30,8 20,9.9 10,11.7 0,13.2 -10,14.7 -20,16.2 -30,17.7 -40,19.5 -50,21.6 -60,23.9 -70,26.4 -80,29.1 -90,31.9 -100,34.6 -110,37.1 -120,39.3 -130,40.9 -140,42 -150,42.7 M-60,3.9 -50,8.7 -40,10.7 -30,10.7 -20,11.1 -10,14.7 0,19.3 10,23.1 20,26.1 30,30.2 40,33.9 50,35.2 60,34.1 70,33.3 80,34.7 90,36.8 100,37.4 110,36.9 120,38 130,41.2 140,46.2M60,7.1 50,9.9 40,12.7 30,15.1 20,17 10,18.3 0,19.3 -10,20 -20,21 -30,22.2 -40,24 -50,26.2 -60,28.7 -70,31.6 -80,34.6 -90,37.7 -100,40.8 -110,43.5 -120,45.6 -130,47 -140,47.6 M-70,6 -60,11.8 -50,14.8 -40,14.9 -30,14.2 -20,16.2 -10,20 0,24.2 10,28 20,32.4 30,36 40,37 50,35.7 60,34.9 70,36.6 80,39.6 90,41.6 100,41.6 110,41.4 120,42.8 130,46.3M70,10.2 60,12.7 50,15.3 40,17.8 30,20 20,21.8 10,23.1 0,24.2 -10,25.4 -20,26.9 -30,28.7 -40,30.8 -50,33 -60,35.3 -70,37.8 -80,40.3 -90,42.9 -100,45.5 -110,47.8 -120,49.7 -130,50.9 M-80,8 -70,14 -60,17.8 -50,18.3 -40,17 -30,17.7 -20,21 -10,25.4 0,30 10,34.7 20,38 30,38.7 40,37.3 50,36.6 60,38.4 70,42.1 80,45.2 90,45.8 100,44.6 110,44.2 120,46M80,14.7 70,16.3 60,18.2 50,20.2 40,22.2 30,24.2 20,26.1 10,28 0,30 -10,32.2 -20,34.5 -30,36.7 -40,38.9 -50,40.8 -60,42.6 -70,44.2 -80,45.9 -90,47.7 -100,49.6 -110,51.4 -120,53.1 M-90,9.7 -80,15.3 -70,19.6 -60,20.7 -50,19.5 -40,19.5 -30,22.2 -20,26.9 -10,32.2 0,37 10,40 20,40.4 30,39.1 40,38.6 50,40.3 60,44 70,47.8 80,49 90,47.5 100,45.7 110,45.9M90,19.3 80,20.9 70,22.6 60,24.3 50,26.2 40,28.1 30,30.2 20,32.4 10,34.7 0,37 -10,39.2 -20,41.4 -30,43.4 -40,45.4 -50,47.2 -60,48.9 -70,50.5 -80,52.1 -90,53.4 -100,54.8 -110,56.3 M-100,11.2 -90,15.7 -80,20.1 -70,22 -60,21.6 -50,21.6 -40,24 -30,28.7 -20,34.5 -10,39.2 0,41.9 10,42.2 20,41.2 30,40.8 40,42 50,45.2 60,49.2 70,51 80,49.8 90,47.4 100,46.3M100,21.9 90,24 80,26 70,27.9 60,29.9 50,31.9 40,33.9 30,36 20,38 10,40 0,41.9 -10,43.8 -20,45.8 -30,47.8 -40,49.9 -50,52 -60,54 -70,55.9 -80,57.6 -90,59.3 -100,61 M-110,12.6 -100,15.6 -90,19.6 -80,22.4 -70,23.4 -60,23.9 -50,26.2 -40,30.8 -30,36.7 -20,41.4 -10,43.8 0,44 10,43.5 20,43.3 30,43.8 40,45.9 50,49.4 60,52 70,51.6 80,49.3 90,47.5M110,22.1 100,24.5 90,26.8 80,29.1 70,31.2 60,33.2 50,35.2 40,37 30,38.7 20,40.4 10,42.2 0,44 -10,45.9 -20,48 -30,50.2 -40,52.5 -50,54.9 -60,57.3 -70,59.7 -80,61.9 -90,64 M-120,13.9 -110,15.3 -100,18.7 -90,22.3 -80,24.9 -70,26.4 -60,28.7 -50,33 -40,38.9 -30,43.4 -20,45.8 -10,45.9 0,45.9 10,45.9 20,45.6 30,46.3 40,48.7 50,52 60,53 70,51.6 80,49.8M120,22.5 110,24.5 100,26.5 90,28.6 80,30.6 70,32.4 60,34.1 50,35.7 40,37.3 30,39.1 20,41.2 10,43.5 0,45.9 -10,48.2 -20,50.4 -30,52.5 -40,54.6 -50,57 -60,59.6 -70,62.1 -80,64.4 M-130,15.3 -120,15.2 -110,17.8 -100,21.9 -90,26.3 -80,29.1 -70,31.6 -60,35.3 -50,40.8 -40,45.4 -30,47.8 -20,48 -10,48.2 0,48.4 10,47.4 20,46.7 30,47.8 40,51.6 50,54 60,54.2 70,53M130,23.3 120,25.3 110,27 100,28.7 90,30.2 80,31.8 70,33.3 60,34.9 50,36.6 40,38.6 30,40.8 20,43.3 10,45.9 0,48.4 -10,50.7 -20,52.8 -30,54.8 -40,56.8 -50,58.9 -60,61.2 -70,63.4 M-140,17 -130,15.8 -120,17.5 -110,21.9 -100,27.7 -90,31.9 -80,34.6 -70,37.8 -60,42.6 -50,47.2 -40,49.9 -30,50.2 -20,50.4 -10,50.7 0,49.4 10,47.6 20,47.3 30,51.1 40,55 50,57 60,57.1M140,22.4 130,24.7 120,26.8 110,28.9 100,30.9 90,32.8 80,34.7 70,36.6 60,38.4 50,40.3 40,42 30,43.8 20,45.6 10,47.4 0,49.4 -10,51.6 -20,53.9 -30,56.5 -40,59.1 -50,61.6 -60,64.1 M-150,19 -140,17.3 -130,18.3 -120,22.5 -110,29.1 -100,34.6 -90,37.7 -80,40.3 -70,44.2 -60,48.9 -50,52 -40,52.5 -30,52.5 -20,52.8 -10,51.6 0,49.1 10,47.8 20,51 30,56.1 40,60 50,61.6M150,20.2 140,22.2 130,24.6 120,27.5 110,30.5 100,33.7 90,36.8 80,39.6 70,42.1 60,44 50,45.2 40,45.9 30,46.3 20,46.7 10,47.6 0,49.1 -10,51.5 -20,54.6 -30,58.1 -40,61.8 -50,65.3 M-160,21.5 -150,19.9 -140,20.3 -130,24 -120,30.5 -110,37.1 -100,40.8 -90,42.9 -80,45.9 -70,50.5 -60,54 -50,54.9 -40,54.6 -30,54.8 -20,53.9 -10,51.5 0,49.5 10,51.7 20,57.4 30,62.9 40,66M160,18.7 150,19.7 140,21.8 130,24.8 120,28.7 110,33 100,37.4 90,41.6 80,45.2 70,47.8 60,49.2 50,49.4 40,48.7 30,47.8 20,47.3 10,47.8 0,49.5 -10,52.4 -20,56.4 -30,60.8 -40,65.3 M-170,24.3 -160,23.5 -150,23.6 -140,26.4 -130,32.2 -120,39.3 -110,43.5 -100,45.5 -90,47.7 -80,52.1 -70,55.9 -60,57.3 -50,57 -40,56.8 -30,56.5 -20,54.6 -10,52.4 0,53.4 10,59.1 20,65.5 30,69.9M170,21.7 160,21.6 150,22.5 140,24.7 130,28 120,32.2 110,36.9 100,41.6 90,45.8 80,49 70,51 60,52 50,52 40,51.6 30,51.1 20,51 10,51.7 0,53.4 -10,56.2 -20,60.1 -30,64.5 M-180,27.3 -170,27.8 -160,27.9 -150,29.7 -140,34.2 -130,40.9 -120,45.6 -110,47.8 -100,49.6 -90,53.4 -80,57.6 -70,59.7 -60,59.6 -50,58.9 -40,59.1 -30,58.1 -20,56.4 -10,56.2 0,61.2 10,67.7 20,73M180,26.1 170,26.6 160,27.6 150,29.3 140,31.6 130,34.6 120,38 110,41.4 100,44.6 90,47.5 80,49.8 70,51.6 60,53 50,54 40,55 30,56.1 20,57.4 10,59.1 0,61.2 -10,63.6 -20,66.2 M-190,30.4 -180,32.4 -170,32.7 -160,33.5 -150,36.4 -140,42 -130,47 -120,49.7 -110,51.4 -100,54.8 -90,59.3 -80,61.9 -70,62.1 -60,61.2 -50,61.6 -40,61.8 -30,60.8 -20,60.1 -10,63.6 0,69.4 10,74.9M190,29.3 180,31.4 170,33.6 160,35.7 150,37.7 140,39.5 130,41.2 120,42.8 110,44.2 100,45.7 90,47.4 80,49.3 70,51.6 60,54.2 50,57 40,60 30,62.9 20,65.5 10,67.7 0,69.4 -10,70.6 M-200,33.4 -190,36.8 -180,37.6 -170,37.5 -160,38.7 -150,42.7 -140,47.6 -130,50.9 -120,53.1 -110,56.3 -100,61 -90,64 -80,64.4 -70,63.4 -60,64.1 -50,65.3 -40,65.3 -30,64.5 -20,66.2 -10,70.6 0,75.7M200,30.3 190,34.2 180,38 170,41.3 160,43.8 150,45.4 140,46.2 130,46.3 120,46 110,45.9 100,46.3 90,47.5 80,49.8 70,53 60,57.1 50,61.6 40,66 30,69.9 20,73 10,74.9 0,75.7" stroke="#b8d2dc" stroke-width=".6" opacity=".8" fill="none" stroke-linejoin="round"/>
+<path d="M200 40h29l8-8" fill="none" stroke="#92a8b2" stroke-width=".9"/><circle cx="200" cy="40" r="2.3" fill="#ff965e"/><text x="243" y="37" font-size="18" font-weight="600" font-family="monospace" fill="#f3f6f7">01</text></g></g>
+<g data-lage="2"><g transform="translate(228 212)">
+<use href="#geo-plane" fill="#324642"/><g transform="matrix(1 .2 -1 .2 0 0)"><path d="M0 0H63V51H0ZM138 0H200V50H138ZM0 56H63V102H0ZM140 112H200V154H140ZM0 159H63V200H0Z" fill="#4e5755"/><path d="M31 0H65V51H31ZM138 56H169V103H138ZM170 158H200V200H170ZM68 0H81C115 56 53 131 90 200H68Z" fill="url(#geo-field)"/><path d="M124 0C148 64 97 111 132 200M77 0C110 51 46 132 84 200" fill="none" stroke="#a1b5a2" stroke-width="1.8"/><use href="#geo-river" fill="#235169" stroke="#8ab6bc" stroke-width="2"/><use href="#geo-secondary" stroke="#88958e" stroke-width="2.8"/><use href="#geo-roads" stroke="#909693" stroke-width="8"/><use href="#geo-roads" stroke="#273336" stroke-width="5.6"/><use href="#geo-roads" stroke="#ccccad" stroke-width=".8" stroke-dasharray="4 3"/><use href="#geo-buildings" transform="translate(-2 2)" fill="#182427"/><use href="#geo-buildings" fill="#a9ad9f" stroke="#3b4549" stroke-width=".8"/><path d="M8,7h14v21h-14ZM37,81h21v13h-21ZM5,162h21v13h-21ZM37,162h21v13h-21ZM177,81h21v13h-21ZM144,179h21v13h-21Z" fill="#c6c3b1"/><path d="M5,29h21v13h-21ZM5,116h21v13h-21ZM37,135h21v13h-21ZM175,29h21v13h-21ZM142,135h21v13h-21Z" fill="#87786c"/><path d="M5,62h21v13h-21ZM7,135h21v13h-21ZM148,28h21v13h-21ZM39,179h21v13h-21ZM178,113h14v21h-14Z" fill="#766e68"/><path d="M40,59h14v21h-14ZM40,113h14v21h-14ZM11,180h21v13h-21ZM145,113h14v21h-14ZM175,135h21v13h-21Z" fill="#848e8a"/><path d="M15,7v21M5,35.5h21M5,68.5h21M7,87.5h21M47,59v21M37,87.5h21M5,122.5h21M7,141.5h21M142,12.5h21M47,113v21M5,168.5h21M37,141.5h21M148,34.5h21M185,7v21M11,186.5h21M37,168.5h21M175,35.5h21M39,185.5h21M175,68.5h21M152,113v21M177,87.5h21M142,141.5h21M185,113v21M142,168.5h21M175,141.5h21M144,185.5h21" stroke="#d9d5bd" stroke-width="1.35" opacity=".55"/><use href="#geo-bridge"/><use href="#geo-grove" x="43" y="8"/><use href="#geo-grove" x="42" y="14"/><use href="#geo-grove" x="51" y="17"/><use href="#geo-grove" x="53" y="25"/><use href="#geo-grove" x="44" y="34"/><use href="#geo-grove" x="59" y="42"/><use href="#geo-grove" x="45" y="39"/><use href="#geo-grove" x="143" y="60"/><use href="#geo-grove" x="147" y="70"/><use href="#geo-grove" x="159" y="72"/><use href="#geo-grove" x="159" y="87"/><use href="#geo-grove" x="148" y="89"/><use href="#geo-grove" x="142" y="81"/><use href="#geo-grove" x="176" y="174"/><use href="#geo-grove" x="180" y="179"/><use href="#geo-grove" x="178" y="190"/><use href="#geo-grove" x="183" y="191"/><use href="#geo-grove" x="189" y="183"/><use href="#geo-grove" x="191" y="166"/><use href="#geo-grove" x="185" y="165"/><use href="#geo-grove" x="77" y="17"/><use href="#geo-grove" x="79" y="29"/><use href="#geo-grove" x="81" y="37"/><use href="#geo-grove" x="129" y="43"/><use href="#geo-grove" x="127" y="51"/><use href="#geo-grove" x="71" y="79"/><use href="#geo-grove" x="74" y="68"/><use href="#geo-grove" x="69" y="123"/><use href="#geo-grove" x="64" y="137"/><use href="#geo-grove" x="128" y="178"/><use href="#geo-grove" x="69" y="167"/><use href="#geo-grove" x="73" y="173"/><use href="#geo-grove" x="61" y="37"/><use href="#geo-grove" x="140" y="67"/><use href="#geo-grove" x="156" y="92"/></g>
+<use href="#geo-plane" fill="none" stroke="#8ba1ac" stroke-width=".8"/><path d="M200 40h29l8-8" fill="none" stroke="#92a8b2" stroke-width=".9"/><circle cx="200" cy="40" r="2.3" fill="#ff965e"/><text x="243" y="37" font-size="18" font-weight="600" font-family="monospace" fill="#f3f6f7">02</text></g></g>
+<g data-lage="3"><g transform="translate(228 116)">
+<use href="#geo-plane" fill="url(#geo-base)" stroke="#8ba1ac" stroke-width=".8"/><g transform="matrix(1 .2 -1 .2 0 0)"><use href="#geo-river" fill="#1b3646" stroke="#537482" stroke-width="1"/><use href="#geo-streets" opacity=".6"/><use href="#geo-bridge"/><use href="#geo-buildings" transform="translate(-6 6)" fill="#070e12"/></g><use href="#geo-rev" x="1" y="3"/><use href="#geo-low" x="-24" y="6.8"/><use href="#geo-high" x="-57" y="13.4"/><use href="#geo-low" x="-74" y="17.6"/><use href="#geo-rev" x="-19" y="19.8"/><use href="#geo-low" x="-44" y="23.6"/><use href="#geo-high" x="-111" y="24.2"/><use href="#geo-low" x="-128" y="28.4"/><use href="#geo-high" x="136" y="29.6"/><use href="#geo-rev" x="-73" y="30.6"/><use href="#geo-high" x="-157" y="33.4"/><use href="#geo-low" x="-98" y="34.4"/><use href="#geo-low" x="120" y="35.2"/><use href="#geo-rev" x="171" y="37"/><use href="#geo-low" x="-169" y="38.2"/><use href="#geo-high" x="-125" y="39.8"/><use href="#geo-low" x="146" y="40.8"/><use href="#geo-low" x="-140" y="43.6"/><use href="#geo-high" x="113" y="47.4"/><use href="#geo-rev" x="32" y="51.6"/><use href="#geo-low" x="96" y="51.6"/><use href="#geo-low" x="7" y="55.4"/><use href="#geo-rev" x="65" y="58.2"/><use href="#geo-high" x="-20" y="60.8"/><use href="#geo-low" x="40" y="62"/><use href="#geo-low" x="-35" y="64.6"/>
+<path d="M200 40h29l8-8" fill="none" stroke="#92a8b2" stroke-width=".9"/><circle cx="200" cy="40" r="2.3" fill="#ff965e"/><text x="243" y="37" font-size="18" font-weight="600" font-family="monospace" fill="#f3f6f7">03</text></g></g>
+<g data-lage="4"><g transform="translate(228 12)">
+<use href="#geo-plane" fill="url(#geo-base)"/><g transform="matrix(1 .2 -1 .2 0 0)"><use href="#geo-streets" opacity=".45"/><use href="#geo-buildings" fill="none" stroke="#606f77" stroke-width="1.1"/><use href="#geo-corridor" fill="#244657" stroke="#89dee9" stroke-width="2"/><use href="#geo-corridor" fill="url(#geo-hatch)"/><use href="#geo-river" fill="url(#geo-water)" stroke="#baf4f6" stroke-width="1.3"/><use href="#geo-bridge"/></g><g transform="translate(27 37)"><g fill="none" stroke="#a3eaf2"><ellipse rx="23" ry="5.5"/><ellipse rx="14" ry="3"/></g><path d="M0 0V-26h4V0Z" fill="#10161a" stroke="#fbab77" stroke-width="1.5"/><path d="M1-25H8M1-20H5M1-15H8M1-10H5M1-5H8" fill="none" stroke="#ffa875" stroke-width="2"/><path d="M-7-14h7l-7-4Z" fill="#ff975a"/></g>
+<use href="#geo-plane" fill="none" stroke="#8ba1ac" stroke-width=".8"/><path d="M200 40h29l8-8" fill="none" stroke="#92a8b2" stroke-width=".9"/><circle cx="200" cy="40" r="2.3" fill="#ff965e"/><text x="243" y="37" font-size="18" font-weight="600" font-family="monospace" fill="#f3f6f7">04</text></g></g>
+<path d="M228 92V108M228 196V212M228 292V300" stroke="#708996" stroke-dasharray="2 4" stroke-width=".85"/>
+</svg>
+
+      <figcaption><span data-en="Illustration · Fictional site · No live data">Schema · Fiktiver Ort · Keine Live-Daten</span></figcaption>
+    </figure>
+    <div class="geoListe">
+      <article>
+        <h3><button data-ebene="4" aria-controls="geo4"><i>04</i> <span data-en="Flood scenarios and gauges">Hochwasser und Pegel</span></button></h3>
+        <div id="geo4">
+          <p><span data-en="The state hazard map models water depths for scenarios such as HQ100. A Mulde gauge measures water at its station. Today's depth on the road remains unknown.">Die Gefahrenkarte des LfULG zeigt berechnete Wassertiefen etwa für HQ100. Der Mulde-Pegel misst an seiner Station. Wie tief das Wasser heute auf der Straße steht, bleibt offen.</span></p>
+          <div><a href="https://www.luis.sachsen.de/wasser/hw/hochwassergefahrenkarte.html" target="_blank" rel="noopener noreferrer"><span data-en="Hazard map">Gefahrenkarte</span> <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a><a href="https://www.umwelt.sachsen.de/umwelt/infosysteme/hwims/portal/web/wasserstand-flussgebiet-105" target="_blank" rel="noopener noreferrer"><span data-en="Mulde gauges">Mulde-Pegel</span> <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a></div>
+        </div>
+      </article>
+      <article>
+        <h3><button data-ebene="3" aria-controls="geo3"><i>03</i> <span data-en="Buildings and sight lines">Gebäude und Sichtlinien</span></button></h3>
+        <div id="geo3">
+          <p><span data-en="LoD2 building shells and simplified roofs help test where a house might block the view of the footbridge. Interiors remain unknown. Check dates for roofs, footprints and terrain separately.">Mit den Gebäudehüllen und vereinfachten Dächern aus LoD2 lässt sich prüfen, wo ein Haus die Sicht auf den Steg verdecken könnte. Innenräume bleiben unbekannt. Für Dach, Grundriss und Gelände die Datenstände einzeln prüfen.</span></p>
+          <div><a href="https://www.geodaten.sachsen.de/downloadbereich-digitale-3d-stadtmodelle-4875.html" target="_blank" rel="noopener noreferrer">GeoSN · LoD2 · CityGML <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a></div>
+        </div>
+      </article>
+      <article>
+        <h3><button data-ebene="2" aria-controls="geo2"><i>02</i> <span data-en="Aerial imagery and roads">Luftbild und Wegenetz</span></button></h3>
+        <div id="geo2">
+          <p><span data-en="An orthophoto with 20 cm ground resolution shows the paths on the day of the flight. The landscape model provides vector roads and paths, updated quarterly. Confirm current closures locally.">Ein entzerrtes Luftbild mit 20 cm Bodenauflösung zeigt die Wege am Aufnahmetag. Das Basis-DLM liefert Straßen und Wege als Linien und wird quartalsweise aktualisiert. Aktuelle Sperrungen vor Ort klären.</span></p>
+          <div><a href="https://www.geodaten.sachsen.de/downloadbereich-dop-4826.html" target="_blank" rel="noopener noreferrer">GeoSN · DOP <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a><a href="https://www.geodaten.sachsen.de/downloadbereich-basis-dlm-4168.html" target="_blank" rel="noopener noreferrer">GeoSN · Basis-DLM <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a></div>
+        </div>
+      </article>
+      <article>
+        <h3><button data-ebene="1" aria-controls="geo1"><i>01</i> <span data-en="Terrain and elevation">Gelände und Höhen</span></button></h3>
+        <div id="geo1">
+          <p><span data-en="The DGM1 elevation grid shows where the ground slopes down to the meadow. Start the exercise with one 2 × 2 km tile. Check the height of the footbridge separately.">Das Höhenraster DGM1 zeigt, wo der Boden zur Wiese hin abfällt. Für die Übung genügt zunächst eine Kachel von 2 × 2 km. Die Höhe des Stegs muss das Team gesondert prüfen.</span></p>
+          <div><a href="https://www.geodaten.sachsen.de/downloadbereich-digitale-hoehenmodelle-4851.html" target="_blank" rel="noopener noreferrer">GeoSN · DGM1 · GeoTIFF <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="geoRechte">
+    <h3><span data-en="What can the map reuse?">Was darf in die Karte?</span></h3>
+    <div>
+      <p><span data-en="For the listed ">Für die genannten </span><a href="https://www.geodaten.sachsen.de/rechtsgrundlagen-und-nutzungsbedingungen-4509.html" target="_blank" rel="noopener noreferrer"><span data-en="GeoSN downloads">GeoSN-Downloads</span> <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a><span data-en=" and "> und </span><a href="https://www.luis.sachsen.de/ida.html" target="_blank" rel="noopener noreferrer"><span data-en="LfULG geodata">LfULG-Geodaten</span> <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a><span data-en=" use "> gilt </span><a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener noreferrer">dl-de/by-2-0 <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a><span data-en=". Record the provider, linked licence, dataset URL and date for each layer. Mark any changes.">. Pro Ebene die herausgebende Stelle, Lizenz mit Link, Datensatz mit URL und Stand angeben. Änderungen kennzeichnen.</span></p>
+      <p><span data-en="Gauge readings are public and preliminary. Automated access requires separate ">Die Pegel sind öffentlich einsehbare, ungeprüfte Messwerte. Für den automatischen Bezug gelten gesonderte </span><a href="https://www.umwelt.sachsen.de/umwelt/infosysteme/lhwz/download/Nutzungsbedingungen.pdf" target="_blank" rel="noopener noreferrer"><span data-en="terms of use">Nutzungsbedingungen</span> <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a><span data-en=" and "> und eine </span><a href="https://www.umwelt.sachsen.de/umwelt/infosysteme/lhwz/download/Schnittstellenbeschreibung_Spurwertabfrage.pdf" target="_blank" rel="noopener noreferrer"><span data-en="access authorisation">Zugriffsberechtigung</span> <svg aria-hidden="true" class="i"><use href="#nv-extern"/></svg></a><span data-en=". This demo does not load any of these datasets.">. Diese Demo lädt keine der Datenquellen.</span></p>
+    </div>
+  </div>
+  <div class="geoPilot">
+    <div class="eyebrow"><span data-en="Decision brief · Exercise only">Entscheidungsvorlage · Übungsbetrieb</span></div>
+    <h3><span data-en="A proposed pilot for Eilenburg on the Mulde">Ein Pilot für Eilenburg an der Mulde</span></h3>
+    <p><span data-en="November proposes an internal tabletop exercise. Can the team correct the footbridge report faster without mistakenly clearing the road?">November schlägt eine interne Stabsübung vor. Kann das Team die Aussage zum Steg schneller korrigieren, ohne die Straße irrtümlich freizugeben?</span></p>
+    <ol>
+      <li><b><span data-en="Prepare">Vorbereiten</span></b><span data-en="The GIS team checks coordinates, height datum, rights and dates. IT and privacy staff review a local package with fictional reports, no personal data and no radio connection.">Die Geostelle prüft Lagebezug, Höhenbezug, Nutzungsrechte und Datenstand. IT und Datenschutz prüfen ein lokales Paket mit erfundenen Meldungen, ohne Personendaten oder Funkanschluss.</span></li>
+      <li><b><span data-en="Compare">Vergleichen</span></b><span data-en="Exercise leads give two teams identical reports. One uses the plan, the other the 3D map. Swap tools for a second case.">Die Übungsleitung gibt zwei Gruppen dieselben Meldungen. Eine arbeitet mit dem Lageplan, die andere mit der 3D-Karte. Dann mit einem zweiten Fall die Werkzeuge tauschen.</span></li>
+      <li><b><span data-en="Decide">Entscheiden</span></b><span data-en="Record time to correction, missed recipients and false clearances. Stop and investigate if a timestamp is missing or a route is cleared without confirmation.">Zeit bis zur Korrektur, übersehene Empfänger und falsche Freigaben festhalten. Fehlt ein Zeitstempel oder wird eine Zufahrt ungeprüft freigegeben, den Test anhalten und die Ursache klären.</span></li>
+    </ol>
+    <div class="geoSchluss">
+      <button id="geoFall" class="minor" hidden><svg aria-hidden="true" class="i"><use href="#nv-wasser"/></svg> <span data-en="Open the River Meadow exercise">Übung Uferwiese öffnen</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></button>
+      <span><span data-en="The agency decides on further testing after review. The pilot cannot authorise operational use.">Die Behörde entscheidet nach der Auswertung über einen weiteren Test. Eine Einsatzfreigabe ist ausgeschlossen.</span></span>
+    </div>
+  </div>
+  <div class="geoQuelle"><span data-en="Exercise and sources">Übung und Quellen</span> · alexanderr1991.github.io/November/<span data-en="?lang=en#geodaten">#geodaten</span></div>
+</section>
+
 <section class="more">
   <div class="wrap columns">
     <div><div class="eyebrow"><span data-en="How November works">So arbeitet November</span></div>
@@ -2741,6 +3017,154 @@ function sichtfeld({xyz,n,farbe}, [ax,ay,az], ziel, vorschau, puffer={}){
 }
 if(typeof module!=='undefined')module.exports=sichtfeld;
 
+'use strict';
+// Die horizontale Grundfläche bleibt beim Wechsel von Blick und Höhe gleich.
+// Erst die Verdeckung berechnen, dann die Punkte im Zylinder zählen.
+function sichtkreis({xyz,n},[x,y],r){
+  const maske=new Uint8Array(n),indizes=[];
+  for(let i=0;i<n;i++){
+    if((xyz[3*i]-x)**2+(xyz[3*i+1]-y)**2<=r*r){
+      maske[i]=1;indizes.push(i);
+    }
+  }
+  return {maske,indizes:Uint32Array.from(indizes)};
+}
+function vergleich(kreis,a,b){
+  let nurA=0,nurB=0,beide=0,offen=0;
+  for(const i of kreis.indizes){
+    if(a[i]){if(b[i])beide++;else nurA++}
+    else if(b[i])nurB++;
+    else offen++;
+  }
+  return {nurA,nurB,beide,offen,gesamt:kreis.indizes.length};
+}
+function kameraB([x,y],winkel,radius,hoehe){
+  return [x+radius*Math.cos(winkel),y+radius*Math.sin(winkel),hoehe];
+}
+if(typeof module!=='undefined')module.exports={sichtkreis,vergleich,kameraB,ausschnitt};
+
+// Modellkameras, keine Flugplanung. Für die Zählung genügen Hindernisse im
+// Umkreis beider Kameras plus Rand für die Nachbarpixel des Tiefenpuffers.
+function ausschnitt(wolke,ziel){
+  const {indizes}=sichtkreis(wolke,ziel,96);
+  const n=indizes.length,xyz=new Float32Array(3*n),farbe=new Uint32Array(n);
+  for(let i=0;i<n;i++){
+    const j=indizes[i];
+    for(let k=0;k<3;k++)xyz[3*i+k]=wolke.xyz[3*j+k];
+    farbe[i]=wolke.farbe[j];
+  }
+  return {n,xyz,farbe,indizes};
+}
+
+function sichtspiel(planen,fmt){
+  const grad=Math.PI/180,r=62,hoeheA=44;
+  const versuche=new Map(),pufferA={},pufferB={};
+  let fall,zone,ort,teil,kreis,fest,a,b,spiel,schluessel,bild;
+  const norm=g=>((Math.round(g)%360)+360)%360;
+  function lage(wolke,nr,ziel){
+    if(fall!==nr){
+      fall=nr;ort=ziel;zone=[32,29,30,32][nr];
+      teil=ausschnitt(wolke,ziel);kreis=sichtkreis(teil,ziel,zone);
+      fest=[154,218,156,214][nr];
+      a=kameraB(ziel,fest*grad,r,hoeheA);
+      const anfang={grad:norm(fest+127),z:hoeheA,spuren:new Map()};
+      if(!versuche.has(nr))versuche.set(nr,anfang);
+      spiel=versuche.get(nr);
+      const fix=sichtfeld(teil,a,ziel,el('kameraA').getContext('2d'),pufferA);
+      bild={fest:fix.sichtbar,farben:new Uint32Array(wolke.n)};
+      schluessel=null;
+      zeige('kreiswert','R '+zone+' m');
+      zeige('markeA','A · '+fest+'° · '+hoeheA+' m');
+    }
+    const key=[nr,spiel.grad,spiel.z].join('/');
+    if(key===schluessel)return bild;
+    schluessel=key;
+    b=kameraB(ziel,spiel.grad*grad,r,spiel.z);
+    const neu=sichtfeld(teil,b,ziel,el('kameraB').getContext('2d'),pufferB);
+    const zahl=vergleich(kreis,bild.fest,neu.sichtbar);
+    for(const i of kreis.indizes){
+      const j=teil.indizes[i],L=(teil.farbe[i]>>>8)&255;
+      const ton=Math.min(255,77+L*1.16);
+      bild.farben[j]=bild.fest[i]?
+        (neu.sichtbar[i]?(ton|(ton<<8)|(ton<<16)):(ton|((ton*.54)<<8)|((ton*.25)<<16))):
+        (neu.sichtbar[i]?((ton*.25)|((ton*.91)<<8)|(Math.min(255,ton+23)<<16)):(0x19120f+((L*.35|0)*0x010101)));
+    }
+    spiel.spuren.set(spiel.grad,zahl.nurB/zahl.gesamt);
+    if(!spiel.best||spiel.best.wert<zahl.nurB)
+      spiel.best={wert:zahl.nurB,z:spiel.z,grad:spiel.grad};
+    el('bWinkel').value=spiel.grad;el('bHoehe').value=spiel.z;
+    zeige('markeB','B · '+spiel.grad+'° · '+spiel.z+' m');
+    zeige('bGrad',spiel.grad+'°');zeige('bMeter',spiel.z+' m');
+    el('bWinkel').setAttribute('aria-valuetext',spiel.grad+'°');
+    el('bHoehe').setAttribute('aria-valuetext',spiel.z+' m');
+    for(const name of ['nurA','beide','nurB','offen']){
+      zeige(name,fmt(zahl[name]));
+      el(name+'Balken').style.width=100*zahl[name]/zahl.gesamt+'%';
+    }
+    zeige('gewinn','+'+fmt(zahl.nurB));
+    zeige('bestwert','+'+fmt(spiel.best.wert));
+    zeige('sichtSumme',fmt(zahl.gesamt-zahl.offen)+' / '+fmt(zahl.gesamt));
+    return bild;
+  }
+  function setzen(g,z){
+    if(!spiel)return;
+    spiel.grad=norm(g);spiel.z=Math.min(82,Math.max(40,Math.round(z)));planen();
+  }
+  el('bHoehe').oninput=e=>setzen(spiel.grad,+e.target.value);
+  el('bWinkel').oninput=e=>setzen(+e.target.value,spiel.z);
+  el('deckung').onclick=()=>setzen(fest,hoeheA);
+  el('gegenblick').onclick=()=>setzen(fest+180,hoeheA);
+  el('bester').onclick=()=>setzen(spiel.best.grad,spiel.best.z);
+  function ziehen(x,y,blick){
+    if(!spiel||!blick)return;
+    const c=blick.ort([ort[0],ort[1],spiel.z]);
+    const ux=x-c[0],uy=(c[1]-y)/blick.s;
+    if(Math.hypot(ux,uy)>5)setzen((Math.atan2(uy,ux)-Math.atan2(blick.v,blick.u))/grad,spiel.z);
+  }
+  function taste(x,y){if(spiel)setzen(spiel.grad-4*x,spiel.z-2*y)}
+  function zeichne(ctx,blick,linie,kreisPunkt){
+    if(!b||fall!==aktuelle)return;
+    const {ort:p,k,s}=blick,orange='#ff965c',eis='#81efff';
+    const ring=(winkel,abstand,z)=>p(kameraB(ort,winkel*grad,abstand,z));
+    const ziel=p(ort),A=p(a),B=p(b);
+    const mitte=p([ort[0],ort[1],spiel.z]);
+    function ellipse(m,r,farbe,dash=[]){
+      ctx.beginPath();ctx.ellipse(...m,r*k,r*k*s,0,0,2*Math.PI);
+      ctx.strokeStyle=farbe;ctx.lineWidth=1;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);
+    }
+    ellipse(ziel,zone,'#e1f3fcad',[3,4]);
+    ellipse(mitte,r,'#a5e1eb80');
+    for(let i=0;i<360;i+=3){
+      const lang=i%30===0?3.5:i%15===0?2.3:1.2;
+      linie([ring(i,r,spiel.z),ring(i,r+lang,spiel.z)],i%30?'#bce3ee65':'#daf7ffa6');
+    }
+    for(const [g,anteil] of spiel.spuren){
+      linie([ring(g,r,spiel.z),ring(g,r+1+anteil*18,spiel.z)],eis,1.8);
+    }
+    for(const [punkt,w,f] of [[A,fest,orange],[B,spiel.grad,eis]]){
+      const l=ring(w-90,zone*.86,ort[2]),q=ring(w+90,zone*.86,ort[2]);
+      const fuellung=ctx.createLinearGradient(...punkt,...ziel);
+      fuellung.addColorStop(0,f+'49');fuellung.addColorStop(1,f+'06');
+      linie([l,punkt,q],f+'8f',1,[4,4]);ctx.fillStyle=fuellung;ctx.fill();
+      linie([ring(w,r,0),punkt],f+'bd',1,[2,3]);linie([punkt,ziel],f+'cc',1.25);
+      kreisPunkt(...ring(w,r,0),2.5,f);
+    }
+    kreisPunkt(...ziel,3.5,'#fff');
+    const zusammen=Math.hypot(A[0]-B[0],A[1]-B[1])<35;
+    function knopf([x,y],name,f){
+      ctx.shadowColor=f;ctx.shadowBlur=14;kreisPunkt(x,y,15,'#0b141a');ctx.shadowBlur=0;
+      ctx.strokeStyle=f;ctx.lineWidth=1.6;ctx.stroke();
+      ctx.fillStyle=f;ctx.font='bold 13px Consolas, monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(name,x,y+.5);
+    }
+    if(!zusammen)knopf(A,'A',orange);
+    knopf(B,zusammen?'A+B':'B',eis);
+    ctx.beginPath();ctx.arc(...B,21,0,Math.PI*2);ctx.strokeStyle=eis+'93';ctx.lineWidth=1;ctx.stroke();
+  }
+  return {lage,ziehen,taste,zeichne};
+}
+
+
 // Orthografische Projektion wie bei der Helmkamera, eigene Bildgröße und Maßstab.
 // Ein größerer Tiefenwert liegt näher am Betrachter.
 function stadtblick(w,h,fokus,winkel,neigung,k,dx,dy){
@@ -2795,7 +3219,18 @@ function stadtpuffer(canvas,w,h){
     }
     return id<0?null:Array.from(xyz.subarray(id*3,id*3+3));
   }
-  return {render,treffer};
+  // Auf demselben Tiefenbild ändern sich beim Versetzen einer Kamera nur
+  // die Sichtklassen. Die Stadt muss dafür nicht neu projiziert werden.
+  function toenen(farben,grund){
+    for(let i=0;i<index.length;i++){
+      const j=index[i];
+      if(j<0)continue;
+      const v=farben[j],g=(((grund[j]>>>8)&255)*.48)|0;
+      pixel[i]=v?0xff000000|v:0xff100c09+g*0x010101;
+    }
+    ctx.putImageData(bild,0,0);
+  }
+  return {render,treffer,toenen};
 }
 
 function kommandokarte(){
@@ -2825,6 +3260,8 @@ function kommandokarte(){
   ]);
   let wolke,puffer,ratio,blick,sicht,auge,phase,schluessel='',frame=0,aktiv=false;
   const sensorPuffer={};
+  const spiel=sichtspiel(planen,fmt);
+  let reise=null,spur,schwung=null;
   let grundbild;
   const ruhig=matchMedia('(prefers-reduced-motion: reduce)');
   let impuls,lichtFrame=0;
@@ -2834,6 +3271,7 @@ function kommandokarte(){
   const pressed=(id,b)=>el(id).setAttribute('aria-pressed',String(b));
   const punkt=(b,[x,y])=>{b.style.left=x+'px';b.style.top=y+'px'};
   function neu(){
+    reise=schwung=null;
     winkel=start[aktuelle];neigung=.65;zoom=1;dx=dy=0;
     faden=[.5,.53];punkte=[];drag=null;schieben=messen=false;
     modus='raum';el('flug').value=0;sicht=null;
@@ -2845,6 +3283,9 @@ function kommandokarte(){
   }
   function aktualisiere(){
     const test=modus==='sicht',plan=modus==='plan';
+    const doppelt=modus==='spiel';
+    pressed('modusSpiel',doppelt);
+    el('blickspiel').hidden=el('plusB').hidden=!doppelt;
     pressed('modusRaum',modus==='raum');pressed('modusPlan',plan);pressed('modusSicht',test);
     pressed('messen',messen);pressed('schieben',schieben);
     el('sichtprobe').hidden=!test;el('messprobe').hidden=!messen;
@@ -2858,10 +3299,11 @@ function kommandokarte(){
     el('ortText').textContent=texte[aktuelle][status];
     el('ortIcon').innerHTML=icon(s.fall.symbol);
     el('spot').setAttribute('aria-label',s.fall.ort+' · '+texte[aktuelle][status]+t(' · Meldungen ansehen',' · View reports'));
-    el('bildhilfe').textContent=plan||schieben?t('Ziehen zum Verschieben','Drag to pan'):t('Ziehen zum Drehen','Drag to rotate');
+    el('bildhilfe').textContent=schieben||plan?t('Ziehen zum Verschieben','Drag to pan'):doppelt?t('B am Ring bewegen','Move B around the ring'):t('Ziehen zum Drehen','Drag to rotate');
     zeige('stadtinfo',s.fall.ort+' · '+texte[aktuelle][status]+' · '+el('bildhilfe').textContent+
       t('. Pfeiltasten bewegen die Ansicht. Mit Umschalt verschieben, mit Pos1 zurücksetzen. Beim Messen Fadenkreuz mit Pfeiltasten verschieben und mit Eingabe setzen.',
       '. Arrow keys adjust the view. Shift to pan, Home to reset. When measuring, move the crosshair with the arrows and press Enter to set a point.'));
+    if(doppelt)zeige('stadtinfo',t('Sichtspiel. Links und rechts ändern den Winkel von Kamera B. Oben und unten ändern ihre Höhe.','View challenge. Left and right change the angle of camera B. Up and down change its height.'));
     if(messen)massText();
     planen();
   }
@@ -2898,6 +3340,17 @@ function kommandokarte(){
   function malen(){
     const w=map.clientWidth,h=map.clientHeight;
     if(!w||!h)return;
+    // Nach einer schnellen Wischbewegung läuft nur die Ansicht kurz aus.
+    // Messpunkte und Modellkameras bleiben ortsfest.
+    if(schwung){
+      const u=Math.min(1,(performance.now()-schwung.start)/330);
+      if(u>=1||ruhig.matches){winkel=schwung.ziel;schwung=null}
+      else{
+        const rest=(1-u)**3;
+        winkel=schwung.ziel-schwung.bogen*rest;
+        planen();
+      }
+    }
     if(!wolke)wolke=stadtmodell();
     ratio=Math.min(2,Math.max(1.33,devicePixelRatio),1540/w,1100/h);
     const W=Math.round(w*ratio),H=Math.round(h*ratio);
@@ -2905,18 +3358,33 @@ function kommandokarte(){
       puffer=stadtpuffer(canvas,W,H);overlay.width=W;overlay.height=H;
     }
     sensor();
-    const k=Math.min(w/(breite[aktuelle]*(klein()?.91:1)),h/158)*zoom;
+    const doppelt=modus==='spiel';
+    const farbbild=doppelt?spiel.lage(wolke,aktuelle,ziel()):null;
+    const skala=doppelt?Math.min((w-92)/138,(h-125)/132):Math.min(w/(breite[aktuelle]*(klein()?.91:1)),h/158);
+    const k=skala*zoom;
     dx=begrenze(dx,-w*.44,w*.44);dy=begrenze(dy,-h*.43,h*.37);
     const plan=modus==='plan';
-    blick=stadtblick(w,h,ziel(),plan?0:winkel,plan?Math.PI/2:neigung,k,dx,dy);
+    let dreh=plan?0:winkel,kipp=plan?Math.PI/2:neigung;
+    if(reise){
+      const u=Math.min(1,(performance.now()-reise.start)/480);
+      if(u>=1||ruhig.matches)reise=null;
+      else{
+        const rest=1-u*u*(3-2*u);
+        dreh+=Math.atan2(Math.sin(reise.w-dreh),Math.cos(reise.w-dreh))*rest;
+        kipp+=(reise.n-kipp)*rest;planen();
+      }
+    }
+    blick=stadtblick(w,h,ziel(),dreh,kipp,k,dx,dy+(doppelt?(48-ziel()[2])*k*Math.cos(kipp):0));
     el('nord').style.transform='rotate('+-Math.atan2(blick.v,blick.u*blick.s)+'rad)';
     const m=[1,2,5,10,20,50,100].filter(i=>k*i<(klein()?55:89)).pop()||1;
     el('massstab').style.width=k*m+'px';zeige('massstab',m+' m');
-    const key=[W,H,blick.x,blick.y,k,blick.u,blick.v,blick.s,modus==='sicht'?schluessel:'',!!drag?.bewegt].join('/');
+    const grob=!!reise||!!schwung||!!drag?.bewegt&&!doppelt;
+    const key=[W,H,blick.x,blick.y,k,blick.u,blick.v,blick.s,modus==='sicht'?schluessel:modus,grob].join('/');
     if(key!==grundbild){
-      puffer.render(wolke,blick,ratio,modus==='sicht'?sicht:null,drag?.bewegt);
+      puffer.render(wolke,blick,ratio,modus==='sicht'?sicht:null,grob);
       grundbild=key;
     }
+    if(doppelt)puffer.toenen(farbbild.farben,wolke.farbe);
     film();
   }
   function film(){
@@ -2949,7 +3417,8 @@ function kommandokarte(){
         ctx.fillStyle='#c9e6f34d';ctx.fillRect(a-2,b,5,.75);ctx.fillRect(a,b-2,.75,5);
       }
     }
-    const frei=!messen&&!test;
+    const frei=!messen&&!test&&modus!=='spiel';
+    if(modus==='spiel')spiel.zeichne(ctx,blick,linie,kreis);
     // Ein kurzer Impuls pro Eingang bzw. Angebot. Die Dauer ist rein visuell.
     const lauf=impuls&&!ruhig.matches?(performance.now()-impuls.start)/1450:1;
     el('spot').hidden=!frei;
@@ -3086,8 +3555,26 @@ function kommandokarte(){
     }
     ctx.restore();
   }
-  function setZoom(f){zoom=begrenze(zoom*f,.7,3.5);aktualisiere()}
+  function setZoom(f,x=0,y=0){
+    schwung=null;
+    const alt=zoom;zoom=begrenze(zoom*f,.7,3.5);
+    dx=x+(dx-x)*zoom/alt;dy=y+(dy-y)*zoom/alt;
+    aktualisiere();
+  }
+  canvas.addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.metaKey||!el('app').classList.contains('expanded')&&document.activeElement!==canvas)return;
+    e.preventDefault();
+    const rect=canvas.getBoundingClientRect();
+    setZoom(Math.exp(-begrenze(e.deltaY*(e.deltaMode?18:1),-120,120)*.002),
+      e.clientX-rect.left-rect.width*.5,e.clientY-rect.top-rect.height*.53);
+  },{passive:false});
+  canvas.ondblclick=e=>{
+    if(messen||modus==='spiel')return;
+    const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left-rect.width*.5,y=e.clientY-rect.top-rect.height*.53;
+    dx-=x;dy-=y;setZoom(1.45);
+  };
   function bewege(ux,uy,pan){
+    reise=schwung=null;
     if(pan||schieben||modus==='plan'){dx+=ux;dy+=uy}
     else{winkel-=ux*.008;neigung=begrenze(neigung+uy*.006,.19,1.48)}
     planen();
@@ -3096,22 +3583,31 @@ function kommandokarte(){
   el('zoomOut').onclick=()=>setZoom(.8);
   el('resetView').onclick=neu;
   el('spot').onclick=()=>{el('history').open=true;el('history').querySelector('summary').focus()};
-  for(const [id,art] of [['modusRaum','raum'],['modusPlan','plan'],['modusSicht','sicht']]){
+  for(const [id,art] of [['modusRaum','raum'],['modusPlan','plan'],['modusSicht','sicht'],['modusSpiel','spiel']]){
     el(id).onclick=()=>{
+      schwung=null;
+      if(art==='spiel'&&modus!=='spiel'){
+        spur={winkel,neigung,dx,dy,zoom};
+        winkel=start[aktuelle];neigung=.86;dx=dy=0;zoom=1;
+      }else if(modus==='spiel'&&art!=='spiel')({winkel,neigung,dx,dy,zoom}=spur);
+      reise=blick&&!ruhig.matches&&art!==modus?{start:performance.now(),w:Math.atan2(blick.v,blick.u),n:Math.asin(blick.s)}:null;
       modus=art;schieben=false;
-      if(art==='sicht'){pause();messen=false}
+      if(art==='sicht'||art==='spiel'){pause();messen=false}
       el('sichtprobe').parentNode.scrollTop=0;aktualisiere();
     };
   }
   el('flug').oninput=planen;
   el('zurLage').onclick=()=>{el('modusRaum').click();el('modusRaum').focus({preventScroll:true})};
+  el('spielEnde').onclick=el('zurLage').onclick;
   el('messen').onclick=()=>{
+    schwung=null;
+    if(modus==='spiel')el('modusRaum').click();
     pause();messen=!messen;punkte=[];faden=[.5,.53];schieben=false;
     if(messen&&modus==='sicht')modus='raum';
     aktualisiere();
     if(messen)canvas.focus({preventScroll:true});
   };
-  el('schieben').onclick=()=>{schieben=!schieben;aktualisiere()};
+  el('schieben').onclick=()=>{schwung=null;schieben=!schieben;aktualisiere()};
   canvas.addEventListener('keydown',e=>{
     if(e.key==='Home')neu();
     else if(e.key==='+'||e.key==='=')setZoom(1.25);
@@ -3120,25 +3616,39 @@ function kommandokarte(){
     else if(e.key.startsWith('Arrow')){
       const x=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft');
       const y=Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp');
-      if(messen&&!e.shiftKey){
+      if(modus==='spiel'&&!e.shiftKey&&!schieben)spiel.taste(x,y);
+      else if(messen&&!e.shiftKey){
         faden=[begrenze(faden[0]+x*8/map.clientWidth,0,1),begrenze(faden[1]+y*8/map.clientHeight,0,1)];film();
       }else bewege(x*18,y*18,e.shiftKey);
     }else return;
     e.preventDefault();
   });
   canvas.onfocus=canvas.onblur=()=>{if(messen)planen()};
+  function versetzen(e){
+    const rect=canvas.getBoundingClientRect();
+    spiel.ziehen(e.clientX-rect.left,e.clientY-rect.top,blick);
+  }
   canvas.addEventListener('pointerdown',e=>{
     if(e.button||drag)return;
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,bewegt:false};canvas.setPointerCapture(e.pointerId);
+    schwung=null;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,zeit:e.timeStamp,bewegt:false,spiel:modus==='spiel'&&!schieben&&!e.shiftKey};canvas.setPointerCapture(e.pointerId);
+    if(drag.spiel)versetzen(e);
   });
   canvas.addEventListener('pointermove',e=>{
     if(!drag||drag.id!==e.pointerId)return;
     const x=e.clientX-drag.x,y=e.clientY-drag.y;
     if(!drag.bewegt&&Math.hypot(x,y)<4)return;
-    drag.bewegt=true;drag.x=e.clientX;drag.y=e.clientY;
-    bewege(x,y,e.shiftKey);
+    drag.tempo=x/Math.max(8,e.timeStamp-drag.zeit);
+    drag.zeit=e.timeStamp;drag.bewegt=true;drag.x=e.clientX;drag.y=e.clientY;
+    if(drag.spiel)versetzen(e);
+    else bewege(x,y,e.shiftKey);
   });
   canvas.addEventListener('pointerup',e=>{
+    if(drag?.id===e.pointerId&&drag.bewegt&&modus==='raum'&&!messen&&!schieben&&!e.shiftKey&&
+       !ruhig.matches&&e.timeStamp-drag.zeit<65&&Math.abs(drag.tempo)>.22){
+      const bogen=begrenze(-drag.tempo*.45,-.66,.66);
+      schwung={start:performance.now(),bogen,ziel:winkel+bogen};planen();
+    }
     if(drag?.id===e.pointerId&&!drag.bewegt&&messen){
       const rect=canvas.getBoundingClientRect();setzen(e.clientX-rect.left,e.clientY-rect.top);
     }
@@ -3159,6 +3669,7 @@ function kommandokarte(){
     }
     letzteAktion=aktion;
     if(phase?.journal.length!==bild.journal.length){
+      if(modus==='spiel')el('modusRaum').click();
       if(modus==='sicht')modus='raum';
       el('sichtprobe').parentNode.scrollTop=0;
     }
@@ -3327,6 +3838,7 @@ el('expand').onclick=gross;
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('app').classList.contains('expanded'))gross()});
 function wechsel(i, neu=false){
   pause();
+  const weiterSpielen=!neu&&el('map').dataset.modus==='spiel';
   sitzungen[aktuelle]=s;
   aktuelle=i;
   s={...(neu?Lage.start(faelle[i]):sitzungen[i]),hinweise:s.hinweise};
@@ -3341,6 +3853,7 @@ function wechsel(i, neu=false){
   });
   el('history').open=false;
   tafel.neu();zeichnen();
+  if(weiterSpielen)el('modusSpiel').click();
 }
 function aktion(art,wert){
   pause();
@@ -3511,16 +4024,60 @@ el('burst').onclick=()=>{
 };
 wechsel(0);
 
+function direktZumSpiel(){
+  if(location.hash==='#sichtspiel')el('modusSpiel').click();
+}
+direktZumSpiel();
+window.addEventListener('hashchange',direktZumSpiel);
+
 const flut=faelle.findIndex(f=>f.id==='NV–249');
 if(flut>=0){
   const uebung=el('zur-flut');
   uebung.hidden=false;
   uebung.onclick=()=>{
+    if(el('map').dataset.modus==='spiel')el('spielEnde').click();
     wechsel(flut);
     location.hash='lage';
     schalter[flut].focus({preventScroll:true});
   };
 }
+
+// Die Schichten sind ein lokales Schaubild. Nur die Quellenlinks verlassen die Seite.
+function datenebenen(){
+  const schema=el('geoSchema'),liste=[...el('geodaten').querySelectorAll('[data-ebene]')];
+  const gruppen=[...schema.querySelectorAll('[data-lage]')];
+  function waehlen(nr){
+    for(const knopf of liste){
+      const aktiv=knopf.dataset.ebene===nr;
+      knopf.setAttribute('aria-expanded',String(aktiv));
+      el(knopf.getAttribute('aria-controls')).hidden=!aktiv;
+    }
+    for(const gruppe of gruppen)gruppe.classList.toggle('aktiv',gruppe.dataset.lage===nr);
+    zeige('geoNr','0'+nr+' / 04');
+  }
+  for(const [i,knopf] of liste.entries()){
+    knopf.onclick=()=>waehlen(knopf.dataset.ebene);
+    knopf.onkeydown=e=>{
+      if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      const j=e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowDown'?1:3))%4;
+      liste[j].focus({preventScroll:true});liste[j].click();
+    };
+  }
+  for(const gruppe of gruppen)gruppe.addEventListener('click',()=>waehlen(gruppe.dataset.lage));
+  waehlen('4');
+  el('geoDruck').hidden=false;
+  el('geoDruck').onclick=()=>{
+    document.body.classList.add('kurzvorlage');
+    window.print();
+  };
+  window.addEventListener('afterprint',()=>document.body.classList.remove('kurzvorlage'));
+  if(flut>=0){
+    el('geoFall').hidden=false;
+    el('geoFall').onclick=()=>el('zur-flut').click();
+  }
+}
+datenebenen();
 
 // Eingebettete Aufnahmen oder lokale Gerätestimmen. Nur auf Tastendruck.
 (()=>{
