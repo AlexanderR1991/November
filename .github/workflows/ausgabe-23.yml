@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 828132dc2d01c416d92b3fd17a6aed5fc14013a1
+          ref: 6d5fdfb3da5ea7af5ef06fc4be5fbf5a4940e433
           persist-credentials: false
       - name: Ansichten vergleichen
         run: |
@@ -44,10 +44,12 @@ jobs:
                 const clip=async n=>{if([1366,390].includes(width))await snap(n+width,'.bildfolge')};
                 const fit=async label=>console.log('FIT',width,label,JSON.stringify(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('#brand button,#brand .bildfolge,#brand h2,#brand .schwelle,#brand .glas,#brand .analysewahl,#brand #raumText,#brand .raumDaten')].filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.id||n.tagName,n.scrollWidth,n.clientWidth]))));
                 await fit('start');
+                if(await q('#raumStart>span').evaluate(s=>s.clientHeight>31))throw Error('Umbruch 3D bei '+width);
+                if([768,1024].includes(width))await snap('start'+width,'#brand');
                 if([1366,390,320].includes(width))await snap('start'+width,'#brand');
                 await q('#raumStart').click();
                 await fit('raum');
-                if([1366,390,320,1024].includes(width))await snap('raum'+width,'.buehne');
+                if([1366,390,320,1024].includes(width))await snap('raum'+width,width<400?'#brand':'.buehne');
                 await q('#abstandBrand').press('Home');
                 if(width===390)await clip('solo');
                 await q('#abstandBrand').press('ArrowRight');
