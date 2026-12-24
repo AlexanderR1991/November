@@ -7,7 +7,7 @@
           <button type="button" class="minor" id="bildGross" aria-haspopup="dialog" aria-controls="visierRahmen" hidden>{{gross}} [[Großansicht|Expand]]</button>
         </div>
         <h2 id="brandTitel">[[Wir erweitern die Sinne des Menschen.|We extend the human senses.]]</h2>
-        <p class="brandvorspann">[[Du kniest vor Zimmer 214. Draußen erfasst die Helmkamera eines Feuerwehrmanns eine erhobene Hand am Fenster. Was davon kann die KI dir acht Sekunden später noch zeigen?|You’re kneeling outside room 214. In the courtyard, a firefighter’s helmet camera captures a raised hand at a window. What can AI still show you eight seconds later?]]</p>
+        <p class="brandvorspann">[[Du kniest vor Zimmer 214. Vor acht Sekunden hat eine Helmkamera im Hof eine Hand am Fenster erfasst. Welches Fenster war es?|You’re kneeling outside room 214. Eight seconds ago, a helmet camera in the courtyard caught a raised hand at a window. Which window was it?]]</p>
       </div>
       <figure class="helm">
         <img alt="" width="1402" height="1122" src="data:image/jpeg;base64,@helm@">
@@ -23,6 +23,19 @@
           <div class="glas oben"><span id="blick">[[Visier · Innen|Visor · Inside]]</span><span id="zeitbild">00:08</span></div>
           <div class="glas unten"><span id="beleg">[[Letzte Sichtung · vor 8 s|Last seen · 8 s ago]]</span><span>[[Simulation|Simulation]]</span></div>
         </div>
+        <div id="raumModell" hidden>
+          <div class="modellBild">
+            <canvas id="raumBild" width="1600" height="960" role="img" aria-labelledby="raumTitel abweichung"></canvas>
+            <div class="modellLabel">[[3D · Modellwerte|3D · Sample data]]</div>
+            <div id="tiefenFormel"></div>
+          </div>
+          <div class="flug">
+            <label for="abstandBrand">[[Drohne verschieben|Move drone]]</label>
+            <input id="abstandBrand" type="range" min="0" max="16" step="0.5" value="15" aria-describedby="flugInfo">
+            <output id="basisWert" for="abstandBrand"></output>
+          </div>
+          <p id="flugInfo" class="sr">[[Abstand zwischen Helmkamera und Drohne in Metern. Mit der Pos1-Taste bringst du beide Kameras an denselben Ort.|Distance between the helmet camera and the drone in metres. Press Home to place both cameras at the same point.]]</p>
+        </div>
         <div class="filmtasten" role="group" aria-labelledby="brandTitel" hidden>
           <button type="button" class="abspielen" id="ablaufBrand" aria-label="Abspielen">{{play}}</button>
           <button type="button" data-akt="0"><b>00:00</b>[[Helmkamera|Helmet cam]]</button>
@@ -36,6 +49,7 @@
             <button type="button" id="gegenprobeBrand" data-modus="original">Original</button>
             <button type="button" data-modus="hilfe" aria-pressed="true">[[KI-Sicht|AI view]]</button>
             <button type="button" data-modus="raster" id="rasterBrand" hidden><span class="rastericon" aria-hidden="true"></span>[[Pixelraster|Pixel grid]]</button>
+            <button type="button" data-modus="raum" id="raumTaste" aria-controls="raumModell">[[3D-Modell|3D model]]</button>
           </div>
           <div class="schwelle" hidden>
             <label for="minKante">[[Schwelle|Threshold]] <span id="formelBrand"></span></label>
@@ -50,10 +64,26 @@
         </dl>
       </div>
       <div class="brandtext">
+        <button type="button" id="raumStart" aria-controls="raumModell" hidden>
+          <canvas width="1000" height="500" id="raumKlein" aria-hidden="true"></canvas>
+          <span>[[3D-Modell öffnen|Open 3D model]] {{gross}}</span>
+        </button>
+        <div id="raumText" hidden>
+          <div class="sprechrolle">[[Triangulation · Rechenbeispiel|Triangulation · Worked example]]</div>
+          <h3 id="raumTitel">[[Wie hoch liegt das Fenster?|How high is the window?]]</h3>
+          <p>[[Die Hand verschwindet im Rauch. Die linke untere Ecke des Rahmens bleibt sichtbar. Aus zwei Blickrichtungen lässt sich ihre Lage im Raum berechnen.|Smoke hides the hand. The bottom left corner of the frame is still visible. Two viewing directions let us calculate its position in space.]]</p>
+          <dl class="raumDaten">
+            <div><dt>[[Versatz d|Disparity d]]</dt><dd id="versatz"></dd></div>
+            <div><dt>[[Tiefe Z|Depth Z]]</dt><dd id="fensterTiefe"></dd></div>
+            <div><dt>[[Höhe|Height]]</dt><dd id="eckenHoehe"></dd></div>
+          </dl>
+          <p id="abweichung" aria-live="polite"></p>
+          <button type="button" id="raumEnde" class="minor">[[Zurück zum Bild|Back to image]] {{pfeil}}</button>
+        </div>
         <div aria-live="polite" aria-atomic="true" id="brandsatz">
-          <div class="sprechrolle" id="sprechrolle">[[November · Helmkamera im Hof|November · Courtyard camera]]</div>
+          <div class="sprechrolle" id="sprechrolle">[[November · Hinweis im Visier|November · Visor cue]]</div>
           <blockquote id="brandwort">@zitat:visier@</blockquote>
-          <p id="sichtText">[[Im Visier siehst du einen Ausschnitt der früheren Helmaufnahme. Die KI hat die Hand im Hofbild markiert. Vom Flur aus verdeckt die Wand das Fenster. Wo die Person jetzt ist, bleibt offen.|The visor shows a crop from the earlier helmet recording. AI flagged the hand in the courtyard image. The wall blocks the view of the window from the corridor. The person’s current position is unknown.]]</p>
+          <p id="sichtText">[[Im Gebäudeplan passt die Fensterecke zu Fenster B. Die Einsatzleitung gibt das Hofbild mit Uhrzeit frei. Im Flur siehst du die letzte Aufnahme. Wo die Person jetzt ist, bleibt offen.|The corner matches window B on the floor plan. Command shares the time-stamped courtyard image. In the corridor you see that earlier frame. The person’s current location is unknown.]]</p>
         </div>
         <div class="tonzeile">
           <button type="button" id="brandTon" class="minor" hidden>{{ton}} [[Anhören|Listen]]</button>
@@ -73,15 +103,25 @@
       </div>
     </dialog>
     <div class="bildlegende">
-      <p>[[Simulation mit KI-generierten Bildern und Stimmen. Der Browser berechnet das Pixelraster. Die Deutung als Hand und die Zuordnung zum Fenster sind im Beispiel vorgegeben.|Simulation with AI-generated images and voices. The browser computes the pixel grid. The hand interpretation and the window assignment are scripted.]]</p>
+      <p>[[Simulation mit KI-Bildern und Stimmen. Der Browser berechnet Kanten im Bild und die 3D-Geometrie mit Beispielwerten. Handerkennung und Planabgleich sind inszeniert.|Simulation with AI-generated images and voices. The browser computes image edges and 3D geometry with sample values. Hand detection and plan matching are scripted.]]</p>
       <details id="brandTechnik">
-        <summary>[[Wie wird aus Pixeln ein Hinweis?|How do pixels become a clue?]]</summary>
+        <summary>[[Wie wird aus zwei Bildern ein Hinweis fürs Visier?|How do two images become a visor cue?]]</summary>
         <div class="erklaert">
-          <div><h3>[[01 · Pixel vergleichen|01 · Compare pixels]]</h3><p>[[Wähle „Pixelraster“. Das Bild besteht hier aus 250 × 150 Grauwerten. Für jeden inneren Punkt vergleichen wir links mit rechts und oben mit unten. Je größer der Unterschied, desto stärker die Kante.|Select “Pixel grid”. The image is sampled at 250 × 150 grayscale values. At each interior point we compare left with right and top with bottom. A larger difference means a stronger edge.]]</p><p class="gleichung">|∇I| ≈ ½ √(Δx² + Δy²)</p></div>
-          <div><h3>[[02 · Die Hand prüfen|02 · Inspect the hand]]</h3><p>[[Senke die Schwelle im Hofbild. Mehr Punkte leuchten auf, auch am Fensterrahmen. Eine KI müsste aus Form und Umgebung ableiten, ob die Kontur zu einer Hand passt. Im Drohnenbild verdeckt Rauch die Stelle. Daraus folgt keine Entwarnung.|Lower the threshold in the courtyard image. More points light up, including the window frame. AI would need shape and context to decide whether the outline fits a hand. Smoke obscures the area in the drone view. The lack of a new sighting does not give the all-clear.]]</p></div>
-          <div><h3>[[03 · Die Quelle behalten|03 · Keep the source]]</h3><p>[[Die Einsatzleitung vergleicht Fassade und Gebäudeplan. Sie gibt das Hofbild mit Aufnahmezeit und vermutetem Fenster frei. Wird die Zuordnung zurückgezogen, verschwindet das Bild im Visier. Der zweite Trupp ist offline. Ob ihn die Korrektur erreicht hat, bleibt offen.|Command compares the façade with the building plan and shares the original view with its time and provisional window label. Withdrawing that label removes the inset. Crew 2 is offline, so receipt of the correction is unknown.]]</p></div>
+          <div><h3>[[01 · Kanten finden|01 · Find edges]]</h3>
+            <p>[[Im Pixelraster vergleicht der Browser die Helligkeit links und rechts sowie oben und unten. Senke die Schwelle. Jetzt leuchten auch schwache Konturen im Rauch auf. Eine KI könnte in den Bildausschnitten gleichzeitig nach Händen und Fensterrahmen suchen.|In the pixel grid, the browser compares brightness left and right, then above and below. Lower the threshold to reveal faint edges in the smoke. AI could search image regions for hands and window frames in parallel.]]</p>
+            <p class="gleichung">|∇I| ≈ ½ √(Δx² + Δy²)</p>
+          </div>
+          <div><h3>[[02 · Die Ecke verorten|02 · Locate the corner]]</h3>
+            <p>[[Damit zwei Bildpunkte dieselbe Ecke beschreiben, müssen Kameras kalibriert, ihre Position und Ausrichtung bekannt und die Bilder passend ausgerichtet sein. Im Modell ist B der Kameraabstand, f die Brennweite in Pixeln und d der Bildversatz entlang der Kamerabasis. Aus der Tiefe Z und der Blickrichtung folgt die Höhe über dem Hof.|This requires calibrated cameras with known positions and orientations, aligned images and a match on the same corner. In this model B is camera spacing, f is focal length in pixels and d is disparity along the baseline. Depth Z and the viewing direction give height above the courtyard.]]</p>
+            <p class="gleichung">Z = f · B / d &nbsp;·&nbsp; f = 600 px</p>
+          </div>
+          <div><h3>[[03 · Den Ort einordnen|03 · Add context]]</h3>
+            <p>[[Erst der Abgleich im selben Koordinatensystem verbindet die Ecke mit Fenster B im Plan. Die Uhrzeit gehört zur Hand im Hofbild. Das Drohnenbild ergänzt den Ort, die Sichtung bleibt acht Sekunden alt. Bei der Korrektur um 00:12 verschwindet die Zuordnung aus dem Visier.|Only a shared coordinate system lets the plan link the corner to window B. The timestamp belongs to the hand in the courtyard view. The drone adds location context. The sighting is still eight seconds old. At 00:12, the correction removes the match from the visor.]]</p>
+            <p class="gleichung">[[Ort + Quelle + Zeit|Place + source + time]]</p>
+          </div>
         </div>
-        <p class="quellenBrand">[[Der Bildausschnitt stammt aus der Helmkamera im Hof. Für einen realen Einsatz müssten Bilderkennung und räumliche Zuordnung erst erprobt werden. Die Kamera am Helm ist eine Designstudie.|The inset comes from the courtyard helmet camera. Recognition and positioning would require testing in real conditions. The camera mount is a design study.]] <a href="https://www.flir.com/discover/home-outdoor/can-thermal-imaging-see-through-walls/" rel="noreferrer">[[FLIR · Wärmebild|FLIR · Thermal imaging]] ↗</a> · <a href="https://www.nist.gov/ctl/pscr/challenges-testing-indoor-localization-systems" rel="noreferrer">[[NIST · Innenraumortung|NIST · Indoor positioning]] ↗</a></p>
+        <p class="quellenBrand">[[Parallele Bildverarbeitung kann Rechenschritte in Sekundenbruchteilen ermöglichen. Die eingeblendete Zeit misst nur die Kantenberechnung für 250 × 150 Pixel in diesem Browser. KI, Funk und Freigabe sind darin nicht enthalten. Die Kamera am Helm ist eine Designstudie.|Parallel image processing can run individual steps in fractions of a second. The displayed time covers only edge computation on 250 × 150 pixels in this browser. It excludes AI inference, radio and approval. The camera mount is a design study.]]</p>
+        <p class="quellenBrand"><a href="https://docs.opencv.org/4.x/dd/d53/tutorial_py_depthmap.html" rel="noreferrer">[[OpenCV · Stereogeometrie|OpenCV · Stereo geometry]] ↗</a> · <a href="https://colmap.github.io/tutorial.html" rel="noreferrer">[[COLMAP · Bildabgleich|COLMAP · Feature matching]] ↗</a> · <a href="https://www.nist.gov/ctl/pscr/challenges-testing-indoor-localization-systems" rel="noreferrer">[[NIST · Innenraumortung|NIST · Indoor positioning]] ↗</a></p>
       </details>
     </div>
   </div>

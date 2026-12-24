@@ -11,7 +11,7 @@
     [3,t('Drohne · Fassade','Drone · Façade'),t('Sichtkontakt verloren','Visual contact lost'),
      t('Einsatzleitung · Zuordnung','Command · Matching the window'),
      zitat('drohne'),
-     t('Im Rauch fehlt die Kontur der Hand. Die Einsatzleitung vergleicht die Fenster mit dem Gebäudeplan. Fenster B passt, doch die Drohne liefert keine neue Sichtung.','Smoke drifts across the middle window. Command matches the drone image to the building plan. Nobody has seen the person a second time.')],
+     t('Der Rauch verdeckt die Hand. Die untere Fensterecke ist in beiden Bildern sichtbar. Ihre Position im 3D-Modell passt zu Fenster B im Plan.','Smoke hides the hand. Both cameras can still see the bottom corner of the window. Its position in the 3D model matches window B on the plan.')],
     [8,...['blick','beleg','sprechrolle','brandwort','sichtText'].map(id=>el(id).textContent)],
     [12,t('Visier · Innen','Visor · Inside'),t('Fenster unklar','Window uncertain'),
      t('Einsatzleitung · Korrektur','Command · Correction'),
@@ -36,7 +36,7 @@
     if(timer!==null)clearInterval(timer);
     timer=null;button();
   }
-  const messen=bildraster(root);
+  const messen=bildraster(root), raum=raumbild(root);
   const modi=[...root.querySelectorAll('button[data-modus]')];
   function ansicht(modus){
     const original=modus==='original', raster=modus==='raster';
@@ -57,8 +57,20 @@
     zeige('sichtText',info);
     zeige('beleg',beleg);
     messen(shot,modus);
+    raum(shot,modus);
   }
   for(const taste of modi)taste.onclick=()=>{stop();ansicht(taste.dataset.modus)};
+  function raumwechsel(modus){
+    stop();
+    document.dispatchEvent(new Event('november-stille'));
+    ansicht(modus);
+    const ziel=modus==='raum'?el('abstandBrand'):root.querySelector('[data-modus="hilfe"]');
+    ziel.focus({preventScroll:true});
+    root.querySelector(modus==='raum'?'#raumModell':'.sicht').scrollIntoView({block:'center'});
+  }
+  el('raumStart').onclick=()=>raumwechsel('raum');
+  el('raumEnde').onclick=()=>raumwechsel('hilfe');
+  el('raumTaste').onclick=()=>raumwechsel('raum');
   el('zumHof').onclick=()=>{
     select(0);
     keys[0].focus({preventScroll:true});

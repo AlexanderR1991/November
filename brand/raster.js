@@ -30,15 +30,20 @@ function bildraster(root){
       const k=Math.max(w/foto.width,h/foto.height);
       c.drawImage(foto,(w-foto.width*k)/2,(h-foto.height*k)/2,foto.width*k,foto.height*k);
     }
-    return kantenfeld(c.getImageData(0,0,w,h).data,w,h);
+    const pixel=c.getImageData(0,0,w,h).data;
+    const start=performance.now();
+    const feld=kantenfeld(pixel,w,h);
+    feld.ms=performance.now()-start;
+    return feld;
   }
   function zeichnen(){
     const raster=modus==='raster', limit=Number(schieber.value);
     const feld=bilder[Math.min(szene,2)];
-    anzeige.hidden=!feld||modus==='original';
+    anzeige.hidden=!feld||modus==='original'||modus==='raum';
     root.querySelector('.schwelle').hidden=!raster||!feld;
     if(anzeige.hidden)return;
-    root.querySelector('.messwert').textContent='|∇I| ≥ '+(raster?limit:16);
+    const zeit=feld.ms<.1?'< 0.1':feld.ms.toFixed(1);
+    root.querySelector('.messwert').textContent='|∇I| ≥ '+(raster?limit:16)+'  ·  '+t('Kanten ','Edges ')+t(zeit.replace('.',','),zeit)+' ms';
     const c=kontext;
     c.setTransform(1.5,0,0,1.5,0,0);
     c.clearRect(0,0,1000,600);

@@ -130,6 +130,21 @@ module.exports=async function pruefeLage(p,root){
       };
       assert.equal(await q('#brandTitel').innerText(),lang==='de'?'Wir erweitern die Sinne des Menschen.':'We extend the human senses.');
       await frame(2,'08','flur');
+      assert(await q('#raumStart').isVisible());
+      await enter('#raumStart');
+      await p.waitForSelector('#abstandBrand:focus');
+      assert(await q('#raumBild').isVisible());
+      assert(await q('#messbild').isHidden());
+      assert.equal(await q('#versatz').innerText(),'750 px');
+      assert.match(await q('#eckenHoehe').innerText(),/7[.,]1 m/);
+      assert.match(await q('#abweichung').innerText(),/ 2 cm/);
+      await q('#abstandBrand').press('Home');
+      assert.equal(await q('#eckenHoehe').innerText(),'—');
+      await q('#abstandBrand').press('ArrowRight');
+      assert.match(await q('#abweichung').innerText(),/ 50 cm/);
+      await fit(name+' 3D');
+      await enter('#raumEnde');
+      await frame(2,'08','flur');
       // Bereits im Moment der Fokusrückgabe muss das aktive Bild wieder auf der Seite sein.
       await q('#bildGross').evaluate(button=>{
         button.addEventListener('focus',()=>{
@@ -166,6 +181,8 @@ module.exports=async function pruefeLage(p,root){
       assert(await wand.isVisible());
       assert((await wand.getAttribute('href'))===flur,'Bei Korrektur muss der Flur gleich bleiben');
       assert(await q('[data-modus="hilfe"]').isDisabled());
+      assert(await q('#raumTaste').isDisabled());
+      assert(await q('#raumStart').isHidden());
       assert(await q('#messbild').isHidden());
       assert.match(await q('#sichtText').innerText(),/offline/);
       assert.match(await q('#zweiBrand').innerText(),/Offline/);
@@ -190,11 +207,11 @@ module.exports=async function pruefeLage(p,root){
       },[r,g,b]);
       const viele=await treffer();
       assert(await hatFarbe(255,172,98));
-      assert.equal(await q('.messwert').innerText(),'|∇I| ≥ 4');
+      assert.match(await q('.messwert').innerText(),/^\|∇I\| ≥ 4 .* ms$/);
       await q('#minKante').press('End');
       assert(viele>await treffer() && await treffer()>0);
       assert(await hatFarbe(188,241,255));
-      assert.equal(await q('.messwert').innerText(),'|∇I| ≥ 60');
+      assert.match(await q('.messwert').innerText(),/^\|∇I\| ≥ 60 .* ms$/);
       await fit(name+' Raster');
       await enter('#gegenprobeBrand');
       assert(await q('#messbild').isHidden());

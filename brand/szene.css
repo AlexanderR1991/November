@@ -176,3 +176,68 @@ html:has(#visierRahmen[open]){overflow:hidden}
 @media(max-width:600px) and (orientation:portrait){
   #visierRahmen .sicht{aspect-ratio:1.25}
 }
+
+/* Ein Modell, zwei Maßstäbe. Der Bildvergleich bleibt frei von der Skizze. */
+#raumStart{display:block;position:relative;width:100%;margin-bottom:20px;overflow:hidden;background:#0b1114}
+#raumStart canvas,#raumBild{display:block;width:100%;height:auto}
+#raumStart span{position:absolute;display:flex;align-items:center;gap:7px;bottom:7%;right:4%;font:11px var(--mono);letter-spacing:.025em;color:#e5efef}
+#raumStart .i{height:14px;width:14px;color:var(--accent)}
+#raumStart:hover span{color:var(--accent)}
+#raumStart:hover{outline:1px solid #6f888f}
+#raumStart,#raumModell{container-type:inline-size}
+#raumStart[hidden],#raumModell[hidden],#raumText[hidden],
+[data-ansicht="raum"] :is(.sicht,#brandsatz,.brandtext .tonzeile,.brandtext .bprobe,.brandteam,.filmtasten){display:none}
+#raumTaste:disabled{opacity:.52}
+#raumTaste:before{content:'';height:12px;width:12px;background:linear-gradient(30deg,transparent 46%,currentColor 48% 54%,transparent 56%),linear-gradient(-30deg,transparent 46%,currentColor 48% 54%,transparent 56%);border:1px solid}
+.modellBild{position:relative}
+.modellLabel,#tiefenFormel{position:absolute;font:500 clamp(10px,1.9cqw,17px)/1.3 var(--mono);letter-spacing:.025em;background:#0a1217ce;padding:3px 6px}
+.modellLabel{top:4%;right:3%;color:var(--muted);text-transform:uppercase}
+#tiefenFormel{bottom:4%;left:3%;color:#bcf1ff}
+.flug{display:flex;align-items:center;gap:14px;min-height:63px;font:clamp(12px,1.9cqw,16px) var(--mono);padding:0 3%;background:#172125}
+.flug input{height:40px;flex:1;min-width:50px;accent-color:var(--accent);cursor:pointer}
+.flug output{min-width:6ch;text-align:right}
+#raumTitel{font-size:clamp(25px,2.4vw,36px);line-height:1.13;letter-spacing:-.04em;margin:19px 0}
+.raumDaten{display:flex;gap:12px;justify-content:space-between;border-block:1px solid var(--line);margin:19px 0;padding:16px 0}
+.raumDaten dt{color:#ced9db;font:12px var(--mono)}
+.raumDaten dd{margin:6px 0 0;font:500 clamp(17px,1.54vw,24px) var(--mono);color:#bcf1ff}
+.raumDaten div:last-child dd,#raumEnde .i{color:var(--accent)}
+#raumEnde{margin-top:12px;min-height:44px}
+.brandtext #raumEnde{gap:9px}
+.brandtext{padding-right:0}
+.brandtext blockquote{margin:.5em 0;line-height:1.2}
+.brandtext .tonzeile{margin-block:7px 10px}
+.brandtext .bprobe{margin-top:10px;padding-top:12px}
+.brandfall .bildlegende>p{max-width:105ch}
+.brandfall .quellenBrand{margin-top:13px}
+@media(min-width:941px){
+  .buehne,.brandauftakt{gap:clamp(26px,3.8vw,72px);grid-template-columns:minmax(0,1.87fr) minmax(0,1fr)}
+  .brandtext p{line-height:1.48}
+  #raumStart{margin-bottom:clamp(14px,1.55vw,24px)}
+}
+@media(max-width:940px){
+  #raumStart{max-width:415px}
+  .brandtext{max-width:none}
+  .brandtext p{max-width:68ch}
+}
+@media(min-width:600px) and (max-width:940px){
+  .brandtext:has(#raumStart:not([hidden])){display:grid;grid-template-columns:1fr 1.1fr;gap:0 23px}
+  #raumStart{grid-row:1/4;align-self:start;margin:0}
+  .brandtext:has(#raumStart:not([hidden])) blockquote{font-size:22px}
+}
+@media(max-width:1120px){
+  #analyseTitel{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+  .analysewahl{justify-content:space-between}
+}
+@media(max-width:460px){
+  .analysewahl{gap:4px;padding-inline:12px;font-size:clamp(11px,3.25vw,14px)}
+  .analysewahl button{gap:4px}
+  .rastericon,#raumTaste:before{display:none}
+  .flug{gap:7px;font-size:11px}
+  .messwert{font-size:9px}
+}
+#visierRahmen #raumStart{max-width:310px}
+#visierRahmen .brandtext{display:block}
+#visierRahmen .brandtext:has(#raumStart:not([hidden])){display:block}
+@media(min-width:800px){
+  #visierRahmen #raumStart{float:right;margin-left:28px}
+}
