@@ -43,6 +43,16 @@ module.exports=async function pruefeLage(p,root){
     for(const lang of ['de','en']){
       const suffix=lang==='en'?'?lang=en':'';
       const name='Lage '+width+' '+lang;
+      if(width===390||width===1280){
+        // Wie beim Sprachwechsel direkt einsteigen, ohne Klick oder scrollIntoView.
+        await p.goto(root+'?lang='+lang+'#commander');
+        await p.waitForFunction(()=>{
+          const m=document.querySelector('#cmMap'),r=m.getBoundingClientRect();
+          return m.dataset.state && document.querySelector('#cmLoading').hidden &&
+            r.top<innerHeight && r.bottom>0;
+        },null,{timeout:10000});
+        assert.match(await q('#cmMap').getAttribute('aria-label'),lang==='de'?/Geländemodell/:/Terrain model/);
+      }
       await p.goto(root+suffix);
       await fit(name);
       assert.equal(await q('body').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(235, 236, 235)');
