@@ -39,7 +39,7 @@ const sections=chapters.map(([key,label,english],i)=>`
 <section id="${key}" tabindex="-1">
   <div class="folio">
     <strong>${both(label,english)}</strong>
-    <span>${both('23. Dezember 2026','23 December 2026')} &nbsp; / &nbsp; ${folio(i)} — ${folio(chapters.length-1)}</span>
+    <span>${both('24. Dezember 2026','24 December 2026')} &nbsp; / &nbsp; ${folio(i)} — ${folio(chapters.length-1)}</span>
   </div>
   ${i===1?'<p class="design">'+both('Zielbild für die Entwicklung · Kapitel 2 bis 6','Proposed design · Chapters 2 to 6')+'</p>':''}
   <div lang="de">${de[i]}</div>
