@@ -194,6 +194,19 @@ function einsatzModelle(){
   return {helm,drohne,lf,kern,gimbal};
 }
 
+// In der Nahansicht müssen Mast und Rotoren auch bei senkrechter
+// Draufsicht ins Bild passen. Den Platz für die Kopfzeile freihalten.
+function detailMassstab(netz,fokus,winkel,neigung){
+  const u=Math.cos(winkel),v=Math.sin(winkel),s=Math.sin(neigung),c=Math.cos(neigung);
+  let k=Infinity;
+  for(const [x,y,z] of netz.punkte){
+    const dx=x-fokus[0],dy=y-fokus[1],dz=z-fokus[2];
+    const oben=(dx*v+dy*u)*s+dz*c;
+    k=Math.min(k,464/Math.abs(dx*u-dy*v),(oben>0?237:275)/Math.abs(oben));
+  }
+  return k;
+}
+
 // Orthografische Projektion, baryzentrischer Tiefentest je Bildpunkt.
 // Der unsichtbare Gebäudekern sperrt den Blick durch die Rückwand.
 function zeichneModelle({pixel,tiefe,w,h,tx,ty,z,u,v,s,c},netze,orte,detail=null){

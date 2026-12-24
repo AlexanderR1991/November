@@ -110,3 +110,21 @@ test('Drei räumliche Modelle mit Blickwechsel und gegenseitiger Verdeckung',()=
     assert.ok(!bild(id,0,-100).some(Boolean));
   }
 });
+
+test('Alle drei Miniaturen passen auch von oben und schräg ins Bild',()=>{
+  const {einsatzModelle,detailMassstab,projektion3D}=runInNewContext(
+    quelle+'\n'+readFileSync(new URL('./miniaturen.js',import.meta.url),'utf8')+
+    '\n;({einsatzModelle,detailMassstab,projektion3D})');
+  const netze=einsatzModelle();
+  for(const [id,fokus] of Object.entries({lf:[0,.2,-3.15],helm:[.08,-.24,-.76],drohne:[0,-.21,.23]})){
+    for(let i=0;i<24;i++)for(const grad of [5,17,60,90]){
+      const a=i*Math.PI/12,n=grad*Math.PI/180;
+      const massstab=detailMassstab(netze[id],fokus,a,n);
+      const {ort}=projektion3D(a,n,fokus,massstab);
+      for(const p of netze[id].punkte){
+        const [x,y]=ort(p);
+        assert.ok(x>35&&x<965&&y>62&&y<576);
+      }
+    }
+  }
+});

@@ -58,13 +58,14 @@ function raumbild(root){
     c=canvas.getContext('2d');
     const scan=vor?(mini??=scanPuffer(wolke,klein.width,klein.height,licht.rgb)):(puffer??=scanPuffer(wolke,ziel.width,ziel.height,licht.rgb));
     const rad=Math.PI/180;
+    const nah=!vor&&detail;
+    const massstab=nah?Math.min(26.6,detailMassstab(modelle[nah],fokus,winkel*rad,neigung*rad)/detailZoom):26.6;
     const q=vor?projektion3D(50*rad,16*rad,[.95,-1.7,4.8],26):
-      projektion3D(winkel*rad,neigung*rad,fokus,zoom*26.6);
+      projektion3D(winkel*rad,neigung*rad,fokus,zoom*massstab);
     const pos=aufnahmeorte(b), aktiv={};
     if(mitHelm)aktiv.helm=pos.helm;
     if(mitDrohne&&b>0)aktiv.drohne=pos.drohne;
     if(mitLF)aktiv.lf=pos.lf;
-    const nah=!vor&&detail;
     if(neu){
       const modell=nah?{[nah]:pos[nah]}:aktiv;
       const zeigen=vor||(!messen&&modus!=='dach'&&modus!=='fenster');
@@ -163,6 +164,7 @@ function raumbild(root){
       t('Für die Tiefe von P müssen zwei Kameras die Ecke von verschiedenen Orten sehen. Schalte eine weitere Kamera ein oder verschiebe die Drohne.',
         'Two distinct viewpoints are needed to find the depth of P. Switch on another camera or move the drone.'));
   }
+  let detailZoom=1;
   function nahansicht(id){
     detail=id;
     el('raumModell').classList.toggle('imDetail',!!id);
@@ -174,6 +176,7 @@ function raumbild(root){
       drohne:[152,25,[0,-.21,.23],8.4],
       lf:[55,15,[0,.2,-3.15],2.55]
     }[id];
+    detailZoom=zoom;
     zeichne();
   }
   function ansicht(name){
