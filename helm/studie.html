@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c1014">
+<title>Helmstudie · November</title>
+<meta name="description" content="Wie ein Feuerwehrhelm ein Fenster markieren könnte. Interaktiver Versuch mit Sichtfeld, Verzögerung, Drehmoment, Laufzeit und Kosten eines Laboraufbaus.">
+<meta property="og:url" content="https://alexanderr1991.github.io/November/helm/">
+@favicon@
+<style>@stil@</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="../">@logo@ NOVEMBER</a>
+  <a id="back" href="../#brand"><span aria-hidden="true">←</span> [[Zur Simulation|Simulation]]</a>
+  <a id="lang" href="?lang=en" hreflang="en" aria-label="English">EN</a>
+</div></header>
+<main>
+<section class="hero">
+  <div class="wrap opening">
+    <div class="lead">
+      <div class="code marker">[[Helmstudie|Helmet study]] &nbsp; / &nbsp; 01</div>
+      <h1>[[Was kostet dieser Helm?|What would this helmet cost?]]</h1>
+      <p>[[Die Kamera im Labor kostet 28,90 €. Die schwierige Frage ist, ob der Punkt im Visier noch am richtigen Fenster sitzt, wenn du den Kopf drehst.|The lab camera costs €28.90. The hard part is keeping a dot on the right window as you turn your head.]]</p>
+      <div class="links"><a href="#versuch">[[Selbst testen|Try it]] ↓</a><a href="#kosten">[[Kosten berechnen|Estimate costs]] ↓</a></div>
+    </div>
+    <figure class="photo">
+      <img width="1402" height="1122" id="portrait" src="data:image/jpeg;base64,@foto@" alt="Weißer Feuerwehrhelm mit seitlicher Kamera. Im Visier spiegelt sich ein Brand.">
+      <svg viewBox="0 0 1402 1122" aria-hidden="true">
+        <path d="M845 166 993 68H1216M950 302 1114 231H1366M615 480 442 590H108"/>
+        <circle cx="845" cy="166" r="8"/><circle cx="950" cy="302" r="8"/><circle cx="615" cy="480" r="8"/>
+      </svg>
+      <a href="#schutz" class="shell">03 [[Schale|Shell]]</a>
+      <a href="#kamera" class="lens">01 [[Kamera|Camera]]</a>
+      <a href="#visier" class="glass">02 [[Visier|Visor]]</a>
+      <figcaption class="code">[[Entwurf · KI-Bild|Concept · AI image]]</figcaption>
+    </figure>
+  </div>
+  <div class="wrap overview">
+    <div><small>[[Labor · fünf Positionen|Lab · five items]]</small><strong>[[276,25 €|€276.25]]</strong></div>
+    <div><small>[[Im Versuch|Test setup]]</small><strong>[[1 Prüfkopf|1 headform]]</strong></div>
+    <div><small>[[Einsatzhelm · Stückpreis|Operational helmet · price]]</small><strong>[[Noch offen|Unknown]]</strong></div>
+  </div>
+</section>
+<section class="wrap chapter" id="versuch">
+  <div class="code marker">01 &nbsp; / &nbsp; [[Mathematik|Mathematics]]</div>
+  <h2>[[Wie weit wandert der Punkt?|How far does the dot move?]]</h2>
+  <p class="intro">[[Vor Zimmer 214 bekommst du eine Markierung ins Visier. Du drehst den Kopf. Die Anzeige zeigt für einen Augenblick die alte Richtung. Verschiebe die Regler und beobachte den Abstand zwischen Fenster und Markierung.|Outside room 214 a marker appears in your visor. You turn your head. For a moment the display still points in the old direction. Move the sliders to see how far the marker slips.]]</p>
+  <div class="experiment">
+    <div class="scope">
+      <div class="legend code">[[Fenstermitte|Window centre]][[Anzeige|Display]]</div>
+      <svg viewBox="0 0 640 316" aria-hidden="true">
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#283136" stroke-width="1"/></pattern>
+          <pattern id="windows" width="200" height="216" x="48" y="46" patternUnits="userSpaceOnUse">
+            <path fill="#192025" stroke="#556166" d="M16 20h112v145H16z"/>
+            <path fill="none" stroke="#556166" stroke-width="2" d="M72 20v145M16 65h112M8 167h128M0 203h200"/>
+          </pattern>
+        </defs>
+        <rect width="640" height="316" fill="url(#grid)"/>
+        <g id="wall">
+          <rect x="-2200" y="-80" width="4900" height="520" fill="url(#windows)"/>
+          <path fill="#dbeaf010" stroke="#f1f6fa" stroke-width="2" d="M264 66h112v145H264z"/>
+          <text x="320" y="53" text-anchor="middle" fill="#eef2f4" font-size="16">214</text>
+          <path d="M320 120v37M301 138.5h38" stroke="#f1f6fa" stroke-width="2"/>
+        </g>
+        <path id="bracket" stroke="#ff814d" fill="none" stroke-dasharray="4 4"/>
+        <g id="aim" fill="none" stroke="#ff7840" stroke-width="3">
+          <path d="M-25-10v-15h15M10-25h15v15M25 10v15H10M-10 25h-15V10"/><circle r="3" fill="#ff7840"/>
+        </g>
+      </svg>
+      <div class="readout"><b id="offset" aria-live="polite">52,6 cm</b>
+        <span>[[Versatz zur Fenstermitte|Offset from window centre]]</span></div>
+    </div>
+    <div class="sliders">
+      <label>[[Verzögerung|Latency]] <output for="delay"></output><input type="range" id="delay" min="0" max="250" step="10" value="100"></label>
+      <label>[[Kopfdrehung|Head rotation]] <output for="speed"></output><input type="range" id="speed" min="0" max="120" step="5" value="60"></label>
+      <label>[[Abstand|Distance]] <output for="distance"></output><input type="range" id="distance" min="1" max="15" step="0.5" value="5"></label>
+      <p id="edge"></p>
+    </div>
+  </div>
+  <details open><summary>[[Wie der Versatz entsteht|Where the offset comes from]]</summary>
+    <div class="twocol">
+      <div><code>α = ω × Δt &nbsp; · &nbsp; x = d × tan(α)</code><p id="formula"></p></div>
+      <p>[[Wir schauen senkrecht auf eine flache Wand. Das Fenster ist im Modell 1,20 m breit. Die Drehung ist gleichmäßig, die Anzeige gleicht sie nicht aus. Die Zeichnung passt den Maßstab an. Messfehler, Bewegung nach vorn und das Alter der Meldung kämen noch hinzu.|We start facing a flat wall head-on. The model window is 1.20 m wide. Rotation is constant and the display does not compensate. The drawing rescales. Sensor errors, forward movement and the age of the report would add further uncertainty.]]</p>
+    </div>
+  </details>
+  <aside>[[Die Hand am Fenster wurde vor acht Sekunden gesehen. Selbst eine perfekt sitzende Markierung sagt dir nur, wo sie damals war.|The hand was seen eight seconds ago. Even a perfectly aligned marker can only tell you where it was then.]]</aside>
+</section>
+<section class="dark" id="technik">
+<div class="wrap chapter">
+  <div class="code marker">02 &nbsp; / &nbsp; [[Technik|Engineering]]</div>
+  <h2>[[Was gehört an den Kopf?|What belongs on the head?]]</h2>
+  <p class="intro">[[Am Prüfkopf sitzen zunächst nur Attrappen. Kamera und Rechner bleiben auf dem Tisch. So lässt sich zuerst messen, wie sich Gewicht und Sichtfeld ändern, ohne einen Einsatzhelm umzubauen.|Start with dummy parts on a headform. Leave the camera and computer on the bench. Measure how weight and field of view change without modifying protective equipment.]]</p>
+  <div class="modules">
+    <article id="kamera">
+      <div class="crop"><div></div></div>
+      <h3><span>01</span> [[Kamera|Camera]]</h3>
+      <p>[[Eine Farbkamera liefert die Konturen. Ein zweiter Sensor erfasst 32 × 24 Wärmewerte. Beide brauchen eine gemeinsame Zeitbasis. Auf einem Testmuster prüfen wir, wo dieselbe Kante in beiden Bildern liegt.|A colour camera captures edges. A second sensor records 32 × 24 thermal samples. Both need a common clock. A test pattern shows where the same edge falls in each image.]]</p>
+      <p>[[Fensterglas kann Wärmestrahlung spiegeln. Die eigene Reflexion könnte wie eine Person hinter der Scheibe wirken.|Window glass can reflect thermal radiation. Your own reflection might look like a person behind the glass.]] <a href="#quellen">[3]</a></p>
+    </article>
+    <article id="visier">
+      <div class="crop"><div></div></div>
+      <h3><span>02</span> [[Visier|Visor]]</h3>
+      <p>[[Ein Bewegungssensor erfasst die Drehung. Bildmerkmale helfen, die Richtung zu korrigieren. Ein Mikrodisplay und ein teildurchlässiger Spiegel könnten den Hinweis ins Blickfeld bringen. Zuerst genügt ein Monitor.|A motion sensor tracks rotation. Image features help correct the heading. A microdisplay and a partially reflective mirror could bring a marker into view. A monitor is enough for the first trial.]]</p>
+      <p>[[Verrutscht die Maske oder fehlt ein Bezugspunkt im Rauch, muss der Punkt verschwinden. Quelle und Zeitpunkt bleiben lesbar.|If the mask slips or smoke hides reference points, the marker must disappear. Keep the source and time visible.]]</p>
+    </article>
+    <article id="schutz">
+      <div class="crop"><div></div></div>
+      <h3><span>03</span> [[Helmschale|Shell]]</h3>
+      <p>[[Schale, Innenausstattung, Visier und Atemschutzmaske müssen zusammenpassen. Eine Halterung darf den Sitz der Maske nicht verändern. Auch Kabel können hängen bleiben.|Shell, liner, visor and breathing mask have to fit together. A mount must preserve the mask seal. Cables can snag too.]]</p>
+      <p>[[Rechner und Akku am Körper würden den Kopf entlasten. Dafür braucht auch die Leitung einen sicheren Weg. Diesen Zielkonflikt muss ein Hersteller am Gesamtsystem prüfen.|Moving the processor and battery to the body reduces head load but introduces a cable route. A manufacturer must test the complete configuration.]]</p>
+    </article>
+  </div>
+  <details><summary>[[Wie aus einem Bild ein Hinweis wird|From camera frame to cue]]</summary>
+    <div class="twocol"><p>[[Die Farbkamera überträgt Bilder per CSI, der Wärmesensor liefert Werte per I²C. Vor dem Anschluss sind Pegel und Adapter zu prüfen. Am Tisch bestimmt ein bekanntes Raster Brennweite und Linsenverzeichnung. Eine zweite Kalibrierung verbindet Kamera, Bewegungssensor und Augenposition.|The camera sends frames over CSI and the thermal sensor sends samples over I²C. Check voltage levels and adapters before connecting them. On the bench a known grid gives focal length and distortion. A second calibration relates the camera, motion sensor and eye position.]]</p>
+      <p>[[Der lokale Rechner projiziert einen bekannten Punkt auf das Bild. Für eine ideale Kamera gilt horizontal u = fₓ · X/Z + cₓ. X ist der seitliche Abstand, Z die Tiefe vor der Kamera, fₓ die Brennweite in Pixeln und cₓ der Bildhauptpunkt in dieser Richtung. Eine einzelne Aufnahme verrät Z nicht.|A local processor projects a known point onto the image. For an ideal camera the horizontal coordinate is u = fₓ · X/Z + cₓ. X is lateral position, Z is depth in front of the camera, fₓ is focal length in pixels and cₓ the horizontal principal point. A single image cannot supply Z on its own.]]</p>
+      <p>[[Für den ersten Versuch markiert ein Mensch das Fenster im Testbild. Eine KI könnte später Merkmale vorschlagen. Ob dort noch jemand ist, bleibt eine eigene Frage. Bei fehlender Verbindung darf eine alte Meldung nicht als neue Beobachtung erscheinen.|A person marks the window in a test frame first. AI might later suggest features. Whether anyone is still there is a separate question. A lost connection must never turn an old report into a fresh observation.]]</p>
+      <p>[[Eine LED im Kamerabild und eine schnelle Aufnahme von LED und Monitor machen die Verzögerung messbar. Zeit zwischen dem Aufleuchten und der ersten sichtbaren Änderung zählen. Unter Last wiederholen und auch Ausreißer dokumentieren.|Film an LED and the monitor together at high speed while the camera observes the LED. Count the time between the flash and the first visible change on screen. Repeat under load and record outliers.]]</p>
+    </div>
+  </details>
+</div>
+</section>
+<section class="wrap chapter" id="modell">
+  <div class="code marker">03 &nbsp; / &nbsp; [[Auslegung|Design limits]]</div>
+  <h2>[[Was ändert ein Zentimeter?|What difference does a centimetre make?]]</h2>
+  <p class="intro">[[Schiebe die Kamera näher an den Kopf, ändere die Leistung oder den Abstand zum Fenster. Alle Werte sind Modellannahmen. Der gezeichnete Helm wurde weder gebaut noch vermessen.|Move the camera closer to the head, change the power draw or vary the distance to the window. These are models. The illustrated helmet has neither been built nor measured.]]</p>
+  <div class="bench">
+    <article>
+      <h3>[[Hebelarm|Lever arm]]</h3>
+      <strong id="moment"></strong><code>M = m × g × r</code>
+      <label>[[Zusatzmasse|Added mass]]<output for="mass"></output><input id="mass" type="range" min="50" max="400" value="150" step="10"></label>
+      <label>[[Hebelarm|Lever arm]]<output for="arm"></output><input id="arm" type="range" min="1" max="16" value="8"></label>
+      <p>[[Das statische Zusatzmoment halbiert sich bei halbem waagerechtem Abstand zur Drehachse. Wir rechnen mit 9,81 m/s². Bewegungen und individuelle Belastbarkeit bleiben offen.|Halving the horizontal distance to the pivot halves the added static torque. We use 9.81 m/s². This leaves motion and individual tolerance untested.]]</p>
+    </article>
+    <article>
+      <h3>[[Laufzeit|Runtime]]</h3>
+      <strong id="runtime"></strong><code>t = [[0,8|0.8]] × E / P</code>
+      <label>[[Akkuenergie|Battery energy]]<output for="energy"></output><input id="energy" type="range" min="10" max="100" step="5" value="40"></label>
+      <label>[[Mittlere Last|Mean load]]<output for="power"></output><input id="power" type="range" min="2" max="30" value="8"></label>
+      <p>[[Für das spätere mobile Modell nehmen wir 80 % nutzbare Energie an. Verluste, Temperatur und Alterung müssen gemessen werden. Der Laboraufbau läuft am Netzteil.|For a later mobile version, we assume 80% usable energy. Losses, temperature effects and ageing require measurement. The bench uses a power supply.]]</p>
+    </article>
+    <article>
+      <h3>[[Sichtfeld|Field of view]]</h3>
+      <strong id="width"></strong><code>W = 2d × tan(θ/2)</code>
+      <label>[[Abstand wie oben|Same distance as above]]<output for="range"></output><input type="range" id="range" min="1" max="15" step="0.5" value="5"></label>
+      <p id="pixel"></p>
+      <p>[[Mittlere Breite pro Spalte auf einer ebenen Fläche bei voller Auflösung. Hochskalieren erzeugt keine weiteren Messpunkte. Daraus folgt keine Erkennungsreichweite.|Mean width per column on a flat surface at full resolution. Upscaling adds no measurements. These numbers cannot predict detection range.]] <a href="#quellen">[1–2]</a></p>
+    </article>
+  </div>
+</section>
+<section class="cost" id="kosten"><div class="wrap chapter">
+  <div class="code marker">04 &nbsp; / &nbsp; [[Kosten|Costs]]</div>
+  <h2>[[Was kostet der erste Versuch?|What does the first test cost?]]</h2>
+  <p class="intro">[[Für den ersten Kameratest planen wir vier Positionen ein. Mit dem Wärmesensor sind es fünf. Die Preise führen zum Händler. Du kannst Arbeitszeit und weitere Ausgaben selbst ansetzen.|Our first camera test has four line items. A thermal sensor makes five. The prices link to the retailer. Set your own time and extra costs.]]</p>
+  <div class="budget">
+    <div>
+      <h3>[[Bauteile für einen Prüfstand|Parts for one test bench]]</h3>
+      <ul class="bill">
+        <li><span>Raspberry Pi 5 · 4 GB<small>[[Mit Kühler und Netzteil|With cooler and power supply]]</small></span><a data-cents="14190" href="https://www.berrybase.de/raspberry-pi-5-4gb-ram-active-cooler-kit">[[141,90 €|€141.90]]</a></li>
+        <li><span>SanDisk Extreme · 32 GB<small>[[microSD · Zubehör beim Pi-Kit|microSD · listed with the Pi kit]]</small></span><a data-cents="2450" href="https://www.berrybase.de/raspberry-pi-5-4gb-ram-active-cooler-kit">[[24,50 €|€24.50]]</a></li>
+        <li><span>Camera Module 3<small>[[Standardobjektiv · 66° horizontal|Standard lens · 66° horizontal]]</small></span><a data-cents="2890" href="https://www.berrybase.de/raspberry-pi-camera-module-3-12mp">[[28,90 €|€28.90]]</a></li>
+        <li><span>[[Kamerakabel|Camera cable]]<small>Standard–Mini · 300 mm</small></span><a data-cents="230" href="https://www.berrybase.de/raspberry-pi-camera-cable-standard-mini-300mm">[[2,30 €|€2.30]]</a></li>
+        <li><label><input id="thermal" type="checkbox" checked><span>M5Stack MLX90640<small>[[Wärmesensor · optional|Thermal sensor · optional]]</small></span></label><a data-cents="7865" href="https://www.berrybase.de/m5stack-waermebildkamera-einheit-mlx90640">[[78,65 €|€78.65]]</a></li>
+      </ul>
+      <div class="subtotal"><b>[[Bauteile|Parts]]</b> <b id="parts"></b></div>
+      <p class="note">[[BerryBase Deutschland · 24.12.2026 · inkl. MwSt., zzgl. Versand. Farbkamera und Wärmesensor waren beim Abruf nicht lieferbar. Preise sind Momentaufnahmen.|BerryBase Germany · 24 Dec 2026 · VAT included, shipping extra. Both cameras were unavailable when checked. Prices are snapshots.]]</p>
+    </div>
+    <div class="estimate">
+      <h3>[[Deine Annahmen|Your assumptions]]</h3>
+      <label>[[Zusatzmaterial|Extra materials]]<output for="extras"></output><input id="extras" type="range" min="0" max="1000" step="25" value="150"></label>
+      <p>[[Pauschale für Prüfkopf, Attrappen, Halter, Adapter und Kabel. Ein Monitor ist vorhanden.|Allowance for a headform, dummy parts, mounts, adapters and cables. Assumes an existing monitor.]]</p>
+      <label>[[Entwicklungszeit|Engineering time]]<output for="hours"></output><input id="hours" type="range" min="0" max="240" step="4" value="40"></label>
+      <label>[[Stundensatz|Hourly rate]]<output for="rate"></output><input id="rate" type="range" min="0" max="200" step="5" value="80"></label>
+      <div class="subtotal">[[Arbeit|Labour]]<span id="labour"></span></div>
+      <small>[[Ein Laboraufbau · Modellrechnung|One bench setup · estimate]]</small>
+      <strong id="total" aria-live="polite"></strong>
+      <button id="reset" type="button">↺ &nbsp; [[Alle Werte zurücksetzen|Reset all values]]</button>
+    </div>
+  </div>
+  <details><summary>[[Was im Preis noch fehlt|What the estimate leaves out]]</summary>
+    <div class="twocol">
+      <p>[[Als Größenvergleich kostet ein Dräger HPS 7000 PRO in Weiß bei|For comparison, a white Dräger HPS 7000 PRO is listed by]] <a href="https://shop.murer-feuerschutz.de/feuerwehrhelm-hps-7000-pro-wei-ral-9010-302909">MURER</a> [[546,64 € inkl. MwSt. ohne Versand (24.12.2026). Das ist ein eigenständiges Produkt. Der Preis bleibt außerhalb der Rechnung. Eine Freigabe für diesen Entwurf liegt nicht vor.|at €546.64 including VAT, excluding delivery (24 Dec 2026). This separate product is excluded from our estimate. There is no approval for this concept.]]</p>
+      <p>[[Für einen tragbaren Prototyp fehlen Angebote für Optik, Lagesensor, Akku, Gehäuse, Funk, Softwareintegration und Musterbau. Für die Serie kommen Werkzeugbau und Prüfungen hinzu. Ersatzteile, Schulung und Wartung belasten später das Betriebsbudget.|A wearable prototype still needs quotes for optics, motion sensing, battery, housing, radio, software integration and fabrication. Production adds tooling and testing costs. Spares, training and maintenance then affect the operating budget.]]</p>
+      <div><h3>[[Von der Entwicklung zur Serie|From development to production]]</h3>
+        <p>[[Stückkosten = Fertigung pro Helm + einmaliger Aufwand geteilt durch Stückzahl. Der Regler zeigt nur die Verteilung von beispielhaft 100.000 € Fixkosten. Die tatsächliche Höhe ist offen.|Unit cost = manufacturing per helmet + one-time costs divided by volume. The slider spreads an illustrative €100,000 of fixed costs across the run. The actual amount is unknown.]]</p></div>
+      <div><label>[[Stückzahl|Units]]<output for="units"></output><input id="units" type="range" min="100" max="5000" value="1000" step="100"></label>
+        <small>[[Beispiel · Fixkosten je Helm|Example · fixed cost per helmet]]</small><strong id="share"></strong></div>
+    </div>
+  </details>
+</div></section>
+<section class="wrap chapter" id="pruefung">
+  <div class="code marker">05 &nbsp; / &nbsp; [[Prüfung|Validation]]</div>
+  <h2>[[Wann muss der Punkt weg?|When must the marker disappear?]]</h2>
+  <p class="intro">[[Ein Versuch am Tisch ist keine Freigabe für den Einsatz. Einsatzhelme bleiben unverändert. Drei Fragen entscheiden, ob sich die Entwicklung lohnt.|A bench trial gives no clearance for operational use. Leave protective helmets unmodified. Three questions determine whether the design is worth pursuing.]]</p>
+  <ol class="steps">
+    <li><h3>[[Stimmt die Richtung?|Is the direction correct?]]</h3><p>[[Optik und Software testen dieselbe aufgezeichnete Drehung mit und ohne Korrektur. Wie oft landet der Punkt im Nachbarfenster? Bei verdecktem Ziel oder verrutschter Kalibrierung muss die Anzeige die Markierung ausblenden. Bleibt sie stehen, scheitert der Versuch.|Optics and software teams replay the same rotation with and without correction. How often does the dot land on a neighbouring window? Cover the target or shift calibration. If the marker stays up, the test fails.]]</p></li>
+    <li><h3>[[Bleibt der Schutz erhalten?|Does protection hold?]]</h3><p>[[Hersteller und Prüfstelle untersuchen unter anderem Stoß, Hitze, Flammen, elektrische Eigenschaften, Hängenbleiben und die Kombination mit Atemschutz. Für integriertes Zubehör muss der Hersteller die Kombination prüfen und zertifizieren lassen. Bei separater Zusatzausrüstung muss der Träger der Feuerwehr die Wechselwirkungen in seiner Gefährdungsbeurteilung dokumentieren.|Manufacturer and test laboratory assess impact, heat, flame, electrical properties, snagging and compatibility with breathing equipment. Integrated accessories require testing and certification with the PPE. For separate equipment, the German fire service authority must document interactions in its risk assessment.]] <a href="#quellen">[4–6]</a></p></li>
+    <li><h3>[[Hilft der Hinweis?|Does the cue help?]]</h3><p>[[In einer ungefährlichen Simulation vergleichen Einsatzkräfte dieselbe Aufgabe mit und ohne Anzeige. Neben Zeit und falschen Fenstern zählen überhörte Funksprüche und zusätzliche Rückfragen. Wer schneller ankommt, dabei aber die Korrektur der Leitstelle verpasst, hat die Aufgabe nicht gelöst.|In a safe simulation, responders repeat the same task with and without a display. Count missed radio calls and extra questions as well as time and wrong windows. Getting there faster while missing a correction from dispatch is a failed trial.]]</p></li>
+  </ol>
+  <div id="quellen">
+    <h3>[[Quellen und Datenblätter|Sources and data sheets]]</h3>
+    <ol>
+      <li><a href="https://www.raspberrypi.com/documentation/accessories/camera.html">Raspberry Pi · Camera Module 3</a></li>
+      <li><a href="https://docs.m5stack.com/en/unit/Unit_Thermal">M5Stack · Unit Thermal U016</a></li>
+      <li><a href="https://www.flir.com/de-de/discover/home-outdoor/can-thermal-imaging-see-through-walls/">FLIR · [[Wärmebild und Fensterglas|Thermal imaging and glass]]</a></li>
+      <li><a href="https://publikationen.dguv.de/widgets/pdf/download/article/3504#page=11">DGUV 205-031 · [[Zubehör und Zusatzausrüstung|Accessories and additional equipment]]</a></li>
+      <li><a href="https://www.dguv.de/medien/dguv-test-medien/_pdf_zip_doc_ppt/pruefgrundsaetze/psa/gs-ps-18.pdf#page=3">DGUV Test · GS-PS-18 · [[Helmanbauten|Helmet attachments]]</a></li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2016/425/oj">[[PSA-Verordnung|PPE Regulation]] (EU) 2016/425</a></li>
+    </ol>
+  </div>
+  <a class="return" href="../#brand">← [[Zurück zu Zimmer 214|Back to room 214]]</a>
+</section>
+</main>
+<script>@logik@</script>
+<script type="text/plain" id="lizenz">@lizenz@</script>
+</body></html>

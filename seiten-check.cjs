@@ -149,6 +149,7 @@ const server=createServer((req,res)=>{
   }
   await require('./medizin/browser.cjs')(p,root);
   await require('./lage/browser.cjs')(p,root);
+  await require('./helm/browser.cjs')(p,root);
   await require('./ausbau/browser.cjs')(p,root);
   await require('./einsatz/browser.cjs')(p,root);
   assert.deepEqual(errors,[]);
