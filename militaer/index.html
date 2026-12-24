@@ -433,6 +433,7 @@ footer{border-top:1px solid var(--line)}
 </section>
 <div class="wrap limit"><p><span lang="de">Dieser Bereich dient der Forschung an fiktiven Fällen. November ist an kein militärisches System angebunden und gibt weder Ziele noch Waffen frei. Die Produktentwicklung konzentriert sich auf die zivile Rettung.</span><span lang="en">This section is for research using fictional cases. November has no connection to military systems and authorises neither targets nor weapons. Product development focuses on civilian rescue.</span></p></div>
 </main>
+
 <footer><div class="wrap foot"><a class="brand" href="../"><svg width="37" height="32" viewBox="0 0 37 32" fill="none" aria-hidden="true"><path d="M2 30V2l26 28V2M6 30V2l26 28V2M10 30V2l25 27V2" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg> NOVEMBER</a>
 <div><a href="../labor.html"><span lang="de">Ethiklabor</span><span lang="en">Ethics lab</span></a>
 <a href="../November-Quellcode.zip" download><span lang="de">Quellcode</span><span lang="en">Source code</span> <svg aria-hidden="true" class="i"><use href="#nv-download"/></svg></a>
@@ -446,9 +447,9 @@ for(const a of document.querySelectorAll('a[href]')){
 const language=document.getElementById('lang');
 language.setAttribute('aria-label', t('English','Deutsch'));
 language.hreflang=t('en','de');
-function sprachlink(){language.href=t('?lang=en','?lang=de')+location.hash}
+function sprachlink(hash=location.hash){language.href=t('?lang=en','?lang=de')+hash}
 sprachlink();
-window.addEventListener('hashchange',sprachlink);
+window.addEventListener('hashchange',()=>sprachlink());
 // Ein Bündel geschlossener Fäden. Die Öffnung bleibt frei, jeder Umlauf
 // bekommt durch die Phasenverschiebung einen etwas anderen Querschnitt.
 function faden(u, v, t) {

@@ -73,8 +73,8 @@ strong{display:block;font-size:clamp(30px,3.15vw,56px);margin-top:.25em}
 .scope svg{display:block;width:100%;margin:16px auto 0}
 .readout b{font-size:clamp(28px,3.6vw,58px);letter-spacing:-.05em;line-height:1;color:var(--orange);font-weight:550;white-space:nowrap}
 .readout span{font-size:14px;color:var(--quiet);text-align:right}
-label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;font-size:16px;font-weight:540}
-label+label,.estimate label{margin-top:20px}
+.regler{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;font-size:16px;font-weight:540}
+.regler+.regler,.estimate .regler{margin-top:20px}
 input[type=range]{width:100%;margin:0;grid-column:1/-1;height:30px}
 input{accent-color:var(--rust)}
 output{font:16px var(--mono)}
@@ -86,7 +86,7 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:'+';font:24px var(--mono);color:var(--rust)}
 details[open] summary:after{content:'−'}
 .twocol{padding:4px 0 30px;row-gap:24px}
-.twocol h3,.twocol label{margin-bottom:16px}
+.twocol h3,.twocol .regler{margin-bottom:16px}
 code{font:clamp(15px,1.25vw,20px)/1.5 var(--mono);display:block;margin-bottom:10px}
 aside{font-size:clamp(24px,2.35vw,38px);max-width:46ch;line-height:1.32;letter-spacing:-.035em;margin-top:1.7em;text-wrap:pretty}
 .modules,.bench{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,48px)}
@@ -137,7 +137,7 @@ button:hover{color:var(--orange)}
   .crop{grid-row:1/4}
   .bench article{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;align-items:start}
   .bench h3,.bench p{grid-column:1/-1}
-  .bench strong,.bench code,.bench label,.bench p{margin:0}
+  .bench strong,.bench code,.bench .regler,.bench p{margin:0}
   .bench code{align-self:center}
   #pixel{grid-column:2}
   .overview strong{font-size:clamp(21px,3vw,30px)}
@@ -172,7 +172,7 @@ button:hover{color:var(--orange)}
   .scope svg{margin-top:6px}
   .readout{gap:7px}
   h2{font-size:clamp(35px,7vw,50px)}
-  label,output,.bill li a{font-size:15px}
+  .regler,output,.bill li a{font-size:15px}
 }
 @media(max-width:570px){
   .modules article,.bench article{display:block}
@@ -180,7 +180,7 @@ button:hover{color:var(--orange)}
   .modules,.bench{gap:36px}
   .bench strong{margin-top:20px}
   .bench code{margin:9px 0 20px}
-  .bench label+label{margin-top:15px}
+  .bench .regler+.regler{margin-top:15px}
   .crop{margin-bottom:20px}
   .steps h3:before{margin-bottom:9px}
 }
@@ -277,9 +277,9 @@ button:hover{color:var(--orange)}
         <span><span data-en="Offset from window centre">Versatz zur Fenstermitte</span></span></div>
     </div>
     <div class="sliders">
-      <label><span data-en="Latency">Verzögerung</span> <output for="delay"></output><input type="range" id="delay" min="0" max="250" step="10" value="100"></label>
-      <label><span data-en="Head rotation">Kopfdrehung</span> <output for="speed"></output><input type="range" id="speed" min="0" max="120" step="5" value="60"></label>
-      <label><span data-en="Distance">Abstand</span> <output for="distance"></output><input type="range" id="distance" min="1" max="15" step="0.5" value="5"></label>
+      <div class="regler"><label for="delay"><span data-en="Latency">Verzögerung</span></label><output for="delay" aria-hidden="true"></output><input type="range" id="delay" min="0" max="250" step="10" value="100"></div>
+      <div class="regler"><label for="speed"><span data-en="Head rotation">Kopfdrehung</span></label><output for="speed" aria-hidden="true"></output><input type="range" id="speed" min="0" max="120" step="5" value="60"></div>
+      <div class="regler"><label for="distance"><span data-en="Distance">Abstand</span></label><output for="distance" aria-hidden="true"></output><input type="range" id="distance" min="1" max="15" step="0.5" value="5"></div>
       <p id="edge"></p>
     </div>
   </div>
@@ -333,21 +333,21 @@ button:hover{color:var(--orange)}
     <article>
       <h3><span data-en="Lever arm">Hebelarm</span></h3>
       <strong id="moment"></strong><code>M = m × g × r</code>
-      <label><span data-en="Added mass">Zusatzmasse</span><output for="mass"></output><input id="mass" type="range" min="50" max="400" value="150" step="10"></label>
-      <label><span data-en="Lever arm">Hebelarm</span><output for="arm"></output><input id="arm" type="range" min="1" max="16" value="8"></label>
+      <div class="regler"><label for="mass"><span data-en="Added mass">Zusatzmasse</span></label><output for="mass" aria-hidden="true"></output><input id="mass" type="range" min="50" max="400" value="150" step="10"></div>
+      <div class="regler"><label for="arm"><span data-en="Lever arm">Hebelarm</span></label><output for="arm" aria-hidden="true"></output><input id="arm" type="range" min="1" max="16" value="8"></div>
       <p><span data-en="Halving the horizontal distance to the pivot halves the added static torque. We use 9.81 m/s². This leaves motion and individual tolerance untested.">Das statische Zusatzmoment halbiert sich bei halbem waagerechtem Abstand zur Drehachse. Wir rechnen mit 9,81 m/s². Bewegungen und individuelle Belastbarkeit bleiben offen.</span></p>
     </article>
     <article>
       <h3><span data-en="Runtime">Laufzeit</span></h3>
       <strong id="runtime"></strong><code>t = <span data-en="0.8">0,8</span> × E / P</code>
-      <label><span data-en="Battery energy">Akkuenergie</span><output for="energy"></output><input id="energy" type="range" min="10" max="100" step="5" value="40"></label>
-      <label><span data-en="Mean load">Mittlere Last</span><output for="power"></output><input id="power" type="range" min="2" max="30" value="8"></label>
+      <div class="regler"><label for="energy"><span data-en="Battery energy">Akkuenergie</span></label><output for="energy" aria-hidden="true"></output><input id="energy" type="range" min="10" max="100" step="5" value="40"></div>
+      <div class="regler"><label for="power"><span data-en="Mean load">Mittlere Last</span></label><output for="power" aria-hidden="true"></output><input id="power" type="range" min="2" max="30" value="8"></div>
       <p><span data-en="For a later mobile version, we assume 80% usable energy. Losses, temperature effects and ageing require measurement. The bench uses a power supply.">Für das spätere mobile Modell nehmen wir 80 % nutzbare Energie an. Verluste, Temperatur und Alterung müssen gemessen werden. Der Laboraufbau läuft am Netzteil.</span></p>
     </article>
     <article>
       <h3><span data-en="Field of view">Sichtfeld</span></h3>
       <strong id="width"></strong><code>W = 2d × tan(θ/2)</code>
-      <label><span data-en="Same distance as above">Abstand wie oben</span><output for="range"></output><input type="range" id="range" min="1" max="15" step="0.5" value="5"></label>
+      <div class="regler"><label for="range"><span data-en="Same distance as above">Abstand wie oben</span></label><output for="range" aria-hidden="true"></output><input type="range" id="range" min="1" max="15" step="0.5" value="5"></div>
       <p id="pixel"></p>
       <p><span data-en="Mean width per column on a flat surface at full resolution. Upscaling adds no measurements. These numbers cannot predict detection range.">Mittlere Breite pro Spalte auf einer ebenen Fläche bei voller Auflösung. Hochskalieren erzeugt keine weiteren Messpunkte. Daraus folgt keine Erkennungsreichweite.</span> <a href="#quellen">[1–2]</a></p>
     </article>
@@ -372,10 +372,10 @@ button:hover{color:var(--orange)}
     </div>
     <div class="estimate">
       <h3><span data-en="Your assumptions">Deine Annahmen</span></h3>
-      <label><span data-en="Extra materials">Zusatzmaterial</span><output for="extras"></output><input id="extras" type="range" min="0" max="1000" step="25" value="150"></label>
+      <div class="regler"><label for="extras"><span data-en="Extra materials">Zusatzmaterial</span></label><output for="extras" aria-hidden="true"></output><input id="extras" type="range" min="0" max="1000" step="25" value="150"></div>
       <p><span data-en="Allowance for a headform, dummy parts, mounts, adapters and cables. Assumes an existing monitor.">Pauschale für Prüfkopf, Attrappen, Halter, Adapter und Kabel. Ein Monitor ist vorhanden.</span></p>
-      <label><span data-en="Engineering time">Entwicklungszeit</span><output for="hours"></output><input id="hours" type="range" min="0" max="240" step="4" value="40"></label>
-      <label><span data-en="Hourly rate">Stundensatz</span><output for="rate"></output><input id="rate" type="range" min="0" max="200" step="5" value="80"></label>
+      <div class="regler"><label for="hours"><span data-en="Engineering time">Entwicklungszeit</span></label><output for="hours" aria-hidden="true"></output><input id="hours" type="range" min="0" max="240" step="4" value="40"></div>
+      <div class="regler"><label for="rate"><span data-en="Hourly rate">Stundensatz</span></label><output for="rate" aria-hidden="true"></output><input id="rate" type="range" min="0" max="200" step="5" value="80"></div>
       <div class="subtotal"><span data-en="Labour">Arbeit</span><span id="labour"></span></div>
       <small><span data-en="One bench setup · estimate">Ein Laboraufbau · Modellrechnung</span></small>
       <strong id="total" aria-live="polite"></strong>
@@ -389,7 +389,7 @@ button:hover{color:var(--orange)}
       <p><span data-en="A wearable prototype still needs quotes for optics, motion sensing, battery, housing, radio, software integration and fabrication. Production adds tooling and testing costs. Spares, training and maintenance then affect the operating budget.">Für einen tragbaren Prototyp fehlen Angebote für Optik, Lagesensor, Akku, Gehäuse, Funk, Softwareintegration und Musterbau. Für die Serie kommen Werkzeugbau und Prüfungen hinzu. Ersatzteile, Schulung und Wartung belasten später das Betriebsbudget.</span></p>
       <div><h3><span data-en="From development to production">Von der Entwicklung zur Serie</span></h3>
         <p><span data-en="Unit cost = manufacturing per helmet + one-time costs divided by volume. The slider spreads an illustrative €100,000 of fixed costs across the run. The actual amount is unknown.">Stückkosten = Fertigung pro Helm + einmaliger Aufwand geteilt durch Stückzahl. Der Regler zeigt nur die Verteilung von beispielhaft 100.000 € Fixkosten. Die tatsächliche Höhe ist offen.</span></p></div>
-      <div><label><span data-en="Units">Stückzahl</span><output for="units"></output><input id="units" type="range" min="100" max="5000" value="1000" step="100"></label>
+      <div><div class="regler"><label for="units"><span data-en="Units">Stückzahl</span></label><output for="units" aria-hidden="true"></output><input id="units" type="range" min="100" max="5000" value="1000" step="100"></div>
         <small><span data-en="Example · fixed cost per helmet">Beispiel · Fixkosten je Helm</span></small><strong id="share"></strong></div>
     </div>
   </details>

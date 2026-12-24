@@ -553,7 +553,9 @@ h2{letter-spacing:-.05em}
   .eyebrow,.paper small{font-size:10px;gap:7px;letter-spacing:.08em}
 }
 @media(max-width:355px){
-  .tools a#lang .i,nav a[href="#pilot"]{display:none}
+  .tools a#lang .i{display:none}
+  nav{height:auto;min-height:44px;gap:0 6px;flex-wrap:wrap}
+  nav a{min-height:44px;letter-spacing:-.03em}
 }
 @media(min-width:1760px){
   .paperBand{position:relative;isolation:isolate;background:#dcddde}
@@ -1433,7 +1435,8 @@ html:has(#visierRahmen[open]){overflow:hidden}
 #cmWire[aria-pressed=true]:before{background:var(--ice);box-shadow:inset 0 0 0 2px #121a20}
 #cmWave .cmResult{margin-top:5px}
 #cmDesk button:focus-visible{outline-offset:-2px}
-#cmProbe:not(:empty){position:absolute;left:var(--g);top:50px;background:#0c141bcc;color:white;padding:5px 8px;font:11px/1.5 var(--mono);pointer-events:none}
+#cmCursor{position:absolute;width:14px;height:14px;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 2px #111;border-radius:50%;pointer-events:none}
+#cmProbe:not(:empty){position:absolute;left:var(--g);top:50px;max-width:calc(100% - var(--g) - 55px);background:#0c141bf2;color:white;padding:5px 8px;font:11px/1.5 var(--mono);pointer-events:none}
 .cmSeries{display:flex;gap:14px;color:#9bdefb;font-size:12px;padding-top:10px}
 .cmSeries span{color:#ffb380}
 .cmSeries b{color:#fff;font-weight:500}
@@ -1971,7 +1974,7 @@ html:has(#visierRahmen[open]){overflow:hidden}
           <h3 id="raumTitel"><span data-en="Which cameras see the same corner?">Welche Kameras sehen dieselbe Ecke?</span></h3>
           <p id="scanTipp"><span data-en="Drag or use the arrow keys to rotate. Pinch or use + and − to zoom. Home returns to the courtyard.">Zieh am Modell oder nutze die Pfeiltasten zum Drehen. Mit zwei Fingern oder + und − zoomst du. Pos1 zeigt wieder den Hof.</span></p>
           <div id="stereoText">
-          <p id="sichtTitel"><span data-en="The fire engine’s mast camera looks at the middle window from 6.2 m above ground. Switch off the drone. Can the helmet and mast still locate corner P?">Der Kameramast des Löschfahrzeugs (LF) blickt aus 6,2 m Höhe auf das mittlere Fenster. Schalte die Drohne aus. Können Helm und Mast die Ecke P noch verorten?</span></p>
+          <p id="sichtTitel"><span data-en="The fire engine’s mast camera looks at the middle window from 6.2 m above ground. Use just the helmet and mast cameras. Can they locate corner P?">Der Kameramast des Löschfahrzeugs (LF) blickt aus 6,2 m Höhe auf das mittlere Fenster. Aktiviere nur Helm und LF-Mast. Können die beiden Kameras die Ecke P verorten?</span></p>
           <div class="gemeinsam">
             <span><span data-en="Two or more cameras">Mindestens zwei Kameras</span> <b id="punktPaar"></b></span>
             <span><span data-en="Of those, all three">Davon alle drei</span> <b id="punktDrei"></b></span>
@@ -2246,7 +2249,7 @@ html:has(#visierRahmen[open]){overflow:hidden}
   <div class="wrap cmIntro">
     <div><div class="eyebrow">Commander Map &nbsp; / &nbsp; <span data-en="Saxony · 3D">Sachsen · 3D</span></div>
       <h2 id="cmTitle"><span data-en="Tomorrow’s river.">Der Fluss von morgen.</span></h2></div>
-    <p><span data-en="Christmas Eve 2023. The Mulde is rising at Golzern. What will reach Bad Düben tomorrow? Send a wave through the valley and check the estimate against the next day’s records.">Heiligabend 2023. In Golzern steigt die Mulde. Was wird morgen in Bad Düben ankommen? Lass die Welle durch das Tal laufen und prüfe die Rechnung an den Werten vom nächsten Tag.</span></p>
+    <p><span data-en="Christmas Eve 2023. The Mulde is rising at Golzern. How much water will flow past Bad Düben tomorrow? Check your estimate against recorded flows. The map shows a separate simulation and provides no flood warnings.">Heiligabend 2023 steigt die Mulde in Golzern. Wie viel Wasser fließt morgen durch Bad Düben? Prüfe deine Schätzung an den Messwerten. Die Welle in der Karte ist ein eigenes Modell und keine Hochwasserwarnung.</span></p>
   </div>
   <div id="cmDesk">
     <div class="cmBar">
@@ -2266,6 +2269,7 @@ html:has(#visierRahmen[open]){overflow:hidden}
         <div class="cmViewport" id="cmView">
           <canvas id="cmMap" role="group" tabindex="0" aria-describedby="cmKeys" width="1" height="1"></canvas>
           <div class="cmStamp"><b><span data-en="Simulation">Simulation</span></b><span id="cmStamp"></span></div>
+          <span id="cmCursor" aria-hidden="true" hidden></span>
           <span id="cmProbe" aria-live="polite"></span>
           <div class="cmNav"><button id="cmPlus"><svg aria-hidden="true" class="i"><use href="#nv-zoom"/></svg></button><button id="cmMinus"><svg aria-hidden="true" class="i"><use href="#nv-minus"/></svg></button><button id="cmTop">2D</button><button id="cmReset"><svg aria-hidden="true" class="i"><use href="#nv-mitte"/></svg></button></div>
           <div id="cmLoading"><span data-en="Loading terrain …">Lade Geländemodell …</span></div>
@@ -2313,15 +2317,15 @@ html:has(#visierRahmen[open]){overflow:hidden}
           <div class="cmCap"><span data-en="Two virtual cameras · model">Zwei virtuelle Kameras · Modell</span></div>
           <h3><span data-en="What does B add?">Was ergänzt B?</span></h3>
           <div class="cmPair"><button id="cmFlyA"><canvas width="288" height="182" id="cmA"></canvas><span>A · <span data-en="Open">Öffnen</span> <svg aria-hidden="true" class="i"><use href="#nv-gross"/></svg></span></button><button id="cmFlyB"><canvas width="288" height="182" id="cmB"></canvas><span>B · <span data-en="Open">Öffnen</span> <svg aria-hidden="true" class="i"><use href="#nv-gross"/></svg></span></button></div>
-          <label for="cmYaw"><span data-en="B bearing">Blickrichtung B</span> <output id="cmDeg"></output></label><input id="cmYaw" type="range" min="0" max="359" value="260">
+          <label for="cmYaw"><span data-en="B bearing from north">Blickrichtung B ab Nord</span> <output id="cmDeg"></output></label><input id="cmYaw" type="range" min="0" max="359" value="100">
           <label for="cmTilt"><span data-en="B depression angle">Neigung B</span> <output id="cmAng"></output></label><input id="cmTilt" type="range" min="12" max="90" value="46">
-          <label for="cmAlt"><span data-en="Model altitude B">Modellhöhe B</span> <output id="cmKm"></output></label><input id="cmAlt" type="range" min="2" max="12" value="7">
-          <div class="cmResult"><strong id="cmGain"></strong><p><span data-en="extra terrain cells visible to B. Orange shows A alone, blue B alone, white both. Visibility refers to the exaggerated relief.">weitere Geländezellen im Bild von B. Orange zeigt nur A, Blau nur B, Weiß beide. Die Sicht gilt für das überhöhte Modell.</span></p></div>
+          <label for="cmSpan"><span data-en="B view width">Bildbreite B</span> <output id="cmKm"></output></label><input id="cmSpan" type="range" min="4" max="24" step="2" value="14">
+          <div class="cmResult"><strong id="cmGain"></strong><p><span data-en="extra terrain cells visible to B. View width also affects this count. Orange shows A alone, blue B alone, white both. Visibility refers to the exaggerated relief.">zusätzliche Geländezellen im Bild von B. Auch die Bildbreite beeinflusst die Zahl. Orange zeigt nur A, Blau nur B, Weiß beide. Die Sicht gilt für das überhöhte Modell.</span></p></div>
           <div class="cmBtns"><button id="cmSame">B = A</button><button id="cmOpp"><span data-en="Reverse">Gegenblick</span></button><button id="cmBoth"><span data-en="Overview">Übersicht</span></button></div>
         </div>
       </div>
     </div>
-    <div class="cmFoot"><span id="cmKeys"><span data-en="Drag or use arrows to rotate and tilt. + / − to zoom. Click for elevation. Double-click to centre.">Ziehen oder Pfeiltasten zum Drehen und Neigen. + / − zum Zoomen. Klick misst die Geländehöhe. Doppelklick zentriert.</span></span><b><span data-en="Historical experiment · No live warnings">Historischer Versuch · Keine Warnkarte</span></b></div>
+    <div class="cmFoot"><span id="cmKeys"><span data-en="Drag or use arrows to rotate and tilt. + / − to zoom. Click or use Shift + arrows for model elevation. Double-click or press Enter to centre on a point.">Ziehen oder Pfeiltasten zum Drehen und Neigen. + / − zum Zoomen. Klick oder Umschalt + Pfeiltasten zeigt die Modellhöhe. Doppelklick oder Eingabe zentriert den Punkt.</span></span><b><span data-en="Historical experiment · No live warnings">Historischer Versuch · Keine Warnkarte</span></b></div>
   </div>
   <details class="wrap" id="cmSources">
     <summary><span data-en="What was measured and what was modelled?">Was wurde gemessen, was gerechnet?</span></summary>
@@ -2341,7 +2345,7 @@ html:has(#visierRahmen[open]){overflow:hidden}
         <p><span data-en="Only low cells connected across edges within 6 km of the reach count. We subtract the extent at zero rise. Levees, bridges, backwater and tributaries are unresolved. This cannot predict local flooding or identify affected homes.">Nur über Zellkanten verbundene Tiefpunkte im Abstand von höchstens 6 km zum Abschnitt zählen. Die Fläche bei 0 m wird abgezogen. Deiche, Brücken, Rückstau und Zuflüsse sind nicht verlässlich erfasst. Eine hydraulische Vorhersage oder eine Aussage über einzelne Häuser ist so nicht möglich.</span></p>
       </article>
       <article><h3><span data-en="The land underneath">Die Erde unter der Welle</span></h3>
-        <p><span data-en="The satellite mosaic predates the flood. It shows the landscape. The turquoise extent is entirely computed. Both cameras follow the crest. Each orthographic view spans twice its model altitude. The nearest terrain cell counts at each pixel. Changing the view leaves the model water level untouched.">Das Satellitenmosaik ist älter als das Ereignis. Es zeigt die Landschaft. Die türkise Fläche ist vollständig berechnet. Beide Modellkameras folgen dem Scheitel. In der Parallelprojektion ist die Bildbreite doppelt so groß wie die gewählte Modellhöhe. Pro Pixel zählt die vorderste sichtbare Zelle. Der Blickwinkel ändert die Sicht, der Wasserstand im Modell bleibt gleich.</span></p>
+        <p><span data-en="The satellite mosaic predates the flood. It shows the landscape. The turquoise extent is entirely computed. Both cameras follow the crest as far as Bad Düben. A looks along a bearing of 280° at a depression angle of 32° with a 14 km view width. Bearings run clockwise from north. View width sets the extent of the orthographic image. The nearest terrain cell counts at each pixel. Changing the view leaves the model water level untouched.">Das Satellitenmosaik ist älter als das Ereignis. Es zeigt die Landschaft. Die türkise Fläche ist vollständig berechnet. Beide Kameras folgen dem Scheitel bis Bad Düben. Kamera A blickt nach 280° mit 32° Neigung und 14 km Bildbreite. Die Richtung zählt ab Norden im Uhrzeigersinn. In der Parallelprojektion legt die Bildbreite den Ausschnitt fest. Pro Pixel zählt die vorderste sichtbare Zelle. Der Blickwinkel ändert die Sicht, der Wasserstand im Modell bleibt gleich.</span></p>
         <p><a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <span data-en="Cropped, colour graded and projected">Ausschnitt, Farbkorrektur, Projektion</span>.</p>
         <p><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen Terrain Tiles</a> · Produced using Copernicus data and information funded by the European Union – EU-DEM layers. <span data-en="Averaged and vertically exaggerated.">Gemittelt und zur Ansicht überhöht.</span></p>
         <p><span data-en="Rivers">Flüsse</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · <span data-en="clipped and simplified, data in source archive">gekürzt und vereinfacht, Daten im Quellpaket</span>. <span data-en="State boundary">Landesgrenze</span> © GeoBasis-DE / BKG (2013) · <a href="https://github.com/codeforgermany/click_that_hood/blob/main/public/data/germany.geojson" target="_blank" rel="noopener">Click That ’Hood</a> · <span data-en="rounded">gerundet</span>.</p>
@@ -2714,9 +2718,9 @@ for(const a of document.querySelectorAll('a[href]')){
 const language=document.getElementById('lang');
 language.setAttribute('aria-label', t('English','Deutsch'));
 language.hreflang=t('en','de');
-function sprachlink(){language.href=t('?lang=en','?lang=de')+location.hash}
+function sprachlink(hash=location.hash){language.href=t('?lang=en','?lang=de')+hash}
 sprachlink();
-window.addEventListener('hashchange',sprachlink);
+window.addEventListener('hashchange',()=>sprachlink());
 // Ein Bündel geschlossener Fäden. Die Öffnung bleibt frei, jeder Umlauf
 // bekommt durch die Phasenverschiebung einen etwas anderen Querschnitt.
 function faden(u, v, t) {
@@ -2931,13 +2935,19 @@ function linienring(ctx,zeit){
     ring.inert=id!=='math';
     start.dispatchEvent(new Event('motivwechsel'));
   }
+  function waehle(button){
+    zeigeMotiv(button);
+    const hash='#'+button.dataset.wahl;
+    if(location.protocol!=='file:'&&location.hash!==hash)history.replaceState(history.state,'',hash);
+    sprachlink(hash);
+  }
   for(const [i,b] of motive.entries()){
-    b.onclick=()=>zeigeMotiv(b);
+    b.onclick=()=>waehle(b);
     b.onkeydown=e=>{
       if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
       e.preventDefault();
       const j=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;
-      motive[j].focus();zeigeMotiv(motive[j]);
+      motive[j].focus();waehle(motive[j]);
     };
   }
   // Vor dem nativen Sprung öffnen, damit genau das Beispiel im Bild liegt.
@@ -4650,7 +4660,8 @@ function muldeBild(daten,geo,grenze,sat,t){
         const tx=valley?x:((d.west+x*d.dx)-tal.west)/tal.dx;
         const ty=valley?y:(tal.north-(d.north-y*d.dy))/tal.dy;
         const cell=ort(tal,tx,ty)?round(tx)+round(ty)*tal.width:-1;
-        if(opt.count)seen.add(m);
+        // Eine angeschnittene Randzelle zählt nur mit mindestens einem Bildpixel.
+        if(opt.count&&max(0,sy)<edge)seen.add(m);
         const point=layer===2;
         for(let row=max(0,sy);row<edge;row++){
           const idx=row*w+col,p=4*idx;
@@ -4797,7 +4808,7 @@ if(typeof module!=='undefined')module.exports=muldeBild;
   const desk=$('Desk');
   let ready=false,begun=false,visible=false,req=0,timer=0,large=false;
   let terrain,hydro,engine,frame,snapshot,profile,stand,ab;
-  let mode=0,layer=0,valley=true,wire=true,answer=false,lock='',drag=null;
+  let mode=0,layer=0,valley=true,wire=true,answer=false,lock='',drag=null,moved=false,probe=null;
   let zoom=1,lon,lat,yaw,tilt;
   function home(){
     const narrow=canvas.clientWidth<590;
@@ -4855,7 +4866,9 @@ if(typeof module!=='undefined')module.exports=muldeBild;
   }
   function camera(name){
     const target=engine.welt(terrain[1],...stand.kamm);
-    return {lon:target[0],lat:target[1],yaw:name==='A'?80:val('Yaw'),tilt:name==='A'?32:val('Tilt'),span:name==='A'?14:val('Alt')*2,
+    // Kompasswinkel im Uhrzeigersinn, im Geländeraster dreht die Blickrichtung gegenläufig.
+    const bearing=name==='A'?280:val('Yaw');
+    return {lon:target[0],lat:target[1],yaw:(360-bearing)%360,tilt:name==='A'?32:val('Tilt'),span:name==='A'?14:val('Span'),
       valley:true,exag:34,layer,count:true,hub:val('Rise'),time:val('Time'),lag:val('Lag')};
   }
   function cameras(){
@@ -4869,7 +4882,7 @@ if(typeof module!=='undefined')module.exports=muldeBild;
     for(const i of a)ab[i]=1;
     for(const i of b){if(!ab[i])gain++;ab[i]|=2}
     write('Gain','+ '+fmt(gain));
-    write('Deg',val('Yaw')+'°');write('Ang',val('Tilt')+'°');write('Km',val('Alt')+' km');
+    write('Deg',val('Yaw')+'°');write('Ang',val('Tilt')+'°');write('Km',val('Span')+' km');
   }
   function draw(){
     const cw=canvas.clientWidth,ch=canvas.clientHeight;
@@ -4887,7 +4900,7 @@ if(typeof module!=='undefined')module.exports=muldeBild;
     const key=[w,h,opt.lon,opt.lat,opt.yaw,opt.tilt,opt.span,valley,layer].join('/');
     if(key!==snapshot){
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-      frame=engine.raster(ctx,opt);snapshot=key;write('Probe','');
+      frame=engine.raster(ctx,opt);snapshot=key;probe=null;$('Cursor').hidden=true;write('Probe','');
     }
     frame.wasser(stand.maske,mode===2&&!lock?ab:null);
     engine.marken(ctx,frame,opt,stand,ratio,!!lock);
@@ -4941,7 +4954,7 @@ if(typeof module!=='undefined')module.exports=muldeBild;
     schedule();
   };
   $('Time').oninput=()=>{stop();schedule()};
-  for(const name of ['Rise','Lag','Yaw','Tilt','Alt'])$(name).oninput=schedule;
+  for(const name of ['Rise','Lag','Yaw','Tilt','Span'])$(name).oninput=schedule;
   for(const name of ['Date','Weight'])$(name).oninput=()=>{answer=false;day()};
   $('Reveal').onclick=()=>{answer=!answer;day()};
   $('Check').onclick=()=>{tab(1);buttons[1].focus()};
@@ -4952,30 +4965,52 @@ if(typeof module!=='undefined')module.exports=muldeBild;
     if(canvas.clientWidth<900)canvas.scrollIntoView({block:'center'});
   };
   $('Both').onclick=home;
-  $('Same').onclick=()=>{$('Yaw').value=80;$('Tilt').value=32;$('Alt').value=7;schedule()};
-  $('Opp').onclick=()=>{$('Yaw').value=260;$('Tilt').value=32;$('Alt').value=7;schedule()};
+  $('Same').onclick=()=>{$('Yaw').value=280;$('Tilt').value=32;$('Span').value=14;schedule()};
+  $('Opp').onclick=()=>{$('Yaw').value=100;$('Tilt').value=32;$('Span').value=14;schedule()};
   canvas.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0||!ready)return;
-    releaseCamera();canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,yaw,tilt};
+    moved=false;canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};
   };
   canvas.onpointermove=e=>{
     if(!drag||!e.isPrimary)return;
+    if(!moved){
+      if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4)return;
+      moved=true;releaseCamera();Object.assign(drag,{yaw,tilt});
+    }
     yaw=drag.yaw+(e.clientX-drag.x)*.34;tilt=clamp(drag.tilt+(e.clientY-drag.y)*.24,15,90);schedule();
   };
   canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>{drag=null};
-  canvas.onclick=e=>{
-    if(!frame||drag||e.detail>1)return;
-    const p=frame.an(e.offsetX*canvas.width/canvas.clientWidth,e.offsetY*canvas.height/canvas.clientHeight);
-    if(!p)return;
-    const d=terrain[valley?1:0],z=engine.hoehe(d,...engine.xy(d,...p));
-    write('Probe',fmt(p[1],3)+'° N · '+fmt(p[0],3)+'° E · ≈ '+fmt(z,0)+' m');
-  };
-  canvas.ondblclick=e=>{
+  function messen(x,y){
     if(!frame)return;
-    const p=frame.an(e.offsetX*canvas.width/canvas.clientWidth,e.offsetY*canvas.height/canvas.clientHeight);
-    if(p){lon=p[0];lat=p[1];lock='';changeZoom(1.4)}
-  };
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    x=clamp(x,0,w-1);y=clamp(y,0,h-1);
+    const p=frame.an(x*canvas.width/w,y*canvas.height/h);
+    probe={x,y,p};
+    const cursor=$('Cursor');
+    cursor.style.left=x+'px';cursor.style.top=y+'px';cursor.hidden=false;
+    if(!p){write('Probe',t('Außerhalb des Geländes','Outside the terrain'));return}
+    const d=frame.cam.d,z=engine.hoehe(d,...engine.xy(d,...p));
+    write('Probe',fmt(p[1],3)+'° N · '+fmt(p[0],3)+'° E · ≈ '+fmt(z,0)+' m');
+  }
+  function zentrieren(){
+    if(!probe?.p)return;
+    releaseCamera();[lon,lat]=probe.p;changeZoom(1.4);
+  }
+  canvas.onclick=e=>{if(!moved&&e.detail===1)messen(e.offsetX,e.offsetY)};
+  canvas.ondblclick=e=>{if(!moved){messen(e.offsetX,e.offsetY);zentrieren()}};
   canvas.onkeydown=e=>{
+    const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(e.shiftKey&&dir){
+      e.preventDefault();stop();
+      const step=e.altKey?1:10;
+      messen((probe?.x??canvas.clientWidth/2)+dir[0]*step,(probe?.y??canvas.clientHeight/2)+dir[1]*step);
+      return;
+    }
+    if(e.key==='Enter'){
+      e.preventDefault();
+      if(probe)zentrieren();else messen(canvas.clientWidth/2,canvas.clientHeight/2);
+      return;
+    }
     const f={ArrowRight:()=>yaw+=8,ArrowLeft:()=>yaw-=8,ArrowUp:()=>tilt=clamp(tilt+5,15,90),
       ArrowDown:()=>tilt=clamp(tilt-5,15,90),Home:home,'+':()=>changeZoom(1.25),'-':()=>changeZoom(.8)};
     if(Object.hasOwn(f,e.key)){e.preventDefault();releaseCamera();f[e.key]();schedule()}

@@ -694,7 +694,7 @@ function draw(){
   for(const id of inputs)el(id).setAttribute('aria-invalid',String(bad.includes(id)));
   el('warning').hidden=ok;
   el('brand-delta').hidden=!ok;
-  for(const id of ['valid','assumptions','entries'])el(id).hidden=!ok;
+  for(const id of ['valid','assumptions','entries','range'])el(id).hidden=!ok;
   el('print').disabled=el('save').disabled=!ok;
   if(!ok){
     const i=el(bad[0]);
