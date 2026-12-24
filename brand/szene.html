@@ -51,10 +51,17 @@
           <div class="sichtQuellen" role="group" aria-labelledby="raumTitel">
             <button type="button" id="sichtHelm" aria-pressed="true" aria-controls="raumBild">[[Helmkamera|Helmet camera]]</button>
             <button type="button" id="sichtDrohne" aria-pressed="true" aria-controls="raumBild">[[Drohne|Drone]]</button>
-            <span>[[Beide|Both]]</span>
+            <button type="button" id="sichtLF" aria-pressed="true" aria-controls="raumBild">[[LF-Mast|Engine mast]]</button>
+            <span>[[Mind. zwei|Two or more]]</span>
             <span>[[Nur Modell|Model only]]</span>
           </div>
-          <p id="flugInfo" class="sr">[[Abstand zwischen Helmkamera und Drohne in Metern. Mit der Pos1-Taste bringst du beide Kameras an denselben Ort.|Distance between the helmet camera and the drone in metres. Press Home to place both cameras at the same point.]]</p>
+          <div class="nahsicht" id="nahsicht" role="group" aria-labelledby="nahTitel">
+            <span id="nahTitel">[[Nahansicht|Close-up]]</span>
+            <button type="button" data-detail="helm" aria-pressed="false">[[Einsatzkraft|Firefighter]]</button>
+            <button type="button" data-detail="drohne" aria-pressed="false">[[Drohne|Drone]]</button>
+            <button type="button" data-detail="lf" aria-pressed="false">[[Löschfahrzeug|Fire engine]]</button>
+          </div>
+          <p id="flugInfo" class="sr">[[Abstand zwischen Helmkamera und Drohne in Metern. Bei null zählt die Drohne nicht als eigener Blickwinkel. Der LF-Mast bleibt an seinem Ort.|Distance between helmet and drone in metres. At zero, the drone adds no new viewpoint. The fire engine’s mast stays in place.]]</p>
         </div>
         <div class="psaZeile" hidden>
           <button type="button" id="psaSchalter" role="switch" aria-checked="true" aria-controls="raumKontur bKontur">
@@ -66,8 +73,9 @@
         </div>
         <div class="filmtasten" role="group" aria-labelledby="brandTitel" hidden>
           <button type="button" class="abspielen" id="ablaufBrand" aria-label="Abspielen">{{play}}</button>
-          <button type="button" data-akt="0"><b>00:00</b>[[Helmkamera|Helmet cam]]</button>
+          <button type="button" data-akt="0"><b>00:00</b>[[Helm|Helmet]]<span class="kameraLang">[[kamera| cam]]</span></button>
           <button type="button" data-akt="1"><b>00:03</b>[[Drohne|Drone]]</button>
+          <button type="button" data-akt="4"><b>00:05</b><span class="kameraLang">[[LF-|Engine ]]</span>[[Mast|Mast]]</button>
           <button type="button" data-akt="2" aria-pressed="true"><b>00:08</b>[[Visier|Visor]]</button>
           <button type="button" data-akt="3"><b>00:12</b>[[Korrektur|Correction]]</button>
         </div>
@@ -98,12 +106,15 @@
         </button>
         <div id="raumText" hidden>
           <div class="sprechrolle">[[Punktwolke · Rechenbeispiel|Point cloud · Worked example]]</div>
-          <h3 id="raumTitel">[[Was sehen beide Kameras?|What can both cameras see?]]</h3>
-          <p id="scanTipp">[[Zieh am Gebäude, um es zu drehen. Mit zwei Fingern oder + und − zoomst du. Schalte die Kameras einzeln zu.|Drag to rotate. Pinch or use + and − to zoom. Switch each camera on or off.]]</p>
+          <h3 id="raumTitel">[[Welche Kameras sehen dieselbe Ecke?|Which cameras see the same corner?]]</h3>
+          <p id="scanTipp">[[Zieh am Modell oder nutze die Pfeiltasten zum Drehen. Mit zwei Fingern oder + und − zoomst du. Pos1 zeigt wieder den Hof.|Drag or use the arrow keys to rotate. Pinch or use + and − to zoom. Home returns to the courtyard.]]</p>
           <div id="stereoText">
-          <p id="sichtTitel">[[Weiß markiert, wo sich beide Sichtfelder im Modell überschneiden. Rauch kann dort im Foto die Sicht verdecken. Dreh das Haus, um die dunkle Rückseite zu sehen.|White marks where the cameras’ fields of view overlap in the model. Smoke can obscure those areas in the photos. Rotate the building to see the dark rear wall.]]</p>
-          <p class="gemeinsam">[[Gemeinsame Modellpunkte|Shared model points]] <b id="punktPaar"></b></p>
-          <p>[[Wähle „Fassade“. P liegt unten links am mittleren Fenster. Die Flammen siehst du im Foto ein Fenster weiter rechts.|Select “Façade”. P is the bottom left corner of the middle window. The photos show flames one window to the right.]]</p>
+          <p id="sichtTitel">[[Der Kameramast des Löschfahrzeugs (LF) blickt aus 6,2 m Höhe auf das mittlere Fenster. Schalte die Drohne aus. Können Helm und Mast die Ecke P noch verorten?|The fire engine’s mast camera looks at the middle window from 6.2 m above ground. Switch off the drone. Can the helmet and mast still locate corner P?]]</p>
+          <div class="gemeinsam">
+            <span>[[Mindestens zwei Kameras|Two or more cameras]] <b id="punktPaar"></b></span>
+            <span>[[Davon alle drei|Of those, all three]] <b id="punktDrei"></b></span>
+          </div>
+          <p>[[Weiß markiert gemeinsame Modellpunkte. Rauch kann sie im Foto verdecken. In der Fassadenansicht liegt P unten links am mittleren Fenster. Rechts daneben brennt es.|White marks shared model points. Smoke can hide them in a photo. In the façade view, P is at the bottom left of the middle window. The fire is one window to the right.]]</p>
           <dl class="raumDaten">
             <div><dt>[[Versatz d|Disparity d]]</dt><dd id="versatz"></dd></div>
             <div><dt>[[Tiefe Z|Depth Z]]</dt><dd id="fensterTiefe"></dd></div>
@@ -233,20 +244,20 @@
         </div>
       </details>
       <details id="brandTechnik">
-        <summary>[[Wie wird aus zwei Bildern ein Hinweis fürs Visier?|How do two images become a visor cue?]]</summary>
+        <summary>[[Wie wird aus drei Bildern ein Hinweis fürs Visier?|How do three images become a visor cue?]]</summary>
         <div class="erklaert">
           <div><h3>[[01 · Kanten finden|01 · Find edges]]</h3>
             <p>[[Im Pixelraster vergleicht der Browser die Helligkeit links und rechts sowie oben und unten. Senke die Schwelle. Jetzt leuchten auch schwache Konturen im Rauch auf. Eine KI könnte in den Bildausschnitten gleichzeitig nach Händen und Fensterrahmen suchen.|In the pixel grid, the browser compares brightness left and right, then above and below. Lower the threshold to reveal faint edges in the smoke. AI could search image regions for hands and window frames in parallel.]]</p>
             <p class="gleichung">|∇I| ≈ ½ √(Δx² + Δy²)</p>
           </div>
           <div><h3>[[02 · Die Ecke verorten|02 · Locate the corner]]</h3>
-            <p>[[Die Fotos zeigen Ausschnitte. Für die Rechnung verwenden wir zwei virtuelle, kalibrierte Kameras. Position und Blickrichtung sind bekannt. In den ausgerichteten Bildern verschiebt sich P um d Pixel entlang der Kamerabasis. Mit dem Kameraabstand B und der Brennweite f in Pixeln ergibt sich die Tiefe Z.|The photos are cropped views. The calculation uses two virtual calibrated cameras with known positions and orientations. In the aligned images, P shifts by d pixels along the line between the cameras. Camera spacing B and focal length f in pixels give the depth Z.]]</p>
+            <p>[[Wir rechnen mit virtuellen Kameras an bekannten Positionen. Bei zwei Blicken ist B ihr Abstand und d der Versatz von P in den ausgerichteten Bildern. Bei drei Blicken berechnen wir eine gemeinsame Tiefe aus allen drei Bildpunkten. B und d sind dann die effektiven Werte der Ausgleichsrechnung.|We use virtual cameras at known positions. For two views, B is their separation and d is the disparity of P in the aligned images. With three views we fit a single depth to all three image points. B and d then represent the effective baseline and disparity of that fit.]]</p>
             <p class="gleichung">Z = f · B / d &nbsp;·&nbsp; f = 600 px</p>
             <p>[[P liegt im Modell 270 Pixel über der Bildmitte der waagerechten Helmkamera, die 1,70 m über dem Hof sitzt.|In the model, P is 270 pixels above the centre of the level helmet camera’s image. The camera is 1.70 m above ground.]]</p>
             <p class="gleichung">[[H = 1,70 m + 270 · Z / 600|H = 1.70 m + 270 · Z / 600]]</p>
           </div>
           <div><h3>[[03 · Den Ort einordnen|03 · Add context]]</h3>
-            <p>[[Erst der Abgleich im selben Koordinatensystem verbindet die Ecke mit Fenster B im Plan. Die Drohne liefert einen zweiten Blick auf den Rahmen. Die letzte Sichtung der Hand stammt aus dem Hofbild von 00:00. Im Visier bei 00:08 ist sie acht Sekunden alt. Bei der Korrektur um 00:12 verschwindet die Zuordnung aus dem Visier.|Only a shared coordinate system lets the plan link the corner to window B. The drone adds a second view of the frame. The hand was last seen in the courtyard image at 00:00. At 00:08 that sighting is eight seconds old. At 00:12, the correction removes the match from the visor.]]</p>
+            <p>[[Die Drohne sieht die Ecke um 00:03, der LF-Mast um 00:05. Beide zeigen denselben Rahmen. Die Hand war zuletzt um 00:00 im Hofbild zu sehen. Im Visier ist die Sichtung acht Sekunden alt. Erst ein Planabgleich könnte den Rahmen Fenster B zuordnen. Um 00:12 wird diese Zuordnung zurückgenommen.|The drone sees the corner at 00:03 and the engine mast at 00:05. Both show the same frame. The hand was last seen at 00:00 in the courtyard image. That sighting is eight seconds old in the visor. Matching the frame to window B requires a building plan. At 00:12 that match is withdrawn.]]</p>
             <p class="gleichung">Δt = 00:08 − 00:00 = 8 s</p>
           </div>
         </div>

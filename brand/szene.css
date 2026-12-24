@@ -33,7 +33,7 @@
 #beleg{color:#ffdcaf}
 [data-bild="3"] #beleg{background:#ffb174;color:#171514;text-shadow:none;padding:3px 7px;font-weight:650}
 .sicht .glas{pointer-events:none;text-shadow:0 1px 3px #000,0 0 10px #000}
-.filmtasten{display:grid;grid-template-columns:.6fr repeat(4,1fr);border-top:1px solid #394144;align-items:stretch}
+.filmtasten{display:grid;grid-template-columns:.6fr 1.14fr .88fr 1.14fr .78fr 1.06fr;border-top:1px solid #394144;align-items:stretch}
 .filmtasten button{position:relative;text-align:left;color:#c6cdcf;font-size:clamp(13px,1.12vw,18px);letter-spacing:-.02em;padding:13px 0 15px 10%;min-height:54px}
 .filmtasten b{display:block;font:11px/1.6 var(--mono);color:#a6b0b4}
 .filmtasten button[aria-pressed=true]:before{content:'';position:absolute;inset:0 0 auto;height:2px;background:#ff7849}
@@ -47,7 +47,7 @@
 .brandteam dt:before{content:'';background:#d7e1e4;width:7px;height:7px;border-radius:50%;flex:none}
 .brandteam div:not(:last-child) dt:after{content:'';flex:1;height:1px;background:var(--line)}
 .brandteam dd{margin:2px 0 0 15px;font-size:clamp(14px,1.1vw,18px);letter-spacing:-.02em}
-:is([data-bild="0"],[data-bild="1"]) .brandteam div+div dt:before{background:transparent;box-shadow:inset 0 0 0 1px #98a2a7}
+:is([data-bild="0"],[data-bild="1"],[data-bild="4"]) .brandteam div+div dt:before{background:transparent;box-shadow:inset 0 0 0 1px #98a2a7}
 [data-bild="3"] .brandteam div:last-child dd{color:var(--accent)}
 [data-bild="3"] .brandteam div:last-child dt:before{background:var(--signal)}
 @media(max-width:520px){
@@ -55,7 +55,7 @@
   .brandteam dt{font-size:clamp(10px,2.9vw,13px);gap:4px}
   .brandteam dd{font-size:clamp(11px,3.2vw,14px);margin-left:11px}
   .filmtasten button[data-akt]{letter-spacing:-.03em}
-  .filmtasten button[data-akt="0"]{font-size:clamp(10px,2.7vw,14px)}
+  .filmtasten .kameraLang{display:none}
 }
 .sprechrolle{color:var(--accent);font:500 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
 .brandtext :is(blockquote,#kurzmeldung){margin:.5em 0;font-size:clamp(23px,2.05vw,38px);letter-spacing:-.036em;line-height:1.2;text-wrap:pretty}
@@ -78,7 +78,7 @@
 .erklaert p{font-size:15px}
 .quellenBrand{max-width:95ch}.quellenBrand a{text-decoration:underline;text-underline-offset:3px}
 .brandfall [data-szene]{display:none}
-[data-bild="0"] [data-szene="hof"],[data-bild="1"] [data-szene="dach"],[data-bild="2"] [data-szene="flur"],[data-bild="3"] [data-szene="flur"]{display:inline}
+[data-bild="0"] [data-szene="hof"],[data-bild="1"] [data-szene="dach"],[data-bild="4"] [data-szene="mast"],[data-bild="2"] [data-szene="flur"],[data-bild="3"] [data-szene="flur"]{display:inline}
 [data-ansicht="original"] .messung,[data-ansicht="raster"] .messung{display:none}
 .sicht .ecken,.sicht .bezug{fill:none;stroke:#ffd294;stroke-width:3}
 .sicht .bezug{stroke-width:1.75}
@@ -118,7 +118,7 @@
   .sicht{aspect-ratio:1.52}
   .messwert{left:5%}
   .glas{letter-spacing:.045em;font-size:10px;inset-inline:5%}
-  .filmtasten{grid-template-columns:44px repeat(4,minmax(0,1fr))}
+  .filmtasten{grid-template-columns:44px 1fr 1fr .9fr .9fr 1.2fr}
   .filmtasten button{padding:10px 0 12px;text-align:center;font-size:clamp(11px,3vw,14px)}
   .filmtasten b{font-size:10px}.sprechrolle{font-size:11px}
   .bprobe{gap:4px 12px}.bprobe .minor{font-size:13px}
@@ -167,7 +167,7 @@ html:has(#visierRahmen[open]){overflow:hidden}
   .brandkopf .eyebrow{font-size:9px;gap:6px}
   .brandkopf .minor{font-size:10px}
   .brandfall .bprobe button{font-size:12px}
-  .filmtasten{grid-template-columns:40px 1.17fr 1fr .85fr 1fr}
+  .filmtasten{grid-template-columns:40px 1fr 1fr .9fr .9fr 1.2fr}
 }
 
 @media(max-width:600px) and (orientation:portrait){
@@ -314,16 +314,26 @@ html:has(#visierRahmen[open]){overflow:hidden}
 .sichtQuellen>*:before{content:'';width:.7em;height:.7em;box-sizing:border-box;background:currentColor;border:1px solid currentColor}
 #sichtHelm{color:#ffb877}
 #sichtDrohne{color:#a6e3ff}
+#sichtLF{color:#73e9bb}
+.nahsicht{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 2.5%;font:clamp(11px,1.9cqw,15px)/1.2 var(--mono);border-bottom:1px solid var(--line)}
+.nahsicht span{color:var(--muted)}
+.nahsicht button{min-height:44px;font:inherit}
+.nahsicht button:hover,.nahsicht button[aria-pressed=true]{color:#ffb877;text-decoration:underline;text-underline-offset:5px}
+.nahsicht[hidden],.imDetail .modellLabel,.imDetail #tiefenFormel,.imDetail #flugBrand,.imDetail .sichtQuellen{display:none}
 .sichtQuellen button[aria-pressed=false]:before{background:none}
 .sichtQuellen button[aria-pressed=false]{text-decoration:line-through}
 .sichtQuellen button:disabled{opacity:.55}
-.sichtQuellen span:last-child{color:#adb8bf}
-.sichtQuellen span:last-child:before{background:#2b3841;border-color:#53616b}
-#raumText .gemeinsam{display:flex;justify-content:space-between;align-items:center;padding:11px 0;margin:13px 0;font:13px/1.3 var(--mono);color:#e2ebef;border-block:1px solid var(--line)}
-#punktPaar{font-size:17px}
-@container(max-width:365px){
-  .sichtQuellen{padding:0 1%;gap:0 4px;font-size:clamp(10px,3.55cqw,12px)}
+.sichtQuellen>span:last-child{color:#adb8bf}
+.sichtQuellen>span:last-child:before{background:#2b3841;border-color:#53616b}
+#raumText .gemeinsam{display:grid;gap:6px;padding:11px 0;margin:13px 0;font:13px/1.3 var(--mono);color:#e2ebef;border-block:1px solid var(--line)}
+.gemeinsam>span{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.gemeinsam b{font-size:17px}
+@container(max-width:520px){
+  .sichtQuellen{display:grid;grid-template-columns:repeat(6,1fr);padding:0 1%;gap:0 4px;font-size:clamp(11px,3.4cqw,13px)}
+  .sichtQuellen button{grid-column:span 2;justify-content:center}
+  .sichtQuellen>span{grid-column:span 3;justify-content:center;min-height:25px;padding-bottom:8px;color:#cad5d9}
   .sichtQuellen>*{gap:4px}
+  .nahsicht{padding:0 1%;font-size:clamp(10px,3cqw,13px)}
 }
 
 #fotoFlucht{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px;width:100%;padding:0 3%;background:#172125;color:#ecf4f6}

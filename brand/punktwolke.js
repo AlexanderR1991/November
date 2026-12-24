@@ -167,7 +167,7 @@ function scanPuffer(wolke,w,h,farbe=wolke.farbe){
   const index=new Int32Array(w*h), tiefe=new Float32Array(w*h);
   const klein=w<1200;
   const {xyz,n}=wolke;
-  function render({x,y,u,v,s,c,k},bewegt){
+  function render({x,y,u,v,s,c,k},bewegt,modelle,isoliert=false){
     const sk=w/1000, z=k*sk, tx=x*sk, ty=(y-(klein?50:0))*sk;
     pixel.fill(0xff14100c);tiefe.fill(Infinity);index.fill(-1);
     // Während des Drehens nur eine gleichmäßig verteilte Teilmenge zeichnen.
@@ -178,7 +178,7 @@ function scanPuffer(wolke,w,h,farbe=wolke.farbe){
     const rx=1/(-v*c||1e-10),ry=1/(-u*c||1e-10),rz=1/(s||1e-10);
     const x0=rx>0?-5.78:7.18,x1=rx>0?7.18:-5.78;
     const y0=ry>0?.22:8.38,y1=ry>0?8.38:.22;
-    for(let i=0;i<n;i+=sprung){
+    for(let i=0;i<(isoliert?0:n);i+=sprung){
       const xx=xyz[3*i],yy=xyz[3*i+1],zz=xyz[3*i+2];
       if(zz<9.96){
         const ein=Math.max(0,(x0-xx)*rx,(y0-yy)*ry,(.08-zz)*rz);
@@ -203,6 +203,9 @@ function scanPuffer(wolke,w,h,farbe=wolke.farbe){
         if(d<tiefe[j-w+1]){tiefe[j-w+1]=d;pixel[j-w+1]=m;index[j-w+1]=i}
       }
     }
+    // Gleiche Projektion und gleicher Tiefentest wie für die Punktwolke.
+    // Die Einsatzmittel selbst sind keine Messpunkte.
+    if(modelle)modelle({pixel,tiefe,w,h,tx,ty,z,u,v,s,c});
     ctx.putImageData(bild,0,0);
   }
   function treffen(x,y){
@@ -218,12 +221,53 @@ function scanPuffer(wolke,w,h,farbe=wolke.farbe){
   return {ebene,render,treffen};
 }
 
-// Sichtprüfung aus den beiden Aufnahmeorten, unabhängig von der Mausansicht.
+// Alle drei entzerrten Kameras blicken parallel nach +Y. Der Regler b bewegt
+// nur die Drohne. Die Linse des Löschfahrzeugs bleibt 6,2 m über dem Hof.
+function aufnahmeorte(b){
+  return {helm:[-7,-12,1.7],drohne:[-7+.8*b,-12,1.7+.6*b],lf:[9,-12,6.2]};
+}
+
+// Für C=(X,Z) und q=(-u,v) gilt q=(f/Tiefe)·(C-P_XZ).
+// Nach Abzug der Mittelwerte fällt P heraus. Die gemeinsame Steigung folgt
+// aus allen Blicken nach kleinsten Quadraten, auch bei mehr als zwei Kameras.
+function tiefenFit(blicke,f=600){
+  const anzahl=blicke.length;
+  if(anzahl<2||!(f>0))return null;
+  let x=0,z=0,u=0,v=0;
+  for(const [[cx,,cz],px,py] of blicke){
+    x+=cx;z+=cz;u+=px;v+=py;
+  }
+  x/=anzahl;z/=anzahl;u/=anzahl;v/=anzahl;
+  let quadrat=0,produkt=0;
+  for(const [[cx,,cz],px,py] of blicke){
+    quadrat+=(cx-x)**2+(cz-z)**2;
+    produkt+=(cx-x)*(u-px)+(cz-z)*(py-v);
+  }
+  if(!(quadrat>0&&produkt>0))return null;
+  // Der Faktor 2 liefert für ein Kamerapaar genau dessen Abstand.
+  const basis=Math.sqrt(2*quadrat),versatz=basis*produkt/quadrat;
+  const tiefe=f*basis/versatz;
+  const ort=[x+u*tiefe/f,blicke[0][0][1]+tiefe,z-v*tiefe/f];
+  const fehlerCm=versatz>1?100*tiefe/(versatz-1):null;
+  return {tiefe,ort,basis,versatz,anzahl,fehlerCm};
+}
+
+function triangulation(b,mitHelm,mitDrohne,mitLF){
+  const {helm,drohne,lf}=aufnahmeorte(b), blicke=[];
+  // Synthetische Bildpunkte von P relativ zur Bildmitte, nicht aus den Fotos.
+  if(mitHelm)blicke.push([helm,350,-270]);
+  if(mitDrohne&&b>0)blicke.push([drohne,350-40*b,-270+30*b]);
+  if(mitLF)blicke.push([lf,-450,-45]);
+  return tiefenFit(blicke);
+}
+
+// Sichtprüfung aus den Aufnahmeorten, unabhängig von der Mausansicht.
 // Pro 4 × 4 Bildpixel speichert der Tiefenpuffer den vordersten Rücklauf.
 // Die geschlossene Gebäudehülle verhindert Durchblicke zwischen Abtastpunkten.
 function kamerasicht(wolke,cx,cz){
-  // Beide entzerrten Bildfelder umfassen in der Ausgangslage alle drei Fenster.
+  // Jedes entzerrte Bildfeld umfasst in der Ausgangslage alle drei Fenster.
   const {xyz,n}=wolke,w=328,h=198,f=150;
+  const wand=cx< -6?-6:cx>7.4?7.4:null;
   const zbild=new Float32Array(w*h).fill(Infinity);
   const bildort=new Int32Array(n).fill(-1), sichtbar=new Uint8Array(n);
   for(let i=0;i<n;i++){
@@ -235,9 +279,10 @@ function kamerasicht(wolke,cx,cz){
       // Schnitt mit der vorderen Gebäudekante einschließlich Attika.
       const t=12/d, sx=cx+(x-cx)*t, sz=cz+(z-cz)*t;
       if(sx>=-6.02&&sx<=7.42&&sz>=-.15&&sz<=10.40)continue;
-      // Am Eck vorbei, dann durch die westliche Wand?
-      if(cx< -6&&x> -5.8){
-        const r=(-6-cx)/(x-cx), sy=-12+r*d;
+      // Am Eck vorbei, dann durch die West- oder Ostwand? Die ersten
+      // 20 cm zählen als Oberflächendetail der jeweiligen Seitenwand.
+      if(wand!==null&&(cx<wand?x>wand+.2:x<wand-.2)){
+        const r=(wand-cx)/(x-cx), sy=-12+r*d;
         if(sy>=0&&sy<=8.6&&cz+r*(z-cz)<=10.4)continue;
       }
     }
@@ -262,30 +307,36 @@ function kamerasicht(wolke,cx,cz){
 // Punkte behalten ihre Identität. Die Einzelansichten färben nur das
 // synthetische Bestandsmodell. Ein Dreh am Modell erzeugt keine neue Messung.
 function belichtung(wolke){
-  const {n,farbe}=wolke, helm=kamerasicht(wolke,-7,1.7);
+  const {n,farbe}=wolke,orte=aufnahmeorte(0);
+  const sicht=([x,,z])=>kamerasicht(wolke,x,z);
+  const helm=sicht(orte.helm),lf=sicht(orte.lf);
   const rgb=new Uint32Array(n);
   let drohne,zuletzt;
-  function mischen(b,mitHelm,mitDrohne){
-    if(zuletzt!==b){
-      drohne=b>0?kamerasicht(wolke,-7+.8*b,1.7+.6*b):null;
+  function mischen(b,mitHelm,mitDrohne,mitLF=false){
+    const flug=mitDrohne&&b>0;
+    if(flug&&zuletzt!==b){
+      drohne=sicht(aufnahmeorte(b).drohne);
       zuletzt=b;
     }
-    let gesehen=0,paar=0;
+    let gesehen=0,paar=0,drei=0;
     for(let i=0;i<n;i++){
-      const h=mitHelm?helm[i]:0,d=mitDrohne&&drohne?drohne[i]:0;
+      const h=mitHelm?helm[i]:0,d=flug?drohne[i]:0,m=mitLF?lf[i]:0;
       const l=(farbe[i]>>>8)&255;
-      const he=h/255,dr=d/255,gemeinsam=Math.min(he,dr);
-      if(h||d)gesehen++;
-      if(h&&d)paar++;
+      const anzahl=(h>0)+(d>0)+(m>0);
+      if(anzahl)gesehen++;
+      if(anzahl>=2)paar++;
+      if(anzahl===3)drei++;
       // Dunkles Graphit für reine Planpunkte. Die Farbsättigung trägt
       // die Quelle, die lokale Struktur kommt aus der Originalwolke.
-      const grund=9+l*.145;
-      const r=grund+l*(.96*he+.53*dr-.45*gemeinsam);
-      const g=grund+4+l*(.64*he+.81*dr-.38*gemeinsam);
-      const b=grund+9+l*(.38*he+.96*dr-.27*gemeinsam);
-      rgb[i]=Math.min(255,r)|(Math.min(255,g)<<8)|(Math.min(255,b)<<16)|0xff000000;
+      const grund=9+l*.145,licht=l*Math.max(h,d,m)/255;
+      let r=grund,g=grund+4,blau=grund+9;
+      if(anzahl>=2){r+=1.04*licht;g+=1.07*licht;blau+=1.07*licht}
+      else if(h){r+=.96*licht;g+=.64*licht;blau+=.38*licht}
+      else if(d){r+=.53*licht;g+=.81*licht;blau+=.96*licht}
+      else if(m){r+=.34*licht;g+=.94*licht;blau+=.66*licht}
+      rgb[i]=Math.min(255,r)|(Math.min(255,g)<<8)|(Math.min(255,blau)<<16)|0xff000000;
     }
-    return {gesehen,paar};
+    return {gesehen,paar,drei};
   }
   return {rgb,mischen};
 }

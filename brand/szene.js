@@ -1,7 +1,9 @@
-// Vier feste Schlüsselszenen desselben fiktiven Vorgangs. Keine Messdaten.
+// Fünf feste Schlüsselszenen desselben fiktiven Vorgangs. Keine Messdaten.
 (()=>{
   const root=el('brand'), play=el('ablaufBrand'), next=el('weiterBrand');
   const keys=[...root.querySelectorAll('[data-akt]')];
+  // Die Reihenfolge der Tasten ist die Zeitachse. Die Bild-IDs bleiben stabil.
+  const folge=keys.map(key=>Number(key.dataset.akt));
   const zitat=id=>t('„','“')+funk[id].text+t('“','”');
   const frames=[
     [0,t('Helmkamera · Hof','Helmet cam · Courtyard'),t('2. OG · Fenster offen','Floor 02 · Open window'),
@@ -16,13 +18,18 @@
     [12,t('Standbild · 00:08','Still frame · 00:08'),t('Fenster unklar','Window uncertain'),
      t('November · Korrektur','November · Correction'),
      zitat('korrektur'),
-     t('Ich nehme den Hinweis aus dem Visier. Zum Vergleich siehst du noch einmal das Flurbild von 00:08. Das Hofbild bleibt im Bericht. Trupp 2 ist offline. Ob die Korrektur dort ankam, weiß ich nicht.','I’ve removed the cue. Here’s the same corridor frame from 00:08 for comparison. The courtyard image stays on record. Crew 2 is offline. I can’t confirm they got the correction.')]
+     t('Ich nehme den Hinweis aus dem Visier. Zum Vergleich siehst du noch einmal das Flurbild von 00:08. Das Hofbild bleibt im Bericht. Trupp 2 ist offline. Ob die Korrektur dort ankam, weiß ich nicht.','I’ve removed the cue. Here’s the same corridor frame from 00:08 for comparison. The courtyard image stays on record. Crew 2 is offline. I can’t confirm they got the correction.')],
+    [5,t('LF · Kameramast','Fire engine · Mast camera'),t('Fensterecke sichtbar','Window corner visible'),
+     t('November · Bildabgleich','November · Image comparison'),
+     t('Dieselbe Ecke. Keine Hand zu sehen.','Same corner. No hand in sight.'),
+     t('Der Kameramast des Löschfahrzeugs blickt von rechts auf die Fassade. Am mittleren Fenster erkennst du links unten den Punkt P. Ob noch jemand hinter dem Rauch steht, bleibt offen.','The fire engine’s mast camera looks at the façade from the right. You can pick out point P at the bottom left of the middle window. We still don’t know whether anyone is behind the smoke.')]
   ];
   const distribution=[
     t(['Prüft Bild','Wartet','Wartet'],['Checking image','Waiting','Waiting']),
     t(['Prüft Ort','Wartet','Wartet'],['Checking','Waiting','Waiting']),
     ['leitungBrand','einsBrand','zweiBrand'].map(id=>el(id).textContent),
-    t(['Korrigiert','Empfangen','Offline · offen'],['Corrected','Received','Offline · unclear'])
+    t(['Korrigiert','Empfangen','Offline · offen'],['Corrected','Received','Offline · unclear']),
+    t(['Gleicht ab','Wartet','Wartet'],['Comparing','Waiting','Waiting'])
   ];
   let shot=2, timer=null, elapsed=8000, start=0;
   const time=ms=>'00:'+String(Math.floor(ms/1000)).padStart(2,'0');
@@ -59,7 +66,7 @@
     const quelle=[
       t('Hofbild','Courtyard'),t('Drohnenbild','Drone view'),
       modus==='hilfe'?(ausfall.checked?t('Bezug fehlt','Tracking lost'):t('Hofbild · vor 8 s','Courtyard · 8 s ago')):t('Analyse','Analysis'),
-      t('Zurückgezogen','Withdrawn')
+      t('Zurückgezogen','Withdrawn'),t('LF-Mast','Engine mast')
     ];
     zeige('psaQuelle',quelle[shot]);
     for(const taste of modi){
@@ -76,6 +83,9 @@
     }else if(shot===2&&modus==='hilfe'&&!psa){
       info=t('Raumhinweis ausgeschaltet. Das Hofbild zeigt die Hand vor acht Sekunden. Die aktuelle Position bleibt offen.','Room overlay off. The courtyard image shows the hand eight seconds ago. The current position is unknown.');
       beleg=t('Einblendung aus','Overlay off');
+    }else if(original&&shot===4){
+      info=t('Vom Mast des Löschfahrzeugs siehst du schräg auf die Fenster. Rechts schlagen Flammen hoch. Rauch zieht über die mittlere Öffnung.','The fire engine’s mast gives you an angled view of the windows. Flames rise on the right. Smoke drifts across the middle opening.');
+      beleg=t('Ohne Markierung','No markings');
     }else if(original&&shot!==3){
       info=t(['Rechts brennt es. In der Mitte siehst du eine Hand oben im Rauch und eine zweite unten am Sims. Links bleibt das Fenster dunkel.','Von oben siehst du den Rauch vom rechten Fenster nach links ziehen. Am mittleren Fenster sind noch der offene Flügel und der Sims zu erkennen.','Rechts ist die Tür zu Zimmer 214. Weiter vorn im Flur siehst du Feuer. Unter der Decke steht Rauch. Von hier aus kannst du das Fenster nicht sehen.'],
         ['Flames on the right. In the middle window, one hand is raised in the smoke and another grips the sill. The left window is dark.','From above, smoke drifts left from the burning window on the right. The open casement and sill of the middle window are still visible.','The door to room 214 is on your right. Flames are visible farther down the hall, with smoke below the ceiling. You can’t see the window from here.'])[shot];
@@ -119,11 +129,11 @@
     if(i===2)wortlaut.append(el('brandwort'));
     else meldung.after(el('brandwort'));
     zeige('brandwort',quote);
-    root.querySelector('.brandtext .tonzeile').hidden=i===0;
+    root.querySelector('.brandtext .tonzeile').hidden=i===0||i===4;
     el('zumHof').hidden=i!==2;
     ansicht(i===3?'original':'hilfe');
-    next.textContent=t(['Zum Drohnenbild','Ins Visier','Korrektur einspielen','Zur ersten Sichtung'],
-      ['See aerial view','See visor','Show correction','First sighting'])[i];
+    next.textContent=t(['Zum Drohnenbild','Zum LF-Mast','Korrektur einspielen','Zur ersten Sichtung','Ins Visier'],
+      ['See aerial view','See mast view','Show correction','First sighting','See visor'])[i];
     next.insertAdjacentHTML('beforeend',icon(i===3?'zuruecksetzen':'pfeil'));
   }
   function select(i){
@@ -131,7 +141,7 @@
   }
   function tick(){
     elapsed=Math.min(8000,performance.now()-start);
-    const i=elapsed>=8000?2:elapsed>=3000?1:0;
+    const i=folge.findLast(id=>frames[id][0]*1000<=elapsed);
     if(i!==shot)show(i);
     const clock=time(elapsed);
     if(el('zeitbild').textContent!==clock)zeige('zeitbild',clock);
@@ -145,15 +155,16 @@
     timer=setInterval(tick,80);button();
   };
   keys.forEach((key,i)=>{
-    key.onclick=()=>select(i);
+    key.onclick=()=>select(folge[i]);
     key.onkeydown=e=>{
       if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
       e.preventDefault();
-      const j=e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowRight'?1:3))%4;
-      select(j);keys[j].focus();
+      const n=folge.length;
+      const j=e.key==='Home'?0:e.key==='End'?n-1:(i+(e.key==='ArrowRight'?1:n-1))%n;
+      select(folge[j]);keys[j].focus();
     };
   });
-  next.onclick=()=>select((shot+1)%4);
+  next.onclick=()=>select(folge[(folge.indexOf(shot)+1)%folge.length]);
   // Bild, Sprecher und Zeitpunkt bleiben beim Wechsel in die Großansicht erhalten.
   const gross=el('bildGross'), rahmen=el('visierRahmen'), buehne=root.querySelector('.buehne');
   if(typeof rahmen.showModal==='function'){

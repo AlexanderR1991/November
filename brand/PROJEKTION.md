@@ -6,7 +6,7 @@ Die [Simulation](./projektion.js) verwendet einen fiktiven Raum und eine vorgege
 
 ## Gegenprobe am Brandbild
 
-In den [beiden Außenansichten](./aussen.jpg) ist das Fenster links dunkel. In der Mitte steht ein Flügel offen. Nur rechts sind Flammen zu sehen. Bei 00:00 erkennt man am mittleren Fenster eine erhobene Hand und Finger auf dem Sims. Bei 00:03 liegt Rauch vor der Öffnung. Die untere Ecke ist weiter zu sehen, die Hände sind es nicht. Die Fotos legen weder die Zahl der Menschen noch ihre Bewegung oder den Brandursprung fest.
+Auf den Aufnahmen aus [Hof und Drohne](./aussen.jpg) und vom [Kameramast des Löschfahrzeugs](./mast.jpg) ist das Fenster links dunkel. In der Mitte steht ein Flügel offen. Nur rechts sind Flammen zu sehen. Bei 00:00 erkennt man am mittleren Fenster eine erhobene Hand und Finger auf dem Sims. Bei 00:03 liegt Rauch vor der Öffnung. Die untere Ecke ist weiter zu sehen, die Hände sind es nicht. Um 00:05 sieht der Mast von rechts dieselbe Ecke. Auch hier bleiben die Hände verdeckt. Die Fotos legen weder die Zahl der Menschen noch ihre Bewegung oder den Brandursprung fest.
 
 Im [Flurbild](./visier.jpg) liegt die Hofwand rechts. Wer den Flur entlangblickt, blickt damit in die Richtung, die auf dem Hofbild nach rechts führt. Das Feuer weiter vorn passt also zum rechten Nachbarfenster. Rauch steht im Flur unter der Decke. Die Blickrichtungen sind miteinander vereinbar. Der genaue Weg des Rauchs durch das Haus bleibt unbekannt.
 
@@ -87,9 +87,9 @@ Foto und Zeichnung werden mit demselben Ausschnitt skaliert. An der Tür und am 
 
 ## Was die Kameras vom Gebäude sehen
 
-[Das Hofmodell](./raum.js) verwendet ein eigenes Koordinatensystem in Metern. Hier zeigt $X$ entlang der Fassade, $Y$ ins Haus und $Z$ nach oben. Der Helm liegt bei $H=(-7,-12,1{,}7)$, die Drohne bei $D=H+B(0{,}8,0,0{,}6)$. Beide Kameras blicken in Richtung $+Y$. Der Regler verändert den Abstand $B$. Das Drehen des Modells bewegt nur die Ansicht.
+[Das Hofmodell](./raum.js) verwendet ein eigenes Koordinatensystem in Metern. Hier zeigt $X$ entlang der Fassade, $Y$ ins Haus und $Z$ nach oben. Der Helm liegt bei $H=(-7,-12,1{,}7)$, die Drohne bei $D=H+B(0{,}8,0,0{,}6)$. Die Kamera am Mast des Löschfahrzeugs liegt bei $L=(9,-12,6{,}2)$. Alle drei virtuellen Bilder sind auf die Richtung $+Y$ ausgerichtet. Der Regler verändert nur den Abstand $B$ zwischen Helm und Drohne. Das Drehen des Modells bewegt nur die Ansicht.
 
-Die [Punktwolke](./punktwolke.js) ist ein synthetisches Bestandsmodell. Die virtuellen Kameras liefern ein entzerrtes Rechenbeispiel. Die beiden KI-Bilder sind separat gestaltete Ausschnitte. Ihr Pixelversatz ist kein Messwert für die Triangulation. Für jeden Modellpunkt $Q$ rechnen wir in beiden Ansichten mit $t=Q_y+12$ und den folgenden Bildkoordinaten relativ zur Bildmitte.
+Die [Punktwolke](./punktwolke.js) ist ein synthetisches Bestandsmodell. Die virtuellen Kameras liefern ein entzerrtes Rechenbeispiel. Die drei KI-Bilder sind separat gestaltete Ausschnitte. Ihr Pixelversatz ist kein Messwert für die Triangulation. Für jeden Modellpunkt $Q$ rechnen wir in jeder Ansicht mit $t=Q_y+12$ und den folgenden Bildkoordinaten relativ zur Bildmitte.
 
 $$
 (u,v)=600\left(\frac{Q_x-C_x}{t},\frac{C_z-Q_z}{t}\right)
@@ -97,12 +97,26 @@ $$
 
 Nur Punkte vor der jeweiligen Kamera und im angenommenen Bildfeld von 1312 × 792 Pixeln kommen infrage. Die Gebäudehülle sperrt Strahlen, die durch das Haus liefen. Ein Tiefenpuffer behält je Rasterzelle von 4 × 4 Pixeln die nächste Tiefe. Bis 20 cm dahinter akzeptiert das Modell noch Punkte derselben Oberfläche. Das ist eine Heuristik für die Punktdichte. An der Bildgrenze und bei streifendem Blick auf die Seitenwand wird die Darstellung schwächer.
 
-- Orange zeigt den Beitrag der Helmkamera, Eisblau den der Drohne.
-- Weiß markiert gemeinsame Modellpunkte. Der Zähler gibt an, wie viele Punkte geometrisch in beiden Ansichten sichtbar sind. Ein Bildabgleich mit echten Aufnahmen müsste die Übereinstimmung erst prüfen.
+- Orange zeigt den alleinigen Beitrag der Helmkamera, Eisblau den der Drohne und Mintgrün den des LF-Masts.
+- Weiß markiert gemeinsame Modellpunkte. Wir zählen jeden Punkt, den mindestens zwei Kameras erreichen, genau einmal. Der zweite Zähler weist davon die Punkte aus, die alle drei erreichen. Ein Bildabgleich mit echten Aufnahmen müsste die Übereinstimmung erst prüfen.
 - Graphit zeigt den übrigen Bestand. Bei $B=15$ m liegt die Drohne auf $10{,}7$ m. Die vordere Dachkante mit $10{,}40$ m verdeckt die flache Dachfläche mit $10{,}04$ m. Höhere Aufbauten können sichtbar bleiben.
 - In der Fassadenansicht verweist die Beschriftung „Flammen“ auf das rechte Fenster im Foto. Der Tiefenpuffer modelliert feste Oberflächen. Rauch aus den Bildern kann eine geometrisch sichtbare Stelle verdecken. Die Messfunktion liefert Modellmaße, auch auf dunklen Flächen.
 
-Für die linke untere Fensterecke $P=(0,0,7{,}1)$ unterscheiden sich die Bildpunkte bei $B=15$ m um $(600,-450)$ Pixel. Daraus folgen $d=750$ Pixel und $t=fB/d=12$ m. Bei ausgeschalteter Kamera oder $B=0$ bleibt die Tiefe offen. Bei sehr kleinem Abstand sitzt das Drohnensymbol aus Platzgründen am Ende einer gestrichelten Hilfslinie. Der Sehstrahl beginnt weiterhin im tatsächlichen Modellpunkt.
+## Was bringt der dritte Blick?
+
+Für die linke untere Fensterecke $P=(0,0,7{,}1)$ ergeben sich bei $B=15$ m die Bildpunkte $(350,-270)$ am Helm, $(-250,180)$ an der Drohne und $(-450,-45)$ am Mast. Helm und Drohne liefern $d=750$ Pixel und $t=fB/d=12$ m. Fällt die Drohne aus, liefern Helm und Mast mit $B≈16{,}62$ m und $d≈831{,}04$ Pixel dieselbe Tiefe. Bei Reglerstand null entfällt die Drohne als eigener Blickwinkel. Erst unter zwei verschiedenen Standorten bleibt die Tiefe offen.
+
+Für drei Kameras setzen wir $c_i=(C_{ix},C_{iz})$ und $q_i=(-u_i,v_i)$. Nach Abzug der Mittelwerte bleibt die gemeinsame Steigung $s=f/t$. Wir passen sie nach der Methode der kleinsten Quadrate an.
+
+$$
+A=\sum_i\|c_i-\bar c\|^2,\qquad
+s=\frac{\sum_i(c_i-\bar c)\cdot(q_i-\bar q)}{A},\qquad
+B_\mathrm{eff}=\sqrt{2A},\qquad d_\mathrm{eff}=s B_\mathrm{eff}.
+$$
+
+Damit gilt $t=f B_\mathrm{eff}/d_\mathrm{eff}$. Bei zwei Kameras entspricht die effektive Basis genau ihrem Abstand. Bei drei Blicken im Ausgangsbild zeigt die Oberfläche gerundet 18,93 m und 946,5 Pixel. Ein Pixel weniger **effektiver Versatz** verschiebt die Tiefe um rund 1,27 cm. Das ist eine Störprobe der Formel. Rauch, eine falsche Fensterzuordnung oder ein gemeinsamer Kalibrierfehler können auch drei Ansichten täuschen.
+
+Die [3D-Modelle](./miniaturen.js) für Einsatzkraft, Drohne und Löschfahrzeug haben ihren lokalen Ursprung an der jeweiligen Linse. Sie teilen den Tiefenpuffer der Hofansicht. In der Nahansicht lassen sie sich einzeln drehen. Beim Messen bleiben nur die Punkte des Bestandsmodells. Die Miniaturen sind illustrative Entwürfe. Ihre Abmessungen, die Kamerahöhen und die Bewegung der Drohne sind fiktiv.
 
 ## Wann die Einblendung verschwinden muss
 

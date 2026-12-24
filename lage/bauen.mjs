@@ -39,9 +39,9 @@ function hoerproben(lang){
     return [id,{text:paar[lang],mp3:file('funk/'+lang+'-'+id+'.mp3').toString('base64')}];
   }));
 }
-// Beide Fotos bleiben auch in der heruntergeladenen Seite verfügbar.
+// Alle Aufnahmen bleiben auch in der heruntergeladenen Seite verfügbar.
 function brandbild(){
-  return read('../brand/bild.svg').replace(/href="(aussen|visier)\.jpg"/g,(_,name)=>
+  return read('../brand/bild.svg').replace(/href="(aussen|mast|visier)\.jpg"/g,(_,name)=>
     'href="data:image/jpeg;base64,'+file('../brand/'+name+'.jpg').toString('base64')+'"');
 }
 function html(mil) {
@@ -53,7 +53,7 @@ function html(mil) {
   const root=mil?'../':'./';
   const page=mil?'militaer/':'';
   const title=mil?'Militärische Nutzung · November':'November · Architektur für zivile KI-Einsatzassistenz';
-  const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'We are Math. We are Human. We are Rescue. Eine offene KI-Architektur für Rettungskräfte. Erlebe an einer Simulation, wie aus zwei Kamerabildern ein Hinweis im Visier entsteht.';
+  const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'We are Math. We are Human. We are Rescue. Eine offene KI-Architektur für Rettungskräfte. Erlebe an einer Simulation, wie aus drei Kamerabildern ein Hinweis im Visier entsteht.';
   const nav=(href,de,en,selected)=>`<a href="${href}" ${selected?'aria-current="page"':''}>${both(de,en)}</a>`;
   const content=read(mil?'militaer.html':'zivil.html')
     .replace('<!--BRAND-->',()=>read('../brand/szene.html').replace('<!--ZEICHNUNG-->',brandbild))
@@ -135,7 +135,7 @@ ${mil?'':read('linien.js')}
 ${read('avatar.js')}
 ${mil?'':read('einstieg.js')}
 ${mil?'':'const funk=t('+JSON.stringify(hoerproben('de'))+','+JSON.stringify(hoerproben('en'))+');'}
-${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('stadt.js')+'\n'+read('sichtfeld.js')+'\n'+read('karte.js')+'\n'+read('spuren.js')+'\n'+read('ansicht.js')+'\n'+read('stimme.js')+'\n'+read('../brand/raster.js')+'\n'+read('../brand/punktwolke.js')+'\n'+read('../brand/projektion.js')+'\n'+read('../brand/raum.js')+'\n'+read('../brand/szene.js')}
+${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('stadt.js')+'\n'+read('sichtfeld.js')+'\n'+read('karte.js')+'\n'+read('spuren.js')+'\n'+read('ansicht.js')+'\n'+read('stimme.js')+'\n'+read('../brand/raster.js')+'\n'+read('../brand/punktwolke.js')+'\n'+read('../brand/projektion.js')+'\n'+read('../brand/miniaturen.js')+'\n'+read('../brand/raum.js')+'\n'+read('../brand/szene.js')}
 </script>
 <script type="text/plain" id="lizenz">${read('../schrift/inter.txt')}</script>
 </body></html>`;

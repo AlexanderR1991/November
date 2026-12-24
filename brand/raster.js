@@ -19,7 +19,7 @@ function bildraster(root){
   const kontext=anzeige.getContext('2d');
   const bilder=[];
   let szene=2, modus='hilfe';
-  // Gleicher Ausschnitt wie im SVG. Die Außenbilder liegen übereinander.
+  // Gleicher Ausschnitt wie im SVG. Hof und Drohne liegen übereinander.
   function abtasten(foto,oben){
     const klein=document.createElement('canvas');
     klein.width=w;klein.height=h;
@@ -38,7 +38,7 @@ function bildraster(root){
   }
   function zeichnen(){
     const raster=modus==='raster', limit=Number(schieber.value);
-    const feld=bilder[Math.min(szene,2)];
+    const feld=bilder[szene];
     anzeige.hidden=!feld||modus==='original'||modus==='raum'||(szene===2&&!raster);
     root.querySelector('.schwelle').hidden=!raster||!feld;
     if(anzeige.hidden)return;
@@ -66,7 +66,8 @@ function bildraster(root){
         c.fillRect(x+.3,y+.3,3.35,3.35);
       }else if(v>=16){
         const relevant=szene===0?x>424&&x<592&&y>276&&y<462:
-          szene===1&&x>412&&x<572&&y>208&&y<445;
+          szene===1?x>412&&x<572&&y>208&&y<445:
+          szene===4&&x>316&&x<493&&y>215-.4*(x-323)&&y<501;
         // Die Vergrößerung im Hofbild von Hintergrundpunkten freihalten.
         if(szene===0&&x>=107&&x<=350&&y>=173&&y<=446)continue;
         c.fillStyle=relevant?'#b9f4ff':'#c6e8ed';
@@ -108,8 +109,9 @@ function bildraster(root){
     await foto.decode();
     return foto;
   }
-  Promise.all([laden('#bAussen'),laden('[data-szene="flur"] image')]).then(([a,b])=>{
-    bilder.push(abtasten(a,2),abtasten(a,607.6),abtasten(b,null));
+  Promise.all([laden('#bAussen'),laden('[data-szene="flur"] image'),laden('#bMast')]).then(([a,b,mast])=>{
+    const flur=abtasten(b,null);
+    bilder.push(abtasten(a,2),abtasten(a,607.6),flur,flur,abtasten(mast,null));
     el('rasterBrand').hidden=false;
     zeichnen();
   }).catch(()=>{
