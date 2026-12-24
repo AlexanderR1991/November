@@ -140,6 +140,59 @@
           <button id="weiterBrand" type="button" class="minor">[[Korrektur einspielen|Show correction]] {{pfeil}}</button>
         </div>
       </div>
+      <details id="splatting">
+        <summary>[[Gaussian Splatting · Kann das 3D-Modell live mitwachsen?|Gaussian splatting · Can the 3D model grow in real time?]]</summary>
+        <div class="praxisBrand" id="gaussian-splatting">
+          <div>
+            <div class="sprechrolle">[[Konzept · 3D-Lagekarte|Concept · 3D command map]]</div>
+            <h3>[[Die Drohne fliegt um die Ecke.|The drone rounds the corner.]]</h3>
+            <p>[[Mit jedem neuen Blick könnte die Lagekarte ein Stück der Rückseite zeigen. Ein Rechner im Löschfahrzeug würde die Bilder von Helm, Kameramast und Drohne zeitlich abgleichen. Gemeinsame Merkmale wie die Fensterecke P helfen, die Ansichten räumlich auszurichten.|The back of the building could now come into view on the command map. A computer on the fire engine would synchronise footage from the helmet, mast and drone, then align the views using shared features such as window corner P.]]</p>
+            <figure>
+              <svg viewBox="0 0 400 148" aria-hidden="true">
+                <defs>
+                  <radialGradient id="gaussLicht">
+                    <stop stop-color="#e4f6ff"/><stop offset=".33" stop-color="#c5e8ff" stop-opacity=".61"/>
+                    <stop offset=".67" stop-color="#a1d6fa" stop-opacity=".13"/><stop offset="1" stop-color="#a1d6fa" stop-opacity="0"/>
+                  </radialGradient>
+                  <ellipse id="gaussFleck" rx="17" ry="6" fill="url(#gaussLicht)"/>
+                  <g id="gaussReihe">
+                    <use href="#gaussFleck"/><use href="#gaussFleck" x="10"/><use href="#gaussFleck" x="20"/>
+                    <use href="#gaussFleck" x="30"/><use href="#gaussFleck" x="40"/><use href="#gaussFleck" x="50"/>
+                  </g>
+                  <g id="gaussKante"><use href="#gaussReihe"/><use href="#gaussReihe" x="60"/></g>
+                  <g id="gaussP">
+                    <circle r="5" fill="#101819" stroke="#ffac70" stroke-width="2.5"/>
+                    <text x="-22" y="6" fill="#ffb57d" font-family="monospace" font-size="17">P</text>
+                  </g>
+                </defs>
+                <g transform="translate(55 129) skewY(-9) scale(.8 1)">
+                  <path d="M0 0V-100H110V0ZM55 0V-100M0-68H110" fill="none" stroke="#cef0ff" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 6"/>
+                  <use href="#gaussP"/>
+                </g>
+                <path d="M179 74h42m-9-9 9 9-9 9" stroke="#ffac70" fill="none" stroke-width="1.7"/>
+                <g transform="translate(255 129) skewY(-9) scale(.8 1)">
+                  <use href="#gaussKante"/><use href="#gaussKante" y="-100"/><use href="#gaussKante" y="-68"/>
+                  <g transform="rotate(-90) scale(.909 1)">
+                    <use href="#gaussKante"/><use href="#gaussKante" y="55"/><use href="#gaussKante" y="110"/>
+                  </g>
+                  <use href="#gaussP"/>
+                </g>
+              </svg>
+              <figcaption><span>[[Punktwolke|Point cloud]]</span><span>[[Gauß-Ellipsen|Gaussian splats]]</span></figcaption>
+            </figure>
+            <p>[[Links siehst du einzelne Punkte. Beim Gaussian Splatting beschreiben kleine, farbige Ellipsoide die Szene. Im Bild erscheinen sie als weich auslaufende Flecken. Je nach Blickwinkel ändern sich ihre Form und Überlappung.|On the left you see separate points. On the right, soft patches of colour overlap. Each patch is the projection of a small 3D ellipsoid. As you change viewpoint, the patches change shape and overlap.]]</p>
+          </div>
+          <div>
+            <h3>[[Wie nah kommen wir an Echtzeit?|How close can we get to real time?]]</h3>
+            <p>[[PreF3R verarbeitete im Labor auf einer NVIDIA H100 eine Folge von 20 Bildern pro Sekunde und baute dabei das Modell schrittweise auf. MAGS-SLAM zeigt, wie sich mehrere Kameraperspektiven zu einer Karte verbinden lassen.|The PreF3R team expanded a model at 20 frames per second from one image sequence on an NVIDIA H100. MAGS-SLAM shows how to combine multiple camera views into a shared map.]]</p>
+            <p>[[Auch ein veraltetes Modell lässt sich flüssig drehen. Wie viel Zeit von der Aufnahme über die Funkübertragung bis zur Anzeige vergeht, müssten wir mit allen drei Kameras im Brandversuch messen.|We would need a fire test to measure the delay from capture across all three cameras through radio transmission to display. Even a model that rotates smoothly can show old imagery.]]</p>
+            <h3>[[Die Ecke bleibt sichtbar. Und die Hand?|The corner is still visible. What about the hand?]]</h3>
+            <p>[[Bei 00:03 verdeckt Rauch die Hand im Drohnenbild. Eine scharfe Ansicht des Rahmens sagt nichts darüber aus, wo die Person jetzt ist. Deshalb soll jede Sichtung ihre Quelle, ihr Alter und ihre Unsicherheit behalten.|At 00:03 smoke hides the hand in the drone view. A sharp view of the frame tells us nothing about the person’s current position. Each observation should therefore retain its source, age and uncertainty.]]</p>
+            <p>[[Die Simulation nutzt eine vorbereitete Punktwolke. Die Höhe von 7,1 m folgt aus der Geometrie im Rechenbeispiel. Was keine Kamera sieht, bleibt dunkel. Eine Live-Rekonstruktion läuft hier noch nicht.|This simulation uses a prebuilt point cloud. The 7.1 m height comes from the geometry in the worked example. Areas outside all camera views stay dark. The demo does not reconstruct live footage.]]</p>
+            <p class="quellenBrand"><a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/" rel="noreferrer">3D Gaussian Splatting ↗</a> · <a href="https://computationalrobotics.seas.harvard.edu/PreF3R/" rel="noreferrer">PreF3R ↗</a> · <a href="https://mags-slam.github.io/" rel="noreferrer">MAGS-SLAM ↗</a></p>
+          </div>
+        </div>
+      </details>
     </div>
     <dialog id="visierRahmen" aria-labelledby="grossTitel">
       <div class="brandkopf">
