@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ee70b19c4c2c2bbdf4341cb67fb2603171a74901
+          ref: 93aad8779db94a38964a985ca694df8cbb1049a1
           persist-credentials: false
       - name: Ansichten vergleichen
         run: |
@@ -47,6 +47,10 @@ jobs:
                   await p.evaluate(()=>document.fonts.ready);
                   const show=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth,document.querySelector('.nvs')?.getBoundingClientRect().width,document.querySelector('.nvs')?.innerText?.slice(0,95),document.querySelector('.nvs')?.getBoundingClientRect().bottom<=document.documentElement.scrollHeight+2]);
                   console.log('VIEW',width,file,JSON.stringify(show));
+                  const links=await q('.nvs a:visible').evaluateAll(ns=>ns.map(n=>n.getAttribute('href')));
+                  console.log('LINKS',width,file,JSON.stringify(links));
+                  if(file!=='index.html'&&file!=='November.html'&&links.length!==3)throw Error('Fehlende Signatur '+file);
+                  if(show[0]>width+1)throw Error('Überbreite '+file);
                   if(file==='index.html'){
                     for(const id of ['human','rescue','math']){
                       await p.goto(url+(width===390?'?lang=en':'')+'#'+id);
