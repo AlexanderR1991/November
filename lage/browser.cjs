@@ -431,6 +431,7 @@ module.exports=async function pruefeLage(p,root){
       assert(await visor.isHidden());
       for(const [i,id] of [[1,'drohne'],[2,'visier'],[3,'korrektur']]){
         await enter(audio.locator('[data-akt="'+i+'"]'));
+        assert.match(await audio.locator('#sprechrolle').innerText(),/November/i);
         await recording(visor,audio.locator('#brandwort'),id);
       }
       assert.equal(await audio.evaluate(()=>window.ended),9);
@@ -478,7 +479,7 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await count(),paused,'Keine alte Position nach der Korrektur');
       assert.equal(await visor.getAttribute('data-spielt'),null);
       await enter(visor);
-      assert.deepEqual(await audio.evaluate(()=>[window.said.at(-1).rate,window.said.at(-1).pitch]),[1,1]);
+      assert.deepEqual(await audio.evaluate(()=>[window.said.at(-1).rate,window.said.at(-1).pitch,window.said.at(-1).voice.name]),[0.99,1,preferred]);
       await audio.keyboard.press('Escape');
       assert.equal(await audio.evaluate(()=>window.cancelled),1);
 

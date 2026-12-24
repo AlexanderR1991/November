@@ -9,14 +9,14 @@
      t('Eine Hand im Rauch. Eine zweite am Sims.','One hand in the smoke. Another on the sill.'),
      t('Die Helmkamera des Feuerwehrmanns erfasst das mittlere Fenster im zweiten Stock. Die KI markiert die Umrisse beider Hände. Ob sie zu einer oder zwei Personen gehören, bleibt offen.','The firefighter’s helmet camera captures the middle window on the second floor. AI marks the outlines of both hands. It’s unclear whether they belong to one person or two.')],
     [3,t('Drohne · Fassade','Drone · Façade'),t('Sichtkontakt verloren','Visual contact lost'),
-     t('Einsatzleitung · Zuordnung','Command · Matching the window'),
+     t('November · Meldung der Einsatzleitung','November · Report from command'),
      zitat('drohne'),
      t('Der Rauch verdeckt die Hand. Die untere Fensterecke ist in beiden Bildern sichtbar. Ihre Position im 3D-Modell passt zu Fenster B im Plan.','Smoke hides the hand. Both cameras can still see the bottom corner of the window. Its position in the 3D model matches window B on the plan.')],
     [8,...['blick','beleg','sprechrolle','brandwort','sichtText'].map(id=>el(id).textContent)],
     [12,t('Visier · Innen','Visor · Inside'),t('Fenster unklar','Window uncertain'),
-     t('Einsatzleitung · Korrektur','Command · Correction'),
+     t('November · Korrektur','November · Correction'),
      zitat('korrektur'),
-     t('Die Einsatzleitung zieht die Zuordnung zu Fenster B zurück. Das Hofbild bleibt im Bericht und verschwindet aus dem Visier. Trupp 2 ist offline. Ob die Korrektur dort ankam, ist offen.','Command withdraws the match to window B. The courtyard image stays on record and disappears from the visor. Crew 2 is offline. We don’t know if they received the correction.')]
+     t('Ich nehme den Ausschnitt aus deinem Visier. Das Hofbild bleibt mit Uhrzeit im Bericht. Trupp 2 ist offline. Ob die Korrektur dort ankam, weiß ich nicht.','I’ve cleared the inset from your visor. The time-stamped courtyard image stays on record. Crew 2 is offline. I can’t confirm they got the correction.')]
   ];
   const distribution=[
     t(['Prüft Bild','Wartet','Wartet'],['Checking image','Waiting','Waiting']),
@@ -50,8 +50,8 @@
       info=t('Jeder helle Punkt markiert einen Helligkeitssprung. Orange zeigt mindestens die doppelte Schwelle. Verschiebe den Regler und beobachte, welche Kanten übrig bleiben.','Each bright point marks a change in brightness. Orange means at least twice the threshold. Move the slider to see which edges remain.');
       beleg='250 × 150 px';
     }else if(original&&shot!==3){
-      info=t(['Zwei Hände im mittleren Fenster. Vergleiche die Aufnahme mit den Markierungen der KI.','Die Drohne blickt von oben auf die Fassade. Rauch verdeckt das Fenster.','Du siehst die Tür zu Zimmer 214. Die Wand verdeckt das Fenster.'],
-        ['Two hands in the middle window. Compare the image with the AI markings.','The drone looks down at the façade. Smoke covers the window.','You can see the door to room 214. The wall blocks your view of the window.'])[shot];
+      info=t(['Zwei Hände im mittleren Fenster. Vergleiche die Aufnahme mit den Markierungen der KI.','Die Drohne blickt von oben auf die Fassade. Rauch verdeckt die Hand. Die Fensterecke bleibt sichtbar.','Du siehst die Tür zu Zimmer 214. Die Wand verdeckt das Fenster.'],
+        ['Two hands in the middle window. Compare the image with the AI markings.','The drone looks down at the façade. Smoke hides the hand. The window corner is still visible.','You can see the door to room 214. The wall blocks your view of the window.'])[shot];
       beleg=t('Ohne Markierung','No markings');
     }
     zeige('sichtText',info);

@@ -83,17 +83,14 @@
   // liegt bei einer Korrektur schon in der Warteschlange des Betriebssystems.
   function speak(run,index){
     if(active!==run)return;
-    const {parts,voice,role}=run;
+    const {parts,voice}=run;
     const last=index===parts.length-1, question=parts[index].endsWith('?');
     const msg=new SpeechSynthesisUtterance(parts[index]);
     run.msg=msg;
     msg.voice=voice;
     msg.lang=voice.lang;
-    if(role==='radio'){
-      msg.rate=1;msg.pitch=1;
-    }else{
-      msg.rate=last ? 0.94 : 0.99;msg.pitch=question ? 1.03 : last ? 0.96 : 1;
-    }
+    msg.rate=last ? 0.94 : 0.99;
+    msg.pitch=question ? 1.03 : last ? 0.96 : 1;
     function finish(error){
       if(active!==run||run.msg!==msg)return;
       run.msg=null;
@@ -102,7 +99,7 @@
         if(error)run.info.textContent=failed;
         return;
       }
-      const pause=role==='radio'?95:parts[index+1].endsWith('?')?230:165;
+      const pause=parts[index+1].endsWith('?')?230:165;
       run.timer=setTimeout(()=>speak(run,index+1),pause);
     }
     msg.onend=()=>finish(false);
@@ -124,9 +121,8 @@
       if(!clip){info.textContent=failed;return}
       const voice=choice==='studio'?null:voices.find(v=>key(v)===choice)||voices[0];
       const parts=text.match(/[^.!?]+[.!?]?/gu).map(s=>s.trim());
-      const role=visor&&el('brand').dataset.bild!=='2'?'radio':'november';
       info.textContent=visor?'':original;
-      active={button,voice,role,parts,info,markup:button.innerHTML,timer:null,msg:null};
+      active={button,voice,parts,info,markup:button.innerHTML,timer:null,msg:null};
       button.dataset.spielt='ja';
       button.textContent=t('Wiedergabe stoppen','Stop playback');
       if(voice)speak(active,0);

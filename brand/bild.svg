@@ -54,7 +54,7 @@
   <g id="bKontur" class="messung" transform="translate(432 184)">
     <use href="#bAusschnitt"/>
     <g class="etikett" transform="translate(0 -40)">
-      <rect width="200" height="40"/><text x="100" y="27">02 / B · −8 s</text>
+      <rect width="200" height="40"/><text x="100" y="27">02 / B? · −8 s</text>
     </g>
   </g>
 </svg>
