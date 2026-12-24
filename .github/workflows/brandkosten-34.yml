@@ -1,58 +1,92 @@
-name: November · PR 34 · Geprüfte Kostenstudie für Pages vorbereiten
+name: November · PR 34 · Preise, Sichtung und Downloads live prüfen
 on:
   push:
     branches: ['release/november-brandkosten-34-20261224']
     paths: ['.github/workflows/brandkosten-34.yml']
-permissions:
-  actions: read
-  contents: write
+permissions: {}
 jobs:
-  prepare:
-    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted && github.event.before == 'e549cf3fe49163191a1ce993f8bbe54a7c222ceb' && github.run_attempt == 1
+  verify:
+    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted && github.event.before == '7891e722515f4eb0035c5127cde874c8f9d794ae' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Geprüfte Ausgabe aus Lauf 51493387276 mit dem letzten Stand vergleichen
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Öffentliche Seiten und Downloads mit der geprüften Ausgabe vergleichen
         run: |
-          set -eu
-          cd "$RUNNER_TEMP"
-          gh api repos/AlexanderR1991/November/actions/artifacts/17730756108/zip > November.zip
-          echo 'c8af246fabc7d5c31a6b844038a928bd96c5dfdb2c17285ee6e14ec52bd5eb4c  November.zip' | sha256sum --check
-          python3 - <<'PY'
-          # Only verify files and prepare Git blobs. Never execute archive
-          # contents or change a branch, including gh-pages, from this workflow.
-          from base64 import b64encode
-          from hashlib import sha256, sha1
-          from json import dumps, loads
-          from subprocess import check_output
-          from zipfile import ZipFile
-          api = 'repos/AlexanderR1991/November/'
-          def read(path):
-              return loads(check_output(['gh','api',api+path]))
-          assert read('git/ref/heads/main')['object']['sha'] == 'e549cf3fe49163191a1ce993f8bbe54a7c222ceb'
-          assert read('git/ref/heads/gh-pages')['object']['sha'] == 'd3032dd200e90532249b3a346de8a812adf45a5f'
-          files = [".nojekyll","November-Doomsday-Leitfaden-Eilenburg.pdf","November-Entscheidungsvorlage.pdf","November-Halt-finden-Eilenburg.pdf","November-Quellcode.zip","November-Soforthilfe-Deutschland.pdf","November-Soforthilfe-Eilenburg.pdf","November-Vision.pdf","November-Visionspapier.pdf","November.html","angebot/index.html","aufmerksamkeit/index.html","ausbau/index.html","einsatz/index.html","feuerwehr.html","forschung/index.html","fragen.en.tsv","fragen.tsv","helm/index.html","index.html","labor.html","medizin/index.html","militaer/index.html","schrift/cormorant-garamond.txt","schrift/inter.txt","soforthilfe/index.html","teilen.png","vision/index.html","wache/LICENSE"]
-          old = read('git/trees/d3032dd200e90532249b3a346de8a812adf45a5f?recursive=1')
-          assert not old['truncated']
-          previous = {entry['path']:entry['sha'] for entry in old['tree'] if entry['type']=='blob'}
-          assert set(previous) == set(files)
-          expected = {"November-Quellcode.zip":"cac5f736bdfc9ba78573737ffc440adc302f2e23","index.html":"69cc2d395b21ee4567cda383e3c5e6b4be0ad594","November.html":"d9657a9f75f4c4c05f0b350e052bf4cd50f90142","angebot/index.html":"19b8345c083eee1f46a410bac8d4269a90114735","feuerwehr.html":"653abc2997d981b21f2020bfff90378c0ac59824"}
-          changed = {'index.html','November-Quellcode.zip','November-Visionspapier.pdf','November-Vision.pdf','November-Entscheidungsvorlage.pdf','ausbau/index.html','feuerwehr.html','helm/index.html','vision/index.html'}
-          with ZipFile('November.zip') as archive:
-              hashes = {p: d for d,p in (s.split('  ',1) for s in archive.read('SHA256SUMS').decode().splitlines())}
-              for path in files:
-                  filename = 'November/' + path
-                  data = archive.read(filename)
-                  assert sha256(data).hexdigest() == hashes[filename]
-                  oid = sha1(b'blob %d\0'%len(data) + data).hexdigest()
-                  if path in expected:
-                      assert oid == expected[path], path
-                  if oid != previous[path]:
-                      assert path in changed, path
-                      obj = dumps(dict(content=b64encode(data).decode(),encoding='base64')).encode()
-                      uploaded = loads(check_output(['gh','api',api+'git/blobs','--input','-'], input=obj))
-                      assert oid == uploaded['sha']
-                  print('PAGES34', oid, len(data), path, previous[path], flush=True)
-          PY
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          const {createHash}=require('node:crypto');
+          const root='https://alexanderr1991.github.io/November/';
+          const expected={".nojekyll":{"sha":"8b137891791fe96927ad78e64b0aad7bded08bdc","size":1},"November-Doomsday-Leitfaden-Eilenburg.pdf":{"sha":"8e203927e2c0e338e6d9e1658378044038bd7cdb","size":1328365},"November-Entscheidungsvorlage.pdf":{"sha":"d1444813ca90499cb3dc5312ab06a4524d5f5c6d","size":126301},"November-Halt-finden-Eilenburg.pdf":{"sha":"8e203927e2c0e338e6d9e1658378044038bd7cdb","size":1328365},"November-Quellcode.zip":{"sha":"cac5f736bdfc9ba78573737ffc440adc302f2e23","size":7781072},"November-Soforthilfe-Deutschland.pdf":{"sha":"bb8aa23056a13223a7e39a4f03319d6784a0b2d1","size":70749},"November-Soforthilfe-Eilenburg.pdf":{"sha":"72a15cefd5352b85c9f1e6adf656855c30167be7","size":71647},"November-Vision.pdf":{"sha":"c2c6f57201463a641a4fd069089ddf0a5b763d9d","size":254763},"November-Visionspapier.pdf":{"sha":"586b77891800f70375275aae168e54228c0859ac","size":277542},"November.html":{"sha":"d9657a9f75f4c4c05f0b350e052bf4cd50f90142","size":594182},"angebot/index.html":{"sha":"19b8345c083eee1f46a410bac8d4269a90114735","size":38564},"aufmerksamkeit/index.html":{"sha":"608f710de86c4e15b545d70b1ae8ce82fab0b461","size":23056},"ausbau/index.html":{"sha":"442a486e5f38a6e76bad19d53126df1947aab39e","size":151120},"einsatz/index.html":{"sha":"85c10078c61690ad9c6985f81d1c4cd7ee51b3ce","size":97739},"feuerwehr.html":{"sha":"653abc2997d981b21f2020bfff90378c0ac59824","size":22105},"forschung/index.html":{"sha":"9ea0f04da4ab66546d5f4fedd8ad344e20d74469","size":37071},"fragen.en.tsv":{"sha":"2f2b73315e98085581b8692f21543db33f1b08f3","size":81704},"fragen.tsv":{"sha":"4facf23f68c9c05674eb662ea6fd92b0d07ec24f","size":91490},"helm/index.html":{"sha":"5d063f7a7878fa5203e9cf50f957d820849b425b","size":413538},"index.html":{"sha":"69cc2d395b21ee4567cda383e3c5e6b4be0ad594","size":5057940},"labor.html":{"sha":"f7e811bc1ed5d24fd6fe26566bbadde57085d9b1","size":644219},"medizin/index.html":{"sha":"5de315a13beaa996d91524b09d48e6e5c363f99e","size":78076},"militaer/index.html":{"sha":"d5a5515006b9b6ae14b43909092bd0f46a2498bc","size":80753},"schrift/cormorant-garamond.txt":{"sha":"507d70f4565352dbfcf2dfc9b42eb092b57c0be8","size":4387},"schrift/inter.txt":{"sha":"21f6aff961064c2e429f570995e446bcdd555422","size":4377},"soforthilfe/index.html":{"sha":"4100deb92b8861bbf29fae50f63162f2e2c6b517","size":23639},"teilen.png":{"sha":"914c529f7cac0316fefd398544f5bd7cb3efed96","size":414772},"vision/index.html":{"sha":"10ffa30bc4873b3b03650b8bc55b28d8a3031da1","size":142655},"wache/LICENSE":{"sha":"a3bc09d0c76363dee8781647c7479b21b23027f6","size":1071}};
+          const queue=Object.keys(expected).filter(p=>p!=='.nojekyll');
+          async function work(){
+            while(queue.length){
+              const path=queue.shift(),info=expected[path];
+              const url=root+path.replace(/index\.html$/,'');
+              for(let i=0;i<8;i++){
+                try{
+                  const r=await fetch(url+(i?'?release=bac6486f93-'+i:''),{cache:'no-store',signal:AbortSignal.timeout(20000)});
+                  assert.equal(r.status,200);
+                  const bytes=Buffer.from(await r.arrayBuffer());
+                  assert.equal(bytes.length,info.size);
+                  assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),info.sha);
+                  console.log('LIVE',path,r.status,bytes.length,'OK');
+                  break;
+                }catch(e){if(i===7)throw e;await new Promise(r=>setTimeout(r,5000))}
+              }
+            }
+          }
+          Promise.all(Array.from({length:4},work)).catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Deutsch und Englisch · Bildtakt, Zeitfenster und Haushaltsvarianten
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          export CHROMIUM="$(command -v google-chrome)"
+          node <<'JS'
+          const assert=require('node:assert/strict'),{chromium}=require('playwright');
+          const root='https://alexanderr1991.github.io/November/';
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
+            try{
+              for(const [lang,width] of [['de',1440],['en',390],['de',320],['en',1024]]){
+                const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+                const errors=[];
+                p.on('pageerror',e=>errors.push(e.message));
+                const q=s=>p.locator(s),go=s=>q(s).press('Enter');
+                const number=async s=>Number((await q(s).innerText()).replace(/[^0-9]/g,''));
+                p.setDefaultTimeout(14000);
+                for(const [part,link] of [['','#brand a[href*="brandkosten"]'],['helm/','a[href*="brandkosten"]'],['vision/','a[href*="brandkosten"]:visible']]){
+                  await p.goto(root+part+'?lang='+lang+'&release=bac6486f93',{waitUntil:'load'});
+                  const a=q(link);
+                  assert(await a.isVisible());
+                  assert.equal(await a.evaluate(x=>x.href),root+'ausbau/'+(lang==='en'?'?lang=en':'')+'#brandkosten');
+                }
+                await p.goto(root+'ausbau/?lang='+lang+'&release=bac6486f93#brandkosten',{waitUntil:'load'});
+                assert.equal(await q('html').getAttribute('lang'),lang);
+                assert.equal(await number('#fire-mini'),400);
+                assert.equal(await number('#fire-standard'),1094);
+                assert.equal(await q('#fire-hit.miss').count(),1);
+                await q('#seconds').press('Home');
+                assert.equal(await number('#fire-mini'),1590);
+                assert.equal(await number('#fire-standard'),5063);
+                assert.equal(await q('#fire-hit.miss').count(),0);
+                assert.equal(await number('#total'),13461791);
+                await q('#brand').press('Space');
+                assert.equal(await number('#total'),14176791);
+                await q('#knoten').fill('3');
+                assert.equal(await number('#total'),14669451);
+                assert(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+                await Promise.all([p.waitForEvent('load'),go('#lang')]);
+                assert.equal(await q('html').getAttribute('lang'),lang==='de'?'en':'de');
+                assert.equal(await q('#seconds').inputValue(),'1');
+                assert.equal(await number('#total'),14669451);
+                const [file]=await Promise.all([p.waitForEvent('download'),go('#save')]);
+                const csv=await require('node:fs/promises').readFile(await file.path(),'utf8');
+                assert(csv.includes('14669451') && csv.includes('4062980'));
+                assert.deepEqual(errors,[]);
+                console.log('LIVE-FIRE',lang,width,'ok');
+                await p.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
