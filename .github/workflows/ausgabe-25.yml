@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: cbeac6f9dfd6988750a130e2e45b05c7fc96a0ee
+          ref: ec6d74d7b7480ade01c8134d9d9c863c1f610c31
           persist-credentials: false
       - name: Ansichten vergleichen
         run: |
@@ -49,6 +49,10 @@ jobs:
                 if(await q('#raumStart>span').evaluate(s=>s.clientHeight>31))throw Error('Umbruch 3D bei '+width);
                 if([768,1024].includes(width))await snap('start'+width,'#brand');
                 if([1366,390,320].includes(width))await snap('start'+width,'#brand');
+                await q('#wortlaut summary').click();
+                if(!/acht Sekunden|eight seconds/.test(await q('#brandwort').innerText()))throw Error('Transkript');
+                if(width===390)await snap('ton390','.brandtext');
+                await q('#wortlaut summary').click();
                 if([1366,390,320].includes(width)){
                   await q('#bildGross').click();
                   await snap('hud'+width,'.bildfolge');
