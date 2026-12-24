@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: bbb8d63c54a896b2c1ad9a63e4c5165c6e58631a
+          ref: 248071dbf1ab087914350cc1a8a003b6bf0b6dd1
           persist-credentials: false
       - name: Ansichten vergleichen
         run: |
@@ -46,6 +46,27 @@ jobs:
                 await p.locator('#brand').evaluate(el=>el.scrollIntoView());
                 await p.waitForFunction(()=>document.querySelector('#punktAnzahl').textContent.length>2);
                 await fit('start');
+                // Regressionsprobe für diesen Bildschnitt. Vergleicht helle, warme
+                // Bildpunkte in drei Fenstern, ohne Markierungen oder Vordergrundhelm.
+                const reihen=await q('#bAussen').evaluate(async node=>{
+                  const img=new Image();
+                  img.src=node.getAttribute('href');
+                  await img.decode();
+                  const canvas=document.createElement('canvas');
+                  canvas.width=250;canvas.height=300;
+                  const c=canvas.getContext('2d',{willReadFrequently:true});
+                  c.drawImage(img,0,0,250,300);
+                  return [0,150].map(y=>[38,105,173].map(x=>{
+                    const pixel=c.getImageData(x,y+53,47,56).data;
+                    let n=0;
+                    for(let i=0;i<pixel.length;i+=4){
+                      if(pixel[i]>220&&pixel[i+1]>80&&pixel[i]-pixel[i+2]>90)n++;
+                    }
+                    return n;
+                  }));
+                });
+          
+                console.log('GLUT',width,JSON.stringify(reihen));
                 const pixels=await q('#raumKontur').evaluate(f=>{
                   const rgba=f.getContext('2d').getImageData(0,0,f.width,f.height).data;
                   let lo=2,hi=0,n=0;
