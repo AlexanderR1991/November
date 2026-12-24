@@ -467,8 +467,6 @@ h1{font-size:clamp(66px,7.65vw,136px);letter-spacing:-.048em;line-height:1.04;ma
 #burst:hover{background:#f4f6f7;color:#12171a;border-color:#f4f6f7}
 .note{color:#475055}
 h2{letter-spacing:-.05em}
-#cases button{color:var(--fg);border-radius:2px}
-#cases button[aria-pressed=true],#cases button:hover{border-color:#171a1c;background:#171a1c;color:white}
 .board{
   color-scheme:dark;--panel:#151b20;--muted:#b3bfc9;--line:#37434c;--accent:#ff7849;
   color:#f4f6f7;border-radius:2px
@@ -1105,12 +1103,82 @@ html:has(#visierRahmen[open]){overflow:hidden}
   .probeBilder output{font-size:10px}
 }
 
+/* Das Lagebild nutzt die ganze Breite. Nur die Lesetexte folgen dem Seitenraster. */
+.demo{
+  color-scheme:dark;--bg:#0e1317;--fg:#f4f6f7;--muted:#b7c3ca;
+  --line:#323b40;--accent:#ff965f;--signal:var(--accent);
+  color:var(--fg);background:var(--bg);padding-block:clamp(34px,3.8vw,72px) clamp(28px,3vw,54px)
+}
+.demo :focus-visible{outline-color:#ffd4af}
+.lageIntro{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:4%}
+#lage,#sichtspiel{scroll-margin-top:clamp(34px,3.8vw,72px)}
+#lage .eyebrow{color:#c3ccd2}
+#lageTitel{font-size:clamp(32px,3.04vw,53px);margin:14px 0 0;text-wrap:balance}
+.demo .lageKopf{gap:9px 24px}
+.demo .lead{font-size:clamp(15px,1.05vw,17px);line-height:1.55}
+.demo .lageKopf .minor{color:#f1f5f6;border:0}
+.demo .lageKopf .minor .i,.demo .lageKopf .minor:hover{color:var(--accent)}
+.demo .note{color:#aab8c1;max-width:none}
+.demo #stimme{margin-top:0}
+.demo #stimme>summary,.demo #kartenMathe summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font:500 clamp(17px,1.35vw,22px)/1.4 Inter,Arial,sans-serif;padding:16px 0;letter-spacing:-.03em
+}
+#kartenMathe summary span{margin:0}
+#kartenMathe summary::-webkit-details-marker{display:none}
+#kartenMathe summary:after{content:'+';font:24px var(--mono)}
+#kartenMathe[open] summary:after{content:'−'}
+.demo #kartenMathe summary:hover,.demo .stimmen details[open] summary{color:var(--accent)}
+.demo .stimmen details[open]{border-color:var(--line)}
+.demo noscript{display:block;margin:20px var(--pad)}
+.demo #app:not(.expanded){margin-top:clamp(22px,2.2vw,40px)}
+#app .board{--panel:#13181c;--line:#323b40;--accent:#ff9058;--eis:#9fe9f3;background:var(--panel);border:0;border-radius:0}
+#app.expanded{padding:0}
+.lageLeiste{
+  display:flex;align-items:stretch;justify-content:space-between;gap:18px;
+  background:#101519;border-block:1px solid var(--line);padding-inline:clamp(14px,1.7vw,28px)
+}
+#app .bar{height:auto;min-height:56px;padding:0;gap:20px;border:0}
+#app #cases{gap:clamp(12px,2vw,34px);margin:0}
+#cases button{border:0;border-radius:0;min-height:44px;padding:10px 0;color:#bdc8cf;font-weight:500}
+#cases button:hover{color:#fff;background:transparent}
+#cases button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px currentColor;background:transparent}
+#cases button:focus-visible,#history>summary:focus-visible{outline-offset:-2px}
+#history>summary,#log{padding-inline:clamp(14px,1.7vw,28px)}
+#history{border-bottom:1px solid var(--line)}
+@media(max-width:1100px){
+  .lageIntro{grid-template-columns:1fr;gap:12px}
+  .demo .lageKopf{align-items:center}
+  .demo .lageKopf .lead{flex:1 1 490px}
+  #app .bar{gap:12px}
+  #app #cases{gap:16px}
+  #cases button{font-size:13px;gap:6px}
+}
+@media(max-width:1000px){
+  .lageLeiste{display:block;padding:0}
+  #app #cases{gap:0;border-bottom:1px solid var(--line)}
+  #cases button{min-height:46px;padding:8px 4px}
+  #app .bar{min-height:44px;padding-inline:14px}
+}
+@media(max-width:810px){
+  .demo .lageKopf{display:grid}
+  .demo .lageKopf .minor{width:fit-content}
+  #cases button{justify-content:flex-start;padding-inline:14px}
+  #cases button:nth-child(odd){border-right:1px solid var(--line)}
+  #cases button:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  #cases button[aria-pressed=true]{background:#ff935611}
+}
+@media(max-width:395px){
+  #app .bar{padding-inline:9px;gap:7px}
+  #cases button{font-size:12px}
+  #cases .i{display:inline-block}
+}
 /* Einsatzkarte · dieselbe Szene in Grundriss, Schrägsicht und Sichtprobe */
-.demo .lead{max-width:760px;text-wrap:pretty}
-#app .board{--panel:#13181c;--line:#323b40;--accent:#ff9058;--eis:#9fe9f3;background:var(--panel);border:0}
-#app .bar{height:51px;background:#101519;border-color:#323b40}
-#app .scene{grid-template-columns:minmax(0,1fr) clamp(350px,30%,440px)}
-#app #map{height:clamp(456px,36vw,610px);min-height:100%;background:#0b0f13;user-select:none;container-type:inline-size}
+#app .scene{
+  --hoehe:clamp(470px,36vw,clamp(610px,56dvh,940px));
+  grid-template-columns:minmax(0,1fr) clamp(350px,30%,max(440px,min(22vw,580px)))
+}
+#app #map{height:var(--hoehe);min-height:100%;background:#0b0f13;user-select:none;container-type:inline-size}
 #app.expanded #map{height:max(450px,100dvh - 365px)}
 #stadtbild,#lagefilm,#map:before{position:absolute;inset:0;width:100%;height:100%}
 #map:before{content:'';z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 49%,transparent 29%,#070b1040 74%,#06090caa 110%),linear-gradient(#05090c8c,transparent 23% 78%,#05090c99)}
@@ -1173,7 +1241,6 @@ html:has(#visierRahmen[open]){overflow:hidden}
 .kameraausschnitt:after{content:'';position:absolute;top:50%;left:50%;width:7px;height:7px;border:1px solid #ff985e;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 6px #ff7849}
 #zurLage{margin-top:12px}
 #kartenMathe{margin-top:24px;border-top:1px solid var(--line)}
-#kartenMathe summary{font-size:clamp(17px,1.35vw,22px);color:var(--fg);padding:16px 0;letter-spacing:-.03em}
 #kartenMathe>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px;padding:18px 0 30px}
 #kartenMathe h3{margin-bottom:10px;font-size:18px}
 #kartenMathe p{font-size:14px;line-height:1.55}
@@ -1195,12 +1262,28 @@ html:has(#visierRahmen[open]){overflow:hidden}
   #app .side:has(#compare:not([hidden])){padding-block:15px}
   #app .side:has(#compare:not([hidden])) :is(#optional,#after){padding-top:12px;margin-top:12px}
   #app .side:has(#compare:not([hidden])) #message{font-size:16px}
-  .karte-rechts{overflow:auto;max-height:clamp(456px,36vw,610px);scrollbar-width:thin;scrollbar-color:#58676f transparent}
+  .karte-rechts{overflow:auto;max-height:var(--hoehe);scrollbar-width:thin;scrollbar-color:#58676f transparent}
   .expanded .karte-rechts{max-height:max(450px,100dvh - 365px)}
 }
 @media(min-width:811px) and (max-width:1100px){
   #app .scene{grid-template-columns:minmax(0,1fr) 315px}
   #app #vorgang{margin-bottom:16px}
+}
+@media(min-width:811px) and (max-width:1399px){
+  #kartenMathe>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1001px){
+  /* Leiste, Karte, Herkunft, Zeit und Protokoll teilen die verfügbare Höhe. */
+  #app.expanded .board{display:grid;grid-template-rows:auto minmax(450px,1fr) auto auto auto;height:100dvh;overflow:visible}
+  #app.expanded .scene,#app.expanded #map,#app.expanded .karte-rechts{min-height:0;max-height:none;height:100%}
+}
+@media(min-width:2000px){
+  #blickspiel .paar>div{height:clamp(142px,8vw,214px)}
+  #blickspiel{padding:clamp(22px,1.3vw,34px)}
+  #blickspiel .sonde-kopf strong{font-size:21px}
+  #blickspiel p,#blickspiel label,#blickspiel .versuch button{font-size:15px}
+  #blickspiel .vergleich{margin-block:14px}
+  #blickspiel :is(.vergleich b,.sichtwert){font-size:15px}
 }
 @media(max-width:810px){
   .kameraausschnitt{height:clamp(125px,40vw,235px)}
@@ -2020,21 +2103,27 @@ html:has(#visierRahmen[open]){overflow:hidden}
     </div>
   </div>
 </section>
-<section class="wrap demo">
-  <div id="lage" class="eyebrow"><span data-en="Incident simulation · 3D">Einsatzsimulation · 3D</span></div>
-  <h2><span data-en="The incident commander’s map">Die Lagekarte der Einsatzleitung</span></h2>
-  <div class="lageKopf" id="sichtspiel">
-    <p class="lead"><span data-en="Where can a second camera see more? Drag it around the scene in the view challenge. Then trace a report and decide who needs an update.">Wo sieht eine zweite Kamera mehr? Zieh sie im Sichtspiel um den Einsatzort. Verfolge dann den Weg einer Meldung und entscheide, wer eine Korrektur braucht.</span></p>
-    <a class="minor" href="#geodaten"><span data-en="For public agencies · Open geodata">Für Behörden · Offene Geodaten</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></a>
+<section class="demo" aria-labelledby="lageTitel">
+  <div class="wrap lageIntro" id="sichtspiel">
+    <div id="lage">
+      <div class="eyebrow"><span data-en="Incident simulation · 3D">Einsatzsimulation · 3D</span></div>
+      <h2 id="lageTitel"><span data-en="The incident commander’s map">Die Lagekarte der Einsatzleitung</span></h2>
+    </div>
+    <div class="lageKopf">
+      <p class="lead"><span data-en="Where can a second camera see more? Drag it around the scene in the view challenge. Then trace a report and decide who needs an update.">Wo sieht eine zweite Kamera mehr? Zieh sie im Sichtspiel um den Einsatzort. Verfolge dann den Weg einer Meldung und entscheide, wer eine Korrektur braucht.</span></p>
+      <a class="minor" href="#geodaten"><span data-en="For public agencies · Open geodata">Für Behörden · Offene Geodaten</span> <svg aria-hidden="true" class="i"><use href="#nv-pfeil"/></svg></a>
+    </div>
   </div>
   <noscript><span data-en="This exercise needs JavaScript. You can read the entire paper without it.">Die Übung benötigt JavaScript. Alle Kapitel des Visionspapiers sind ohne JavaScript lesbar.</span></noscript>
   <div id="app">
-    <div id="cases"></div>
     <div class="board">
-      <div class="bar">
-        <div class="incident"><span class="led"></span><b id="caseID"></b><span id="place"></span></div>
-        <div class="time"><svg aria-hidden="true" class="i"><use href="#nv-uhr"/></svg> <span id="clock"></span></div>
-        <button id="expand"><svg aria-hidden="true" class="i"><use href="#nv-gross"/></svg></button>
+      <div class="lageLeiste">
+        <div id="cases"></div>
+        <div class="bar">
+          <div class="incident"><span class="led"></span><b id="caseID"></b><span id="place"></span></div>
+          <div class="time"><svg aria-hidden="true" class="i"><use href="#nv-uhr"/></svg> <span id="clock"></span></div>
+          <button id="expand"><svg aria-hidden="true" class="i"><use href="#nv-gross"/></svg></button>
+        </div>
       </div>
       <div class="scene">
         <div id="map">
@@ -2131,8 +2220,8 @@ html:has(#visierRahmen[open]){overflow:hidden}
       </details>
     </div>
   </div>
-  <p class="note"><span data-en="Fictional exercise. All approvals stay in this tab. No connection to emergency calls, radios or field devices.">Fiktive Übung. Alle Freigaben bleiben in diesem Tab. Keine Verbindung zu Notruf, Funk oder Einsatzgeräten.</span></p>
-  <details id="kartenMathe">
+  <p class="wrap note"><span data-en="Fictional exercise. All approvals stay in this tab. No connection to emergency calls, radios or field devices.">Fiktive Übung. Alle Freigaben bleiben in diesem Tab. Keine Verbindung zu Notruf, Funk oder Einsatzgeräten.</span></p>
+  <details class="wrap" id="kartenMathe">
     <summary><span data-en="How does the map work?">Wie rechnet die Karte?</span></summary>
     <div>
       <article><h3><span data-en="Two cameras, one point">Zwei Kameras, ein Punkt</span></h3>
@@ -2147,7 +2236,7 @@ html:has(#visierRahmen[open]){overflow:hidden}
         <p><span data-en="Arcs below the map trace copies A1 to A4 back to call A. Select a copy to compare the original time with its arrival. Lines on the map link the report to the teams involved. An exclamation mark flags an earlier version they accepted. Rings mark the reported location. They do not measure the extent of danger.">Die Bögen unter der Karte führen die Kopien A1 bis A4 zum Anruf A zurück. Wähle eine Kopie, um Aufnahme und Eingang zu vergleichen. Auf der Karte verbinden Linien die Meldung mit den beteiligten Stellen. Ein Ausrufezeichen kennzeichnet eine früher angenommene Fassung. Die Ringe markieren den Ort der Meldung. Über die Größe einer Gefahr sagen sie nichts aus.</span></p></article>
     </div>
   </details>
-  <details id="stimme">
+  <details class="wrap" id="stimme">
     <summary><span data-en="Six more incident scenarios">Sechs weitere Einsatzbeispiele</span></summary>
     <div class="beispiele">
       <div>
@@ -3369,7 +3458,9 @@ function kommandokarte(){
       }
     }
     if(!wolke)wolke=stadtmodell();
-    ratio=Math.min(2,Math.max(1.33,devicePixelRatio),1540/w,1100/h);
+    // Breite Karten möglichst in nativer Auflösung zeichnen. Das Pixelbudget
+    // begrenzt den Speicher für Farb-, Tiefen- und Trefferpuffer gemeinsam.
+    ratio=Math.min(2,Math.max(1.33,devicePixelRatio),Math.max(1,1540/w),1100/h,Math.sqrt(2300000/(w*h)));
     const W=Math.round(w*ratio),H=Math.round(h*ratio);
     if(!puffer||canvas.width!==W||canvas.height!==H){
       puffer=stadtpuffer(canvas,W,H);overlay.width=W;overlay.height=H;
@@ -3428,7 +3519,7 @@ function kommandokarte(){
     }
     ctx.save();
     // Ein feines 25-m-Kreuzraster liegt auf der Nullebene.
-    for(let i=-325;i<=325;i+=25)for(let j=-300;j<=300;j+=25){
+    for(let i=-700;i<=700;i+=25)for(let j=-700;j<=700;j+=25){
       const [a,b]=ort([i,j,0]);
       if(a>0&&a<w&&b>0&&b<h){
         ctx.fillStyle='#c9e6f34d';ctx.fillRect(a-2,b,5,.75);ctx.fillRect(a,b-2,.75,5);
