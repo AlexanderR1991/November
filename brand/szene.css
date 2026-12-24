@@ -67,12 +67,12 @@
 .bprobe .minor,.tonzeile .minor{font-size:14px;min-height:40px;gap:8px}
 .bildlegende{margin-top:19px}
 .bildlegende>p,.quellenBrand{font-size:13px}
-:is(#brandTechnik,#projektion){margin-top:18px;border-top:1px solid var(--line)}
-:is(#brandTechnik,#projektion) summary{list-style:none;padding:20px 0 0;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--fg);font-size:clamp(17px,1.4vw,22px);letter-spacing:-.035em}
-:is(#brandTechnik,#projektion) summary::-webkit-details-marker{display:none}
-:is(#brandTechnik,#projektion) summary:hover,.quellenBrand a:hover{color:var(--accent)}
-:is(#brandTechnik,#projektion) summary:after{content:'+';font:22px var(--mono)}
-:is(#brandTechnik,#projektion)[open] summary:after{content:'−'}
+:is(#brandTechnik,#projektion,#splatting){margin-top:18px;border-top:1px solid var(--line)}
+:is(#brandTechnik,#projektion,#splatting) summary{list-style:none;padding:20px 0 0;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--fg);font-size:clamp(17px,1.4vw,22px);letter-spacing:-.035em}
+:is(#brandTechnik,#projektion,#splatting) summary::-webkit-details-marker{display:none}
+:is(#brandTechnik,#projektion,#splatting) summary:hover,.quellenBrand a:hover{color:var(--accent)}
+:is(#brandTechnik,#projektion,#splatting) summary:after{content:'+';font:22px var(--mono)}
+:is(#brandTechnik,#projektion,#splatting)[open] summary:after{content:'−'}
 .erklaert{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;margin:32px 0}
 .erklaert h3{margin-bottom:10px;font-size:19px}
 .erklaert p{font-size:15px}
@@ -142,7 +142,7 @@
 .brandtext .bprobe{margin-top:10px;padding-top:12px;gap:8px 16px}
 #zumHof{border:1px solid #829096;border-radius:0;padding-inline:12px}
 #weiterBrand .i{color:var(--accent)}
-:is(#brandTechnik,#projektion) summary{padding-inline:0}
+:is(#brandTechnik,#projektion,#splatting) summary{padding-inline:0}
 #visierRahmen{background:#090d0f;color:var(--fg);width:100vw;max-width:none;height:100vh;height:100dvh;
   max-height:none;margin:0;border:0;padding:0 0 24px;overscroll-behavior:contain}
 #visierRahmen::backdrop{background:#090d0f}
@@ -330,3 +330,17 @@ html:has(#visierRahmen[open]){overflow:hidden}
 #fotoFlucht:before{content:'';width:11px;height:11px;border:1px solid #ffa263}
 #fotoFlucht[aria-pressed=true]:before{background:#ffa263;box-shadow:inset 0 0 0 2px #172125}
 #fotoFlucht[hidden],#projektionsWerkzeug .flug[hidden]{display:none}
+/* Das Beispiel gehört zur Szene und bleibt auch in der Großansicht erreichbar. */
+@media(min-width:941px){.brandfall .buehne{row-gap:0}}
+#splatting{grid-column:1/-1}
+#visierRahmen #splatting{margin-inline:clamp(14px,3vw,44px)}
+#gaussian-splatting{border-top:0;padding:0;scroll-margin-top:100px;margin-bottom:24px}
+#gaussian-splatting h3{margin:8px 0 12px;font-size:clamp(20px,1.8vw,26px);font-weight:500;line-height:1.2}
+#gaussian-splatting p+h3{margin-top:24px}
+#splatting figure{margin:18px 0;padding:14px 0;background:#0b1114}
+#splatting figure svg,#splatting figcaption{width:min(100%,440px);margin:auto}
+#splatting figure svg{display:block}
+#splatting figcaption{display:flex;text-align:center;color:#c5d1d6;font:12px/1.5 var(--mono);margin-top:6px}
+#splatting figcaption span{flex:1}
+#splatting .quellenBrand{font-size:14px;line-height:2}
+#splatting .quellenBrand a{display:inline-block}
