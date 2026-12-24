@@ -196,7 +196,20 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await q('#versatz').innerText(),'750 px');
       assert.match(await q('#eckenHoehe').innerText(),/7[.,]1 m/);
       assert.match(await q('#abweichung').innerText(),/ 2 cm/);
+      const gemeinsam=await q('#punktPaar').innerText();
+      assert.match(gemeinsam,/\d/);
+      assert.notEqual(gemeinsam,'0');
+      await enter('#sichtHelm');
+      assert.equal(await q('#punktPaar').innerText(),'0');
+      assert.equal(await q('#eckenHoehe').innerText(),'—');
+      await enter('#sichtDrohne');
+      assert.match(await q('#punktAnzahl').innerText(),/^0 /);
+      await enter('#sichtHelm');
+      await enter('#sichtDrohne');
+      assert.equal(await q('#punktPaar').innerText(),gemeinsam);
       await q('#abstandBrand').press('Home');
+      assert(await q('#sichtDrohne').isDisabled());
+      assert.equal(await q('#punktPaar').innerText(),'0');
       assert.equal(await q('#eckenHoehe').innerText(),'—');
       await q('#abstandBrand').press('ArrowRight');
       assert.match(await q('#abweichung').innerText(),/ 50 cm/);
@@ -298,6 +311,23 @@ module.exports=async function pruefeLage(p,root){
       await enter('#projektion summary');
       assert(await q('#planProjektion').isVisible());
       assert.match(await q('#fluchtWerte').innerText(),/258 px.*1615 px/);
+      await enter('#fotoFlucht');
+      assert(await q('#fotoHinweis').isVisible());
+      assert(await q('#kopfWinkel').isHidden());
+      assert.match(await q('#fluchtWerte').innerText(),/158, 345.*1590, 450/);
+      // Das Foto muss geladen sein. Die Kanten allein enthalten keine Flammen.
+      await p.waitForFunction(()=>{
+        const data=document.querySelector('#planProjektion').getContext('2d').getImageData(260,432,72,65).data;
+        let n=0;
+        for(let i=0;i<data.length;i+=4)if(data[i]>95&&data[i]>data[i+2]+45)n++;
+        return n>200;
+      });
+      await fit(name+' Flur');
+      await q('#bezugFehlt').press('Space');
+      assert.doesNotMatch(await q('#fluchtWerte').innerText(),/1590/);
+      await q('#bezugFehlt').press('Space');
+      await enter('#fotoFlucht');
+      assert(await q('#kopfWinkel').isVisible());
       await q('#kopfWinkel').press('End');
       assert.equal(await q('#winkelWert').innerText(),'38°');
       await q('#bezugFehlt').press('Space');
