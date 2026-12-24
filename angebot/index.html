@@ -84,6 +84,7 @@ svg #g-vera text{font:22px Georgia,serif}
 .alarme{font-size:.81rem}
 .geschichte{max-width:45rem;margin:3rem auto 3.8rem;line-height:1.67}
 .geschichte h2{font-size:clamp(2rem,4vw,3rem)}
+#aktenZurueck:not([hidden]){display:inline-flex;align-items:center;min-height:44px;color:var(--ice);text-underline-offset:.22em}
 .geschichte p{margin:1rem 0}
 blockquote{font:1.65rem/1.26 Georgia,serif;color:var(--accent);margin:1.5rem 0;border-left:1px solid;padding-left:1.2rem}
 small{display:block;margin-top:.7rem;font: .8rem system-ui;color:var(--muted)}
@@ -147,6 +148,7 @@ footer a{color:var(--ice);display:inline-flex;align-items:center;min-height:44px
 </section>
 <section class="geschichte" aria-labelledby="ende"><div class="eyebrow" data-en="The last mandate">Der letzte Auftrag</div>
 <h2 id="ende" data-en="How will I know when I can leave?">Woran erkenne ich, dass ich gehen kann?</h2>
+<a id="aktenZurueck" hidden href="../militaer/#akten" data-en="← Military section">← Militärbereich</a>
 <p data-en="A notice at city hall says that nobody has challenged the Watch in ninety days. Its mandate ends on Friday. One councillor says it is time to disband the Watch. Another insists that the silence itself proves the Watch must stay.">Im Rathaus hängt ein Blatt. Seit neunzig Tagen hat niemand der Wache widersprochen. Am Freitag endet ihr Auftrag. Im Rat sagt jemand, man könne die Wache jetzt abschaffen. Jemand anders sagt, gerade die Ruhe beweise, dass sie bleiben müsse.</p>
 <p class="lead" data-en="Both point to the same zero.">Beide zeigen auf dieselbe Null.</p>
 <details><summary data-en="Read the west bank record">Öffne das Protokoll vom Westufer</summary><p data-en="The families have their keys back. The civilian council tried taking complaints directly. A week after the Watch left, people could still reach the council. One week tells us little about next winter.">Die Familien haben die Schlüssel zurück. Der zivile Rat hat Beschwerden probeweise entgegengenommen. Auch nach einer Woche ohne Wache funktionierte der Weg. Eine Woche sagt wenig über den nächsten Winter.</p></details>
@@ -314,9 +316,13 @@ function language() {
   id('lang').textContent = t('EN','DE');
   id('lang').lang = t('en','de');
   id('lang').setAttribute('aria-label', t('Switch to English','Auf Deutsch wechseln'));
-  id('home').setAttribute('aria-label',t('November · Startseite','November · Home'));
   const localFile = location.protocol==='file:' && location.pathname.endsWith('November-Das-Angebot.html');
-  id('home').setAttribute('href', (localFile ? './November.html' : '../') + t('','?lang=en'));
+  const ausAkten=!localFile && new URLSearchParams(location.search).get('von')==='militaer';
+  const akten='../militaer/'+t('','?lang=en')+'#akten';
+  id('aktenZurueck').hidden=!ausAkten;
+  id('aktenZurueck').href=akten;
+  id('home').setAttribute('aria-label',ausAkten?t('November · Militärbereich','November · Military section'):t('November · Startseite','November · Home'));
+  id('home').setAttribute('href',ausAkten?akten:(localFile ? './November.html' : '../')+t('','?lang=en'));
   if(localFile)id('labor').style.display='none';
   else id('labor').href='../labor.html'+t('','?lang=en');
   for (const [e,de] of words) e.textContent = t(de,e.dataset.en);
