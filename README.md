@@ -57,6 +57,12 @@ Eine Anruferin vermutet, jemand sei eingeklemmt. Eine weitere Meldung nennt eine
 
 Die Übung läuft lokal im Browser. Der Übungsserver und die Schnittstelle zum BOS-Funk sind Teil der Zeichnung. Es gibt keine Anbindung, automatische Alarmierung oder Einsatzfreigabe. Das [Modell im Planspiel](einsatz/modell.js) folgt festen Regeln. Das getrennte [Suchmodell](MODELL.md) arbeitet mit den Fragen des Ethiklabors. Der Quellcode ist öffentlich. Die Lizenzhinweise stehen am Ende dieser Seite.
 
+## [Open Source Militär](https://alexanderr1991.github.io/November/militaer/)
+
+**Herr Minister, wer sagt Ihnen Nein?** Die Truppe meldet die Übergabe der Schule. Am Tor wartet eine Familie. Im [Schichtwechsel](https://alexanderr1991.github.io/November/militaer/#schicht) bestimmen drei Entscheidungen, was die Ablösung erfährt. [Mandat](https://alexanderr1991.github.io/November/militaer/#mandat) zeigt, welche Mehrheiten bei zwölf Haushalten noch möglich sind. In [800 Millisekunden](https://alexanderr1991.github.io/November/militaer/#sekunde) lassen sich drei fiktive Berichte in derselben Erzählzeit prüfen.
+
+Die [vier Akten](https://alexanderr1991.github.io/November/militaer/#akten) führen direkt in die Übungen des Ethiklabors. Der [offene Brief](https://alexanderr1991.github.io/November/November-Ministervorlage.pdf) schlägt einen Vergleich mit und ohne Assistenz vor. Das Titelmotiv der Soldatin ist KI-generiert. [Die Wache als MIT-Paket](https://alexanderr1991.github.io/November/November-Wache-MIT.zip) enthält alle acht Dateien des eigenständigen Spiels.
+
 ## [Ethiklabor](https://alexanderr1991.github.io/November/labor.html) · Zwei Ufer
 
 Seit 90 Tagen verzeichnet die Stadt an beiden Ufern des Flusses keine einzige Beschwerde. Wen fragst du zuerst?
@@ -86,7 +92,7 @@ Lies die beiden Stimmen in deiner Reihenfolge. Vera fragt, was die Zahl belegt. 
 
 Am Ende der Seite findest du den Download **Quellcode**. Alle Dateien für den Nachbau liegen in diesem Paket. Die Quelle der Website ist der Zweig `gh-pages` dieses Repositories.
 
-**Zum Bauen** brauchst du Node.js 24 und für die drei Druckfassungen Chrome oder Chromium (Pfad über `CHROMIUM`). Mit `node seiten.mjs` entstehen die zivile Startseite, der Ausbauplan, das Visionspapier, der militärische Bereich, das Ethiklabor, die Übungen und die Entscheidungsvorlage für Sachsen in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Das Ethiklabor läuft offline als **November.html**. Die Animation funktioniert eigenständig mit der gebauten Datei **dist/einsatz/index.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
+**Zum Bauen** brauchst du Node.js 24 und für die Druckfassungen Chrome oder Chromium (Pfad über `CHROMIUM`). Mit `node seiten.mjs` entstehen die zivile Startseite, der Ausbauplan, das Visionspapier, der militärische Bereich, das Ethiklabor, die Übungen und die Entscheidungsvorlage für Sachsen in `dist/`. Starte darin einen lokalen Webserver, etwa mit `python -m http.server 8080 --directory dist` aus dem Projektordner. Öffne [localhost](http://localhost:8080/). Das Ethiklabor läuft offline als **November.html**. Die Animation funktioniert eigenständig mit der gebauten Datei **dist/einsatz/index.html**. Die [Ausgabe für GitHub Pages](FREIGABE.md) enthält den Quellcode und die fertig gebauten Seiten.
 
 ## The Frozen Moment
 

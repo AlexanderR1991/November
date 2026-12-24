@@ -12,6 +12,8 @@ const root='https://alexanderr1991.github.io/November/';
 for(const [file,lang,name,pages] of [
   ['vision/index.html','de','November-Visionspapier.pdf',12],
   ['vision/index.html','en','November-Vision.pdf',12],
+  ['militaer/index.html','de','November-Ministervorlage.pdf',1],
+  ['militaer/index.html','en','November-Minister-Brief.pdf',1],
   ['feuerwehr.html','de','November-Entscheidungsvorlage.pdf',5]
 ]){
   const dir=mkdtempSync(join(tmpdir(),'november-print-'));

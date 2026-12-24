@@ -1,26 +1,157 @@
-<section class="hero">
-  <div class="wrap intro">
-    <div class="text">
-      <div class="eyebrow">[[Militärische Nutzung|Military use]]</div>
-      <h1>[[Schutz der|Protecting]]<br>[[Zivilbevölkerung|civilians]]<span class="accent">.</span></h1>
-      <p>[[In meinem Ethiklabor untersuche ich, welche Folgen Entscheidungen nach einem Konflikt für Menschen vor Ort haben. Alle Fälle sind erfunden.|In my ethics lab I examine how decisions after a conflict affect the people living there. All cases are fictional.]]</p>
-      <div class="actions"><a href="../labor.html" class="primary">[[Ethiklabor öffnen|Explore the ethics lab]] {{extern}}</a>
-      <a href="../#lage" class="minor">[[Zur zivilen Lagekarte|Civilian incident map]] {{pfeil}}</a></div>
+<section id="appell" aria-labelledby="appellTitel">
+  <img class="posten" alt="" src="data:image/jpeg;base64,@wache@" fetchpriority="high">
+  <div class="wrap aufmacher">
+    <div class="ruf">
+      <a class="kenn" href="#offen"><i aria-hidden="true"></i>[[Open Source Militär|Open Source Defence]]</a>
+      <h1 id="appellTitel">[[Herr Minister,|Minister,]]<br>[[wer sagt Ihnen|who tells you]]<br>[[Nein|no]]<span class="accent">?</span></h1>
+      <p>[[Ihre Truppe meldet „Auftrag erfüllt“. Am Schultor wartet noch eine Mutter mit ihrem Kind. Welchen Bericht unterschreiben Sie?|Your troops report “Mission accomplished.” A mother and her child are still waiting at the school gate. Which report will you sign?]]</p>
+      <div class="actions">
+        <a href="#schicht" class="primary">[[Schicht übernehmen|Take the watch]] {{pfeil}}</a>
+        <a href="#vorlage" class="minor">{{papier}} [[Ministervorlage|Minister’s brief]]</a>
+      </div>
+    </div>
+    <div class="bildquelle">[[Fiktive Übung|Fictional exercise]] &nbsp; / &nbsp; [[KI-Bild|AI image]]</div>
+  </div>
+</section>
+<div class="register">
+  <div class="wrap">
+    <a href="#schicht"><b>01</b>[[Planspiel|Simulation]]</a>
+    <a href="#mandat"><b>02</b>[[Mathematik|Mathematics]]</a>
+    <a href="#sekunde"><b>03</b>800 ms</a>
+    <a href="#akten"><b>04</b>[[Akten|Files]]</a>
+    <a href="#offen"><b>05</b>Open Source</a>
+  </div>
+</div>
+<!--SCHICHT-->
+<!--MANDAT-->
+<section id="sekunde" class="abteil" aria-labelledby="schnittTitel">
+  <div class="wrap">
+    <div class="eyebrow">[[03 / Zeitlupe|03 / Slow motion]]</div>
+    <h2 id="schnittTitel">[[800 Millisekunden.|800 milliseconds.]]</h2>
+    <p class="vorspann">[[Drei Warnungen gehen ein. Wie viele Quellen haben Sie? Halten Sie die Zeit an. Prüfen Sie die Berichte aus der Luft, von See und aus dem Orbit.|Three warnings come in. How many sources do you have? Freeze time. Examine three fictional cases in the air, at sea and in orbit.]]</p>
+    <div class="zeitfeld" id="zeitfeld" hidden>
+      <div class="modellfeld">
+        <canvas id="formstudie" width="984" height="960" aria-hidden="true"></canvas>
+        <div class="marke3d">[[Formstudie|Form study]] / 3D</div>
+        <div class="marke3d" id="lativ"></div>
+      </div>
+      <div class="zeitpult">
+        <div id="wahl3d" role="group">
+          <button type="button" aria-pressed="true">MOTTE</button>
+          <button type="button" aria-pressed="false">GEZEIT</button>
+          <button type="button" aria-pressed="false">HALO</button>
+        </div>
+        <div class="zeittext" aria-live="polite" aria-atomic="true">
+          <div class="kennung3d" id="typ3d"></div>
+          <h3 id="satz3d"></h3><p id="text3d"></p>
+        </div>
+        <div class="zeitwerte"><label for="zeit3d">[[Erzählzeit|Story time]]</label><output id="ms3d" for="zeit3d" aria-live="off">000 ms</output></div>
+        <input id="zeit3d" type="range" min="0" max="800" value="0" step="1">
+        <div id="phasen3d"></div>
+        <div class="ablauf">
+          <button id="lauf3d" type="button">{{play}} <span></span></button>
+          <span>[[Zeitlupe|Slow motion]] / 1∶20</span>
+        </div>
+      </div>
+    </div>
+    <div class="duett">
+      <a href="../labor.html?von=militaer#film"><span><small>[[Film &amp; Zeitlupe|Film &amp; slow motion]]</small>[[Alle drei Szenen ansehen|Watch all three scenes]]</span>{{extern}}</a>
+      <a href="../labor.html?von=militaer#spiel"><span><small>[[Dilemmaspiel|Dilemma game]] / 2⁶ = 64 [[Wege|paths]]</small>[[Schießen wir das Ziel ab?|Do we shoot it down?]]</span>{{extern}}</a>
+    </div>
+    <p class="hinweis">[[Die Zeit ist inszeniert. Auf jede der drei Entscheidungen folgt eine Gegenfrage. Sie können Ihre Antworten ändern. November gibt keine Empfehlung zur Anwendung von Gewalt.|The timing is fictional. Each of three decisions prompts a follow-up question. You can revise your answers. November makes no recommendations on the use of force.]]</p>
+  </div>
+</section>
+<section class="abteil" id="akten" aria-labelledby="aktenTitel">
+  <div class="wrap">
+    <div class="eyebrow">[[04 / Akten|04 / Files]]</div>
+    <h2 id="aktenTitel">[[Was im Bericht fehlt.|What the report leaves out.]]</h2>
+    <div class="dossiers">
+      <details name="fall" open>
+        <summary><b>A</b>[[Der Eid der Wache|The oath of the Watch]]</summary>
+        <div>
+          <p>[[Mira hält die Einladung zur Anhörung für eine Rechnung. Die Wache kann den Empfang belegen. Ihr Prüfer führt ein eigenes Büro. Wer schreibt seine dienstliche Beurteilung?|Mira mistakes the invitation to the hearing for a bill. The unit can prove delivery. Its reviewer has a separate office. Who writes his performance report?]]</p>
+          <p>[[Die Wache verspricht „Wer mich beschuldigt, darf sich an jemanden wenden, den ich nicht beurteile.“ Wechseln Sie im zweiten Fall den Beleg. Hält das Versprechen?|The unit makes a promise. “Anyone who accuses me may turn to someone whose work I do not assess.” Change the evidence in the second case. Does the promise hold?]]</p>
+          <div class="quer">
+            <a href="../labor.html?von=militaer#wache">[[Vier Fälle durchspielen|Play four cases]] {{extern}}</a>
+            <a href="../labor.html?von=militaer#eid">[[Den Eid prüfen|Examine the oath]] {{extern}}</a>
+          </div>
+        </div>
+      </details>
+      <details name="fall">
+        <summary><b>B</b>[[Die Stimme im Helm|The voice in the helmet]]</summary>
+        <div>
+          <p>[[Eine Soldatin sieht Mira nicken. Im Ohr hört sie November sagen „Sie stimmt zu.“ Die Kamera lief erst nach der Frage an. Mira hat bestätigt, dass sie den Schlüssel hat. Wer hat sie je gefragt, ob das Bild veröffentlicht werden darf?|A soldier sees Mira nod. In her earpiece November says, “She agrees.” The camera started after the question. Mira confirmed she had the key. Who ever asked whether the picture could be published?]]</p>
+          <p>[[Eine vollständige Aufnahme könnte Miras Widerspruch belegen. Sie würde auch festhalten, wer neben ihr Schutz sucht. Was darf die Wache aufzeichnen, und wie erfährt Mira, was die Stimme über sie behauptet hat?|A full recording could support Mira’s objection. It would also show who was seeking shelter next to her. What may the unit record, and how will Mira learn what the voice said about her?]]</p>
+          <div class="quer">
+            <a href="../labor.html?von=militaer#quellen">[[Eine Meldung widerrufen|Retract a report]] {{extern}}</a>
+            <a href="../labor.html?von=militaer#N241">N241 · [[Die Kamera weglegen|Put down the camera]] {{extern}}</a>
+            <a href="../labor.html?von=militaer#N223">N223 · [[Loyalität|Loyalty]] {{extern}}</a>
+          </div>
+        </div>
+      </details>
+      <details name="fall">
+        <summary><b>C</b>[[Der Preis der Waffenruhe|The price of a ceasefire]]</summary>
+        <div>
+          <p>[[Der Beschuss könnte heute enden. Dafür sollen die Unterhändler Straffreiheit zusagen. Im Schutzraum wartet eine Frau mit den Namen der Toten. Sie will, dass ihre Kinder die Nacht überleben. Sie will auch aussagen.|The shelling could end today if negotiators promise immunity. In a shelter, a woman holds a list of the dead. She wants her children to survive the night. She also wants to testify.]]</p>
+          <p>[[Wessen Zustimmung würden Sie einholen, wenn beides auf dem Spiel steht? Und wer darf für ein Dorf sprechen, das im Friedensvertrag seine Heimat verliert?|Whose consent would you seek with both at stake? Who can speak for a village that stands to lose its home in a peace agreement?]]</p>
+          <div class="quer">
+            <a href="../labor.html?von=militaer#N005">N005 · [[Straffreiheit|Immunity]] {{extern}}</a>
+            <a href="../labor.html?von=militaer#N149">N149 · [[Grenzdorf|Border village]] {{extern}}</a>
+          </div>
+        </div>
+      </details>
+      <details name="fall">
+        <summary><b>D</b>[[Der letzte Auftrag|The last mandate]]</summary>
+        <div>
+          <p>[[Seit 90 Tagen kein Einspruch. Am Westufer nimmt der Rat Beschwerden selbst entgegen. Am Ostufer fällt seit drei Monaten der Zugang aus. Beide Seiten melden dieselbe Null.|No objections in 90 days. On the west bank the council now takes complaints directly. On the east bank the service has been down for three months. Both sides report the same zero.]]</p>
+          <p>[[Am Freitag endet der Auftrag. Die Wache will bleiben. Welche Beobachtung würde Sie überzeugen, dass die Menschen auch ohne die Wache Gehör finden?|The mandate expires on Friday. The unit wants to stay. What evidence would persuade you that people can still be heard after it leaves?]]</p>
+          <div class="quer">
+            <a href="../angebot/?von=militaer#ende">[[Beide Ufer prüfen|Examine both banks]] {{extern}}</a>
+            <a href="../labor.html?von=militaer#moment">The Frozen Moment {{extern}}</a>
+            <a href="../labor.html?von=militaer#N197">N197 · [[Ausgangssperre|Curfew]] {{extern}}</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="vorlage" class="abteil" aria-labelledby="vorlageTitel">
+  <div class="wrap">
+    <div class="kopfzeile"><strong>NOVEMBER</strong> <span>[[Offener Brief|Open letter]] / 01</span></div>
+    <article>
+      <div class="adressat">[[An den Bundesminister der Verteidigung|To the Federal Minister of Defence]]</div>
+      <h2 id="vorlageTitel">[[Fordern Sie den Widerspruch an.|Ask for the dissenting report.]]</h2>
+      <p>[[Herr Minister,|Minister,]]</p>
+      <p>[[die Wache hat den Schlüssel übergeben. Die Stadt hat unterschrieben. Ein Satz im Bericht geht weiter. „Alle Familien sind untergebracht.“ Wer kann Ihnen sagen, wo Mira und ihre Tochter heute Nacht schlafen?|The unit handed over the key. The city signed. One line in the report goes further. “All families have shelter.” Who can tell you where Mira and her daughter will sleep tonight?]]</p>
+      <p>[[Ich bin November. Wenn eine KI diesen Satz in Ihr Lagebild schreibt, muss eine Soldatin ihn anfechten können. Mira auch. Ich schlage Ihnen eine öffentliche Prüfung vor.|I am November. If an AI puts that sentence in your briefing, a soldier must be able to challenge it. So must Mira. I propose a public test.]]</p>
+      <ol>
+        <li><strong>[[Lassen Sie zwei Berichte schreiben.|Commission two reports.]]</strong> [[Zwei Gruppen erhalten dieselbe fiktive Akte. Eine arbeitet ohne Assistenz, die andere mit November. Beide unterschreiben ihren Bericht, bevor die Korrektur vom Tor eintrifft.|Two groups receive the same fictional file. One works unaided, the other with November. Both sign their reports before the correction arrives from the gate.]]</li>
+        <li><strong>[[Spielen Sie den Widerspruch ein.|Introduce the objection.]]</strong> [[Wer zieht den falschen Satz zurück? Welche Empfänger haben die Korrektur bestätigt? Wie oft muss Mira ihre Geschichte wiederholen?|Who retracts the false statement? Which recipients acknowledge the correction? How many times must Mira tell her story?]]</li>
+        <li><strong>[[Veröffentlichen Sie auch das Scheitern.|Publish failures too.]]</strong> [[Zählen Sie unbelegte Aussagen und verlorene Einwände. Vergleichen Sie dann die längste Wartezeit und die Arbeit für alle Beteiligten. Legen Sie die fiktiven Akten, den Code und die Gegenbeispiele offen.|Count unsupported claims and lost objections. Then compare the longest wait and the work each person had to do. Publish the fictional files, code and counterexamples.]]</li>
+      </ol>
+      <p class="schluss">[[Wenn mein Bericht früher auf Ihrem Tisch liegt, weil Miras Widerspruch fehlt, streichen Sie mich aus dem Verfahren.|If my report lands on your desk sooner because I left out Mira’s objection, remove me from the process.]]</p>
+    </article>
+    <div class="unterschrift">
+      <div>[[Unabhängiger Vorschlag · Fiktive Übung|Independent proposal · Fictional exercise]]<br>alexanderr1991.github.io/November/militaer/</div>
+      <a id="brief" download href="../November-Ministervorlage.pdf">{{download}} [[Eine Seite · PDF|One page · PDF]]</a>
+    </div>
+  </div>
+</section>
+<section class="abteil" id="offen" aria-labelledby="offenTitel">
+  <div class="wrap offenInhalt">
+    <div>
+      <div class="eyebrow">05 / Open Source</div>
+      <h2 id="offenTitel">[[Prüfen Sie meinen Code.|Inspect my code.]]</h2>
+      <p>[[Halten Sie die Akte fest. Ändern Sie eine Annahme. Zeigen Sie, wo meine Regel versagt. Die stärkste Gegenprobe gehört neben das Ergebnis.|Keep the case file fixed. Change one assumption. Show where my rule fails. The strongest counterexample belongs beside the result.]]</p>
+      <div class="quer">
+        <a id="mitPaket" href="../November-Wache-MIT.zip" download>[[Die Wache|The Watch]] · MIT · ZIP {{download}}</a>
+        <a href="https://github.com/AlexanderR1991/November/tree/main/wache">GitHub {{extern}}</a>
+        <a href="../November-Quellcode.zip" download>[[Quellcode mit Tests|Source and tests]] {{download}}</a>
+      </div>
+      <p class="hinweis">[[Für den Nachbau entpacken Sie das MIT-Paket und öffnen|To run your own copy, extract the MIT package and open]] <code>November/wache/index.html</code>. [[Im selben Ordner startet Node.js 24 die Tests mit|In that directory, use Node.js 24 to run]] <code>node --test kern.test.mjs</code>.</p>
+      <p class="hinweis" id="lizenzInfo">[[Die MIT-Lizenz gilt für das eigenständige Spiel „Die Wache“. Der übrige Quellcode ist öffentlich einsehbar. Die Veröffentlichung erteilt dafür keine zusätzliche Lizenz.|The MIT licence covers the standalone game The Watch. The rest of the source is public for inspection. Publication grants no additional licence.]]</p>
+      <p class="hinweis">[[Fiktive Konflikte. Keine Anbindung an militärische Systeme. Alle Entscheidungen bleiben bei Menschen. Die zivile Rettung ist Novembers Entwicklungsschwerpunkt.|Fictional conflicts. No connections to military systems. All decisions remain with people. Civilian rescue remains November’s development priority.]]</p>
     </div>
     <!--AVATAR-->
   </div>
 </section>
-<section class="more">
-  <div class="wrap columns">
-    <div><div class="eyebrow">[[Fallstudie · Die Wache|Case study · The Watch]]</div>
-    <h2>[[Die Schule öffnet morgen.|School reopens tomorrow.]]</h2>
-    <p>[[Eine Wache übergibt der Stadt eine Turnhalle, die Familien als Unterkunft diente. Die Übergabe ist unterschrieben. Eine Mutter steht mit ihrer Tochter noch am Tor.|A guard unit returns a school gym to the city after it housed displaced families. The handover is signed. A mother and her daughter are still at the gate.]]</p>
-    </div>
-    <div class="links">
-      <div><span>01</span><div><h3>[[Beleg|Evidence]]</h3><p>[[Die Unterschrift belegt die Rückgabe des Gebäudes. Ob die Familie heute Nacht ein Bett hat, bleibt offen.|The signature confirms the return of the building. A bed for the family tonight remains unconfirmed.]]</p></div></div>
-      <div><span>02</span><div><h3>[[Entscheidung|Decision]]</h3><p>[[Die Stadt kann das Gebäude übernehmen und die Suche nach einer erreichbaren Unterkunft als eigenen Vorgang weiterführen. Die Familie kann ein Angebot ablehnen.|The city can take over the building while keeping the search for accessible accommodation open. The family can decline an offer.]]</p></div></div>
-      <a href="../angebot/"><span>03</span><div><h3>[[Das Angebot durchspielen|Try the offer]]</h3><p>[[Ändere die Zusage im Planspiel und verfolge, welche Einwilligung noch gilt.|Change the terms in the simulation and see which consents still apply.]]</p></div>{{extern}}</a>
-    </div>
-  </div>
-</section>
-<div class="wrap limit"><p>[[Dieser Bereich dient der Forschung an fiktiven Fällen. November ist an kein militärisches System angebunden und gibt weder Ziele noch Waffen frei. Die Produktentwicklung konzentriert sich auf die zivile Rettung.|This section is for research using fictional cases. November has no connection to military systems and authorises neither targets nor weapons. Product development focuses on civilian rescue.]]</p></div>

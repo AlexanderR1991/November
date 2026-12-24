@@ -11,9 +11,9 @@ for(const path of ['angebot','aufmerksamkeit','forschung','soforthilfe','schrift
 run('quellpaket.mjs');
 run('papier.mjs');
 run('vision/bauen.mjs');
-run('vision/pdf.cjs');
 run('ausbau/bauen.mjs');
 run('lage/bauen.mjs');
+run('vision/pdf.cjs');
 run('helm/bauen.mjs');
 run('medizin/bauen.mjs');
 run('einsatz/bauen.mjs');

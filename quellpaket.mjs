@@ -43,4 +43,13 @@ for(const path of quellen){
  files.set(path,readFileSync(path));
 }
 writeFileSync('dist/November-Quellcode.zip',archiv(files,crc32));
+// Die eigenständige MIT-Ausgabe besteht ausschließlich aus den acht freigegebenen
+// Dateien der Wache. Weder Bilder noch fremde Module übernehmen ihre Lizenz.
+const wache=new Map();
+for(const name of ['LICENSE','README.md','faelle.js','index.html','kern.js','kern.test.mjs','wache.css','wache.js']){
+ const path='wache/'+name;
+ assert(files.has(path),path);
+ wache.set(path,files.get(path));
+}
+writeFileSync('dist/November-Wache-MIT.zip',archiv(wache,crc32));
 console.log(files.size+' Quelldateien ohne Historie und ohne Laufzeitdaten.');

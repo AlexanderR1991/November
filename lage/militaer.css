@@ -1,0 +1,169 @@
+/* Militärbereich. Die Startseite und die eingebetteten Übungen behalten ihre eigenen Stile. */
+.mil{--bg:#0c0f11;--panel:#111518;--fg:#edf0ef;--muted:#aeb8bd;--line:#343b3e;--accent:#ff6a32}
+.mil header{background:var(--bg)}
+.mil .top{max-width:1360px}
+.mil h2{font-weight:550;letter-spacing:-.05em;line-height:1.04;font-size:clamp(34px,4.35vw,68px)}
+.mil .eyebrow{font-weight:500;letter-spacing:.11em}
+.mil .eyebrow:before{width:7px;height:7px}
+.mil .abteil{padding-block:clamp(50px,6.6vw,104px);border-top:1px solid var(--line)}
+.mil .hinweis{font-size:14px;max-width:96ch;margin-top:18px}
+.mil .vorspann{font-size:clamp(16px,1.3vw,19px);max-width:76ch}
+#appell{position:relative;isolation:isolate;background:#090c0e}
+.posten{position:absolute;z-index:-2;top:0;right:0;height:100%;width:min(90%,1500px);object-fit:cover;object-position:55% 39%}
+#appell:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#090c0e 10%,#090c0ee0 28%,#090c0e60 49%,transparent 68%),linear-gradient(0deg,#080b0ec4,transparent 19%)}
+.aufmacher{position:relative;display:flex;align-items:center;min-height:clamp(590px,77svh,880px);padding-block:clamp(66px,6.7vw,118px)}
+.ruf{width:58%}
+.kenn,.bildquelle,.register b,.marke3d,.kennung3d,.zeitwerte,.ablauf>span,.kopfzeile,.adressat,.unterschrift>div{font:500 12px/1.45 var(--mono);letter-spacing:.105em;text-transform:uppercase}
+.kenn{display:flex;max-width:max-content;align-items:center;gap:14px;color:#ff824e;letter-spacing:.16em}
+.kenn:hover{text-decoration:underline;text-underline-offset:5px}
+.kenn i{background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px);width:25px;height:14px;transform:skewX(-19deg);margin-left:2px}
+#appellTitel{font-size:clamp(54px,6.42vw,100px);line-height:.99;font-weight:600;letter-spacing:-.057em;margin:28px 0 26px -.045em;color:#f6f7f6}
+.ruf p{max-width:min(26em,92%);font-size:clamp(17px,1.4vw,22px);line-height:1.48;color:#d4dade;letter-spacing:-.01em}
+.bildquelle{position:absolute;bottom:20px;right:0;font-size:10px;color:#ccd4d6;text-shadow:0 1px 3px #000}
+.ruf .primary{border-radius:0;font-weight:600;gap:22px}
+.ruf .primary svg{transform:rotate(90deg)}
+.ruf .minor .i{color:inherit}
+.register{background:#121619;border-block:1px solid var(--line)}
+.register .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+.register a{display:flex;align-items:center;gap:12px;min-height:78px;font-size:clamp(14px,1.25vw,19px);letter-spacing:-.025em}
+.register b{color:var(--accent);font-size:12px}
+.zeitfeld{display:grid;grid-template-columns:1.15fr 1fr;border:1px solid var(--line);margin-top:32px;background:var(--panel)}
+.modellfeld{position:relative;display:grid;place-items:center;background:#0b0c0e}
+#formstudie{width:min(100%,560px);height:auto;display:block}
+.marke3d{position:absolute;left:20px;top:20px;color:var(--muted);font-size:11px}
+#lativ{top:auto;bottom:20px}
+.zeitpult{border-left:1px solid var(--line);padding:clamp(20px,3vw,46px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+#wahl3d,#phasen3d{display:grid;grid-template-columns:repeat(3,1fr)}
+#wahl3d button,#phasen3d button{min-height:45px;font:500 14px/1 var(--mono);letter-spacing:.055em;color:var(--muted);border-bottom:1px solid #536069}
+#wahl3d [aria-pressed=true],#phasen3d [aria-current=true]{border-color:var(--accent);color:var(--accent);box-shadow:0 1px var(--accent)}
+#wahl3d button:hover,#phasen3d button:hover{color:white;background:#202729}
+.zeittext{margin:clamp(28px,4vw,65px) 0 18px;min-height:186px}
+.kennung3d{color:var(--muted);margin-bottom:14px}
+.zeittext h3{font-size:clamp(26px,2.4vw,38px);font-weight:550}
+.zeittext p{margin-top:12px;font-size:clamp(16px,1.3vw,19px);line-height:1.45}
+.zeitwerte,.ablauf,.duett a,.kopfzeile,.unterschrift{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.zeitwerte{color:var(--muted)}
+#ms3d{font-size:23px;letter-spacing:-.04em;color:var(--fg);text-transform:none}
+#zeit3d{margin:0;width:100%;height:34px;accent-color:var(--accent)}
+#phasen3d{grid-template-columns:repeat(4,1fr)}
+#phasen3d button{font-size:13px;border-top:1px solid #536069;border-bottom:0}
+.ablauf{margin-top:18px;flex-wrap:wrap}
+.ablauf button{min-height:46px;display:flex;align-items:center;gap:10px;font-weight:500}
+.ablauf .i{color:var(--accent)}
+.ablauf>span{font-size:11px;color:var(--muted)}
+.duett{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.duett a{padding:25px 24px;font-size:clamp(17px,1.6vw,25px);font-weight:550;letter-spacing:-.03em}
+.duett a:first-child{border-right:1px solid var(--line)}
+.duett a:hover{background:#191f22}
+.duett small{display:block;color:var(--muted);margin-bottom:5px}
+.duett svg{color:var(--accent)}
+.dossiers{margin-top:38px;border-bottom:1px solid var(--line)}
+#akten details{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+#akten summary{display:grid;grid-template-columns:7% 1fr auto;gap:12px;font-size:clamp(22px,2.2vw,34px);line-height:1.2;font-weight:500;letter-spacing:-.035em;padding:26px 0;align-items:center;list-style:none}
+#akten summary::-webkit-details-marker{display:none}
+#akten summary span{margin-left:0}
+#akten summary b,#akten summary:after{color:var(--accent);font:500 15px var(--mono)}
+#akten summary:after{content:'+';font-size:25px}
+#akten details[open] summary:after{content:'−'}
+.dossiers details>div{padding:0 0 30px calc(7% + 12px);max-width:950px}
+.dossiers p,.offenInhalt>div>p:not(.hinweis){font-size:clamp(16px,1.3vw,19px);margin-bottom:12px}
+.quer{margin-top:17px;display:flex;align-items:center;flex-wrap:wrap;gap:0 26px}
+.quer a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:500;font-size:15px}
+.quer svg{color:var(--accent);width:17px}
+#vorlage{background:#e8e9e6;color:#11171a;border-top:none;padding-block:clamp(44px,5.3vw,78px)}
+#vorlage .wrap{max-width:950px}
+.kopfzeile,.unterschrift{padding-bottom:18px;border-bottom:1px solid;flex-wrap:wrap}
+.kopfzeile strong{font:700 15px Inter,Arial,sans-serif;letter-spacing:.2em}
+.adressat{margin:48px 0 18px;color:#404b50}
+#vorlage h2{margin-bottom:36px;max-width:16em}
+#vorlage article{max-width:810px;font-size:clamp(16px,1.38vw,19px);line-height:1.55}
+#vorlage p{color:inherit;margin:0 0 14px;line-height:inherit}
+#vorlage ol{padding:0;margin:28px 0;list-style:none;counter-reset:brief}
+#vorlage li{counter-increment:brief;position:relative;padding:14px 0 14px 46px;border-top:1px solid #b6beba}
+#vorlage li:before{content:counter(brief,decimal-leading-zero);position:absolute;left:0;top:1.03em;font:500 14px var(--mono);color:#893516}
+#vorlage .schluss{font-weight:550;font-size:1.32em;line-height:1.32;letter-spacing:-.03em}
+.unterschrift{border:0;border-top:1px solid;padding:18px 0 0;margin-top:40px}
+.unterschrift>div{letter-spacing:.02em;text-transform:none;overflow-wrap:anywhere}
+#brief{display:flex;align-items:center;gap:10px;justify-content:center;font-size:15px;min-height:46px;border:1px solid;padding:0 14px}
+#brief:hover,#brief:focus-visible{background:var(--bg);color:#fff;outline-color:#111}
+.offenInhalt{display:flex;align-items:center;gap:6%}
+.offenInhalt>div{flex:1}
+.offenInhalt .avatar{width:min(40%,490px)}
+@media(max-width:1000px){
+  .aufmacher{min-height:565px}
+  .ruf{width:60%}
+  .ruf p{max-width:85%}
+  .ruf .actions{gap:12px 18px}
+  .ruf .primary{gap:10px;padding-inline:14px}
+  .register a{gap:7px;min-height:65px}
+  .zeitfeld{grid-template-columns:1fr 1fr}
+  .zeittext{min-height:190px}
+}
+@media(max-width:810px){
+  .mil .top{grid-template-columns:1fr auto}
+  .mil h2{font-size:clamp(31px,6vw,46px)}
+  .mil .brand{height:52px}
+  .mil nav{height:40px}
+  .aufmacher{padding-block:50px 60px;min-height:490px}
+  #appellTitel{font-size:6.95vw}
+  .ruf p{font-size:16px}
+  .ruf .actions{font-size:13px}
+  .ruf .primary{padding-inline:11px}
+  .zeitfeld{grid-template-columns:1fr}
+  #formstudie{max-width:400px}
+  .zeitpult{border-left:0;border-top:1px solid var(--line)}
+  .zeittext{min-height:144px}
+  .duett a{padding:20px 14px}
+  .offenInhalt{display:block}
+  .offenInhalt .avatar{width:min(100%,340px);margin:18px auto 0}
+}
+@media(max-width:680px){
+  .aufmacher{display:block;padding:clamp(184px,54vw,295px) 0 30px;min-height:0}
+  .posten{width:100%;height:clamp(284px,86vw,478px);object-position:46% 31%}
+  #appell:after{background:linear-gradient(180deg,transparent 0,#090c0e22 20%,#090c0e 99%) top / 100% clamp(285px,86vw,479px) no-repeat,linear-gradient(90deg,#090c0e77,transparent 70%)}
+  .ruf{width:100%}
+  #appellTitel{font-size:clamp(38px,11.4vw,63px);margin:17px 0 19px}
+  .kenn{font-size:11px}
+  .bildquelle{top:12px;bottom:auto;left:0;right:auto;font-size:9px}
+  .ruf p{max-width:30em;color:#c7cfd2}
+  .ruf .actions{gap:4px 18px;margin-top:22px}
+  .ruf .primary,.ruf .minor{min-height:46px}
+  .register .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding-block:6px}
+  .register a{min-height:44px;font-size:14px}
+  .register b{font-size:11px}
+  .register a:last-child{grid-column:1/-1}
+  .duett{grid-template-columns:1fr}
+  .duett a{padding:17px 0}
+  .duett a:first-child{border:0;border-bottom:1px solid var(--line)}
+  .dossiers{margin-top:26px}
+  #akten summary{padding:20px 0;font-size:20px;grid-template-columns:16px 1fr 16px}
+  .dossiers details>div{padding-left:0}
+  .quer{gap:0 16px}
+  .quer a{font-size:14px}
+  .unterschrift{gap:20px}
+  .adressat,.kopfzeile{font-size:11px}
+  #vorlage li{padding-left:32px}
+}
+@media(max-width:440px){
+  .zeitpult{padding:12px 14px 16px}
+  .marke3d{top:10px;left:10px;font-size:9px}
+  #lativ{bottom:10px}
+  .zeittext{min-height:163px;margin-top:24px}
+  .ablauf>span{font-size:10px;letter-spacing:0}
+  .ablauf button{font-size:14px}
+  #wahl3d button{font-size:13px}
+  .kenn{letter-spacing:.1em}
+}
+@page{size:A4;margin:18mm}
+@media print{
+  .mil :is(header,footer,.skip,.nvs,#brief),.mil main>section:not(#vorlage),.mil .register{display:none!important}
+  :root{color-scheme:light}
+  .mil,#vorlage{color:black;background:white;margin:0;padding:0}
+  #vorlage .wrap{width:100%;max-width:none}
+  #vorlage article{max-width:none;font-size:11.5pt;line-height:1.48}
+  #vorlage h2{font-size:31pt;margin-bottom:8mm}
+  #vorlage .adressat{margin:9mm 0 4mm}
+  #vorlage li{padding:3mm 0 3mm 11mm}
+  #vorlage ol{margin:5mm 0 6mm}
+  .unterschrift{margin-top:9mm}
+}

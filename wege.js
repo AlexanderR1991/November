@@ -33,8 +33,17 @@ function wege(){
   const fuss=$('welcome');
   root.replaceChildren();
   const en=lang==='en', suffix=en?'?lang=en':'';
-  $('zivil').href='./'+suffix;
-  $('zivil').textContent=t('← Zivile Nutzung','← Civilian use');
+  const ausAkten=new URLSearchParams(location.search).get('von')==='militaer';
+  $('zivil').href=ausAkten?'./militaer/'+suffix+'#akten':'./'+suffix;
+  $('zivil').textContent=ausAkten?t('← Militärbereich','← Military section'):t('← Zivile Nutzung','← Civilian use');
+  if(ausAkten){
+    // Ein eigener Rückweg bleibt auch im geöffneten Dialog erreichbar.
+    const zurueck=$('aktenZurueck')||document.createElement('a');
+    zurueck.id='aktenZurueck';
+    zurueck.href=$('zivil').href;
+    zurueck.textContent=t('← Militärbereich','← Military section');
+    if(!zurueck.isConnected)$('close').before(zurueck);
+  }
   $('lagebild').href='./'+suffix+'#lage';
   $('lagebild').textContent=t('Lagekarte ↗','Incident map ↗');
   const picture=(box,path)=>{
@@ -178,8 +187,31 @@ function wege(){
   const hoch=link(bar,t('Zum Anfang','Back to top'),()=>{$('home').focus();window.scrollTo(0,0)});
   hoch.id='anfang';
 }
+// Nur bekannte Dialoge öffnen. Ein Link enthält weder Spielzüge noch Notizen.
+const aktenDialoge=new Map([
+  ['WACHE',wacheOeffnen],['SPIEL',spielStart],['FILM',()=>kino(0,false)],
+  ['MOMENT',()=>momentOeffnen(0,0)],['QUELLEN',quellenProbe],['EID',grenze]
+]);
 function querverweis(){
   const id=location.hash.slice(1).toUpperCase();
   const nr=fragen.findIndex(f=>f[0]===id);
-  if(nr>=0)go(nr);
+  if(nr>=0)return go(nr);
+  const oeffnen=aktenDialoge.get(id);
+  if(!oeffnen)return;
+  oeffnen();
+  // #wache und #film sind auch Element-IDs. Der native Ankersprung
+  // darf den Fokus nach dem Laden nicht aus dem offenen Dialog holen.
+  const fokus=()=>{
+    if(panel.open&&!panel.contains(document.activeElement))$('close').focus({preventScroll:true});
+  };
+  if(document.readyState==='complete')fokus();
+  else window.addEventListener('load',()=>requestAnimationFrame(fokus),{once:true});
+  panel.addEventListener('close',()=>{
+    if(panel.open||location.hash.slice(1).toUpperCase()!==id)return;
+    const url=new URL(location.href);
+    url.hash='';
+    history.replaceState(null,'',url);
+    $('zivil').focus();
+    $('zivil').scrollIntoView();
+  },{once:true});
 }

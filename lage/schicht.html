@@ -1,0 +1,145 @@
+<section id="schicht" aria-labelledby="swTitle" data-phase="0">
+  <div class="wrap">
+    <div class="sw-head">
+      <div>
+        <div class="eyebrow">[[01 / Planspiel|01 / Simulation]]</div>
+        <h2 id="swTitle">[[Schichtwechsel|Changing the guard]]</h2>
+      </div>
+      <p>[[Die Armee gibt der Stadt die Schule zurück. Sie führen das Wachbuch. Drei Entscheidungen bestimmen, was die nächste Schicht erfährt.|The army is handing the school back to the city. You keep the log. Three decisions shape what the next shift will know.]]</p>
+    </div>
+    <div class="sw-stage">
+      <div class="sw-map" aria-hidden="true">
+        <div class="sw-caption"><span>[[Schulgelände|School grounds]]</span><span>[[Skizze|Sketch]] / 21:40</span></div>
+        <svg viewBox="0 -22 700 470" fill="none" stroke="#9eaaae" stroke-linejoin="round" stroke-width=".85">
+          <defs>
+            <pattern id="swGrid" width="48" height="24" patternUnits="userSpaceOnUse">
+              <path d="M0 12 24 0 48 12 24 24Z" stroke="#8a999d" opacity=".17" stroke-width=".65"/>
+            </pattern>
+            <pattern id="swRoof" width="8" height="8" patternUnits="userSpaceOnUse">
+              <rect width="8" height="8" fill="#435055" stroke="none"/>
+              <path d="M1 0V8" stroke="#93a0a5" stroke-width=".55"/>
+            </pattern>
+            <pattern id="swWindows" width="16" height="31" patternUnits="userSpaceOnUse">
+              <rect width="16" height="31" fill="#2b363b" stroke="none"/>
+              <path d="M2 5H14V23H2Z" fill="#11171a" stroke="#69777e"/>
+              <path d="M2 10H14M8 5V23" stroke="#536166"/>
+            </pattern>
+            <pattern id="swRail" width="10" height="20" patternUnits="userSpaceOnUse">
+              <path d="M0 3H10M0 16H10M1 0V20" stroke="#9eaaae"/>
+            </pattern>
+            <linearGradient id="swWall" x2="0" y2="1">
+              <stop stop-color="#39464b"/><stop offset="1" stop-color="#1b2226"/>
+            </linearGradient>
+            <g id="swTree">
+              <path d="M-1 0 25 3 39 -5 18 -7Z" stroke="none" fill="#080c0e" opacity=".6"/>
+              <path d="M0 0V-26" stroke-width="2"/>
+              <path d="M0 -63 -13 -40 -8 -40 -18 -27 -12 -27 -22 -14 0 -7 20 -14 10 -28 15 -28 8 -40 12 -40Z" fill="#263034" stroke="#68767b"/>
+              <path d="M0 -63V-7L20 -14 10 -28 15 -28 8 -40 12 -40Z" fill="#151c20" stroke="#59656a"/>
+            </g>
+            <g id="swBench" fill="#434d50">
+              <path d="M3 0V-6M31 0V-6M3 -6V-12M31 -6V-12" stroke-width="2"/>
+              <path d="M0 -5H36L43 -12H7ZM7 -12V-18H43V-12Z"/>
+            </g>
+            <g id="swPerson" fill="#f3f5ef" stroke="none">
+              <circle cy="-23" r="3.1"/><path d="M-4 -18Q0 -21 4 -18L5 -8H3L2 0H.6L0 -9 -1 0H-3L-3.5 -8H-5Z"/>
+            </g>
+          </defs>
+          <rect width="700" height="448" fill="url(#swGrid)" stroke="none"/>
+          <g stroke="#91a2a9" opacity=".6">
+            <path d="M-4 197 372 385 700 221M64 161 355 15M-10 237 412 448M700 265 334 448"/>
+            <path d="M-10 222 442 448M700 250 304 448" stroke-dasharray="17 14"/>
+            <path d="M19 48H43M31 36V60M657 48H681M669 36V60M19 400H43M31 388V412M657 400H681M669 388V412"/>
+          </g>
+          <!-- Axonometrie. Beide Grundachsen fallen bzw. steigen um 1/2. -->
+          <g transform="translate(12 205)">
+            <g transform="matrix(1 .5 1 -.5 0 0)">
+              <rect width="365" height="303" fill="#20282c"/>
+              <rect x="4" y="5" width="357" height="295" stroke="#566267"/>
+              <path d="M91 68H319L365 112V236H144ZM30 206H267L310 258V303H79ZM244 15H310L353 58V93H279Z" fill="#090e11" stroke="none"/>
+              <rect x="22" y="38" width="126" height="149" fill="#1c2428" stroke="#59686d"/>
+              <path d="M0 22H175V64H340V0M327 194H365M96 191H325M331 112V301" stroke="#8b999f" stroke-dasharray="4 5"/>
+              <path d="M0 13H160V50H214V67M339 0V110M112 187H332" stroke-width="5" opacity=".4"/>
+            </g>
+            <!-- Klassentrakt -->
+            <g transform="translate(236 -88)">
+              <rect width="237" height="84" y="-84" transform="skewY(26.565)" fill="url(#swWindows)"/>
+              <rect width="73" height="84" y="-84" transform="translate(237 118.5) skewY(-26.565)" fill="#151c1f"/>
+              <path d="M237 101 310 64M237 70 310 33M237 39 310 2" stroke="#56656a"/>
+              <g transform="matrix(1 .5 1 -.5 0 -84)">
+                <rect width="237" height="73" fill="#3c484d"/>
+                <rect width="227" height="63" x="5" y="5" fill="#222b2e"/>
+                <path d="M9 10H220V61H9ZM9 36H220M88 10V61M164 10V61" stroke="#576369"/>
+                <path d="M28 15H69V60H28ZM36 15V60M44 15V60M52 15V60M60 15V60" fill="#455157"/>
+              </g>
+            </g>
+            <use href="#swTree" x="114" y="-63"/><use href="#swTree" x="88" y="-29"/>
+            <use href="#swTree" x="145" y="-46"/><use href="#swTree" x="575" y="19"/>
+            <use href="#swTree" x="608" y="42"/><use href="#swTree" x="554" y="61"/>
+            <!-- Halle mit Oberlichtern und Doppeltür -->
+            <g transform="translate(159 11.5)">
+              <g transform="skewY(26.565)">
+                <rect y="-82" width="228" height="82" fill="url(#swWall)"/>
+                <rect y="-61" x="5" width="218" height="26" fill="url(#swWindows)"/>
+                <path d="M0 -75H228M0 -33H228M0 -8H228M38 -76V0M76 -76V0M114 -76V0M152 -76V0M190 -76V0" stroke="#7f8e93"/>
+                <path d="M43 0V-30H71V0ZM57 -30V0" fill="#10171a"/>
+                <path d="M45 -27H55V-14H45ZM59 -27H69V-14H59Z" fill="#8f9b9f"/>
+              </g>
+              <g transform="translate(228 114) skewY(-26.565)">
+                <rect y="-82" width="112" height="82" fill="#192125"/>
+                <path d="M0 -75H112M0 -34H112M0 -8H112M28 -76V0M56 -76V0M84 -76V0" stroke="#58666c"/>
+                <path d="M29 -57H85M29 -53H85M29 -49H85" stroke-width="1.7"/>
+              </g>
+              <g transform="matrix(1 .5 1 -.5 0 -82)">
+                <rect width="228" height="112" fill="url(#swRoof)"/>
+                <path d="M4 4H224V108H4ZM0 56H228" stroke="#d4dee0"/>
+                <path d="M27 29H201V43H27ZM27 70H201V84H27Z" fill="#162125"/>
+                <path d="M34 36H195M34 77H195" stroke="#a1b0b6" stroke-dasharray="9 3" stroke-width="8"/>
+                <rect class="sw-hall" width="228" height="112" fill="#ff6a32" fill-opacity=".09" stroke="#ff6a32" stroke-width="2"/>
+              </g>
+            </g>
+            <use href="#swBench" transform="translate(62 10) skewY(26.565)"/>
+            <use href="#swBench" transform="translate(122 40) skewY(26.565)"/>
+            <use href="#swTree" x="60" y="-4"/><use href="#swTree" x="136" y="20"/>
+            <use href="#swTree" x="176" y="60"/>
+            <rect width="312" height="20" y="-20" transform="skewY(26.565)" fill="url(#swRail)" stroke="#667479"/>
+            <rect width="303" height="20" y="-20" transform="translate(365 182.5) skewY(-26.565)" fill="url(#swRail)" stroke="#667479"/>
+            <!-- Wachstube und Tor -->
+            <g transform="translate(259 114.5)">
+              <rect y="-46" width="66" height="46" transform="skewY(26.565)" fill="#343f44"/>
+              <path d="M8 -34 55 -10.5V6L8 -17.5ZM24 -26V-9.5M40 -18V-1.5" fill="#a5b2b5"/>
+              <path d="M66 -13 113 -36.5V9.5L66 33Z" fill="#182125"/>
+              <path d="M72 -6 99 -19.5V1L72 14.5Z" fill="#a5b2b5"/>
+              <path d="M-5 -46 47 -72 118 -36.5 66 -10.5Z" fill="#556269"/>
+              <path class="sw-watch" d="M-5 -46 47 -72 118 -36.5 66 -10.5Z" fill="#ff6a32" fill-opacity=".15" stroke="#ff6a32" stroke-width="2"/>
+              <path d="M52 -47V-122M47 -76H57M52 -122 48 -46M52 -122 56 -46" stroke="#c6d1d2"/>
+            </g>
+            <path d="M312 156V127M365 182V153" stroke-width="4" stroke="#c7d1d5"/>
+            <path d="M312 156V127M365 182V153" stroke-width="4" stroke="#364549" stroke-dasharray="4 4"/>
+            <use href="#swPerson" x="336" y="168"/><use href="#swPerson" transform="translate(346 173) scale(.72)"/>
+          </g>
+          <g stroke="#ff6a32" stroke-width="1.5">
+            <g class="sw-hall"><path d="M390 139 498 31H605"/><circle cx="390" cy="139" r="4" fill="#ff6a32"/><text x="615" y="39">A</text></g>
+            <g class="sw-gate"><path d="M370 362 463 269H617"/><circle cx="353" cy="363" r="24"/><text x="627" y="277">B</text></g>
+            <g class="sw-watch"><path d="M300 268 205 173H67"/><circle cx="300" cy="268" r="4" fill="#ff6a32"/><text x="42" y="181">C</text></g>
+          </g>
+        </svg>
+        <div class="sw-tag"><span class="sw-hall">A / [[Turnhalle|Gym]]</span><span class="sw-gate">B / [[Schultor|Gate]]</span><span class="sw-watch">C / [[Wachstube|Guardroom]]</span></div>
+      </div>
+      <div class="sw-page">
+        <noscript>[[Die Wache hört über Funk, dass die Familie noch am Tor wartet. Was bleibt von der Meldung „Familie untergebracht“? Mit JavaScript können Sie die Schicht durchspielen.|A radio message says the family is still at the gate. What becomes of the report “Family housed”? Enable JavaScript to play the shift.]]</noscript>
+        <div id="swGame" hidden>
+          <div class="sw-kicker"><span id="swClock"></span><span id="swStep"></span></div>
+          <h3 id="swAsk" tabindex="-1" aria-describedby="swNote swVoice"></h3>
+          <p id="swNote"></p>
+          <p id="swVoice"></p>
+          <div id="swOptions"></div>
+          <div class="sw-nav">
+            <button type="button" id="swUndo">{{zurueck}} [[Zurück|Back]]</button>
+            <button type="button" id="swReset">{{zuruecksetzen}} [[Neustart|Restart]]</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="sw-local">[[Fiktiver Fall · Ihre Wahl bleibt bis zum Neuladen im Tab. Sie können das Protokoll selbst speichern.|Fictional case · Your choices stay in this tab until you reload. You can save your own record.]]</p>
+  </div>
+</section>
