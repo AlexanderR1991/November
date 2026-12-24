@@ -15,7 +15,9 @@ function raumbild(root){
     zeige('punktDrei',format.format(drei));
   }
   let wolke, puffer, mini, offen=false, frame=0, b=15, p=null, c;
-  let winkel=51, neigung=17, fokus=[1.1,-2,4.8], zoom=1, modus='gesamt';
+  // Blick von rechts vorn auf die Ostwand und den Mast.
+  const hof=[-37,12,[2.5,-2.8,5.25],1];
+  let [winkel,neigung,fokus,zoom]=hof, modus='gesamt';
   let messen=false, enden=[], kreuz=[500,300], tastatur=false;
   const finger=new Map();
   const begrenze=(v,min,max)=>Math.max(min,Math.min(v,max));
@@ -60,7 +62,7 @@ function raumbild(root){
     const rad=Math.PI/180;
     const nah=!vor&&detail;
     const massstab=nah?Math.min(26.6,detailMassstab(modelle[nah],fokus,winkel*rad,neigung*rad)/detailZoom):26.6;
-    const q=vor?projektion3D(50*rad,16*rad,[.95,-1.7,4.8],26):
+    const q=vor?projektion3D(hof[0]*rad,hof[1]*rad,hof[2],25):
       projektion3D(winkel*rad,neigung*rad,fokus,zoom*massstab);
     const pos=aufnahmeorte(b), aktiv={};
     if(mitHelm)aktiv.helm=pos.helm;
@@ -118,7 +120,7 @@ function raumbild(root){
             textmarke(x+dx,y+dy,name,ton,'center');
         };
         if(aktiv.helm)label(h,62,34,t('HELM','HELMET'),glut);
-        if(aktiv.drohne)label(d,0,-46,t('DROHNE','DRONE'),eis);
+        if(aktiv.drohne)label(d,d[0]>135?-64:0,-30,t('DROHNE','DRONE'),eis);
         if(aktiv.lf)label(m,61,24,t('LF','ENGINE'),mint);
       }
     }
@@ -183,7 +185,7 @@ function raumbild(root){
     nahansicht(null);
     modus=name;
     [winkel,neigung,fokus,zoom]=name==='dach'?[0,90,[.7,4.3,0],1.85]:
-      name==='fenster'?[0,4,[.6,0,5.52],1.70]:[51,17,[1.1,-2,4.8],1];
+      name==='fenster'?[0,4,[.6,0,5.52],1.70]:hof;
     zeichne();
   }
   function planen(){

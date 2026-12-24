@@ -4,7 +4,7 @@ const fensterProbe=(()=>{
   const f=600;
   function bildpunkte(fall){
     const {helm,drohne,lf}=aufnahmeorte(15);
-    const daten=[[helm,350,-270],[drohne,-250,180],[lf,-450,-45]];
+    const daten=[[helm,350,-270],[drohne,-250,180],[lf,...mastKamera.bildP]];
     if(fall==='helm')return daten.slice(0,1);
     if(fall==='mast')daten[2][2]+=10;
     if(fall==='alle')for(const bild of daten)bild[2]+=10;

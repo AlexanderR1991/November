@@ -8,13 +8,13 @@
 
 ## 1. Vom Bildpunkt in den Hof
 
-Die Probe übernimmt die [Kamerapositionen](punktwolke.js) bei 15 m Abstand zwischen Helm und Drohne. Die Blickrichtung ist $+Y$, die Höhe wächst mit $Z$. Bildkoordinaten zählen von der Bildmitte nach rechts und unten. Alle Längen sind in Metern, die Brennweite ist $f=600$ Pixel. Die Probe bleibt beim Drehen und Verstellen der großen Punktwolke unverändert.
+Die Probe übernimmt die [Kamerapositionen](punktwolke.js) bei 15 m Abstand zwischen Helm und Drohne. Die Blickrichtung ist $+Y$, die Höhe wächst mit $Z$. Bildkoordinaten zählen vom Hauptpunkt nach rechts und unten. Im entzerrten Mastbild liegt die Mitte des Ausschnitts bei $u=-600$ px. Alle Längen sind in Metern, die Brennweite ist $f=600$ Pixel. Die Probe bleibt beim Drehen und Verstellen der großen Punktwolke unverändert.
 
 | Blick | Kamera $(X_i,Y_i,Z_i)$ | Eingabe $(u_i,v_i)$ in px |
 | --- | --- | --- |
 | Helm | $(-7,-12,1.7)$ | $(350,-270)$ |
 | Drohne | $(5,-12,10.7)$ | $(-250,180)$ |
-| LF-Mast | $(9,-12,6.2)$ | $(-450,-45)$ |
+| LF-Mast | $(20,-12,6.2)$ | $(-1000,-45)$ |
 
 Für $P=(X,Y,Z)$ ist die gemeinsame Tiefe $T=Y+12>0$. Mit $c_i=(X_i,Z_i)$, $q_i=(-u_i,v_i)$, $p=(X,Z)$ und $s=f/T$ gilt
 
@@ -30,7 +30,7 @@ s=\frac{\sum_i(c_i-\bar c)^\top(q_i-\bar q)}{A},\quad
 p=\bar c-\bar q/s,\qquad Y=f/s-12.
 $$
 
-Mit $A>0$ ist die zweite Ableitung $2A$ positiv. Bei $A=0$ fehlt eine Basis, bei $s\leq0$ eine endliche positive Tiefe. Im Ausgangsfall gilt $A=537.5/3$, $s=50$ px/m, $T=12$ m und $P=(0,0,7.10)$ m. Die Sollhöhe stammt aus dem vorgegebenen Gebäudemodell. Sie geht nicht als Eingabe in die Ausgleichsrechnung ein. Eine andere Kameradrehung oder unterschiedliche Tiefen der Kamerastandorte erfordern ein allgemeineres Projektionsmodell.
+Mit $A>0$ ist die zweite Ableitung $2A$ positiv. Bei $A=0$ fehlt eine Basis, bei $s\leq0$ eine endliche positive Tiefe. Im Ausgangsfall gilt $A=406.5$, $s=50$ px/m, $T=12$ m und $P=(0,0,7.10)$ m. Die Sollhöhe stammt aus dem vorgegebenen Gebäudemodell. Sie geht nicht als Eingabe in die Ausgleichsrechnung ein. Eine andere Kameradrehung oder unterschiedliche Tiefen der Kamerastandorte erfordern ein allgemeineres Projektionsmodell.
 
 ## 2. Welche Tiefen sind bei einem Pixel Toleranz möglich?
 
@@ -46,10 +46,10 @@ $$
 T\in[f/s_{\max}, f/s_{\min}].
 $$
 
-Hier liefert der horizontale Abstand von 16 m zwischen Helm und Mast die engsten Grenzen. Die anderen Bedingungen lassen beide Endpunkte zu.
+Hier liefert der horizontale Abstand von 27 m zwischen Helm und Mast die engsten Grenzen. Die anderen Bedingungen lassen beide Endpunkte zu.
 
 $$
-s\in[798/16,802/16],\qquad T\in[9600/802,9600/798]\ \mathrm{m}\approx[11.970,12.030]\ \mathrm{m}.
+s\in[1348/27,1352/27],\qquad T\in[16200/1352,16200/1348]\ \mathrm{m}\approx[11.982,12.018]\ \mathrm{m}.
 $$
 
 Das ist eine bedingte geometrische Menge. Sie enthält keine Wahrscheinlichkeit und berücksichtigt keine Kamerafehler. Die [Störprobe im Hauptmodell](PROJEKTION.md) variiert stattdessen einen einzigen effektiven Versatz. Beim Vergleich von Intervallgrenzen fängt der Code Rundungsdifferenzen bis zum 16-Fachen der relativen Maschinengenauigkeit ab.

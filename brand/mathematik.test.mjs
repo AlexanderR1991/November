@@ -11,7 +11,7 @@ const nah=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} ≠ ${b}`);
 test('P · unabhängige Kontrollwerte für drei synthetische Bildpunkte',()=>{
   const {fit,rms,bilder}=rechnen('ideal');
   nah(fit.tiefe,12);nah(fit.ort[0],0);nah(fit.ort[1],0);nah(fit.ort[2],7.1);nah(rms,0);
-  for(const [i,[u,v]] of [[350,-270],[-250,180],[-450,-45]].entries()){
+  for(const [i,[u,v]] of [[350,-270],[-250,180],[-1000,-45]].entries()){
     nah(bilder[i].u,u);nah(bilder[i].v,v);
   }
 });
@@ -19,7 +19,7 @@ test('P · unabhängige Kontrollwerte für drei synthetische Bildpunkte',()=>{
 test('±1 px pro Koordinate · größte horizontale Basis begrenzt beide Enden',()=>{
   const daten=bildpunkte('ideal'),b=tiefenbereich(daten);
   assert.equal(b.status,'passend');
-  nah(b.min,600*16/802);nah(b.max,600*16/798);
+  nah(b.min,600*27/1352);nah(b.max,600*27/1348);
   // Die zulässigen Achsenabschnitte müssen an beiden Grenzen existieren.
   for(const t of [b.min,b.max])for(const achse of [0,2]){
     const werte=daten.map(([c,u,v])=>600*c[achse]/t-(achse===0?-u:v));

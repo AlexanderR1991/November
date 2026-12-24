@@ -130,7 +130,7 @@ function modellwolke(){
   for(const x of [-8.08,8.91])kasten(x,-2.91,-.14,.16,13.5,.14,166);
   for(let x=-13;x<14;x+=2.6)draht([x,-8.9,-.08],[x,-12.1,-.08],145,.6);
   for(let x of [-4.7,-2.64,4.2,6.3])kasten(x,-2.33,0,.115,.115,.85,188,11,490);
-  for(const [x,y,h] of [[-10.44,6.8,7.3],[11.3,3.8,6.3],[9.85,9.2,5.8],[-11.3,-1.9,4.2]]){
+  for(const [x,y,h] of [[-10.44,6.8,7.3],[12.6,6.7,6.3],[9.85,9.2,5.8],[-11.3,-1.9,4.2]]){
     kasten(x,y,-.1,.19,.19,h*.8,97,9);
     for(let i=0;i<17;i++){
       const a=r()*Math.PI*2,l=.5+1.45*r(),z=h-r()*2.9;
@@ -221,10 +221,12 @@ function scanPuffer(wolke,w,h,farbe=wolke.farbe){
   return {ebene,render,treffen};
 }
 
-// Alle drei entzerrten Kameras blicken parallel nach +Y. Der Regler b bewegt
-// nur die Drohne. Die Linse des Löschfahrzeugs bleibt 6,2 m über dem Hof.
+// Alle drei entzerrten Kameras blicken parallel nach +Y. Beim LF liegt
+// der Bildausschnitt links vom Hauptpunkt. Die Koordinaten von P für den
+// Tiefenfit bleiben auf den Hauptpunkt bezogen.
+const mastKamera={ort:[20,-12,6.2],mitteU:-600,bildP:[-1000,-45]};
 function aufnahmeorte(b){
-  return {helm:[-7,-12,1.7],drohne:[-7+.8*b,-12,1.7+.6*b],lf:[9,-12,6.2]};
+  return {helm:[-7,-12,1.7],drohne:[-7+.8*b,-12,1.7+.6*b],lf:mastKamera.ort};
 }
 
 // Für C=(X,Z) und q=(-u,v) gilt q=(f/Tiefe)·(C-P_XZ).
@@ -254,26 +256,26 @@ function tiefenFit(blicke,f=600){
 
 function triangulation(b,mitHelm,mitDrohne,mitLF){
   const {helm,drohne,lf}=aufnahmeorte(b), blicke=[];
-  // Synthetische Bildpunkte von P relativ zur Bildmitte, nicht aus den Fotos.
+  // Synthetische Bildpunkte von P relativ zum Hauptpunkt, nicht aus den Fotos.
   if(mitHelm)blicke.push([helm,350,-270]);
   if(mitDrohne&&b>0)blicke.push([drohne,350-40*b,-270+30*b]);
-  if(mitLF)blicke.push([lf,-450,-45]);
+  if(mitLF)blicke.push([lf,...mastKamera.bildP]);
   return tiefenFit(blicke);
 }
 
 // Sichtprüfung aus den Aufnahmeorten, unabhängig von der Mausansicht.
 // Pro 4 × 4 Bildpixel speichert der Tiefenpuffer den vordersten Rücklauf.
 // Die geschlossene Gebäudehülle verhindert Durchblicke zwischen Abtastpunkten.
-function kamerasicht(wolke,cx,cz){
+function kamerasicht(wolke,cx,cz,mitteU=0){
   // Jedes entzerrte Bildfeld umfasst in der Ausgangslage alle drei Fenster.
-  const {xyz,n}=wolke,w=328,h=198,f=150;
+  const {xyz,n}=wolke,w=328,h=198,f=150,u0=w/2-mitteU/4;
   const wand=cx< -6?-6:cx>7.4?7.4:null;
   const zbild=new Float32Array(w*h).fill(Infinity);
   const bildort=new Int32Array(n).fill(-1), sichtbar=new Uint8Array(n);
   for(let i=0;i<n;i++){
     const j=3*i,x=xyz[j],y=xyz[j+1],z=xyz[j+2],d=y+12;
     if(d<=.12)continue;
-    const u=w/2+f*(x-cx)/d,v=h/2+f*(cz-z)/d;
+    const u=u0+f*(x-cx)/d,v=h/2+f*(cz-z)/d;
     if(u<0||u>=w||v<0||v>=h)continue;
     if(y>.23){
       // Schnitt mit der vorderen Gebäudekante einschließlich Attika.
@@ -308,8 +310,8 @@ function kamerasicht(wolke,cx,cz){
 // synthetische Bestandsmodell. Ein Dreh am Modell erzeugt keine neue Messung.
 function belichtung(wolke){
   const {n,farbe}=wolke,orte=aufnahmeorte(0);
-  const sicht=([x,,z])=>kamerasicht(wolke,x,z);
-  const helm=sicht(orte.helm),lf=sicht(orte.lf);
+  const sicht=([x,,z],mitteU)=>kamerasicht(wolke,x,z,mitteU);
+  const helm=sicht(orte.helm),lf=sicht(orte.lf,mastKamera.mitteU);
   const rgb=new Uint32Array(n);
   let drohne,zuletzt;
   function mischen(b,mitHelm,mitDrohne,mitLF=false){
