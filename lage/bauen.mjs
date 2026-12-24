@@ -135,7 +135,7 @@ ${mil?'':read('linien.js')}
 ${read('avatar.js')}
 ${mil?'':read('einstieg.js')}
 ${mil?'':'const funk=t('+JSON.stringify(hoerproben('de'))+','+JSON.stringify(hoerproben('en'))+');'}
-${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('stadt.js')+'\n'+read('sichtfeld.js')+'\n'+read('karte.js')+'\n'+read('spuren.js')+'\n'+read('ansicht.js')+'\n'+read('stimme.js')+'\n'+read('../brand/raster.js')+'\n'+read('../brand/punktwolke.js')+'\n'+read('../brand/projektion.js')+'\n'+read('../brand/miniaturen.js')+'\n'+read('../brand/raum.js')+'\n'+read('../brand/szene.js')}
+${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('stadt.js')+'\n'+read('sichtfeld.js')+'\n'+read('karte.js')+'\n'+read('spuren.js')+'\n'+read('ansicht.js')+'\n'+read('stimme.js')+'\n'+read('../brand/raster.js')+'\n'+read('../brand/punktwolke.js')+'\n'+read('../brand/projektion.js')+'\n'+read('../brand/miniaturen.js')+'\n'+read('../brand/raum.js')+'\n'+read('../brand/szene.js')+'\n'+read('../brand/mathematik.js')+'\nzeigeFensterProbe();'}
 </script>
 <script type="text/plain" id="lizenz">${read('../schrift/inter.txt')}</script>
 </body></html>`;

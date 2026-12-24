@@ -274,6 +274,33 @@ module.exports=async function pruefeLage(p,root){
       await q('#splatting summary').press('Space');
       assert(await skizze.isHidden());
       assert.equal(await q('#punktPaar').innerText(),gemeinsam);
+      // Die Rechenprobe ist unabhängig von der frei drehbaren Hofansicht.
+      const probe=q('#mathematik');
+      await enter('#matheNachweis summary');
+      await q('#probeBedienung').waitFor({state:'visible'});
+      assert.match(await q('#matheNachweis strong').innerText(),lang==='de'?/Die Mathematik liegt vor\./:/The mathematics is in place\./);
+      const pruefeP=async(fall,hoehe,fehler,band)=>{
+        await enter('#mathematik [data-probe="'+fall+'"]');
+        assert.equal(await probe.locator('button[aria-pressed=true]').count(),1);
+        assert(await probe.locator('[data-befund="'+fall+'"]').isVisible());
+        const wert=async id=>(await q(id).innerText()).replaceAll(',','.');
+        assert.equal(await wert('#probeHoehe'),hoehe);
+        assert.equal(await wert('#probeRms'),fehler);
+        assert.equal(await wert('#probeBand'),band);
+        await fit(name+' P '+fall);
+      };
+      const offen=lang==='de'?'offen':'unknown',bereich='11.970 – 12.030 m';
+      await pruefeP('mast',offen,'4.71 px',lang==='de'?'kein Schnitt':'no overlap');
+      await pruefeP('alle','6.90 m','0.00 px',bereich);
+      await pruefeP('helm',offen,'—',offen);
+      await pruefeP('ideal','7.10 m','0.00 px',bereich);
+      assert(await probe.locator('canvas').evaluateAll(canvases=>canvases.length===3&&canvases.every(canvas=>{
+        const c=canvas.getContext('2d'),[r,g,b]=c.getImageData(canvas.width/2,canvas.height/2-30,1,1).data;
+        return b>180&&b>g&&g>r;
+      })));
+      await q('#matheNachweis summary').press('Space');
+      assert(await probe.isHidden());
+      assert.equal(await q('#punktPaar').innerText(),gemeinsam);
       await enter('#sichtHelm');
       assert.equal(await q('#punktPaar').innerText(),'0');
       assert.equal(await q('#eckenHoehe').innerText(),'—');
