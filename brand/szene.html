@@ -19,22 +19,44 @@
         <div class="sicht" role="img" aria-labelledby="blick zeitbild beleg sichtText">
           <!--ZEICHNUNG-->
           <canvas width="1500" height="900" id="messbild" aria-hidden="true" hidden></canvas>
+          <canvas width="1800" height="1080" id="raumKontur" aria-hidden="true"></canvas>
           <span class="messwert" aria-hidden="true">|∇I| ≥ 16</span>
           <div class="glas oben"><span id="blick">[[Visier · Innen|Visor · Inside]]</span><span id="zeitbild">00:08</span></div>
-          <div class="glas unten"><span id="beleg">[[Letzte Sichtung · vor 8 s|Last seen · 8 s ago]]</span><span>[[Simulation|Simulation]]</span></div>
+          <div class="glas unten"><span id="beleg">[[Person in Fenster 2. Stock vermutet|Possible person at window, floor 2]]</span><span>[[Simulation|Simulation]]</span></div>
+          <div class="messung" id="bKontur" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 16V3h14v13M1 17h18M3 8h14m-7 0v9"/></svg>
+            <span>[[Person in Fenster 2. Stock vermutet|Possible person at window, floor 2]]</span>
+          </div>
         </div>
         <div id="raumModell" hidden>
           <div class="modellBild">
-            <canvas id="raumBild" width="1600" height="960" role="img" aria-labelledby="raumTitel abweichung"></canvas>
-            <div class="modellLabel">[[3D · Modellwerte|3D · Sample data]]</div>
+            <canvas id="raumBild" width="1400" height="840" tabindex="0" role="group" aria-labelledby="raumTitel" aria-describedby="scanTipp"></canvas>
+            <div class="modellLabel">[[Simulation|Simulation]] · <span id="punktAnzahl"></span></div>
             <div id="tiefenFormel"></div>
           </div>
-          <div class="flug">
+          <div class="scanTasten">
+            <button type="button" data-kamera="gesamt">[[Übersicht|Overview]]</button>
+            <button type="button" data-kamera="fenster">[[Fassade|Façade]]</button>
+            <button type="button" data-kamera="dach">[[Dach|Roof]]</button>
+            <button type="button" id="massStart" aria-pressed="false">[[Messen|Measure]]</button>
+            <button type="button" data-kamera="minus"><span class="sr">[[Verkleinern|Zoom out]]</span>−</button>
+            <button type="button" data-kamera="plus"><span class="sr">[[Vergrößern|Zoom in]]</span>+</button>
+          </div>
+          <div id="messText" role="status" hidden></div>
+          <div class="flug" id="flugBrand">
             <label for="abstandBrand">[[Drohne verschieben|Move drone]]</label>
             <input id="abstandBrand" type="range" min="0" max="16" step="0.5" value="15" aria-describedby="flugInfo">
             <output id="basisWert" for="abstandBrand"></output>
           </div>
           <p id="flugInfo" class="sr">[[Abstand zwischen Helmkamera und Drohne in Metern. Mit der Pos1-Taste bringst du beide Kameras an denselben Ort.|Distance between the helmet camera and the drone in metres. Press Home to place both cameras at the same point.]]</p>
+        </div>
+        <div class="psaZeile" hidden>
+          <button type="button" id="psaSchalter" role="switch" aria-checked="true" aria-controls="raumKontur bKontur">
+            <span class="kipper" aria-hidden="true"></span>
+            [[PSA · Raumhinweis|PPE · Room overlay]]
+            <span id="psaStand" aria-hidden="true"></span>
+          </button>
+          <span id="psaQuelle"></span>
         </div>
         <div class="filmtasten" role="group" aria-labelledby="brandTitel" hidden>
           <button type="button" class="abspielen" id="ablaufBrand" aria-label="Abspielen">{{play}}</button>
@@ -69,25 +91,40 @@
           <span>[[3D-Modell öffnen|Open 3D model]] {{gross}}</span>
         </button>
         <div id="raumText" hidden>
-          <div class="sprechrolle">[[Triangulation · Rechenbeispiel|Triangulation · Worked example]]</div>
-          <h3 id="raumTitel">[[Wie hoch liegt das Fenster?|How high is the window?]]</h3>
-          <p>[[Die Hand verschwindet im Rauch. Punkt P an der unteren linken Fensterecke bleibt sichtbar. Zwei Blickrichtungen reichen im Modell, um ihn im Raum zu verorten.|Smoke hides the hand. Point P at the bottom left of the window stays visible. In this model, two views let us locate it in space.]]</p>
+          <div class="sprechrolle">[[Punktwolke · Rechenbeispiel|Point cloud · Worked example]]</div>
+          <h3 id="raumTitel">[[Vom Hof bis zum Fenster|From courtyard to window]]</h3>
+          <p id="scanTipp">[[Zieh am Gebäude, um es zu drehen. Mit zwei Fingern oder + und − zoomst du. Wähle „Messen“ und tippe auf zwei Stellen der Fassade.|Drag to rotate. Pinch or use + and − to zoom. Select “Measure” and tap two points on the façade.]]</p>
+          <div id="stereoText">
+          <p>[[P markiert die linke untere Fensterecke. Die Drohne ergänzt die Sicht aus dem Hof. Wie viel ändert ein einzelner Pixel an der berechneten Tiefe?|P is the lower left corner of the window. The drone adds a second view. How much does one pixel change the calculated depth?]]</p>
           <dl class="raumDaten">
             <div><dt>[[Versatz d|Disparity d]]</dt><dd id="versatz"></dd></div>
             <div><dt>[[Tiefe Z|Depth Z]]</dt><dd id="fensterTiefe"></dd></div>
             <div><dt>[[Höhe|Height]]</dt><dd id="eckenHoehe"></dd></div>
           </dl>
           <p id="abweichung" aria-live="polite"></p>
+          </div>
+          <div id="abmessung" hidden>
+            <dl class="raumDaten" aria-live="polite">
+              <div><dt>[[Strecke|Distance]]</dt><dd id="streckeWert">—</dd></div>
+              <div><dt>[[Horizontal|Horizontal]]</dt><dd id="horizontalWert">—</dd></div>
+              <div><dt>[[Höhendifferenz|Height change]]</dt><dd id="deltaHoehe">—</dd></div>
+            </dl>
+            <p>[[Wie breit ist das Fenster? Wie weit liegt die Brüstung über dem Hof? Die Messung verbindet zwei Modellpunkte im Raum. Eine freie Zufahrt lässt sich daraus allein nicht ableiten.|How wide is the window? How far above the courtyard is its sill? The measurement connects two points in the model. It cannot establish whether an access route is clear.]]</p>
+            <p class="scanKlein">[[Pfeiltasten bewegen die Messmarke. Eingabe setzt einen Punkt. „Messen“ beendet den Modus.|Use the arrow keys to move the marker. Enter places a point. Press “Measure” again to finish.]]</p>
+          </div>
           <button type="button" id="raumEnde" class="minor">[[Zurück zum Bild|Back to image]] {{pfeil}}</button>
         </div>
         <div aria-live="polite" aria-atomic="true" id="brandsatz">
-          <div class="sprechrolle" id="sprechrolle">[[November · Hinweis im Visier|November · Visor cue]]</div>
-          <blockquote id="brandwort">@zitat:visier@</blockquote>
-          <p id="sichtText">[[Helmkamera und Drohne sehen dieselbe Fensterecke. Im Plan passt sie zu Fenster B. Die Einsatzleitung hat das Hofbild freigegeben. Wer jetzt noch dort ist, kann ich dir nicht sagen.|The helmet camera and drone see the same corner. It matches window B on the plan. Command has shared the courtyard image. I can’t tell who’s still there.]]</p>
+          <div class="sprechrolle" id="sprechrolle">[[November · Letzte Sichtung|November · Last sighting]]</div>
+          <h3 id="kurzmeldung">[[Person in Fenster <span class="stockwerk">2. Stock</span> vermutet|Possible person at window, floor 2]]</h3>
+          <p id="sichtText">[[Im Hofbild war vor acht Sekunden eine Hand zu sehen. Die Linien zeigen, wo das Zimmer liegen könnte. Die Figur markiert die frühere Sichtung. Wo die Person jetzt ist, bleibt offen.|A hand appeared in the courtyard image eight seconds ago. The lines show where the room might be. The figure marks the earlier sighting. The person’s current location is unknown.]]</p>
         </div>
         <div class="tonzeile">
           <button type="button" id="brandTon" class="minor" hidden>{{ton}} [[Anhören|Listen]]</button>
           <label class="tonwahl" hidden>[[Stimme|Voice]] <select></select></label>
+          <details id="wortlaut"><summary>[[Wortlaut|Transcript]]</summary>
+            <blockquote id="brandwort">@zitat:visier@</blockquote>
+          </details>
           <span id="brandTonInfo" role="status"></span>
         </div>
         <div class="bprobe" hidden>
@@ -103,7 +140,33 @@
       </div>
     </dialog>
     <div class="bildlegende">
-      <p>[[Simulation mit KI-Bildern und Novembers synthetischer Stimme. Der Browser berechnet die Bildkanten. Das 3D-Modell nutzt Beispieldaten. Handerkennung und Planabgleich sind simuliert.|Simulation with AI-generated images and November’s synthetic voice. The browser computes image edges and 3D geometry with sample values. Hand detection and plan matching are scripted.]]</p>
+      <p>[[Simulation mit KI-Bildern und Novembers synthetischer Stimme. Der Browser berechnet die Bildkanten. Das 3D-Modell nutzt Beispieldaten. Handerkennung, Planabgleich und der Schalter an der persönlichen Schutzausrüstung (PSA) sind simuliert.|Simulation with AI-generated images and November’s synthetic voice. The browser computes image edges and 3D geometry with sample values. Hand detection, plan matching and the switch on the personal protective equipment (PPE) are simulated.]]</p>
+      <details id="projektion">
+        <summary>[[Wie sitzt der Raum im Visier?|How does the room line up in the visor?]]</summary>
+        <div class="perspektive">
+          <div id="projektionsWerkzeug" hidden>
+            <canvas width="1400" height="840" id="planProjektion" role="img" aria-labelledby="fluchtInfo fluchtWerte"></canvas>
+            <div class="flug">
+              <label for="kopfWinkel">[[Blickrichtung|Viewing angle]]</label>
+              <input type="range" min="14" max="38" value="25" step="1" id="kopfWinkel">
+              <output for="kopfWinkel" id="winkelWert">25°</output>
+            </div>
+            <div class="bezugTest">
+              <output id="fluchtWerte" for="kopfWinkel bezugFehlt"></output>
+              <label><input id="bezugFehlt" type="checkbox"> [[Ortung fällt aus|Tracking lost]]</label>
+            </div>
+          </div>
+          <div>
+            <div class="sprechrolle">[[Perspektive · Modellversuch|Perspective · Simulation]]</div>
+            <h3>[[Zwei Fluchtpunkte, ein Raum|Two vanishing points, one room]]</h3>
+            <p id="fluchtInfo">[[Dreh den Blick nach rechts. Die grauen Flurkanten laufen auf V₁ zu. Die Querlinien des blauen Planraums treffen sich bei V₂ außerhalb des Bildes. Das orange Fenster bleibt an seiner Stelle im Raum.|Look to the right. The grey corridor edges converge at V₁. The crosswise edges of the blue room converge at V₂ off screen. The orange window stays fixed in the room.]]</p>
+            <p class="gleichung">u = 500 + 520 · X / Z<br>v = 300 + 520 · Y / Z</p>
+            <p>[[X und Y sind die Abstände nach rechts und unten aus Sicht des Auges, Z ist die Tiefe. Die Skizze nutzt einen fiktiven Plan. Aus einer Aufnahme der Fassade allein lässt sich der Raum dahinter nicht rekonstruieren.|X and Y are offsets to the right and down as seen by the eye. Z is depth. This sketch uses a fictional plan. A façade image alone cannot reconstruct the room behind it.]]</p>
+            <p>[[Schon 2° Winkelfehler verschieben die Zuordnung in zehn Metern Entfernung um rund 35 cm. Fällt die Ortung aus, verschwinden der Plan hier und der Raumhinweis oben im Visier.|An angular error of 2° shifts the projection by about 35 cm at ten metres. If tracking fails, the plan here and the room overlay in the visor above disappear.]]</p>
+            <a class="rechenweg" href="https://github.com/AlexanderR1991/November/blob/main/brand/PROJEKTION.md" rel="noreferrer">[[Rechenweg im Repo|Projection math on GitHub]] ↗</a>
+          </div>
+        </div>
+      </details>
       <details id="brandTechnik">
         <summary>[[Wie wird aus zwei Bildern ein Hinweis fürs Visier?|How do two images become a visor cue?]]</summary>
         <div class="erklaert">
@@ -122,7 +185,17 @@
             <p class="gleichung">Δt = 00:08 − 00:00 = 8 s</p>
           </div>
         </div>
-        <p class="quellenBrand">[[Wie schnell geht das? Auf einer Grafikkarte kann eine KI viele Bildbereiche parallel auswerten. Im Labortest von Zhao und seinem Team verarbeitete der Objektdetektor RT-DETR-R50 auf einer T4 108 Bilder pro Sekunde. Die Millisekunden im Visier messen hier nur die Kantenberechnung für 250 × 150 Pixel im Browser. Bilderkennung, Funk und Freigabe sind darin nicht enthalten.|How fast can this be? A GPU can process many image regions in parallel. In a lab benchmark by Zhao and colleagues, the RT-DETR-R50 object detector processed 108 frames per second on a T4 GPU. The visor times only edge computation on 250 × 150 pixels in this browser. That excludes recognition, radio transmission and approval.]]</p>
+        <div class="praxisBrand">
+          <div><h4>[[Vor dem Einsatz|Before the incident]]</h4>
+            <p>[[Für ein Gerichtsgebäude in Oklahoma dokumentiert DJI zwölf Fassadenflüge und zwei Kartierungsflüge. Überlappende Aufnahmen liefern die Grundlage für ein 3D-Modell. So ließen sich Fensterhöhen und Abstände schon vor einem Alarm erfassen.|DJI describes twelve façade flights and two mapping flights for an Oklahoma courthouse. Overlapping images form the basis for a 3D model. Window heights and distances could be measured before an alarm.]]</p>
+            <a class="rechenweg" href="https://enterprise-insights.dji.com/blog/creating-digital-twins-with-dji-enterprise-drones" rel="noreferrer">DJI Enterprise · Oklahoma ↗</a>
+          </div>
+          <div><h4>[[Während und nach dem Brand|During and after the fire]]</h4>
+            <p>[[Beim Fabrikbrand in Racha Thewa 2021 sah die Einsatzleitung laut DJI Wärmebilder der Drohne. Erst danach entstand das 3D-Modell für die Untersuchung. In unserer Simulation liegt das Gebäude als Modell vor. Die neue Sichtung ergänzt es mit Ort und Uhrzeit.|DJI reports that command saw drone thermal imagery during the 2021 fire in Racha Thewa. The 3D model was built afterwards for investigation. In our simulation a building model already exists. The new sighting adds a location and time.]]</p>
+            <a class="rechenweg" href="https://enterprise-insights.dji.com/user-stories/drone-firefighting-thailand-chemical-factory-fire" rel="noreferrer">DJI Enterprise · Thailand ↗</a>
+          </div>
+        </div>
+        <p class="quellenBrand">[[Wie schnell geht das? Auf einer Grafikkarte kann eine KI viele Bildbereiche parallel auswerten. Im Labortest von Zhao und seinem Team verarbeitete der Objektdetektor RT-DETR-R50 auf einer T4 108 Bilder pro Sekunde. Die Millisekunden im Pixelraster messen hier nur die Kantenberechnung für 250 × 150 Pixel im Browser. Bilderkennung, Funk und Freigabe sind darin nicht enthalten.|How fast can this be? A GPU can process many image regions in parallel. In a lab benchmark by Zhao and colleagues, the RT-DETR-R50 object detector processed 108 frames per second on a T4 GPU. The pixel grid times only edge computation on 250 × 150 pixels in this browser. That excludes recognition, radio transmission and approval.]]</p>
         <p class="quellenBrand"><a href="https://arxiv.org/abs/2304.08069" rel="noreferrer">Zhao et al. · RT-DETR ↗</a> · <a href="https://docs.opencv.org/4.x/dd/d53/tutorial_py_depthmap.html" rel="noreferrer">[[OpenCV · Stereogeometrie|OpenCV · Stereo geometry]] ↗</a> · <a href="https://colmap.github.io/tutorial.html" rel="noreferrer">[[COLMAP · Bildabgleich|COLMAP · Feature matching]] ↗</a> · <a href="https://www.nist.gov/ctl/pscr/challenges-testing-indoor-localization-systems" rel="noreferrer">[[NIST · Innenraumortung|NIST · Indoor positioning]] ↗</a></p>
       </details>
     </div>

@@ -126,13 +126,51 @@ module.exports=async function pruefeLage(p,root){
         assert.equal(await q('#brand [aria-pressed=true][data-akt]').getAttribute('data-akt'),String(i));
         assert.deepEqual(await q('#brand [data-szene]').evaluateAll(els=>els.filter(e=>getComputedStyle(e).display!=='none').map(e=>e.dataset.szene)),[scene]);
         assert.equal(await outline.isVisible(),i===2);
+        assert.equal(await q('#raumKontur').isVisible(),i===2);
         await fit(name+' Brand '+i);
       };
       assert.equal(await q('#brandTitel').innerText(),lang==='de'?'Wir erweitern die Sinne des Menschen.':'We extend the human senses.');
       await frame(2,'08','flur');
       assert(await q('#raumStart').isVisible());
+      assert(await q('#messbild').isHidden());
+      assert(await q('#bKontur').evaluate(m=>{
+        const hud=m.getBoundingClientRect(),bild=m.closest('.sicht').getBoundingClientRect();
+        return hud.top>bild.top+bild.height*.80 && hud.right<=bild.right;
+      }));
+      assert.equal((await outline.innerText()).trim(),lang==='de'?'Person in Fenster 2. Stock vermutet':'Possible person at window, floor 2');
+      assert(await q('.sicht .messwert').isHidden());
+      assert.equal(await q('#kurzmeldung').innerText(),(await outline.innerText()).trim());
+      assert(await q('#brandwort').isHidden());
+      await enter('#wortlaut summary');
+      assert(await q('#brandwort').isVisible());
+      await enter('#wortlaut summary');
+      const linien=q('#raumKontur'),psa=q('#psaSchalter');
+      assert(await linien.isVisible());
+      assert(await linien.evaluate(f=>{
+        const rgba=f.getContext('2d').getImageData(0,0,f.width,f.height).data;
+        let n=0;
+        for(let i=3;i<rgba.length;i+=4)if(rgba[i]>8){
+          const x=(i>>2)%f.width/f.width;
+          if(x<.35||x>.677)return false;
+          n++;
+        }
+        return n>2500&&n<f.width*f.height*.05;
+      }));
+      await psa.press('Space');
+      assert.equal(await psa.getAttribute('aria-checked'),'false');
+      assert(await linien.isHidden()&&await outline.isHidden());
+      await enter('[data-akt="3"]');await enter('[data-akt="2"]');
+      assert(await linien.isHidden()&&await outline.isHidden());
+      await enter('#psaSchalter');
+      assert(await linien.isVisible()&&await outline.isVisible());
+      await enter('#projektion summary');
+      await q('#bezugFehlt').press('Space');
+      assert(await linien.isHidden()&&await outline.isHidden());
+      await q('#bezugFehlt').press('Space');
+      assert(await linien.isVisible()&&await outline.isVisible());
+      await enter('#projektion summary');
       await enter('#raumStart');
-      await p.waitForSelector('#abstandBrand:focus');
+      await p.waitForSelector('#raumBild:focus');
       assert(await q('#raumBild').isVisible());
       assert(await q('#messbild').isHidden());
       assert.equal(await q('#versatz').innerText(),'750 px');
@@ -143,6 +181,18 @@ module.exports=async function pruefeLage(p,root){
       await q('#abstandBrand').press('ArrowRight');
       assert.match(await q('#abweichung').innerText(),/ 50 cm/);
       await fit(name+' 3D');
+      await enter('[data-kamera="dach"]');
+      await enter('#massStart');
+      await q('#raumBild').press('Enter');
+      await q('#raumBild').press('ArrowRight');
+      await q('#raumBild').press('ArrowRight');
+      await q('#raumBild').press('Enter');
+      const dist=await q('#streckeWert').innerText();
+      assert.match(dist,/\d[.,]\d m/);
+      await enter('[data-kamera="fenster"]');
+      assert.equal(await q('#streckeWert').innerText(),dist);
+      await enter('#massStart');
+      await enter('[data-kamera="gesamt"]');
       await enter('#raumEnde');
       await frame(2,'08','flur');
       // Bereits im Moment der Fokusrückgabe muss das aktive Bild wieder auf der Seite sein.
@@ -169,7 +219,9 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await q('#bildGross').getAttribute('data-zu-frueh'),null);
       await frame(2,'08','flur');
       assert.equal(await q('#zweiBrand').innerText(),lang==='de'?'Empfangen':'Received');
+      await enter('#wortlaut summary');
       assert.match(await q('#brandwort').innerText(),lang==='de'?/acht Sekunden/:/eight seconds/);
+      await enter('#wortlaut summary');
       await enter('#gegenprobeBrand');
       assert(await outline.isHidden());
       assert.match(await q('#sichtText').innerText(),/214/);
@@ -223,6 +275,16 @@ module.exports=async function pruefeLage(p,root){
       await enter('#zumHof');
       await frame(0,'00','hof');
       await enter('[data-akt="2"]');
+      await enter('#projektion summary');
+      assert(await q('#planProjektion').isVisible());
+      assert.match(await q('#fluchtWerte').innerText(),/258 px.*1615 px/);
+      await q('#kopfWinkel').press('End');
+      assert.equal(await q('#winkelWert').innerText(),'38°');
+      await q('#bezugFehlt').press('Space');
+      assert.doesNotMatch(await q('#fluchtWerte').innerText(),/px/);
+      await fit(name+' Projektion');
+      await q('#bezugFehlt').press('Space');
+      await enter('#projektion summary');
       await enter('#brandTechnik summary');
       assert.equal(await q('#brandTechnik h3:visible').count(),3);
       await fit(name+' Technik');
@@ -432,6 +494,8 @@ module.exports=async function pruefeLage(p,root){
       for(const [i,id] of [[1,'drohne'],[2,'visier'],[3,'korrektur']]){
         await enter(audio.locator('[data-akt="'+i+'"]'));
         assert.match(await audio.locator('#sprechrolle').innerText(),/November/i);
+        if(id==='visier')await enter(audio.locator('#wortlaut summary'));
+        assert(await audio.locator('#brandwort').isVisible());
         await recording(visor,audio.locator('#brandwort'),id);
       }
       assert.equal(await audio.evaluate(()=>window.ended),9);
@@ -470,6 +534,7 @@ module.exports=async function pruefeLage(p,root){
         await all(story.locator('button'),story.locator('blockquote'),preferred,lang);
       }
       await visor.scrollIntoViewIfNeeded();
+      await enter(audio.locator('#wortlaut summary'));
       await all(visor,audio.locator('#brandwort'),preferred,lang);
       await enter(visor);
       await finish();

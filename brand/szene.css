@@ -22,7 +22,7 @@
 .sicht{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:5/3;container-type:inline-size}
 .sicht>svg{display:block;width:100%;height:100%}
 .glas{position:absolute;inset-inline:4%;display:flex;align-items:center;justify-content:space-between;font:500 clamp(10px,1.55cqw,17px)/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase;text-shadow:0 1px 5px #000}
-#messbild[hidden]+.messwert{display:none}
+#messbild[hidden]~.messwert{display:none}
 .messwert{position:absolute;top:calc(6% + max(19px,2.65cqw));left:4%;font:500 clamp(10px,1.66cqw,17px)/1.4 var(--mono);letter-spacing:.03em;color:#bcf1ff;background:#061118ba;padding:2px 6px;pointer-events:none}
 [data-ansicht="raster"] .glas span{background:#071115c9;padding:2px 6px}
 .glas.oben{top:5.7%}.glas.unten{bottom:5.5%}
@@ -56,7 +56,7 @@
   .filmtasten button[data-akt="0"]{font-size:clamp(10px,2.7vw,14px)}
 }
 .sprechrolle{color:var(--accent);font:500 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
-.brandtext blockquote{margin:.5em 0;font-size:clamp(23px,2.05vw,38px);letter-spacing:-.036em;line-height:1.2;text-wrap:pretty}
+.brandtext :is(blockquote,#kurzmeldung){margin:.5em 0;font-size:clamp(23px,2.05vw,38px);letter-spacing:-.036em;line-height:1.2;text-wrap:pretty}
 .brandtext p{font-size:clamp(15px,1.15vw,19px);line-height:1.58}
 .tonzeile,.bprobe{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
 .tonzeile{font-size:13px;color:var(--muted);margin:10px 0}
@@ -65,19 +65,19 @@
 .bprobe .minor,.tonzeile .minor{font-size:14px;min-height:40px;gap:8px}
 .bildlegende{margin-top:19px}
 .bildlegende>p,.quellenBrand{font-size:13px}
-#brandTechnik{margin-top:18px;border-top:1px solid var(--line)}
-#brandTechnik summary{list-style:none;padding:20px 0 0;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--fg);font-size:clamp(17px,1.4vw,22px);letter-spacing:-.035em}
-#brandTechnik summary::-webkit-details-marker{display:none}
-#brandTechnik summary:hover,.quellenBrand a:hover{color:var(--accent)}
-#brandTechnik summary:after{content:'+';font:22px var(--mono)}
-#brandTechnik[open] summary:after{content:'−'}
+:is(#brandTechnik,#projektion){margin-top:18px;border-top:1px solid var(--line)}
+:is(#brandTechnik,#projektion) summary{list-style:none;padding:20px 0 0;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--fg);font-size:clamp(17px,1.4vw,22px);letter-spacing:-.035em}
+:is(#brandTechnik,#projektion) summary::-webkit-details-marker{display:none}
+:is(#brandTechnik,#projektion) summary:hover,.quellenBrand a:hover{color:var(--accent)}
+:is(#brandTechnik,#projektion) summary:after{content:'+';font:22px var(--mono)}
+:is(#brandTechnik,#projektion)[open] summary:after{content:'−'}
 .erklaert{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;margin:32px 0}
 .erklaert h3{margin-bottom:10px;font-size:19px}
 .erklaert p{font-size:15px}
 .quellenBrand{max-width:95ch}.quellenBrand a{text-decoration:underline;text-underline-offset:3px}
 .brandfall [data-szene]{display:none}
 [data-bild="0"] [data-szene="hof"],[data-bild="1"] [data-szene="dach"],[data-bild="2"] [data-szene="flur"],[data-bild="3"] [data-szene="flur"]{display:inline}
-.brandfall:not([data-bild="2"]) #bKontur,[data-ansicht="original"] .messung,[data-ansicht="raster"] .messung{display:none}
+[data-ansicht="original"] .messung,[data-ansicht="raster"] .messung{display:none}
 .sicht .ecken,.sicht .bezug{fill:none;stroke:#ffd294;stroke-width:3}
 .sicht .bezug{stroke-width:1.75}
 .sicht .etikett rect{fill:#111a1ef5}
@@ -103,11 +103,11 @@
   #formelBrand{display:block}
 }
 @media(min-width:941px) and (max-width:1120px){
-  .brandtext{padding:0}.brandtext blockquote{font-size:21px}
+  .brandtext{padding:0}.brandtext :is(blockquote,#kurzmeldung){font-size:21px}
 }
 @media(max-width:940px){
   .buehne{grid-template-columns:minmax(0,1fr);gap:24px}
-  .brandtext blockquote{font-size:clamp(21px,4vw,30px)}
+  .brandtext :is(blockquote,#kurzmeldung){font-size:clamp(21px,4vw,30px)}
   .erklaert{grid-template-columns:1fr;gap:23px;margin:24px 0}
 }
 @media(max-width:520px){
@@ -140,18 +140,18 @@
 .brandtext .bprobe{margin-top:10px;padding-top:12px;gap:8px 16px}
 #zumHof{border:1px solid #829096;border-radius:0;padding-inline:12px}
 #weiterBrand .i{color:var(--accent)}
-#brandTechnik summary{padding-inline:0}
+:is(#brandTechnik,#projektion) summary{padding-inline:0}
 #visierRahmen{background:#090d0f;color:var(--fg);width:100vw;max-width:none;height:100vh;height:100dvh;
   max-height:none;margin:0;border:0;padding:0 0 24px;overscroll-behavior:contain}
 #visierRahmen::backdrop{background:#090d0f}
 html:has(#visierRahmen[open]){overflow:hidden}
 #visierRahmen .brandkopf{background:#090d0f;position:sticky;top:0;z-index:2;min-height:48px;padding-inline:clamp(14px,3vw,56px)}
-#visierRahmen .buehne{display:block;width:min(100%,max(620px,calc((100dvh - 128px)*5/3)));margin:auto}
+#visierRahmen .buehne{display:block;width:min(100%,max(620px,calc((100dvh - 170px)*5/3)));margin:auto}
 #visierRahmen .bildfolge{margin:0}
 #visierRahmen .sicht{aspect-ratio:5/3}
 #visierRahmen .brandteam,#visierRahmen .brandtext{padding:18px clamp(14px,3vw,44px) 0}
 #visierRahmen .brandtext{max-width:none}
-#visierRahmen .brandtext blockquote{font-size:clamp(22px,2.3vw,36px);margin:10px 0}
+#visierRahmen .brandtext :is(blockquote,#kurzmeldung){font-size:clamp(22px,2.3vw,36px);margin:10px 0}
 #visierRahmen .brandtext p{max-width:74ch}
 @media(max-width:520px){
   .brandkopf .minor{gap:6px;font-size:11px}
@@ -213,7 +213,7 @@ html:has(#visierRahmen[open]){overflow:hidden}
 @media(min-width:600px) and (max-width:940px){
   .brandtext:has(#raumStart:not([hidden])){display:grid;grid-template-columns:1fr 1.1fr;gap:0 23px}
   #raumStart{grid-row:1/4;align-self:start;margin:0}
-  .brandtext:has(#raumStart:not([hidden])) blockquote{font-size:22px}
+  .brandtext:has(#raumStart:not([hidden])) :is(blockquote,#kurzmeldung){font-size:22px}
 }
 @media(max-width:1120px){
   #analyseTitel{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
@@ -232,3 +232,77 @@ html:has(#visierRahmen[open]){overflow:hidden}
   #visierRahmen #raumStart{float:right;margin-left:28px}
 }
 .erklaert .gleichung+p{margin-top:13px}
+
+/* Im Innenangriff bleibt die Arbeitsfläche frei. Der Messmodus ist separat. */
+#bKontur{position:absolute;bottom:5%;right:5%;display:flex;align-items:center;gap:.55em;
+  font:550 clamp(11px,2.1cqw,23px)/1.4 var(--sans,system-ui);letter-spacing:-.01em;
+  color:#ffdaa4;text-shadow:0 1px 3px #000,0 0 8px #170f08;
+  background:linear-gradient(90deg,transparent,#100d0899 28% 86%,transparent);pointer-events:none}
+#bKontur svg{width:1.04em;height:1.04em;flex:none}
+#bKontur::after{content:'';height:1.1em;width:2px;background:#ffc27b}
+.brandfall[data-bild="2"]:not([data-ansicht]) #beleg,
+.brandfall[data-bild="2"][data-ansicht="hilfe"] #beleg{display:none}
+.brandfall:not([data-bild="2"]) :is(#bKontur,#raumKontur),
+.brandfall:is([data-ansicht="original"],[data-ansicht="raster"],[data-ansicht="raum"],[data-psa="aus"]) :is(#bKontur,#raumKontur),
+.brandfall[data-ansicht="raum"] .psaZeile{display:none}
+#raumKontur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.psaZeile{display:flex;align-items:center;justify-content:space-between;font:500 clamp(11px,1.02vw,15px)/1.4 var(--mono);
+  padding-inline:clamp(12px,1.5vw,25px);background:#101618;color:#dfe6e9;border-top:1px solid #30393c}
+#psaSchalter{min-height:44px;display:inline-flex;align-items:center;gap:.7em}
+#psaSchalter:focus-visible{outline:2px solid #ff9367;outline-offset:1px}
+#psaSchalter:hover{color:white}
+.kipper{position:relative;width:32px;height:17px;border-radius:20px;box-shadow:inset 0 0 0 1px #98a2a4}
+.kipper::before{content:'';position:absolute;top:3px;left:3px;width:11px;height:11px;background:#ccd3d5;border-radius:50%}
+[aria-checked=true] .kipper{box-shadow:inset 0 0 0 1px #fb945e;background:#ff86411c}
+[aria-checked=true] .kipper::before{left:18px;background:#ff9e74}
+#psaStand{color:#c6d0d3;text-transform:uppercase}
+[aria-checked=true] #psaStand{color:#ff9e74}
+#psaQuelle{color:#b2bfc4;text-align:right}
+@container(max-width:415px){
+  #bKontur{font-size:clamp(10px,3cqw,12px);max-width:65%;text-align:right}
+  #bKontur svg{display:none}
+}
+@media(max-width:365px){.psaZeile{font-size:10px;padding-inline:9px}#psaSchalter{gap:5px}}
+
+#raumBild{cursor:grab;touch-action:none;outline-offset:-3px}
+#raumBild:active{cursor:grabbing}
+.misst #raumBild{cursor:crosshair}
+.modellLabel,#tiefenFormel{pointer-events:none}
+#flugBrand[hidden],#messText[hidden]{display:none}
+.scanTasten{display:flex;align-items:stretch;justify-content:space-between;border-block:1px solid var(--line);padding:0 2%}
+.scanTasten button{font:500 clamp(12px,2.1cqw,16px)/1.2 var(--mono);min-height:44px;padding-inline:1.1%}
+.scanTasten button:hover,.scanTasten [aria-pressed=true],.rechenweg:hover{color:#ffac7f}
+.scanTasten [aria-pressed=true]{box-shadow:inset 0 -2px #ff8959}
+.scanTasten button:nth-last-child(-n+2){font-size:21px;min-width:38px}
+#messText{min-height:63px;background:#172125;color:#ffca9b;font:14px/1.5 var(--mono);display:flex;align-items:center;padding:8px 3%}
+#scanTipp,.brandtext .scanKlein{margin-bottom:14px;color:#c5d1d6;font-size:14px}
+.modellBild{background:#0b1114}
+#projektion{scroll-margin-top:88px}
+.perspektive,.praxisBrand{display:grid;grid-template-columns:1.34fr 1fr;gap:4%;margin-block:28px 40px;align-items:start}
+.praxisBrand{grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding-top:22px}
+.perspektive h3,.praxisBrand h4{font-size:clamp(20px,1.8vw,26px);font-weight:500;line-height:1.2;letter-spacing:-.03em;margin:10px 0 15px}
+.perspektive p,.praxisBrand p{margin:12px 0;font-size:15px;line-height:1.52}
+.perspektive .gleichung{font:16px/1.6 var(--mono)}
+.rechenweg{display:inline-block;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding-block:8px}
+#planProjektion{display:block;width:100%;height:auto}
+#projektionsWerkzeug{min-width:0;container-type:inline-size}
+.bezugTest{display:flex;flex-wrap:wrap;justify-content:space-between;padding-inline:3%;align-items:center;background:#0a1013;color:#bce6ed;font:clamp(11px,2.2cqw,14px)/1.5 var(--mono)}
+.bezugTest label,.bezugTest output{display:flex;align-items:center;min-height:42px}
+.bezugTest input{accent-color:var(--accent);width:18px;height:18px;margin-right:8px}
+@media(max-width:900px){
+ .perspektive,.praxisBrand{grid-template-columns:minmax(0,1fr);gap:22px;margin-block:22px}
+}
+@container(max-width:430px){
+ .scanTasten button{font-size:clamp(10px,3cqw,12px);padding-inline:1%}
+ .scanTasten button:nth-last-child(-n+2){min-width:30px}
+ .raumDaten dt{font-size:10px}
+}
+@media(max-width:390px){.raumDaten dt{font-size:10px}}
+
+#kurzmeldung{font-weight:500;text-wrap:balance}
+#kurzmeldung .stockwerk{white-space:nowrap}
+#wortlaut{color:#bac7cb;min-width:0}
+#wortlaut summary{cursor:pointer;line-height:40px}
+#wortlaut summary:hover{color:white}
+#wortlaut[open]{flex-basis:100%}
+#brand #wortlaut blockquote{margin:0 0 .75em;font-size:16px;line-height:1.5;letter-spacing:-.01em}
