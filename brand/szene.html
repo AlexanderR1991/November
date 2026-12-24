@@ -7,7 +7,7 @@
           <button type="button" class="minor" id="bildGross" aria-haspopup="dialog" aria-controls="visierRahmen" hidden>{{gross}} [[Großansicht|Expand]]</button>
         </div>
         <h2 id="brandTitel">[[Wir erweitern die Sinne des Menschen.|We extend the human senses.]]</h2>
-        <p class="brandvorspann">[[Du kniest vor Zimmer 214. Draußen erfasst eine Helmkamera eine Hand am Fenster. Welches Fenster gehört zu dieser Tür?|You’re kneeling outside room 214. A helmet camera in the courtyard picks up a hand at a window. Which window goes with this door?]]</p>
+        <p class="brandvorspann">[[Du kniest vor der Tür zu Zimmer 214. Draußen hat eine Helmkamera eine Hand am Fenster erfasst. Gehören Tür und Fenster zum selben Raum?|You’re kneeling at the door to room 214. Outside, a helmet camera caught sight of a hand at a window. Do the door and window belong to the same room?]]</p>
       </div>
       <figure class="helm">
         <img alt="" width="1402" height="1122" src="data:image/jpeg;base64,@helm@">
@@ -22,10 +22,10 @@
           <canvas width="1800" height="1080" id="raumKontur" aria-hidden="true"></canvas>
           <span class="messwert" aria-hidden="true">|∇I| ≥ 16</span>
           <div class="glas oben"><span id="blick">[[Visier · Innen|Visor · Inside]]</span><span id="zeitbild">00:08</span></div>
-          <div class="glas unten"><span id="beleg">[[Person in Fenster 2. Stock vermutet|Possible person at window, floor 2]]</span><span>[[Simulation|Simulation]]</span></div>
+          <div class="glas unten"><span id="beleg">[[Fenster B? · Sichtung vor 8 s|Window B? · Seen 8 s ago]]</span><span>[[Simulation|Simulation]]</span></div>
           <div class="messung" id="bKontur" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 16V3h14v13M1 17h18M3 8h14m-7 0v9"/></svg>
-            <span>[[Person in Fenster 2. Stock vermutet|Possible person at window, floor 2]]</span>
+            <span>[[Fenster B? · Sichtung vor 8 s|Window B? · Seen 8 s ago]]</span>
           </div>
         </div>
         <div id="raumModell" hidden>
@@ -64,7 +64,7 @@
           <p id="flugInfo" class="sr">[[Abstand zwischen Helmkamera und Drohne in Metern. Bei null zählt die Drohne nicht als eigener Blickwinkel. Der LF-Mast bleibt an seinem Ort.|Distance between helmet and drone in metres. At zero, the drone adds no new viewpoint. The fire engine’s mast stays in place.]]</p>
         </div>
         <div class="psaZeile" hidden>
-          <button type="button" id="psaSchalter" role="switch" aria-checked="true" aria-controls="raumKontur bKontur">
+          <button type="button" id="psaSchalter" role="switch" aria-checked="true" aria-controls="raumKontur bKontur" aria-describedby="psaQuelle">
             <span class="kipper" aria-hidden="true"></span>
             [[PSA · Raumhinweis|PPE · Room overlay]]
             <span id="psaStand" aria-hidden="true"></span>
@@ -134,9 +134,9 @@
           <button type="button" id="raumEnde" class="minor">[[Zurück zum Bild|Back to image]] {{pfeil}}</button>
         </div>
         <div aria-live="polite" aria-atomic="true" id="brandsatz">
-          <div class="sprechrolle" id="sprechrolle">[[November · Letzte Sichtung|November · Last sighting]]</div>
-          <h3 id="kurzmeldung">[[Person in Fenster <span class="stockwerk">2. Stock</span> vermutet|Possible person at window, floor 2]]</h3>
-          <p id="sichtText">[[Weiter vorn im Flur siehst du Flammen. Rauch hängt unter der Decke. Rechts hinter der Wand könnte das Fenster aus dem Hofbild liegen. Die Kontur steht für die Sichtung vor acht Sekunden. Wo die Person jetzt ist, bleibt offen.|Flames are visible farther down the hall. Smoke hangs below the ceiling. The window in the courtyard image may be behind the wall on your right. The outline marks the sighting eight seconds ago. The person’s current position is unknown.]]</p>
+          <div class="sprechrolle" id="sprechrolle">[[November · Vor acht Sekunden|November · Eight seconds ago]]</div>
+          <h3 id="kurzmeldung">[[Eine Hand am Fenster|A hand at the window]]</h3>
+          <p id="sichtText">[[Nur im Hofbild ist die Hand zu sehen. Vom Flur aus versperrt die Wand den Blick. Blau zeigt Zimmer 214 laut Plan, Gold das mögliche Fenster B. Wo die Person jetzt ist, bleibt offen.|Only the courtyard image shows the hand. The wall blocks your view from the corridor. Blue lines show room 214 on the plan. Gold marks the possible match for window B. The person’s current location is unknown.]]</p>
         </div>
         <div class="tonzeile">
           <button type="button" id="brandTon" class="minor" hidden>{{ton}} [[Anhören|Listen]]</button>
@@ -277,6 +277,7 @@
             <div class="sprechrolle">[[Perspektive · Modellversuch|Perspective · Simulation]]</div>
             <h3>[[Zwei Fluchtpunkte, ein Raum|Two vanishing points, one room]]</h3>
             <div id="fluchtInfo">
+            <p id="ausfallHinweis" hidden>[[Die Ortung fehlt. Ohne verlässliche Position und Blickrichtung lässt sich der Plan nicht ausrichten. Die Sichtung im Hofbild bleibt erhalten.|Tracking is lost. Without a reliable position and viewing direction the plan cannot be aligned. The courtyard image still records the sighting.]]</p>
             <p id="fotoHinweis" hidden>[[Verlängere die Sockelleiste bis zum Fluchtpunkt V₁ im Rauch. Auch die blauen Bodenkanten laufen auf ihn zu. Die orangefarbenen Linien quer zum Gang treffen sich weit rechts bei V₂. Die Kameraneigung ist am Bild geschätzt.|Follow the baseboard to V₁ in the smoke. The blue floor edges converge there too. The orange lines across the corridor meet far to the right at V₂. Camera tilt is estimated from the image.]]</p>
             <p id="planHinweis">[[Dreh den Blick nach rechts. Die grauen Flurkanten laufen auf V₁ zu. Die Querlinien des blauen Planraums treffen sich bei V₂ außerhalb des Bildes. Das orange Fenster bleibt an seiner Stelle im Raum.|Look to the right. The grey corridor edges converge at V₁. The crosswise edges of the blue room converge at V₂ off screen. The orange window stays fixed in the room.]]</p>
             </div>
@@ -284,6 +285,20 @@
             <p>[[X und Y sind die Abstände nach rechts und unten aus Sicht des Auges, Z ist die Tiefe. Die Skizze nutzt einen fiktiven Plan. Aus einer Aufnahme der Fassade allein lässt sich der Raum dahinter nicht rekonstruieren.|X and Y are offsets to the right and down as seen by the eye. Z is depth. This sketch uses a fictional plan. A façade image alone cannot reconstruct the room behind it.]]</p>
             <p>[[Schon 2° Winkelfehler verschieben die Zuordnung in zehn Metern Entfernung um rund 35 cm. Fällt die Ortung aus, verschwinden der Plan hier und der Raumhinweis oben im Visier.|An angular error of 2° shifts the projection by about 35 cm at ten metres. If tracking fails, the plan here and the room overlay in the visor above disappear.]]</p>
             <a class="rechenweg" href="https://github.com/AlexanderR1991/November/blob/main/brand/PROJEKTION.md" rel="noreferrer">[[Rechenweg im Repo|Projection math on GitHub]] ↗</a>
+          </div>
+        </div>
+        <div class="praxisBrand" id="helmgrenzen">
+          <div>
+            <h4>[[Was sieht der Helm im Rauch?|What can the helmet see in smoke?]]</h4>
+            <p>[[Bei klarer Sicht kann die Kamera die Türnummer erfassen. Im Rauch kann eine Wärmebildkamera bei ausreichendem Temperaturkontrast noch den Türrahmen zeigen. Helmsysteme wie C-THRU heben solche Kanten hervor. Hinter der Wand bleibt die Person auch im Wärmebild verborgen.|In clear conditions a camera can capture the door number. In smoke, a thermal camera may still reveal the door frame if there is enough temperature contrast. Helmet systems such as C-THRU highlight these edges. The wall hides the person even from a thermal camera.]]</p>
+            <a class="rechenweg" href="https://www.qwake.tech/navigator" rel="noreferrer">Qwake · C-THRU Navigator ↗</a> ·
+            <a class="rechenweg" href="https://stacks.cdc.gov/view/cdc/163391/cdc_163391_DS1.pdf#page=45" rel="noreferrer">NIOSH · [[Grenzen des Wärmebilds|Thermal imaging limits]] (PDF) ↗</a>
+          </div>
+          <div>
+            <h4>[[Woher kommen die Linien?|Where do the lines come from?]]</h4>
+            <p>[[Drohne und LF-Mast zeigen die Fensterecke von außen. Ob dahinter Zimmer 214 liegt, müsste ein aktueller Gebäudeplan klären. Damit die Linien beim Kopfdrehen an der richtigen Stelle bleiben, braucht der Helm eine laufende Ortung im Gebäude und eine auf das Auge abgestimmte Anzeige.|The drone and fire engine mast show the window corner from outside. A current floor plan would help establish whether the window belongs to room 214. To keep the lines aligned as the wearer turns, the helmet needs continuous indoor tracking and a display calibrated to the wearer’s eye.]]</p>
+            <p>[[In dieser Simulation geben wir die Kopfposition und die Blickrichtung vor. Ein Test im verrauchten Gebäude steht aus.|This simulation uses a preset head position and viewing direction. November has yet to be tested in a smoke-filled building.]]</p>
+            <a class="rechenweg" href="https://www.nist.gov/ctl/pscr/pervasive-accurate-and-reliable-lbs-emergency-responders" rel="noreferrer">NIST · [[Ortung im Rauch|Tracking in smoke]] ↗</a>
           </div>
         </div>
       </details>

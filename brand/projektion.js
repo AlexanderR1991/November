@@ -42,9 +42,10 @@ function visierProbe(){
     }
     taste.setAttribute('aria-pressed',String(foto));
     winkel.closest('.flug').hidden=foto;
-    el('planHinweis').hidden=foto;
-    el('fotoHinweis').hidden=!foto;
-    el('planFormel').hidden=foto;
+    el('planHinweis').hidden=foto||!ok;
+    el('fotoHinweis').hidden=!foto||!ok;
+    el('ausfallHinweis').hidden=ok;
+    el('planFormel').hidden=foto||!ok;
     el('fluchtWerte').setAttribute('for',foto?'fotoFlucht bezugFehlt':'kopfWinkel bezugFehlt');
     if(foto){
       if(bild.naturalWidth){
@@ -199,33 +200,19 @@ function raumHinweis(){
     }
   }
   const fenster=(y,z)=>[hinten,y,z];
-  // Offenes Fenster wie im Hofbild. Der Flügel liegt an der nahen Laibung.
-  for(const z of [.5,2.52])spur([fenster(4.64,z),fenster(3.02,z)],licht,1.48,.82);
-  for(const y of [4.64,3.02])spur([fenster(y,.5),fenster(y,2.52)],licht,1.35,.78);
-  spur([[3.12,4.68,.5],[3.12,2.98,.5]],fern,1.25,.68);
-  for(const z of [.5,1.84,2.52])spur([fenster(3.02,z),[2.62,3.04,z]],eis,1.22,.64);
-  spur([[2.62,3.04,.5],[2.62,3.04,2.52]],fern,1.25,.67);
-  // Aufrechter Stellvertreter der früheren Sichtung, keine rekonstruierte Pose.
-  const x=2.96,y=3.48;
-  const ring=r=>Array.from({length:97},(_,i)=>{
-    const a=2*Math.PI*i/96;
-    return [x+r*Math.cos(a),y+r*Math.sin(a),.018];
-  });
-  spur(ring(.34),'#ffce87ac',1.45,.59);
-  spur(ring(.27),'#ffce8784',.98,.54);
-  // Profil in cm. Die Ebene blickt zur Kamera, ihre Hochachse bleibt lotrecht.
-  const figur=[[-18,1],[-18,4],[-14,8],[-15,33],[-14,43],[-19,70],[-17,88],[-17,108],
-    [-24,91],[-26,79],[-25,73],[-29,68],[-32,74],[-32,82],[-31,93],[-28,110],
-    [-25,127],[-21,132],[-9,137],[-8,142],[-12,151],[-12,160],[-8,166],[-3,168],
-    [5,167],[10,164],[12,158],[11,152],[13,149],[10,147],[9,143],[6,140],[7,135],
-    [15,133],[24,144],[32,155],[36,174],[35,181],[32,185],[36,184],[38,194],
-    [40,188],[43,196],[44,188],[47,193],[46,184],[49,188],[46,177],[44,173],
-    [43,156],[40,149],[25,122],[19,111],[16,94],[19,82],[17,64],[16,45],[18,33],
-    [16,8],[23,4],[24,1],[9,1],[7,8],[5,32],[3,42],[-1,67],[-4,43],[-5,29],[-6,6],[-8,1],[-18,1]];
-  // Gegenblick zum Hofbild. Die dort rechts erhobene Hand erscheint hier links.
-  // Das Symbol bleibt im Bild innerhalb der Öffnung. Seine Größe ist keine Messung.
-  const profil=figur.map(([a,h])=>[x-a*.0064,y+a*.0048,h*.0086]);
-  spur(profil,gold,1.72,.76,'#ffb251');
+  // Nur die Öffnung im Plan hervorheben. Die Außenbilder liefern weder
+  // eine Körperhaltung noch einen Standort oder die aktuelle Flügelstellung.
+  const unten=.5,oben=2.52,nah=3.02,fernY=4.64;
+  const rahmen=[fenster(fernY,unten),fenster(fernY,oben),fenster(nah,oben),
+    fenster(nah,unten),fenster(fernY,unten)];
+  spur(rahmen,gold,1.9,.78,'#ffb251');
+  for(const z of [unten,oben]){
+    const dz=z===unten?.24:-.24;
+    for(const y of [fernY,nah]){
+      const dy=y===fernY?-.3:.3;
+      spur([fenster(y,z+dz),fenster(y,z),fenster(y+dy,z)],gold,3.2,.98,'#ffb251');
+    }
+  }
   // Das Referenzbild bleibt durchgehend sichtbar. Auslauf vor Schlauch,
   // Türrahmen und Atemschutzmaske. Die Gesamtfläche bleibt frei von Füllungen.
   c.globalCompositeOperation='destination-in';
