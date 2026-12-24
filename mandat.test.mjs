@@ -1,19 +1,24 @@
+// SPDX-License-Identifier: MIT
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import modell from './lage/mandat.js';
-import moment from './moment.js';
 
 const {mandat}=modell;
-test('Mandat · alle 91 Verteilungen stimmen mit dem vollständigen Stimmenmodell überein',()=>{
+test('Mandat · alle 91 Verteilungen gegen sämtliche Ergänzungen prüfen',()=>{
   let anzahl=0;
   for(let antworten=0;antworten<=12;antworten++)for(let ja=0;ja<=antworten;ja++){
     const s=mandat(antworten,ja);
-    const alt=moment.spielraum({ja,nein:antworten-ja,unbekannt:12-antworten});
-    assert.deepEqual([s.min,s.max],[alt.min,alt.max]);
+    const ergebnisse=[];
+    // Jede ausstehende Stimme kann Ja oder Nein werden. Alle Antworten durchspielen.
+    for(let i=0;i<2**(12-antworten);i++){
+      const weitere=i.toString(2).replaceAll('0','').length;
+      ergebnisse.push(ja+weitere);
+    }
+    assert.deepEqual([s.min,s.max],[Math.min(...ergebnisse),Math.max(...ergebnisse)]);
     assert.equal(s.nein+s.ja+s.fehlen,12);
     assert.equal(s.anteil,antworten?ja/antworten:null);
-    const siege=alt.muster.reduce((n,zahl,i)=>n+(ja+i>6?zahl:0),0);
-    assert.equal(s.mehrheit,siege===alt.anzahl?'sicher':siege===0?'unmoeglich':'offen');
+    const siege=ergebnisse.filter(n=>n>6).length;
+    assert.equal(s.mehrheit,siege===ergebnisse.length?'sicher':siege===0?'unmoeglich':'offen');
     anzahl++;
   }
   assert.equal(anzahl,91);

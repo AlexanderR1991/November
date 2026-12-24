@@ -34,4 +34,8 @@ node paket.mjs --check ../wache-a
 node --test ../wache-a/kern.test.mjs
 ```
 
+## Militärmodule unter MIT
+
+Das [Paket der Militärmodule](https://alexanderr1991.github.io/November/November-Militaer-MIT.zip) enthält nur die in [lage/MIT.md](lage/MIT.md) benannten Quellen und die daraus erzeugte Offline-Ausgabe. [Lizenz](lage/MIT-LICENSE) und Dateiliste sind Bestandteil der Ausgabe. [Die Wache](https://alexanderr1991.github.io/November/November-Wache-MIT.zip) bleibt ein eigener Download.
+
 Alle anderen Bestandteile behalten ihre bisherigen Rechte. Die Schriftdateien stehen unter den beigefügten SIL-Lizenzen. Eine eigene Lizenz für die übrigen Texte und Module ist durch die Veröffentlichung nicht erteilt.

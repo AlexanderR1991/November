@@ -63,6 +63,8 @@ Die Übung läuft lokal im Browser. Der Übungsserver und die Schnittstelle zum 
 
 Die [vier Akten](https://alexanderr1991.github.io/November/militaer/#akten) führen direkt in die Übungen des Ethiklabors. Der [offene Brief](https://alexanderr1991.github.io/November/November-Ministervorlage.pdf) schlägt einen Vergleich mit und ohne Assistenz vor. Das Titelmotiv der Soldatin ist KI-generiert. [Die Wache als MIT-Paket](https://alexanderr1991.github.io/November/November-Wache-MIT.zip) enthält alle acht Dateien des eigenständigen Spiels.
 
+[Militärmodule unter MIT](https://alexanderr1991.github.io/November/November-Militaer-MIT.zip) · Schichtwechsel und Mandat sind auch offline spielbar. Die neue Seitenvorlage und die Tests gehören zum Paket. [Dateiliste und Nachbau](lage/MIT.md) · [Lizenz](lage/MIT-LICENSE)
+
 ## [Ethiklabor](https://alexanderr1991.github.io/November/labor.html) · Zwei Ufer
 
 Seit 90 Tagen verzeichnet die Stadt an beiden Ufern des Flusses keine einzige Beschwerde. Wen fragst du zuerst?
@@ -168,4 +170,4 @@ Das kleine [Suchmodell](modell.js) lernt aus den Themen des Katalogs, wenn du zu
 
 In der Offline-Ausgabe bleiben Eingaben bis auf lokal gemerkte Fragen-IDs in der geöffneten Ansicht. Exportierte Texte verwaltest du selbst. Die Offline-Ausgabe betreibt keine Hintergrundrecherche. Das Repository ist öffentlich, einschließlich seiner Zweige und der Historie. Halte neue private Entwürfe außerhalb von GitHub. Der private [Forschungslauf](KREIS.md) ist hier inaktiv.
 
-**Ausgabe vom 23. Dezember 2026.** Die Texte sind mit KI-Unterstützung entstanden. Auswahl und Wertbezeichnungen sind redaktionelle Entscheidungen. Für [Die Wache](wache/LICENSE) gilt MIT. [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) behalten ihre Schriftlizenzen. Für die übrigen Bestandteile wird mit der Offenlegung keine zusätzliche Lizenz erteilt.
+**Ausgabe vom 24. Dezember 2026.** Die Texte sind mit KI-Unterstützung entstanden. Auswahl und Wertbezeichnungen sind redaktionelle Entscheidungen. Für [Die Wache](wache/LICENSE) und die [ausgewiesenen Militärmodule](lage/MIT.md) gilt MIT. [Cormorant Garamond](schrift/cormorant-garamond.txt) und [Inter](schrift/inter.txt) behalten ihre Schriftlizenzen. Für die übrigen Bestandteile wird mit der Offenlegung keine zusätzliche Lizenz erteilt.

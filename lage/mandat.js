@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 ;(() => {
   const N=12, grenze=7;
   function mandat(antworten,ja){

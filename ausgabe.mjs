@@ -9,7 +9,7 @@ assert(!existsSync('ausgabe'),'Zum Bauen ein frisches Arbeitsverzeichnis wählen
 const kopie=new Map();
 function aufnehmen(p,source){
   assert(/^[a-zA-Z0-9._/-]+$/.test(p)&&!p.startsWith('/')&&!p.split('/').some(s=>['','.','..','.git'].includes(s)),p);
-  assert(!p.endsWith('.zip')||['November-Quellcode.zip','November-Wache-MIT.zip'].some(name=>source===join('dist',name)),p);
+  assert(!p.endsWith('.zip')||['November-Quellcode.zip','November-Wache-MIT.zip','November-Militaer-MIT.zip'].some(name=>source===join('dist',name)),p);
   assert(!/^(?:november\.webp|gesicht\.js|entwuerfe\/|\.env|.*\.(?:sqlite|db|log|bak)$)/i.test(p),p);
   assert.equal(realpathSync(source),resolve(source),source);
   const st=lstatSync(source);

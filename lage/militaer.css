@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 /* Militärbereich. Die Startseite und die eingebetteten Übungen behalten ihre eigenen Stile. */
 .mil{--bg:#0c0f11;--panel:#111518;--fg:#edf0ef;--muted:#aeb8bd;--line:#343b3e;--accent:#ff6a32}
 .mil header{background:var(--bg)}

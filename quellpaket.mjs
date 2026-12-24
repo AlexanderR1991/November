@@ -1,5 +1,6 @@
 import {readFileSync,realpathSync,lstatSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {mitDateien,offline} from './lage/mit.mjs';
 import {crc32} from 'node:zlib';
 import assert from 'node:assert/strict';
 
@@ -52,4 +53,14 @@ for(const name of ['LICENSE','README.md','faelle.js','index.html','kern.js','ker
  wache.set(path,files.get(path));
 }
 writeFileSync('dist/November-Wache-MIT.zip',archiv(wache,crc32));
+const militaer=new Map();
+for(const path of mitDateien){
+ assert(files.has(path)&&!militaer.has(path),path);
+ const data=files.get(path);
+ if(!path.endsWith('.md')&&!path.endsWith('MIT-LICENSE'))
+   assert(data.toString('utf8').split('\n')[0].includes('SPDX-License-Identifier: MIT'),path);
+ militaer.set(path,data);
+}
+militaer.set('November-Module.html',Buffer.from(offline(p=>militaer.get(p).toString('utf8'))));
+writeFileSync('dist/November-Militaer-MIT.zip',archiv(militaer,crc32));
 console.log(files.size+' Quelldateien ohne Historie und ohne Laufzeitdaten.');

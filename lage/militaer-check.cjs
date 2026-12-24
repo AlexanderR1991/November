@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 const assert=require('node:assert/strict');
 
 module.exports=async function(p,root){
@@ -18,6 +19,8 @@ module.exports=async function(p,root){
       assert.match(await q('h1').innerText(),en?/Minister,\s+who tells you\s+no\?/:/Herr Minister,\s+wer sagt Ihnen\s+Nein\?/);
       assert(await q('.posten').evaluate(async img=>{await img.decode();return img.naturalWidth>=1200}));
       assert.equal(await q('#brief').getAttribute('href'),en?'../November-Minister-Brief.pdf':'../November-Ministervorlage.pdf');
+      assert.equal(await q('#modulePaket').getAttribute('href'),'../November-Militaer-MIT.zip');
+      assert.match(await q('#mit').textContent(),/MIT License/);
       assert.equal(await q('#mitPaket').getAttribute('href'),'../November-Wache-MIT.zip');
       assert.equal(await q('.register a').evaluateAll(as=>as.every(a=>document.querySelector(a.hash)!==null)),true);
       await passen();

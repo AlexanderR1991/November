@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 ;(()=>{
   const el=id=>document.getElementById(id);
   const buch=filmbuch(document.documentElement.lang);

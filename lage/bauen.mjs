@@ -156,7 +156,7 @@ ${mil?['schicht','mandat','../szene','../motte','../gezeit','../halo','../dramat
 ${mil?'':'const funk=t('+JSON.stringify(hoerproben('de'))+','+JSON.stringify(hoerproben('en'))+');'}
 ${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('stadt.js')+'\n'+read('sichtfeld.js')+'\n'+read('doppelblick.js')+'\n'+read('karte.js')+'\n'+read('spuren.js')+'\n'+read('ansicht.js')+'\n'+read('geodaten.js')+'\n'+read('mulde.js')+'\n'+read('relief.js')+'\n'+read('commander.js')+'\n'+read('stimme.js')+'\n'+read('../brand/raster.js')+'\n'+read('../brand/punktwolke.js')+'\n'+read('../brand/projektion.js')+'\n'+read('../brand/miniaturen.js')+'\n'+read('../brand/raum.js')+'\n'+read('../brand/szene.js')+'\n'+read('../brand/mathematik.js')+'\nzeigeFensterProbe();'}
 </script>
-<script type="text/plain" id="lizenz">${read('../schrift/inter.txt')}</script>
+<script type="text/plain" id="lizenz">${read('../schrift/inter.txt')}</script>${mil?'\n<script type="text/plain" id="mit">lage/militaer, lage/schicht, lage/mandat (.html, .css, .js) · see lage/MIT.md\n'+read('MIT-LICENSE')+'</script>':''}
 </body></html>`;
 }
 mkdirSync('../dist/militaer',{recursive:true});

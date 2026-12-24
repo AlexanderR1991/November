@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 const assert=require('node:assert/strict');
 
 module.exports=async function(p,root){

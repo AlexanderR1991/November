@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 ;(() => {
   'use strict';
   // Der Rückweg entfernt den letzten Schritt. Alle Folgetexte werden ausschließlich
