@@ -1,0 +1,48 @@
+name: November 27 · Helmstudie live abgleichen
+on:
+  push:
+    branches: ['release/helmstudie-27']
+    paths: ['.github/workflows/helm-live-27.yml']
+permissions: {}
+jobs:
+  compare:
+    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Öffentliche deutsche und englische URLs und Quellpaket abgleichen
+        run: |
+          node <<'JS'
+          const {createHash}=require('node:crypto');
+          const assert=require('node:assert/strict');
+          const files={"index.html":"37fb6e0b18f504ab588ea1c7740028ccdc77a4e1","helm/index.html":"7af0772a1178ae7dcceeec153f0365b1c6424428","November-Quellcode.zip":"cade2c6a34d60f126cf1359c936e02bdcf81ad57"};
+          const root='https://alexanderr1991.github.io/November/';
+          async function check(url,expected){
+            for(let attempt=0;;attempt++){
+              try{return await readPage(url,expected)}catch(e){if(attempt>=3)throw e;await new Promise(r=>setTimeout(r,10000))}
+            }
+          }
+          async function readPage(url,expected){
+            const r=await fetch(root+url,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)});
+            assert.equal(r.status,200);
+            const bytes=Buffer.from(await r.arrayBuffer());
+            const sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+            assert.equal(sha,files[expected]);
+            if(expected==='index.html'){
+              assert.equal(bytes.toString().split('href="./helm/"').length,2);
+              assert.match(bytes.toString(),/<figure class="helm">[^]*?<figcaption>[^]*?<a href="\.\/helm\/">/);
+            }
+            if(expected==='helm/index.html'){
+              assert.match(r.headers.get('content-type'),/^text\/html/);
+              for(const token of ['Was kostet dieser Helm?', 'What would this helmet cost?', 'id="parts"', 'id="delay"', 'href="../#brand"'])assert(bytes.includes(token));
+            }
+            console.log('OK',r.url,bytes.length,sha);
+          }
+          (async()=>{
+            for(const suffix of ['','?lang=en']){
+              await check(suffix,'index.html');
+              await check('helm/'+suffix,'helm/index.html');
+            }
+            await check('November-Quellcode.zip','November-Quellcode.zip');
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
