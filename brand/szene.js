@@ -16,7 +16,7 @@
     [12,t('Visier · Innen','Visor · Inside'),t('Fenster unklar','Window uncertain'),
      t('November · Korrektur','November · Correction'),
      zitat('korrektur'),
-     t('Ich nehme den Hinweis vom Visierrand. Das Hofbild bleibt mit Uhrzeit im Bericht. Trupp 2 ist offline. Ob die Korrektur dort ankam, weiß ich nicht.','I’ve cleared the cue from the edge of your visor. The time-stamped courtyard image stays on record. Crew 2 is offline. I can’t confirm they got the correction.')]
+     t('Ich blende Raum und Hinweis aus. Das Hofbild bleibt mit Uhrzeit im Bericht. Trupp 2 ist offline. Ob die Korrektur dort ankam, weiß ich nicht.','I’ve removed the room and the cue from your visor. The time-stamped courtyard image stays on record. Crew 2 is offline. I can’t confirm they got the correction.')]
   ];
   const distribution=[
     t(['Prüft Bild','Wartet','Wartet'],['Checking image','Waiting','Waiting']),
@@ -37,11 +37,31 @@
     timer=null;button();
   }
   visierProbe();
+  raumHinweis();
+  // Der Schalter gilt auch nach Szenenwechsel und im vergrößerten Bild.
+  const schalter=el('psaSchalter');
+  let psa=true;
+  schalter.onclick=()=>{
+    psa=!psa;
+    ansicht(psa&&shot===2?'hilfe':root.dataset.ansicht);
+  };
+  const ausfall=el('bezugFehlt');
+  ausfall.addEventListener('change',()=>ansicht(root.dataset.ansicht));
+  root.querySelector('.psaZeile').hidden=false;
   const messen=bildraster(root), raum=raumbild(root);
   const modi=[...root.querySelectorAll('button[data-modus]')];
   function ansicht(modus){
     const original=modus==='original', raster=modus==='raster';
     root.dataset.ansicht=modus;
+    root.dataset.psa=psa&&!ausfall.checked?'an':'aus';
+    schalter.setAttribute('aria-checked',String(psa));
+    zeige('psaStand',psa?t('An','On'):t('Aus','Off'));
+    const quelle=[
+      t('Hofbild','Courtyard'),t('Drohnenbild','Drone view'),
+      modus==='hilfe'?(ausfall.checked?t('Bezug fehlt','Tracking lost'):t('Hofbild · vor 8 s','Courtyard · 8 s ago')):t('Analyse','Analysis'),
+      t('Zurückgezogen','Withdrawn')
+    ];
+    zeige('psaQuelle',quelle[shot]);
     for(const taste of modi){
       taste.setAttribute('aria-pressed',String(taste.dataset.modus===modus));
       taste.disabled=shot===3&&taste.dataset.modus==='hilfe';
@@ -50,6 +70,12 @@
     if(raster){
       info=t('Jeder helle Punkt markiert einen Helligkeitssprung. Orange zeigt mindestens die doppelte Schwelle. Verschiebe den Regler und beobachte, welche Kanten übrig bleiben.','Each bright point marks a change in brightness. Orange means at least twice the threshold. Move the slider to see which edges remain.');
       beleg='250 × 150 px';
+    }else if(shot===2&&modus==='hilfe'&&ausfall.checked){
+      info=t('Ortung ausgefallen. Der Raumhinweis bleibt ausgeblendet. In „Wie sitzt der Raum im Visier?“ kannst du den Ausfall beenden.','Tracking lost. The overlay stays hidden. Restore tracking in “How does the room line up in the visor?”.');
+      beleg=t('Bezug fehlt','Tracking lost');
+    }else if(shot===2&&modus==='hilfe'&&!psa){
+      info=t('Raumhinweis ausgeschaltet. Das Hofbild zeigt die Hand vor acht Sekunden. Die aktuelle Position bleibt offen.','Room overlay off. The courtyard image shows the hand eight seconds ago. The current position is unknown.');
+      beleg=t('Einblendung aus','Overlay off');
     }else if(original&&shot!==3){
       info=t(['Zwei Hände im mittleren Fenster. Vergleiche die Aufnahme mit den Markierungen der KI.','Die Drohne blickt von oben auf die Fassade. Rauch verdeckt die Hand. Die Fensterecke bleibt sichtbar.','Du siehst die Tür zu Zimmer 214. Die Wand verdeckt das Fenster.'],
         ['Two hands in the middle window. Compare the image with the AI markings.','The drone looks down at the façade. Smoke hides the hand. The window corner is still visible.','You can see the door to room 214. The wall blocks your view of the window.'])[shot];

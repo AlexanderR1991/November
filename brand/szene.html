@@ -19,12 +19,13 @@
         <div class="sicht" role="img" aria-labelledby="blick zeitbild beleg sichtText">
           <!--ZEICHNUNG-->
           <canvas width="1500" height="900" id="messbild" aria-hidden="true" hidden></canvas>
+          <canvas width="1800" height="1080" id="raumKontur" aria-hidden="true"></canvas>
           <span class="messwert" aria-hidden="true">|∇I| ≥ 16</span>
           <div class="glas oben"><span id="blick">[[Visier · Innen|Visor · Inside]]</span><span id="zeitbild">00:08</span></div>
-          <div class="glas unten"><span id="beleg">[[Hand am Fenster B? · vor 8 s|Hand at window B? · 8 s ago]]</span><span>[[Simulation|Simulation]]</span></div>
+          <div class="glas unten"><span id="beleg">[[Person in Fenster 2. Stock vermutet|Person suspected at a second-floor window]]</span><span>[[Simulation|Simulation]]</span></div>
           <div class="messung" id="bKontur" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 16V3h14v13M1 17h18M3 8h14m-7 0v9"/></svg>
-            <span>[[Fenster B? · Hand vor 8 s|Window B? · Hand 8 s ago]]</span>
+            <span>[[Person in Fenster 2. Stock vermutet|Person suspected at a second-floor window]]</span>
           </div>
         </div>
         <div id="raumModell" hidden>
@@ -48,6 +49,14 @@
             <output id="basisWert" for="abstandBrand"></output>
           </div>
           <p id="flugInfo" class="sr">[[Abstand zwischen Helmkamera und Drohne in Metern. Mit der Pos1-Taste bringst du beide Kameras an denselben Ort.|Distance between the helmet camera and the drone in metres. Press Home to place both cameras at the same point.]]</p>
+        </div>
+        <div class="psaZeile" hidden>
+          <button type="button" id="psaSchalter" role="switch" aria-checked="true" aria-controls="raumKontur bKontur">
+            <span class="kipper" aria-hidden="true"></span>
+            [[PSA · Raumhinweis|PPE · Room overlay]]
+            <span id="psaStand" aria-hidden="true"></span>
+          </button>
+          <span id="psaQuelle"></span>
         </div>
         <div class="filmtasten" role="group" aria-labelledby="brandTitel" hidden>
           <button type="button" class="abspielen" id="ablaufBrand" aria-label="Abspielen">{{play}}</button>
@@ -106,9 +115,9 @@
           <button type="button" id="raumEnde" class="minor">[[Zurück zum Bild|Back to image]] {{pfeil}}</button>
         </div>
         <div aria-live="polite" aria-atomic="true" id="brandsatz">
-          <div class="sprechrolle" id="sprechrolle">[[November · Hinweis im Visier|November · Visor cue]]</div>
+          <div class="sprechrolle" id="sprechrolle">[[November · Sprachhinweis|November · Voice cue]]</div>
           <blockquote id="brandwort">@zitat:visier@</blockquote>
-          <p id="sichtText">[[Helmkamera und Drohne sehen dieselbe Fensterecke. Im Plan könnte das Fenster B sein. Im Visier bleibt nur der Hinweis am Rand. Das Hofbild kannst du separat prüfen.|The helmet camera and drone see the same corner. It could be window B on the plan. A brief cue stays at the edge of the visor. You can inspect the courtyard image separately.]]</p>
+          <p id="sichtText">[[Vor acht Sekunden war im Hofbild eine Hand zu sehen. Die blauen Linien zeigen den angenommenen Raum hinter der Wand. Die Figur steht für die Sichtung am Fenster. Wo die Person jetzt ist, bleibt offen.|Eight seconds ago, a hand appeared in the courtyard image. Blue lines show a possible room behind the wall. The figure marks the sighting at the window. The person’s current location is unknown.]]</p>
         </div>
         <div class="tonzeile">
           <button type="button" id="brandTon" class="minor" hidden>{{ton}} [[Anhören|Listen]]</button>
@@ -128,7 +137,7 @@
       </div>
     </dialog>
     <div class="bildlegende">
-      <p>[[Simulation mit KI-Bildern und Novembers synthetischer Stimme. Der Browser berechnet die Bildkanten. Das 3D-Modell nutzt Beispieldaten. Handerkennung und Planabgleich sind simuliert.|Simulation with AI-generated images and November’s synthetic voice. The browser computes image edges and 3D geometry with sample values. Hand detection and plan matching are scripted.]]</p>
+      <p>[[Simulation mit KI-Bildern und Novembers synthetischer Stimme. Der Browser berechnet die Bildkanten. Das 3D-Modell nutzt Beispieldaten. Handerkennung, Planabgleich und der Schalter an der persönlichen Schutzausrüstung (PSA) sind simuliert.|Simulation with AI-generated images and November’s synthetic voice. The browser computes image edges and 3D geometry with sample values. Hand detection, plan matching and the switch on the personal protective equipment (PPE) are simulated.]]</p>
       <details id="projektion">
         <summary>[[Wie sitzt der Raum im Visier?|How does the room line up in the visor?]]</summary>
         <div class="perspektive">
@@ -150,7 +159,7 @@
             <p id="fluchtInfo">[[Dreh den Blick nach rechts. Die grauen Flurkanten laufen auf V₁ zu. Die Querlinien des blauen Planraums treffen sich bei V₂ außerhalb des Bildes. Das orange Fenster bleibt an seiner Stelle im Raum.|Look to the right. The grey corridor edges converge at V₁. The crosswise edges of the blue room converge at V₂ off screen. The orange window stays fixed in the room.]]</p>
             <p class="gleichung">u = 500 + 520 · X / Z<br>v = 300 + 520 · Y / Z</p>
             <p>[[X und Y sind die Abstände nach rechts und unten aus Sicht des Auges, Z ist die Tiefe. Die Skizze nutzt einen fiktiven Plan. Aus einer Aufnahme der Fassade allein lässt sich der Raum dahinter nicht rekonstruieren.|X and Y are offsets to the right and down as seen by the eye. Z is depth. This sketch uses a fictional plan. A façade image alone cannot reconstruct the room behind it.]]</p>
-            <p>[[Schon 2° Winkelfehler verschieben die Zuordnung in zehn Metern Entfernung um rund 35 cm. Fehlt der räumliche Bezug, blendet der Versuch den Plan aus.|An angular error of 2° shifts the projection by about 35 cm at ten metres. When tracking is lost, the demo hides the plan.]]</p>
+            <p>[[Schon 2° Winkelfehler verschieben die Zuordnung in zehn Metern Entfernung um rund 35 cm. Fällt die Ortung aus, verschwinden der Plan hier und der Raumhinweis oben im Visier.|An angular error of 2° shifts the projection by about 35 cm at ten metres. If tracking fails, the plan here and the room overlay in the visor above disappear.]]</p>
             <a class="rechenweg" href="https://github.com/AlexanderR1991/November/blob/main/brand/PROJEKTION.md" rel="noreferrer">[[Rechenweg im Repo|Projection math on GitHub]] ↗</a>
           </div>
         </div>

@@ -40,6 +40,14 @@ $$
 
 Der zweite Fluchtpunkt liegt rechts außerhalb des Bildes. Die senkrechten Kanten bleiben parallel. Blickt man genau den Gang hinunter, wandert der erste Fluchtpunkt in die Bildmitte. Die Querkanten verlaufen dann parallel im Bild.
 
+## Was über der Wand von Zimmer 214 liegt
+
+In der [Visieransicht bei 00:08](https://alexanderr1991.github.io/November/#brand) läuft die gleiche Rechnung mit einem anderen Beispielsatz. Der Winkel beträgt 37,5°, die Augenhöhe 1,16 m. Die Fluchtpunkte liegen bei etwa 101 und 1178 Pixeln. Die markierte Wand liegt bei $x=1{,}65$ m. Die angenommene Außenwand mit Fenster liegt bei $x=3{,}65$ m. Der Grundriss reicht von $y=1{,}34$ bis $y=4{,}05$ m. Die Raumhöhe beträgt 2,34 m. Diese Maße sind für das Standbild gewählt und stammen aus keiner Vermessung.
+
+Die Funktion `raumHinweis` projiziert die Kanten und einen Kreis auf dem Boden. Aus dem Kreis wird im Bild eine Ellipse. Die Figur am angenommenen Fenster ist ein Symbol. Sie steht für die acht Sekunden alte Beobachtung, ihre Pose ist frei gewählt. Weder der Punkt noch der Radius des Rings geben eine gemessene Position oder ein statistisches Konfidenzintervall an. Eine Außenaufnahme allein liefert keinen Grundriss.
+
+Foto und Zeichnung werden mit demselben Ausschnitt skaliert. An der Tür und am Maskenrand laufen die Linien aus. „PSA · Raumhinweis“ schaltet die gesamte Einblendung im Browser um. Die Wahl bleibt beim Szenenwechsel erhalten. Die Korrektur bei 00:12 oder ein simulierter Ausfall der Ortung unter „Wie sitzt der Raum im Visier?“ unterdrücken sie auch bei eingeschaltetem Schalter.
+
 ## Wann die Einblendung verschwinden muss
 
 Für ein reales Visier müssten Gebäudeplan, Helm und Auge räumlich aufeinander abgestimmt sein. Die Helmkamera sitzt seitlich oder oberhalb des Auges. Dieser Versatz verändert die scheinbare Lage naher Kanten stärker als die entfernter Kanten. Eine feste Verschiebung um einige Pixel würde daher nur für eine bestimmte Tiefe passen.

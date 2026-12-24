@@ -126,6 +126,7 @@ module.exports=async function pruefeLage(p,root){
         assert.equal(await q('#brand [aria-pressed=true][data-akt]').getAttribute('data-akt'),String(i));
         assert.deepEqual(await q('#brand [data-szene]').evaluateAll(els=>els.filter(e=>getComputedStyle(e).display!=='none').map(e=>e.dataset.szene)),[scene]);
         assert.equal(await outline.isVisible(),i===2);
+        assert.equal(await q('#raumKontur').isVisible(),i===2);
         await fit(name+' Brand '+i);
       };
       assert.equal(await q('#brandTitel').innerText(),lang==='de'?'Wir erweitern die Sinne des Menschen.':'We extend the human senses.');
@@ -136,7 +137,32 @@ module.exports=async function pruefeLage(p,root){
         const hud=m.getBoundingClientRect(),bild=m.closest('.sicht').getBoundingClientRect();
         return hud.top>bild.top+bild.height*.80 && hud.right<=bild.right;
       }));
-      assert.match(await q('#bKontur').innerText(),/B\?/);
+      assert.equal((await outline.innerText()).trim(),lang==='de'?'Person in Fenster 2. Stock vermutet':'Person suspected at a second-floor window');
+      const linien=q('#raumKontur'),psa=q('#psaSchalter');
+      assert(await linien.isVisible());
+      assert(await linien.evaluate(f=>{
+        const rgba=f.getContext('2d').getImageData(0,0,f.width,f.height).data;
+        let n=0;
+        for(let i=3;i<rgba.length;i+=4)if(rgba[i]>8){
+          const x=(i>>2)%f.width/f.width;
+          if(x<.35||x>.677)return false;
+          n++;
+        }
+        return n>2500&&n<f.width*f.height*.05;
+      }));
+      await psa.press('Space');
+      assert.equal(await psa.getAttribute('aria-checked'),'false');
+      assert(await linien.isHidden()&&await outline.isHidden());
+      await enter('[data-akt="3"]');await enter('[data-akt="2"]');
+      assert(await linien.isHidden()&&await outline.isHidden());
+      await enter('#psaSchalter');
+      assert(await linien.isVisible()&&await outline.isVisible());
+      await enter('#projektion summary');
+      await q('#bezugFehlt').press('Space');
+      assert(await linien.isHidden()&&await outline.isHidden());
+      await q('#bezugFehlt').press('Space');
+      assert(await linien.isVisible()&&await outline.isVisible());
+      await enter('#projektion summary');
       await enter('#raumStart');
       await p.waitForSelector('#raumBild:focus');
       assert(await q('#raumBild').isVisible());

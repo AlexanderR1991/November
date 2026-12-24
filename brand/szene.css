@@ -235,14 +235,34 @@ html:has(#visierRahmen[open]){overflow:hidden}
 
 /* Im Innenangriff bleibt die Arbeitsfläche frei. Der Messmodus ist separat. */
 #bKontur{position:absolute;bottom:5%;right:5%;display:flex;align-items:center;gap:.55em;
-  font:500 clamp(10px,1.96cqw,20px)/1.4 var(--mono);letter-spacing:.025em;
+  font:550 clamp(11px,2.1cqw,23px)/1.4 var(--sans,system-ui);letter-spacing:-.01em;
   color:#ffdaa4;text-shadow:0 1px 3px #000,0 0 8px #170f08;
   background:linear-gradient(90deg,transparent,#100d0899 28% 86%,transparent);pointer-events:none}
 #bKontur svg{width:1.04em;height:1.04em;flex:none}
 #bKontur::after{content:'';height:1.1em;width:2px;background:#ffc27b}
 .brandfall[data-bild="2"]:not([data-ansicht]) #beleg,
 .brandfall[data-bild="2"][data-ansicht="hilfe"] #beleg{display:none}
-.brandfall:not([data-bild="2"]) #bKontur,.brandfall:is([data-ansicht="original"],[data-ansicht="raster"],[data-ansicht="raum"]) #bKontur{display:none}
+.brandfall:not([data-bild="2"]) :is(#bKontur,#raumKontur),
+.brandfall:is([data-ansicht="original"],[data-ansicht="raster"],[data-ansicht="raum"],[data-psa="aus"]) :is(#bKontur,#raumKontur),
+.brandfall[data-ansicht="raum"] .psaZeile{display:none}
+#raumKontur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.psaZeile{display:flex;align-items:center;justify-content:space-between;font:500 clamp(11px,1.02vw,15px)/1.4 var(--mono);
+  padding-inline:clamp(12px,1.5vw,25px);background:#101618;color:#dfe6e9;border-top:1px solid #30393c}
+#psaSchalter{min-height:44px;display:inline-flex;align-items:center;gap:.7em}
+#psaSchalter:focus-visible{outline:2px solid #ff9367;outline-offset:1px}
+#psaSchalter:hover{color:white}
+.kipper{position:relative;width:32px;height:17px;border-radius:20px;box-shadow:inset 0 0 0 1px #98a2a4}
+.kipper::before{content:'';position:absolute;top:3px;left:3px;width:11px;height:11px;background:#ccd3d5;border-radius:50%}
+[aria-checked=true] .kipper{box-shadow:inset 0 0 0 1px #fb945e;background:#ff86411c}
+[aria-checked=true] .kipper::before{left:18px;background:#ff9e74}
+#psaStand{color:#c6d0d3;text-transform:uppercase}
+[aria-checked=true] #psaStand{color:#ff9e74}
+#psaQuelle{color:#b2bfc4;text-align:right}
+@container(max-width:415px){
+  #bKontur{font-size:clamp(10px,3cqw,12px);max-width:65%;text-align:right}
+  #bKontur svg{display:none}
+}
+@media(max-width:365px){.psaZeile{font-size:10px;padding-inline:9px}#psaSchalter{gap:5px}}
 
 #raumBild{cursor:grab;touch-action:none;outline-offset:-3px}
 #raumBild:active{cursor:grabbing}
