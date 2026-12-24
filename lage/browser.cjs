@@ -219,7 +219,9 @@ module.exports=async function pruefeLage(p,root){
       assert.equal(await q('#bildGross').getAttribute('data-zu-frueh'),null);
       await frame(2,'08','flur');
       assert.equal(await q('#zweiBrand').innerText(),lang==='de'?'Empfangen':'Received');
+      await enter('#wortlaut summary');
       assert.match(await q('#brandwort').innerText(),lang==='de'?/acht Sekunden/:/eight seconds/);
+      await enter('#wortlaut summary');
       await enter('#gegenprobeBrand');
       assert(await outline.isHidden());
       assert.match(await q('#sichtText').innerText(),/214/);
@@ -492,6 +494,8 @@ module.exports=async function pruefeLage(p,root){
       for(const [i,id] of [[1,'drohne'],[2,'visier'],[3,'korrektur']]){
         await enter(audio.locator('[data-akt="'+i+'"]'));
         assert.match(await audio.locator('#sprechrolle').innerText(),/November/i);
+        if(id==='visier')await enter(audio.locator('#wortlaut summary'));
+        assert(await audio.locator('#brandwort').isVisible());
         await recording(visor,audio.locator('#brandwort'),id);
       }
       assert.equal(await audio.evaluate(()=>window.ended),9);
@@ -530,6 +534,7 @@ module.exports=async function pruefeLage(p,root){
         await all(story.locator('button'),story.locator('blockquote'),preferred,lang);
       }
       await visor.scrollIntoViewIfNeeded();
+      await enter(audio.locator('#wortlaut summary'));
       await all(visor,audio.locator('#brandwort'),preferred,lang);
       await enter(visor);
       await finish();
