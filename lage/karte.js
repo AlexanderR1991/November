@@ -52,7 +52,18 @@ function stadtpuffer(canvas,w,h){
     }
     return id<0?null:Array.from(xyz.subarray(id*3,id*3+3));
   }
-  return {render,treffer};
+  // Auf demselben Tiefenbild ändern sich beim Versetzen einer Kamera nur
+  // die Sichtklassen. Die Stadt muss dafür nicht neu projiziert werden.
+  function toenen(farben,grund){
+    for(let i=0;i<index.length;i++){
+      const j=index[i];
+      if(j<0)continue;
+      const v=farben[j],g=(((grund[j]>>>8)&255)*.48)|0;
+      pixel[i]=v?0xff000000|v:0xff100c09+g*0x010101;
+    }
+    ctx.putImageData(bild,0,0);
+  }
+  return {render,treffer,toenen};
 }
 
 function kommandokarte(){
@@ -82,6 +93,8 @@ function kommandokarte(){
   ]);
   let wolke,puffer,ratio,blick,sicht,auge,phase,schluessel='',frame=0,aktiv=false;
   const sensorPuffer={};
+  const spiel=sichtspiel(planen,fmt);
+  let reise=null,spur,schwung=null;
   let grundbild;
   const ruhig=matchMedia('(prefers-reduced-motion: reduce)');
   let impuls,lichtFrame=0;
@@ -91,6 +104,7 @@ function kommandokarte(){
   const pressed=(id,b)=>el(id).setAttribute('aria-pressed',String(b));
   const punkt=(b,[x,y])=>{b.style.left=x+'px';b.style.top=y+'px'};
   function neu(){
+    reise=schwung=null;
     winkel=start[aktuelle];neigung=.65;zoom=1;dx=dy=0;
     faden=[.5,.53];punkte=[];drag=null;schieben=messen=false;
     modus='raum';el('flug').value=0;sicht=null;
@@ -102,6 +116,9 @@ function kommandokarte(){
   }
   function aktualisiere(){
     const test=modus==='sicht',plan=modus==='plan';
+    const doppelt=modus==='spiel';
+    pressed('modusSpiel',doppelt);
+    el('blickspiel').hidden=el('plusB').hidden=!doppelt;
     pressed('modusRaum',modus==='raum');pressed('modusPlan',plan);pressed('modusSicht',test);
     pressed('messen',messen);pressed('schieben',schieben);
     el('sichtprobe').hidden=!test;el('messprobe').hidden=!messen;
@@ -115,10 +132,11 @@ function kommandokarte(){
     el('ortText').textContent=texte[aktuelle][status];
     el('ortIcon').innerHTML=icon(s.fall.symbol);
     el('spot').setAttribute('aria-label',s.fall.ort+' · '+texte[aktuelle][status]+t(' · Meldungen ansehen',' · View reports'));
-    el('bildhilfe').textContent=plan||schieben?t('Ziehen zum Verschieben','Drag to pan'):t('Ziehen zum Drehen','Drag to rotate');
+    el('bildhilfe').textContent=schieben||plan?t('Ziehen zum Verschieben','Drag to pan'):doppelt?t('B am Ring bewegen','Move B around the ring'):t('Ziehen zum Drehen','Drag to rotate');
     zeige('stadtinfo',s.fall.ort+' · '+texte[aktuelle][status]+' · '+el('bildhilfe').textContent+
       t('. Pfeiltasten bewegen die Ansicht. Mit Umschalt verschieben, mit Pos1 zurücksetzen. Beim Messen Fadenkreuz mit Pfeiltasten verschieben und mit Eingabe setzen.',
       '. Arrow keys adjust the view. Shift to pan, Home to reset. When measuring, move the crosshair with the arrows and press Enter to set a point.'));
+    if(doppelt)zeige('stadtinfo',t('Sichtspiel. Links und rechts ändern den Winkel von Kamera B. Oben und unten ändern ihre Höhe.','View challenge. Left and right change the angle of camera B. Up and down change its height.'));
     if(messen)massText();
     planen();
   }
@@ -155,6 +173,17 @@ function kommandokarte(){
   function malen(){
     const w=map.clientWidth,h=map.clientHeight;
     if(!w||!h)return;
+    // Nach einer schnellen Wischbewegung läuft nur die Ansicht kurz aus.
+    // Messpunkte und Modellkameras bleiben ortsfest.
+    if(schwung){
+      const u=Math.min(1,(performance.now()-schwung.start)/330);
+      if(u>=1||ruhig.matches){winkel=schwung.ziel;schwung=null}
+      else{
+        const rest=(1-u)**3;
+        winkel=schwung.ziel-schwung.bogen*rest;
+        planen();
+      }
+    }
     if(!wolke)wolke=stadtmodell();
     ratio=Math.min(2,Math.max(1.33,devicePixelRatio),1540/w,1100/h);
     const W=Math.round(w*ratio),H=Math.round(h*ratio);
@@ -162,18 +191,33 @@ function kommandokarte(){
       puffer=stadtpuffer(canvas,W,H);overlay.width=W;overlay.height=H;
     }
     sensor();
-    const k=Math.min(w/(breite[aktuelle]*(klein()?.91:1)),h/158)*zoom;
+    const doppelt=modus==='spiel';
+    const farbbild=doppelt?spiel.lage(wolke,aktuelle,ziel()):null;
+    const skala=doppelt?Math.min((w-92)/138,(h-125)/132):Math.min(w/(breite[aktuelle]*(klein()?.91:1)),h/158);
+    const k=skala*zoom;
     dx=begrenze(dx,-w*.44,w*.44);dy=begrenze(dy,-h*.43,h*.37);
     const plan=modus==='plan';
-    blick=stadtblick(w,h,ziel(),plan?0:winkel,plan?Math.PI/2:neigung,k,dx,dy);
+    let dreh=plan?0:winkel,kipp=plan?Math.PI/2:neigung;
+    if(reise){
+      const u=Math.min(1,(performance.now()-reise.start)/480);
+      if(u>=1||ruhig.matches)reise=null;
+      else{
+        const rest=1-u*u*(3-2*u);
+        dreh+=Math.atan2(Math.sin(reise.w-dreh),Math.cos(reise.w-dreh))*rest;
+        kipp+=(reise.n-kipp)*rest;planen();
+      }
+    }
+    blick=stadtblick(w,h,ziel(),dreh,kipp,k,dx,dy+(doppelt?(48-ziel()[2])*k*Math.cos(kipp):0));
     el('nord').style.transform='rotate('+-Math.atan2(blick.v,blick.u*blick.s)+'rad)';
     const m=[1,2,5,10,20,50,100].filter(i=>k*i<(klein()?55:89)).pop()||1;
     el('massstab').style.width=k*m+'px';zeige('massstab',m+' m');
-    const key=[W,H,blick.x,blick.y,k,blick.u,blick.v,blick.s,modus==='sicht'?schluessel:'',!!drag?.bewegt].join('/');
+    const grob=!!reise||!!schwung||!!drag?.bewegt&&!doppelt;
+    const key=[W,H,blick.x,blick.y,k,blick.u,blick.v,blick.s,modus==='sicht'?schluessel:modus,grob].join('/');
     if(key!==grundbild){
-      puffer.render(wolke,blick,ratio,modus==='sicht'?sicht:null,drag?.bewegt);
+      puffer.render(wolke,blick,ratio,modus==='sicht'?sicht:null,grob);
       grundbild=key;
     }
+    if(doppelt)puffer.toenen(farbbild.farben,wolke.farbe);
     film();
   }
   function film(){
@@ -206,7 +250,8 @@ function kommandokarte(){
         ctx.fillStyle='#c9e6f34d';ctx.fillRect(a-2,b,5,.75);ctx.fillRect(a,b-2,.75,5);
       }
     }
-    const frei=!messen&&!test;
+    const frei=!messen&&!test&&modus!=='spiel';
+    if(modus==='spiel')spiel.zeichne(ctx,blick,linie,kreis);
     // Ein kurzer Impuls pro Eingang bzw. Angebot. Die Dauer ist rein visuell.
     const lauf=impuls&&!ruhig.matches?(performance.now()-impuls.start)/1450:1;
     el('spot').hidden=!frei;
@@ -343,8 +388,26 @@ function kommandokarte(){
     }
     ctx.restore();
   }
-  function setZoom(f){zoom=begrenze(zoom*f,.7,3.5);aktualisiere()}
+  function setZoom(f,x=0,y=0){
+    schwung=null;
+    const alt=zoom;zoom=begrenze(zoom*f,.7,3.5);
+    dx=x+(dx-x)*zoom/alt;dy=y+(dy-y)*zoom/alt;
+    aktualisiere();
+  }
+  canvas.addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.metaKey||!el('app').classList.contains('expanded')&&document.activeElement!==canvas)return;
+    e.preventDefault();
+    const rect=canvas.getBoundingClientRect();
+    setZoom(Math.exp(-begrenze(e.deltaY*(e.deltaMode?18:1),-120,120)*.002),
+      e.clientX-rect.left-rect.width*.5,e.clientY-rect.top-rect.height*.53);
+  },{passive:false});
+  canvas.ondblclick=e=>{
+    if(messen||modus==='spiel')return;
+    const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left-rect.width*.5,y=e.clientY-rect.top-rect.height*.53;
+    dx-=x;dy-=y;setZoom(1.45);
+  };
   function bewege(ux,uy,pan){
+    reise=schwung=null;
     if(pan||schieben||modus==='plan'){dx+=ux;dy+=uy}
     else{winkel-=ux*.008;neigung=begrenze(neigung+uy*.006,.19,1.48)}
     planen();
@@ -353,22 +416,31 @@ function kommandokarte(){
   el('zoomOut').onclick=()=>setZoom(.8);
   el('resetView').onclick=neu;
   el('spot').onclick=()=>{el('history').open=true;el('history').querySelector('summary').focus()};
-  for(const [id,art] of [['modusRaum','raum'],['modusPlan','plan'],['modusSicht','sicht']]){
+  for(const [id,art] of [['modusRaum','raum'],['modusPlan','plan'],['modusSicht','sicht'],['modusSpiel','spiel']]){
     el(id).onclick=()=>{
+      schwung=null;
+      if(art==='spiel'&&modus!=='spiel'){
+        spur={winkel,neigung,dx,dy,zoom};
+        winkel=start[aktuelle];neigung=.86;dx=dy=0;zoom=1;
+      }else if(modus==='spiel'&&art!=='spiel')({winkel,neigung,dx,dy,zoom}=spur);
+      reise=blick&&!ruhig.matches&&art!==modus?{start:performance.now(),w:Math.atan2(blick.v,blick.u),n:Math.asin(blick.s)}:null;
       modus=art;schieben=false;
-      if(art==='sicht'){pause();messen=false}
+      if(art==='sicht'||art==='spiel'){pause();messen=false}
       el('sichtprobe').parentNode.scrollTop=0;aktualisiere();
     };
   }
   el('flug').oninput=planen;
   el('zurLage').onclick=()=>{el('modusRaum').click();el('modusRaum').focus({preventScroll:true})};
+  el('spielEnde').onclick=el('zurLage').onclick;
   el('messen').onclick=()=>{
+    schwung=null;
+    if(modus==='spiel')el('modusRaum').click();
     pause();messen=!messen;punkte=[];faden=[.5,.53];schieben=false;
     if(messen&&modus==='sicht')modus='raum';
     aktualisiere();
     if(messen)canvas.focus({preventScroll:true});
   };
-  el('schieben').onclick=()=>{schieben=!schieben;aktualisiere()};
+  el('schieben').onclick=()=>{schwung=null;schieben=!schieben;aktualisiere()};
   canvas.addEventListener('keydown',e=>{
     if(e.key==='Home')neu();
     else if(e.key==='+'||e.key==='=')setZoom(1.25);
@@ -377,25 +449,39 @@ function kommandokarte(){
     else if(e.key.startsWith('Arrow')){
       const x=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft');
       const y=Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp');
-      if(messen&&!e.shiftKey){
+      if(modus==='spiel'&&!e.shiftKey&&!schieben)spiel.taste(x,y);
+      else if(messen&&!e.shiftKey){
         faden=[begrenze(faden[0]+x*8/map.clientWidth,0,1),begrenze(faden[1]+y*8/map.clientHeight,0,1)];film();
       }else bewege(x*18,y*18,e.shiftKey);
     }else return;
     e.preventDefault();
   });
   canvas.onfocus=canvas.onblur=()=>{if(messen)planen()};
+  function versetzen(e){
+    const rect=canvas.getBoundingClientRect();
+    spiel.ziehen(e.clientX-rect.left,e.clientY-rect.top,blick);
+  }
   canvas.addEventListener('pointerdown',e=>{
     if(e.button||drag)return;
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,bewegt:false};canvas.setPointerCapture(e.pointerId);
+    schwung=null;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,zeit:e.timeStamp,bewegt:false,spiel:modus==='spiel'&&!schieben&&!e.shiftKey};canvas.setPointerCapture(e.pointerId);
+    if(drag.spiel)versetzen(e);
   });
   canvas.addEventListener('pointermove',e=>{
     if(!drag||drag.id!==e.pointerId)return;
     const x=e.clientX-drag.x,y=e.clientY-drag.y;
     if(!drag.bewegt&&Math.hypot(x,y)<4)return;
-    drag.bewegt=true;drag.x=e.clientX;drag.y=e.clientY;
-    bewege(x,y,e.shiftKey);
+    drag.tempo=x/Math.max(8,e.timeStamp-drag.zeit);
+    drag.zeit=e.timeStamp;drag.bewegt=true;drag.x=e.clientX;drag.y=e.clientY;
+    if(drag.spiel)versetzen(e);
+    else bewege(x,y,e.shiftKey);
   });
   canvas.addEventListener('pointerup',e=>{
+    if(drag?.id===e.pointerId&&drag.bewegt&&modus==='raum'&&!messen&&!schieben&&!e.shiftKey&&
+       !ruhig.matches&&e.timeStamp-drag.zeit<65&&Math.abs(drag.tempo)>.22){
+      const bogen=begrenze(-drag.tempo*.45,-.66,.66);
+      schwung={start:performance.now(),bogen,ziel:winkel+bogen};planen();
+    }
     if(drag?.id===e.pointerId&&!drag.bewegt&&messen){
       const rect=canvas.getBoundingClientRect();setzen(e.clientX-rect.left,e.clientY-rect.top);
     }
@@ -416,6 +502,7 @@ function kommandokarte(){
     }
     letzteAktion=aktion;
     if(phase?.journal.length!==bild.journal.length){
+      if(modus==='spiel')el('modusRaum').click();
       if(modus==='sicht')modus='raum';
       el('sichtprobe').parentNode.scrollTop=0;
     }

@@ -1,4 +1,5 @@
 import './lage/sichtfeld.test.mjs';
+import './lage/doppelblick.test.mjs';
 import test from 'node:test';
 import {runInNewContext} from 'node:vm';
 import assert from 'node:assert/strict';
@@ -77,7 +78,7 @@ test('1.000 Eingänge, vier getrennte Einsätze und keine Wiederbelebung alter A
   });
 });
 test('Lokale Karte ohne Gerätezugriff, Telemetrie und aktive Netzverbindung',()=>{
-  for(const path of ['lage/ansicht.js','lage/modell.js','lage/faelle.js','lage/stadt.svg','lage/karte.js','lage/stadt.js','lage/spuren.js','lage/sichtfeld.js','lage/stimme.js','brand/szene.js','brand/raster.js','brand/raum.js','brand/miniaturen.js','brand/punktwolke.js','brand/projektion.js']){
+  for(const path of ['lage/ansicht.js','lage/modell.js','lage/faelle.js','lage/stadt.svg','lage/karte.js','lage/stadt.js','lage/spuren.js','lage/sichtfeld.js','lage/doppelblick.js','lage/geodaten.js','lage/stimme.js','brand/szene.js','brand/raster.js','brand/raum.js','brand/miniaturen.js','brand/punktwolke.js','brand/projektion.js']){
     const code=readFileSync(path,'utf8');
     assert.doesNotMatch(code,/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|mediaDevices|geolocation|localStorage|sessionStorage|indexedDB)\b/i);
     assert.doesNotMatch(code,/<script|<foreignObject|href="(?!#)/i);

@@ -59,6 +59,7 @@ el('expand').onclick=gross;
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('app').classList.contains('expanded'))gross()});
 function wechsel(i, neu=false){
   pause();
+  const weiterSpielen=!neu&&el('map').dataset.modus==='spiel';
   sitzungen[aktuelle]=s;
   aktuelle=i;
   s={...(neu?Lage.start(faelle[i]):sitzungen[i]),hinweise:s.hinweise};
@@ -73,6 +74,7 @@ function wechsel(i, neu=false){
   });
   el('history').open=false;
   tafel.neu();zeichnen();
+  if(weiterSpielen)el('modusSpiel').click();
 }
 function aktion(art,wert){
   pause();
@@ -243,11 +245,18 @@ el('burst').onclick=()=>{
 };
 wechsel(0);
 
+function direktZumSpiel(){
+  if(location.hash==='#sichtspiel')el('modusSpiel').click();
+}
+direktZumSpiel();
+window.addEventListener('hashchange',direktZumSpiel);
+
 const flut=faelle.findIndex(f=>f.id==='NV–249');
 if(flut>=0){
   const uebung=el('zur-flut');
   uebung.hidden=false;
   uebung.onclick=()=>{
+    if(el('map').dataset.modus==='spiel')el('spielEnde').click();
     wechsel(flut);
     location.hash='lage';
     schalter[flut].focus({preventScroll:true});
