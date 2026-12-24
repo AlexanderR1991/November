@@ -1,0 +1,79 @@
+name: November · Brandfolge · Startseite mit Helmkamera prüfen
+on:
+  push:
+    branches: ['release/november-brandfolge-20261224']
+    paths: ['.github/workflows/ausgabe-brandfolge.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.repository == 'AlexanderR1991/November' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: bbb8d63c54a896b2c1ad9a63e4c5165c6e58631a
+          persist-credentials: false
+      - name: Ansichten vergleichen
+        run: |
+          set -eu
+          node --test lage.test.mjs
+          node lage/bauen.mjs
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-save --no-audit --no-fund playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          export CHROMIUM="$(command -v google-chrome)"
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const root=require('node:url').pathToFileURL(process.cwd()+'/dist/index.html').href;
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
+            try{
+              for(const width of [1366,390,320,768,1024,1920]){
+                const p=await browser.newPage({viewport:{width,height:width===390?845:980},deviceScaleFactor:width>2000?.36:1,reducedMotion:'reduce'});
+                p.setDefaultTimeout(7500);
+                const q=s=>p.locator(s);
+                const snap=async(label,selector,fullPage=false)=>{
+                  const target=selector?q(selector):p;
+                  const b=await target.screenshot({fullPage,type:'jpeg',quality:90,animations:'disabled'});
+                  for(const part of b.toString('base64').match(/.{1,4096}/g))console.log('PLATE_'+label+' '+part);
+                };
+                p.on('pageerror',err=>console.log('JSERROR',err.message));
+                await p.goto(root+(width===320||width===1024?'?lang=en':''));
+                await p.evaluate(()=>document.fonts.ready);
+                await q('#rasterBrand').waitFor();
+                const fit=async label=>console.log('FIT',width,label,JSON.stringify(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('#brand button,#brand .bildfolge,#brand h2,#brand .sichtQuellen,#brand .glas,#brand .analysewahl,#brand #raumText,#brand .raumDaten')].filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.id||n.tagName,n.scrollWidth,n.clientWidth]))));
+                await p.locator('#brand').evaluate(el=>el.scrollIntoView());
+                await p.waitForFunction(()=>document.querySelector('#punktAnzahl').textContent.length>2);
+                await fit('start');
+                const pixels=await q('#raumKontur').evaluate(f=>{
+                  const rgba=f.getContext('2d').getImageData(0,0,f.width,f.height).data;
+                  let lo=2,hi=0,n=0;
+                  for(let i=3;i<rgba.length;i+=4)if(rgba[i]>8){
+                    const x=(i>>2)%f.width/f.width;
+                    lo=Math.min(x,lo);hi=Math.max(x,hi);n++;
+                  }
+                  return [lo,hi,n,n/(f.width*f.height)];
+                });
+                console.log('HUD',width,pixels.join(' '));
+                if(width===1366)await snap('start','#raumStart');
+                for(let i of [0,1,2,3]){
+                  await q('[data-akt="'+i+'"]').press('Enter');
+                  await fit('bild'+i);
+                  if([390,1920].includes(width))await snap('shot'+width+'_'+i,'.sicht');
+                  if(width===1366 && i===0)await snap('block','.buehne');
+                }
+                await q('[data-akt="2"]').press('Enter');
+                await q('#raumStart').click();
+                await fit('raum');
+                if(width===1366)await snap('view','#raumModell');
+                await q('[data-kamera=fenster]').click();await fit('front');
+                if(width===1366||width===390)await snap('front'+width,'#raumModell');
+                await q('#massStart').click();await fit('mass');
+                await q('#massStart').click();
+                await q('#raumEnde').click();
+                await p.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
