@@ -66,12 +66,27 @@ module.exports=async function pruefeLage(p,root){
       assert((await q('#halt-finden').boundingBox()).height <= (width>980?96:146));
       assert.equal(await q('#stimme').evaluate(d=>d.open),false);
       await avatar(lang);
+      const perspektive=q('.dreiklang button');
+      assert.deepEqual(await perspektive.allTextContents().then(labels=>labels.map(a=>a.trim())),['We are Math','We are Human','We are Rescue']);
+      await perspektive.first().press('ArrowRight');
+      assert.equal(await q('#start').getAttribute('data-motiv'),'human');
+      assert.equal(await q('.intro .primary').getAttribute('href'),'./medizin/'+suffix);
+      await perspektive.nth(1).press('End');
+      assert.equal(await q('#start').getAttribute('data-motiv'),'rescue');
+      await enter('.intro .primary');
+      assert(await q('#stimme[open] #bergbeispiel[open]').isVisible());
+      await enter('#stimme > summary');
+      await perspektive.last().press('Home');
+      assert.equal(await q('#start').getAttribute('data-motiv'),'math');
+      assert.equal(await q('.intro .primary').getAttribute('href'),'#brand');
+      assert.match(await q('#halt-finden').innerText(),/Doomsday/);
+      assert.match(await q('#halt-finden').innerText(),/Mulde/);
       assert.equal(await q('html').getAttribute('lang'),lang);
       assert.equal(await q('#cases button').count(),4);
       assert.equal(await q('nav a:last-child').getAttribute('href'),'./militaer/'+suffix);
       assert.equal(await q('#vision').getAttribute('href'),'./vision/'+suffix);
       const docs = q('#halt-finden a[download]');
-      const pdfs = ["November-Soforthilfe-Eilenburg.pdf", "November-Halt-finden-Eilenburg.pdf", "November-Soforthilfe-Deutschland.pdf"];
+      const pdfs = ["November-Soforthilfe-Eilenburg.pdf", "November-Doomsday-Leitfaden-Eilenburg.pdf", "November-Soforthilfe-Deutschland.pdf"];
       assert.deepEqual(await docs.evaluateAll(a=>a.map(x=>x.getAttribute('href'))),pdfs.map(f=>'./'+f));
       assert.equal(await q('#halt-finden .read').getAttribute('href'),'soforthilfe/');
       assert.equal(await q('#halt-finden .buch img').evaluate(img=>img.naturalWidth>300),true);
@@ -85,6 +100,9 @@ module.exports=async function pruefeLage(p,root){
       if(lang==='de'){
         await Promise.all([p.waitForURL(root+'soforthilfe/'),enter('#halt-finden .read')]);
         await fit('Soforthilfe '+width);
+        assert.equal(await q('h1').textContent(),'Doomsday Leitfaden.');
+        await enter('.mulde a[href="#blatt-7"]');
+        assert.equal(new URL(p.url()).hash,'#blatt-7');
         assert.equal(await q('nav a').count(),7);
         await enter('nav a[href="#blatt-4"]');
         assert.equal(new URL(p.url()).hash,'#blatt-4');

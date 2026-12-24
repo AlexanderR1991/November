@@ -1,11 +1,19 @@
+[![November · AI architecture for first responders](titel.svg)](https://alexanderr1991.github.io/November/?lang=en)
+
 # November
+
+[**We are Math**](https://alexanderr1991.github.io/November/?lang=en#projektion) · [**We are Human**](https://alexanderr1991.github.io/November/medizin/?lang=en) · [**We are Rescue**](https://alexanderr1991.github.io/November/?lang=en#brand)
+
+Two cameras capture the same window corner. Geometry gives us a location. Is someone still there? In the [visor simulation](https://alexanderr1991.github.io/November/?lang=en#brand) you can review the sighting and withdraw the match.
 
 [Deutsch](README.md) · [480 questions](fragen.en.tsv) · [Search model](MODELL.md) · [Command line](CLI.md)
 
 **[Open November](https://alexanderr1991.github.io/November/?lang=en)** · [Offline edition](https://alexanderr1991.github.io/November/November.html)
 
-**[Halt finden · Eilenburg and nearby towns](https://alexanderr1991.github.io/November/#halt-finden)**  
-Independent guidance in German. [Read online](https://alexanderr1991.github.io/November/soforthilfe/) · [Local quick guide](November-Soforthilfe-Eilenburg.pdf) · [Handbook with fillable plans](November-Halt-finden-Eilenburg.pdf) · [Quick guide for Germany](November-Soforthilfe-Deutschland.pdf)
+**[Doomsday Leitfaden · Eilenburg on the Mulde](https://alexanderr1991.github.io/November/#halt-finden)**  
+Eilenburg-Mitte lies between the Mulde and the Mühlgraben. What if the crossing to Ost is closed? [Blocked routes](https://alexanderr1991.github.io/November/soforthilfe/#blatt-7) · [River levels by phone](https://alexanderr1991.github.io/November/soforthilfe/#blatt-4)
+
+Independent guidance in German. [Read online](https://alexanderr1991.github.io/November/soforthilfe/) · [Local quick guide](November-Soforthilfe-Eilenburg.pdf) · [Handbook with fillable plans](November-Doomsday-Leitfaden-Eilenburg.pdf) · [Quick guide for Germany](November-Soforthilfe-Deutschland.pdf)
 
 ## Hi, I’m November.
 

@@ -51,7 +51,7 @@ function html(mil) {
   const root=mil?'../':'./';
   const page=mil?'militaer/':'';
   const title=mil?'Militärische Nutzung · November':'November · Architektur für zivile KI-Einsatzassistenz';
-  const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'Was sieht eine KI im Bild einer Helmkamera? Ein fiktiver Gebäudebrand zeigt den Weg vom Pixelraster bis zum Hinweis im Visier.';
+  const description=mil?'Schutz der Zivilbevölkerung und menschliche Verantwortung im Ethiklabor.':'We are Math. We are Human. We are Rescue. Eine offene KI-Architektur für Rettungskräfte. Erlebe an einer Simulation, wie aus zwei Kamerabildern ein Hinweis im Visier entsteht.';
   const nav=(href,de,en,selected)=>`<a href="${href}" ${selected?'aria-current="page"':''}>${both(de,en)}</a>`;
   const content=read(mil?'militaer.html':'zivil.html')
     .replace('<!--BRAND-->',()=>read('../brand/szene.html').replace('<!--ZEICHNUNG-->',brandbild))
@@ -96,7 +96,7 @@ if(en)document.title='${mil?'Military use · November':'November · AI architect
 <style>
 @font-face{font-family:Inter;src:url(data:font/woff;base64,${file('../schrift/inter.woff').toString('base64')}) format('woff');font-display:swap}
 ${read('seite.css').replace('@stadt@',()=>mil?'':file('stadt.svg').toString('base64'))}
-${mil?'':read('licht.css').replace('@fluss@',()=>file('fluss.jpg').toString('base64'))+'\n'+read('../brand/szene.css')}
+${mil?'':read('licht.css').replace('@fluss@',()=>file('fluss.jpg').toString('base64'))+'\n'+read('../brand/szene.css')+'\n'+read('november.css').replace(/@(human|rescue)@/g,(_,name)=>file(name+'.jpg').toString('base64'))}
 </style>
 </head>
 <body${mil?' class="mil"':''}>
@@ -131,6 +131,7 @@ window.addEventListener('hashchange',sprachlink);
 ${read('../wirbel.js')}
 ${mil?'':read('linien.js')}
 ${read('avatar.js')}
+${mil?'':read('einstieg.js')}
 ${mil?'':'const funk=t('+JSON.stringify(hoerproben('de'))+','+JSON.stringify(hoerproben('en'))+');'}
 ${mil?'':read('modell.js')+'\n'+read('faelle.js')+'\n'+read('ansicht.js')+'\n'+read('stimme.js')+'\n'+read('../brand/raster.js')+'\n'+read('../brand/punktwolke.js')+'\n'+read('../brand/projektion.js')+'\n'+read('../brand/raum.js')+'\n'+read('../brand/szene.js')}
 </script>

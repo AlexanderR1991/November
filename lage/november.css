@@ -1,0 +1,97 @@
+/* Drei Perspektiven. Fotos bleiben als Daten-URLs im Offline-Dokument. */
+:root{--griff:url(data:image/jpeg;base64,@human@);--berg:url(data:image/jpeg;base64,@rescue@)}
+.hero{background:radial-gradient(ellipse at 68% 46%,#fafbfc,transparent 56%),linear-gradient(112deg,#eef1f3 4%,#e0e5eb 53%,#c9d0d5)}
+.bildraum,.motiv{position:absolute;inset:0;pointer-events:none}
+.bildraum{left:max(0px,50% - 1200px);right:max(0px,50% - 1200px)}
+.motiv{left:40%;background-size:cover;background-position:center;opacity:0;mask-image:linear-gradient(90deg,transparent 1%,#000 38%)}
+.motiv-human,.nahbild{background-image:var(--griff)}
+.motiv-rescue{background-image:var(--berg)}
+.bildart,.abschluss small,.nahbild small{position:absolute;right:4%;bottom:4%;padding:2px 6px;font:11px/1.5 var(--mono);letter-spacing:.07em;color:#f6fafb;background:#0a1014c9;text-transform:uppercase}
+[data-motiv=math] .bildart{display:none}
+[data-motiv=human] .motiv-human,[data-motiv=rescue] .motiv-rescue{opacity:1}
+.intro .avatar[inert]{visibility:hidden}
+.dreiklang{width:min(97%,35rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(34px,4vw,70px);gap:clamp(9px,1.3vw,26px)}
+.dreiklang button{display:flex;align-items:center;gap:.62em;text-align:left;white-space:nowrap;letter-spacing:-.025em;font-size:clamp(12px,1.06vw,17px);font-weight:550;min-height:50px;border-top:1px solid #879095;color:#3e484e;position:relative}
+.dreiklang button:after{content:'';position:absolute;inset:-1px 100% auto 0;height:2px;background:#d54109}
+.dreiklang button[aria-pressed=true]:after{right:0}
+.dreiklang button[aria-pressed=true]{color:#0a0e10}
+.dreiklang svg{width:1.55em;flex:none;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.dreiklang [aria-pressed=true] svg{color:#c0420c}
+#leitidee .mission{min-height:4.2em;max-width:20.8em}
+#leitidee .mission:not([data-satz=math]){max-width:19.5em}
+.hero .text{padding-block:clamp(36px,4.4vw,82px)}
+.intro .avatar:before{background-size:17px 17px}
+@media(min-width:2400px){
+  .bildraum{mask-image:linear-gradient(90deg,#000 92%,transparent)}
+  .bildart{right:9%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .dreiklang button:after{transition:right .22s}
+  .motiv{transition:opacity .28s}
+}
+#halt-finden .ausgaben a:hover{background:#edf0ef}
+#halt-finden .ausgaben small{letter-spacing:-.015em}
+#halt-finden .ausgaben a>span{line-height:1.26}
+#halt-finden .ausgaben small{margin-top:3px}
+#halt-finden .ausgaben .i{flex:none}
+.uebergang{border-top:1px solid #abb5ba;padding-top:1.25rem}
+.uebergang svg:not(.i){display:block;width:100%;max-width:520px;color:#303d43;margin-bottom:1.1em}
+.uebergang a{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:14px;font-weight:600}
+.uebergang .i{width:17px;color:var(--accent)}
+.uebergang p{max-width:54ch}
+.more{background:#101518}
+.nahbild{display:flex;position:relative;isolation:isolate;flex-direction:column;justify-content:end;align-items:start;gap:9px;min-height:196px;aspect-ratio:1.96;margin-top:32px;padding:clamp(16px,2vw,32px);color:white;background-size:cover;background-position:50% 54%}
+.nahbild:before{content:'';position:absolute;inset:0;background:linear-gradient(25deg,#020506f0,transparent 78%);z-index:-1}
+.nahbild span:first-child{font-size:clamp(25px,2.1vw,38px);letter-spacing:-.045em;font-weight:550}
+.nahbild span+span{font-size:14px;display:inline-flex;align-items:center;gap:10px}
+.nahbild .i{width:17px;color:#ff9459}
+.nahbild small{top:6%;bottom:auto}
+.nahbild:hover{color:white;outline:1px solid var(--accent)}
+.abschluss{position:relative;background:#0c1115;isolation:isolate;color:#fff}
+.abschluss:before{content:'';position:absolute;inset:0 0 0 auto;width:min(78%,1700px);background:var(--berg) 50% 36% / cover;mask-image:linear-gradient(90deg,transparent,#000 46%);z-index:-1}
+.abschluss .wrap{position:relative;padding-block:clamp(66px,7vw,154px)}
+.abschluss p{font-size:clamp(38px,5vw,99px);line-height:1.01;font-weight:600;color:white;letter-spacing:-.055em}
+.abschluss p span{color:#ff672b}
+.abschluss a{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:28px;font-size:14px}
+.abschluss .i{transform:rotate(-90deg);width:18px;color:#ff9b70}
+.abschluss small{right:0}
+@media(min-width:2150px){.abschluss:before{right:calc(50% - 1150px);mask-image:linear-gradient(90deg,transparent,#000 48%,#000 82%,transparent)}}
+@media(max-width:1120px){
+  #halt-finden .ausgaben a{padding-inline:10px}
+  .dreiklang{gap:9px}
+  .dreiklang button{gap:6px;min-height:45px}
+}
+@media(min-width:690px) and (max-width:940px){
+  .dreiklang button{flex-direction:column;align-items:start;padding-top:10px}
+  .dreiklang{margin-top:24px}
+  .intro .text{padding-block:28px}
+  .motiv{left:43%}
+  .motiv-rescue{background-position:45% center}
+  #leitidee .mission{max-width:17.5em}
+}
+@media(max-width:689px){
+  .intro{position:relative}
+  .intro .text{padding:27px 0 0}
+  .dreiklang{width:100%;margin-top:24px;gap:10px}
+  .dreiklang button{font-size:clamp(11px,3.2vw,15px);gap:5px}
+  .dreiklang svg{width:1.27em}
+  #leitidee .mission,#leitidee .mission:not([data-satz=math]){min-height:2.8em;max-width:none;text-wrap:pretty}
+  .bildraum{inset:auto 0 0;height:calc(min(82vw - var(--pad) * 1.64,310px) + 22px)}
+  .motiv{left:0;mask-image:linear-gradient(0deg,#000 82%,transparent);background-position:50% 48%}
+  .bildart,.nahbild small,.abschluss small{font-size:9px}
+  .intro .avatar{margin-block:6px 16px}
+  .abschluss:before{width:100%;background-position:62% 44%;mask-image:linear-gradient(28deg,transparent 8%,#0008 58%,#000 84%)}
+  .abschluss .wrap{padding-block:110px 42px}
+  .abschluss a{margin-top:12px}
+  .abschluss p{font-size:clamp(31px,8.5vw,54px)}
+}
+@media(max-width:610px){
+  #halt-finden .ausgaben a{padding-inline:7px;min-height:65px;align-items:start}
+  #halt-finden .ausgaben a:first-child{padding-left:0}
+  #halt-finden .ausgaben small{line-height:1.25}
+  #halt-finden .ausgaben .i{right:5px}
+}
+@media(max-width:374px){
+  .dreiklang button{flex-direction:column;align-items:start;justify-content:center;min-height:57px}
+  #halt-finden .ausgaben a{padding-inline:5px}
+}
