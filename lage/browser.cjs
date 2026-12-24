@@ -76,6 +76,9 @@ module.exports=async function pruefeLage(p,root){
       assert((await q('#halt-finden').boundingBox()).height <= (width>980?96:146));
       assert.equal(await q('#stimme').evaluate(d=>d.open),false);
       await avatar(lang);
+      const einsatzText=lang==='de'?'Der Einsatz aus vielen Blickwinkeln':'One incident, many perspectives';
+      assert.equal((await q('.intro .primary').innerText()).trim(),einsatzText);
+      assert.equal((await q('.intro a[href="#commander"]').innerText()).trim(),lang==='de'?'Interaktive Hochwasserkarte':'Interactive flood map');
       const perspektive=q('.dreiklang button');
       assert.deepEqual(await perspektive.allTextContents().then(labels=>labels.map(a=>a.trim())),['We are Math','We are Human','We are Rescue']);
       await perspektive.first().press('ArrowRight');
@@ -91,6 +94,7 @@ module.exports=async function pruefeLage(p,root){
       await perspektive.last().press('Home');
       assert.equal(await q('#start').getAttribute('data-motiv'),'math');
       assert.equal(await q('.intro .primary').getAttribute('href'),'#brand');
+      assert.equal((await q('.intro .primary').innerText()).trim(),einsatzText);
       assert.match(await q('#halt-finden').innerText(),/Doomsday/);
       assert.match(await q('#halt-finden').innerText(),/Mulde/);
       assert.equal(await q('html').getAttribute('lang'),lang);
@@ -124,6 +128,7 @@ module.exports=async function pruefeLage(p,root){
       // Commander Map · alle Schalter mit der Tastatur, in beiden Sprachen.
       assert.match(await q('#cmPublicTitle').innerText(),lang==='de'?/Freiwillige/:/Voluntary/);
       await enter('.intro a[href="#commander"]');
+      assert.equal(new URL(p.url()).hash,'#commander');
       await q('#cmMap').scrollIntoViewIfNeeded();
       await p.waitForFunction(()=>document.querySelector('#cmMap').width>100&&document.querySelector('#cmLoading').hidden);
       const zustand=()=>q('#cmMap').getAttribute('data-state');
