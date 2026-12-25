@@ -7,7 +7,7 @@ export const stufen=[
 ];
 export function vorgabe(key){
   const [,de,en,zentren,wachen,wagen]=stufen.find(s=>s[0]===key);
-  return {key,de,en,zentren,wachen,wagen,brand:false,dienst:false,satz:100,strom:0.25,reserve:25,
+  return {key,de,en,zentren,wachen,wagen,brand:false,dienst:false,laender:false,satz:100,strom:0.25,reserve:25,
     knoten:2,preis:140000,leistung:2.5,stelle:130000};
 }
 export function kosten(p,lang='de'){
@@ -15,12 +15,17 @@ export function kosten(p,lang='de'){
   const {key,zentren:z,wachen:w,wagen:v,dienst,satz,strom,reserve,knoten,preis,leistung,stelle}=p;
   const pilot=key==='land',bund=key==='bund';
   if((p.brand!==undefined&&typeof p.brand!=='boolean')||(p.brand&&!pilot))throw Error('Brandversuch');
+  if((p.laender!==undefined&&typeof p.laender!=='boolean')||(p.laender&&!bund))throw Error('Länderverteilung');
   if(!stufen.some(s=>s[0]===key)||typeof dienst!=='boolean'||
     ![[z,bund?16:2,400],[w,0,30000],[v,0,120000],[satz,40,250],[reserve,0,60],
       [knoten,2,16],[preis,50000,500000],[stelle,80000,250000]]
       .every(([n,min,max])=>Number.isSafeInteger(n)&&n>=min&&n<=max)
     ||!Number.isFinite(strom)||strom<0.05||strom>1||!Number.isFinite(leistung)||leistung<0.5||leistung>10)throw Error('Parameter');
-  const r=Math.max(bund?16:1,Math.ceil(z/5)), sites=r*2, nodes=sites*knoten, gpus=nodes*4, rows=[];
+  // Fiktive Verteilung. Ab 32 Leitstellen erhält die zweite Hälfte je zwei mehr.
+  const verteilung=p.laender?Array.from({length:16},(_,i)=>
+    Math.floor(z/16)+Number(i<z%16)+(z<32?0:i<8?-1:1)):[];
+  const r=p.laender?verteilung.reduce((n,k)=>n+Math.ceil(k/5),0):Math.max(bund?16:1,Math.ceil(z/5));
+  const sites=r*2, nodes=sites*knoten, gpus=nodes*4, rows=[];
   const td=t('PT','days'),units=t('Stk.','units'),fte=t('Stellen','FTE');
   function add(gr,de,en,n,price,unit=units,ai=false){
     if(n===0)return;
@@ -85,7 +90,7 @@ export function kosten(p,lang='de'){
   const aiYear=sum('Y',true),aiFirst=sum('B',true)+margin-Math.round((build-sum('B',true))*reserve/100);
   const aiTotal=aiFirst+aiYear*years+ramp-Math.round((year-aiYear)*rampYears/2);
   return {rows,build,margin,first,year,years,rampYears,ramp,total,aiFirst,aiYear,aiTotal,
-    groups:r,sites,nodes,gpus,hardware:nodes*preis,fte:rows.filter(l=>l.unit===fte).reduce((n,l)=>n+l.n,0)};
+    groups:r,verteilung,sites,nodes,gpus,hardware:nodes*preis,fte:rows.filter(l=>l.unit===fte).reduce((n,l)=>n+l.n,0)};
 }
 
 // Vergleichskosten in USD. Nur Rechenbeispiel, keine Verbindung zu einem Dienst.

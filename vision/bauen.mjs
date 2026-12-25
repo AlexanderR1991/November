@@ -25,7 +25,8 @@ const css=readFileSync('papier.css','utf8')
 const both=(de,en)=>'<span lang="de">'+de+'</span><span lang="en">'+en+'</span>';
 function pages(language){
   const blocks=readFileSync(language+'.html','utf8').trim().replace(/@(\w+)\.(\w+)@/g,(_,key,col)=>{
-    const value=kosten(vorgabe(key))[col];
+    const scenario=key==='split'?{...vorgabe('bund'),laender:true}:vorgabe(key);
+    const value=kosten(scenario)[col];
     return language==='de'?value.toLocaleString('de-DE')+' €':'€'+value.toLocaleString('en-GB');
   }).split('\n<!-- page -->\n');
   assert.equal(blocks.length,chapters.length,language);
@@ -57,7 +58,7 @@ writeFileSync('../dist/vision/index.html',`<!doctype html>
 <meta name="theme-color" content="#161b1f">
 ${favicon}
 <title>Ein Einsatz, viele Perspektiven · November</title>
-<meta name="description" content="Visionspapier für zivile Einsatzkräfte, Leitstellen und Förderpartner. Die Stimme im Ohr und ein Landesversuch mit KI-Cluster in Sachsen.">
+<meta name="description" content="Visionspapier für zivile Einsatzkräfte, Leitstellen und Förderpartner. Die Stimme im Ohr und ein Landesversuch mit zwei KI-Clustern in Sachsen.">
 <script>
 if(new URLSearchParams(location.search).get('lang')==='en'){
   document.documentElement.lang='en';

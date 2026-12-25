@@ -5,7 +5,7 @@ import {Script} from 'node:vm';
 import assert from 'node:assert/strict';
 process.chdir(fileURLToPath(new URL('.',import.meta.url)));
 const run=(...args)=>execFileSync(process.execPath,args,{stdio:'inherit'});
-run('--test','brand/kameras.test.mjs','brand/mathematik.test.mjs','wache/kern.test.mjs','ausbau/pruefstand.test.mjs','ausbau/modellprobe.test.mjs','ausbau/kosten.test.mjs',...readdirSync('.').filter(p=>p.endsWith('.test.mjs')).sort());
+run('--test','brand/kameras.test.mjs','brand/mathematik.test.mjs','wache/kern.test.mjs','ausbau/einsatz.test.mjs','ausbau/pruefstand.test.mjs','ausbau/modellprobe.test.mjs','ausbau/kosten.test.mjs',...readdirSync('.').filter(p=>p.endsWith('.test.mjs')).sort());
 for(const script of ['gegenproben','regeltest','modell-eval','generate'])run(script+'.mjs');
 const html=readFileSync('November.html','utf8');
 const parts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];

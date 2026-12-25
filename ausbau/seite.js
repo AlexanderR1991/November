@@ -12,6 +12,7 @@ for(const a of document.querySelectorAll('a[href^="../"]:not([download])')){
   if(en)a.setAttribute('href',a.getAttribute('href').replace(/#|$/,m=>'?lang=en'+m));
 }
 if(en)el('fire-plan').href='?lang=en&brand=1#kosten';
+if(en)for(const id of ['k-base','k-split'])el(id).search+='&lang=en';
 const inputs=['zentren','wachen','wagen','satz','reserve','strom','knoten','preis','leistung','stelle'];
 const selectors=[...document.querySelectorAll('[data-key]')];
 const esc=v=>'"'+String(v).replaceAll('"','""')+'"';
@@ -21,6 +22,7 @@ function read(){
   for(const name of inputs)p[name]=el(name).valueAsNumber;
   p.brand=route==='land'&&el('brand').checked;
   p.dienst=el('dienst').checked;
+  p.laender=route==='bund'&&el('laender').checked;
   return p;
 }
 function url(){
@@ -35,6 +37,7 @@ function draw(){
   for(const id of inputs)el(id).setAttribute('aria-invalid',String(bad.includes(id)));
   el('warning').hidden=ok;
   el('brand-delta').hidden=!ok;
+  el('laender-delta').hidden=!ok||route!=='bund';
   for(const id of ['valid','assumptions','entries','range'])el(id).hidden=!ok;
   el('print').disabled=el('save').disabled=!ok;
   if(!ok){
@@ -44,11 +47,37 @@ function draw(){
   const q=new URLSearchParams(en?'lang=en':'');
   if(route!=='land')q.set('stufe',route);
   const base=vorgabe(route);
-  for(const name of [...inputs,'dienst','brand'])if(p[name]!==base[name])q.set(name,String(+p[name]));
+  for(const name of [...inputs,'dienst','brand','laender'])if(p[name]!==base[name])q.set(name,String(+p[name]));
   for(const field of fireFields)if(el(field).value!==el(field).querySelector('option[selected]').value)q.set(field,el(field).value);
   if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(q.size?'?'+q:'')+location.hash);
   url();
   const c=kosten(p,lang);
+  const comparison=[];
+  if(route==='bund'){
+    const baseCost=p.laender?kosten({...p,laender:false},lang):c;
+    const split=p.laender?c:kosten({...p,laender:true},lang);
+    const counts={};
+    for(const n of split.verteilung)counts[n]=(counts[n]||0)+1;
+    const distribution=Object.entries(counts).map(([n,count])=>count+' × '+n).join(' + ');
+    const mode=p.laender?t('Je Bundesland','Per state'):t('Bundesweit','Nationwide');
+    const diff=[
+      [t('Aufbau inkl. Reserve','Setup incl. contingency'),split.first-baseCost.first],
+      [t('Betrieb im Ausbau','Rollout operations'),split.ramp-baseCost.ramp],
+      [t('Betrieb pro vollem Jahr','Per full operating year'),split.year-baseCost.year],
+      [t('Gesamt','Total'),split.total-baseCost.total]
+    ];
+    text('laender-delta',t('Gewählte Gruppierung · ','Selected grouping · ')+mode+'. '+
+      t('Bundesweit ergeben sich ','Nationwide grouping gives ')+baseCost.groups+
+      t(' Gruppen. Bei getrennter Planung für ',' groups. Grouping ')+distribution+
+      t(' Leitstellen nach Ländern ergeben sich ',' centres by state gives ')+split.groups+
+      t(' Gruppen. Mehrkosten der Länder-Variante · ',' groups. Additional costs by state · ')+
+      diff.map(([label,amount])=>label+' '+money(amount)).join(' · ')+'.');
+    comparison.push([t('Gewählte Gruppierung','Selected grouping'),mode],
+      [t('Fiktive Verteilung auf 16 Länder','Illustrative split across 16 states'),distribution],
+      [t('Gruppen bundesweit','Nationwide groups'),baseCost.groups],
+      [t('Gruppen nach Ländern','Groups by state'),split.groups],
+      ...diff.map(([label,amount])=>[t('Mehrkosten nach Ländern · ','Additional costs by state · ')+label,amount]));
+  }
   const lines=[
     [t('Aufbau inkl. Reserve','Setup incl. reserve'),c.first],
     ...(c.ramp?[[t('Betrieb im Ausbau','Rollout operations'),c.ramp]]:[]),
@@ -80,7 +109,7 @@ function draw(){
     [t('Volle Betriebsjahre','Full operating years'),c.years],
     [t('Ausbaujahre bei halber Last','Rollout years at half cost'),c.rampYears],
     [t('Brandversuch im Gesamtbetrag','Fire trial included'),p.brand?t('Ja','Yes'):t('Nein','No')],
-    [t('Reserve %','Contingency %'),p.reserve],[]
+    ...comparison,[t('Reserve %','Contingency %'),p.reserve],[]
   ];
   for(const g of ['B','Y']){
     if(g==='Y'&&!c.year)continue;
@@ -108,6 +137,8 @@ function choose(id,custom){
   for(const name of inputs)el(name).value=p[name];
   el('brand-row').hidden=el('brand-note').hidden=id!=='land';
   el('brand').checked=id==='land'&&custom?.get('brand')==='1';
+  el('laender-row').hidden=el('laender-note').hidden=id!=='bund';
+  el('laender').checked=id==='bund'&&custom?.get('laender')==='1';
   el('dienst').checked=custom?.get('dienst')==='1';
   if(custom)for(const name of inputs)if(custom.has(name)&&!el(name).readOnly&&!el(name).parentElement.closest('[hidden]')){
     el(name).value=custom.get(name);

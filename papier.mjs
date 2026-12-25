@@ -72,7 +72,7 @@ writeFileSync('dist/feuerwehr.html',`<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b0c0e">
-<meta name="description" content="Ein zweijähriger Landesversuch mit fünf Leitstellen und eigenem KI-Cluster in Sachsen.">
+<meta name="description" content="Ein zweijähriger Landesversuch mit fünf Leitstellen und zwei KI-Clustern in Sachsen.">
 <title>Die Stimme im Ohr · November für Sachsen</title>
 <style>
 *{box-sizing:border-box}

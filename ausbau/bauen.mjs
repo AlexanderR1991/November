@@ -1,5 +1,6 @@
 import {logo,favicon} from '../marke.mjs';
 import {stufen,kosten,vorgabe} from './kosten.mjs';
+import {fensterprobe} from './einsatz.mjs';
 import {hochwasser} from './pruefstand.mjs';
 import {readFileSync as file,writeFileSync,mkdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -11,7 +12,13 @@ const stages=stufen.map(([id,de,en],i)=>{
  const a=kosten(vorgabe(id));
  return `<button type="button" data-key="${id}" aria-pressed="${i===0}"><small>0${i+1}</small><strong>${b(de,en)}</strong><span>${euro(a.first)}</span></button>`;
 }).join('\n');
+const basis=kosten(vorgabe('bund'));
+const verteilt=kosten({...vorgabe('bund'),laender:true});
 const refs=read('plan.html')
+ .replace('@kubernetes@',()=>read('kubernetes.html'))
+ .replace('@probe@',()=>JSON.stringify(fensterprobe()))
+ .replace('@mehrkosten@',()=>euro(verteilt.total-basis.total))
+ .replace('@verteilt@',()=>euro(verteilt.total))
  .replace('@stufen@',()=>stages)
  .replace('@geraete@',()=>read('geraete.html'))
  .replaceAll(/\[\[([^|]+)\|([^\]]+)\]\]/g,(_,de,en)=>b(de,en))

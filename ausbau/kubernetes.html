@@ -1,0 +1,122 @@
+<section id="kubernetes" class="wrap block" aria-labelledby="k8s-title">
+ <div class="head"><div class="eyebrow">[[Kubernetes · Einsatz N-17|Kubernetes · Incident N-17]]</div>
+ <div class="stamp">[[Architekturentwurf · fiktive Übung|Proposed architecture · fictional exercise]]</div></div>
+ <h2 id="k8s-title">[[Ein Einsatz, zwei Standorte, eine gültige Fassung|One incident, two sites, one current revision]]</h2>
+ <p class="lead">[[Um 14:08 Uhr meldet ein Trupp eine mögliche Person an Fenster B. Was passiert, wenn der Rechner die Meldung zweimal verarbeitet oder der Trupp sie inzwischen zurückzieht?|At 14:08 a crew reports a possible sighting of a person at window B. What if the system processes the report twice or the crew withdraws it in the meantime?]]</p>
+ <div class="k-lab" id="k-lab" hidden>
+  <div class="k-switch" role="group" aria-label="N-17">
+   <button type="button" aria-pressed="true">[[Sichtung|Sighting]]</button>
+   <button type="button" aria-pressed="false">[[Doppelstart|Duplicate run]]</button>
+   <button type="button" aria-pressed="false">[[Widerruf|Withdrawal]]</button>
+   <button type="button" aria-pressed="false">[[Netz getrennt|Network split]]</button>
+  </div>
+  <div class="k-console">
+   <figure>
+    <svg viewBox="0 0 450 222" aria-hidden="true">
+     <defs>
+      <g id="k-pod" fill="#15272b" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M0-12 11-6V6L0 12-11 6V-6Z"/><path d="M-11-6 0 0 11-6M0 0V12"/></g>
+      <pattern id="k-wall" width="21" height="25" patternUnits="userSpaceOnUse"><path fill="#19262c" stroke="#51616b" d="M3 4H15V19H3Z"/></pattern>
+     </defs>
+     <rect width="450" height="222" fill="url(#grid)"/>
+     <g fill="none" stroke="#6b7b86"><path d="M14 157H107M21 157V49H98V157M17 49L59 26 102 49"/><rect x="22" y="51" width="75" height="104" fill="url(#k-wall)"/></g>
+     <path stroke="var(--orange)" fill="#6c3e30" d="M66 79H78V94H66Z"/>
+     <path stroke="var(--orange)" fill="none" d="M61 84V74H71M83 89V99H73M83 86H184"/>
+     <g fill="none" stroke="currentColor" stroke-width="1.6">
+      <path class="k-cross" d="M236 109L298 145 360 109" stroke-dasharray="4 4"/>
+      <path d="M218 116V144L172 170M172 170H119"/>
+      <path class="k-copy" d="M218 144L263 170H293"/>
+     </g>
+     <use href="#server" x="218" y="86"/>
+     <use href="#server" x="378" y="86" color="#9bafbf"/>
+     <use href="#k-pod" x="172" y="170"/>
+     <use href="#k-pod" class="k-copy" x="263" y="170"/>
+     <path class="k-cut" d="M290 137L306 153M306 137L290 153" stroke="currentColor" stroke-width="3"/>
+     <g font-size="13" font-family="monospace" text-anchor="middle" fill="#d8e6ec">
+      <text x="60" y="181">14:08</text><text x="131" y="74">F-02</text>
+      <text x="218" y="27">CLUSTER A</text><text x="378" y="27">CLUSTER B</text>
+      <text x="172" y="204">POD 01</text><text x="263" y="204" class="k-copy">POD 02</text>
+      <text x="378" y="157" id="k-backup"></text>
+     </g>
+    </svg>
+    <figcaption id="k-cap"></figcaption>
+   </figure>
+   <div class="k-readout" role="status" aria-atomic="true">
+    <small id="k-status"></small>
+    <h3 id="k-result"></h3>
+    <p id="k-explain"></p>
+    <dl><div><dt>[[Pod-Starts|Pod starts]]</dt><dd id="k-runs"></dd></div>
+     <div><dt>[[Entwürfe|Drafts]]</dt><dd id="k-drafts"></dd></div>
+     <div><dt>[[Versendet|Sent]]</dt><dd>0</dd></div></dl>
+   </div>
+  </div>
+ </div>
+ <script>
+ (()=>{
+   const runs=@probe@;
+   const box=document.getElementById('k-lab');
+   const keys=[...box.querySelectorAll('button')];
+   const say=(id,s)=>document.getElementById('k-'+id).textContent=s;
+   const output={
+    pruefen:[t('Zur Prüfung','For review'),t('Sichtung um 14:08 Uhr','Sighting at 14:08'),t('Fenster B, zweite Etage. Ob dort noch jemand ist, bleibt offen. Die Leitstelle prüft Quelle, Zeitpunkt und Empfänger vor jeder Freigabe.','Window B, second floor. It is unknown whether anyone is still there. Dispatch checks source, time and recipient before any release.')],
+    doppelt:[t('Gleiche Quelle','Same source'),t('Zwei Pods, ein Beleg','Two pods, one report'),t('Ein zweiter Pod liefert dasselbe Ergebnis. Der Lagekern erkennt den Auftrag wieder. Die Wiederholung bestätigt die Sichtung nicht unabhängig.','A second pod returns the same result. The incident store recognises the job. A retry provides no independent confirmation.')],
+    widerruf:[t('Fassung 8 · zurückgezogen','Revision 8 · withdrawn'),t('Das späte Ergebnis verfällt','The late result expires'),t('Der Trupp zieht die Zuordnung zu Fenster B zurück. Der Pod liefert noch Fassung 7. Der Lagekern sperrt den Entwurf. Ob das Fenster frei ist, bleibt unbekannt.','The crew retracts the link to window B. The pod returns revision 7. The store blocks the draft. Whether the window is clear remains unknown.')],
+    gesperrt:[t('Schreibrecht ungeklärt','Write authority unknown'),t('Beide Standorte lesen nur','Both sites are read-only'),t('Die Verbindung bricht ab. November hält neue Ausgaben an. Der IT-Dienst muss Datenstand und Schreibrecht klären. Der reguläre Funkbetrieb bleibt unabhängig.','The link fails. November suspends new output. IT staff must verify the data and write authority. Regular radio operations remain independent.')]
+   };
+   function showProbe(i){
+     const x=runs[i], [state,title,reason]=output[x.grund];
+     keys.forEach((key,j)=>key.setAttribute('aria-pressed',String(i===j)));
+     box.dataset.case=x.grund;
+     say('backup',x.grund==='gesperrt'?t('GESPERRT','LOCKED'):t('RESERVE','STANDBY'));
+     say('cap',x.grund==='gesperrt'?t('A und B · Lesemodus','A and B · read only'):t('A schreibt · B hält eine Kopie','A writes · B holds a copy'));
+     say('status',state);say('result',title);say('explain',reason);
+     say('runs',x.versuche);say('drafts',x.entwuerfe);
+   }
+   keys.forEach((key,i)=>key.onclick=()=>showProbe(i));
+   showProbe(0);box.hidden=false;
+ })();
+ </script>
+ <p class="fine">[[Die vier Fälle wurden mit festen Regeln durchgerechnet. Diese Seite zeigt die Ergebnisse lokal. Sie ist mit keiner Leitstelle und keinem laufenden Cluster verbunden.|The four cases were calculated using fixed rules. This page displays the results locally and connects to no dispatch centre or running cluster.]]</p>
+ <div class="specs">
+  <article><small>01 &nbsp; / &nbsp; [[Einsatz|Incident]]</small><h3>[[Was bleibt|What persists]]</h3>
+   <p>[[Der Einsatz N-17 hat eine feste Kennung. Im regionalen Lagekern bleiben Quelle, Zeitpunkt, Fassung und Widerruf zusammen. Bei einem Neustart liest der nächste Pod nur die für seinen Auftrag erlaubten Belege.|Incident N-17 has a stable ID. A regional record keeps source, time, revision and withdrawal together. After a restart the next pod reads only the evidence authorised for its task.]]</p></article>
+  <article><small>02 &nbsp; / &nbsp; [[Rechenauftrag|Workload]]</small><h3>[[Was im Container läuft|What runs in a container]]</h3>
+   <p>[[Für einen begrenzten Prüfschritt startet ein Kubernetes-Job einen Pod mit dem Prüfprogramm im Container. Er darf erneut starten. Längere Audio- und Bildströme verarbeiten eigene Dienste mit begrenzten Warteschlangen.|For each bounded check a Kubernetes Job starts a pod running the check in a container. Retries are possible. Separate services with bounded queues process longer audio and video streams.]]</p></article>
+  <article><small>03 &nbsp; / &nbsp; [[Freigabe|Approval]]</small><h3>[[Wer entscheidet|Who decides]]</h3>
+   <p>[[November liefert einen Entwurf. Eine befugte Person prüft die konkrete Fassung für den benannten Empfänger. Eine Änderung macht die Freigabe ungültig. Bereits informierte Teams brauchen eine Korrektur mit Empfangsbestätigung.|November produces a draft. An authorised person checks the exact revision and intended recipient. A change invalidates approval. Teams already informed need a correction with acknowledgement.]]</p></article>
+ </div>
+ <div class="k-bill">
+  <div><div class="eyebrow">[[Deutschland · Modellrechnung|Germany · cost model]]</div>
+   <h3>[[Was Ländergrenzen kosten können|What state boundaries can cost]]</h3>
+   <p>[[Eine Betriebsgruppe versorgt bis zu fünf Leitstellen von zwei Standorten aus. Jeder Standort hat einen eigenen Cluster. Bei 240 Leitstellen sind 48 Paare die rechnerische Untergrenze. Verteilen wir sie beispielhaft auf acht Länder mit je 14 und acht mit je 16 Leitstellen, brauchen wir bei getrennter Planung 8 × 3 + 8 × 4 = 56 Paare.|Each group serves up to five dispatch centres across two sites with one cluster per site. For 240 centres the theoretical minimum is 48 pairs. In a fictional distribution with 14 centres in eight states and 16 in each of the other eight, planning separately takes 8 × 3 + 8 × 4 = 56 pairs.]]</p>
+  </div>
+  <div class="k-totals">
+   <small>[[Grundwerte · 11 Jahre · EUR 2026 netto|Defaults · 11 years · 2026 EUR excl. VAT]]</small>
+   <a id="k-base" href="?stufe=bund#kosten"><span>[[48 Paare|48 pairs]]</span><strong>@sum.bund.total@ ↗</strong></a>
+   <a id="k-split" href="?stufe=bund&amp;laender=1#kosten"><span>[[56 Paare|56 pairs]]</span><strong>@verteilt@ ↗</strong></a>
+   <div><span>[[Mehrkosten|Difference]]</span><strong>+ @mehrkosten@</strong></div>
+   <p class="fine">[[Ein Betrag öffnet den Rechner mit den jeweiligen Grundwerten.|Select an amount to load that scenario’s defaults in the calculator.]]</p>
+  </div>
+ </div>
+ <p class="fine">[[Die Differenz umfasst 16 weitere Standorte, 32 zusätzliche KI-Server und den zugehörigen Betrieb. Personal für die Plattform, Bereitschaft und Wartung sind schon enthalten. Zusätzliche Lizenz- oder Supportkosten wären durch Angebote zu belegen. Die Summe gilt für das Gesamtsystem über sechs Ausbaujahre und fünf volle Betriebsjahre. Die Finanzierung zwischen Bund, Ländern und Trägern ist offen.|The difference covers 16 additional sites, 32 more AI servers and associated operations. The estimate already includes platform staff, on-call cover and maintenance. Additional licensing or support would require quotes. Totals cover the whole system over six rollout years and five full operating years. Funding shares across federal, state and local bodies remain open.]]</p>
+ <details class="fold"><summary>[[Betrieb und Sicherheit der beiden Cluster|Operating and securing the two clusters]]</summary>
+  <div class="columns"><div><h3>[[Zugriff je Auftrag|Access per job]]</h3>
+   <p>[[Jeder Betreiber erhält einen getrennten Bereich. Ein Namespace allein reicht zur Trennung nicht aus. Wir planen minimale Rollen und Dienstkonten, im Netz zunächst gesperrte Verbindungen mit gezielten Ausnahmen sowie CPU-, Speicher- und GPU-Limits. Für unvereinbare Schutzbedarfe sind eigene Cluster zu kalkulieren.|Each operator has a separate environment. Namespace isolation alone is insufficient. We propose least-privilege roles and service accounts, default-deny network policies with explicit exceptions, and CPU, memory and GPU limits. Incompatible protection requirements call for separately costed clusters.]]</p>
+   <p>[[Nur technische Kennungen in Jobnamen und Protokollen. Nach Abschluss oder Abbruch werden Job und Pods bereinigt. Für Belege, Sicherungen und das Freigabeprotokoll gelten eigene Löschfristen, die vor dem Versuch festzulegen sind.|Only technical IDs appear in job names and logs. Jobs and pods are cleaned up on completion or cancellation. Evidence, backups and approval records require separate retention periods agreed before the trial.]]</p></div>
+   <div><h3>[[Ein Schreibrecht für beide Standorte|One writer across both sites]]</h3>
+   <p>[[Der Lagekern prüft Betreiber, Einsatz, Quelle, Prüfschritt, Fassung und gültiges Schreibrecht in derselben Transaktion. Gleiche Rückläufer werden zusammengeführt. Bei abweichenden Ergebnissen bleibt die Ausgabe bis zur Klärung gesperrt. Vor der Übernahme muss die bisherige Schreibstelle nachweislich gesperrt sein.|The store checks operator, incident, source, task, revision and write authority in one transaction. Identical results collapse into one. Conflicting results block output pending review. Before a takeover the former writer must be verifiably fenced off.]]</p>
+   <p>[[Je Standort sind Steuerungsebene, gesicherte Schlüssel, Netzregeln und die Wiederherstellung aus unabhängigen Sicherungen zu testen. Die Übung oben prüft nur die Entscheidungslogik. Ein Nachweis nach BSI-Grundschutz steht aus.|Each site must test its control plane, protected keys, network policies and restoration from independent backups. The exercise above covers decision logic only. BSI IT-Grundschutz conformity has yet to be demonstrated.]]</p></div>
+  </div>
+  <p class="refs"><a href="https://kubernetes.io/docs/concepts/workloads/controllers/job/">Kubernetes · Jobs</a> · <a href="https://kubernetes.io/docs/concepts/security/multi-tenancy/">Multi-tenancy</a> · <a href="https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/06_APP_Anwendungen/APP_4_4_Kubernetes_Edition_2023.pdf?__blob=publicationFile&amp;v=4">BSI · APP.4.4 Kubernetes (2023)</a></p>
+ </details>
+ <details class="fold"><summary>[[Wer über einen Ausbau entscheidet und was vorher zu prüfen ist|Responsibilities and evidence required for rollout]]</summary>
+  <div class="columns"><div><h3>[[Örtliche Führung, abgestimmte Hilfe|Local command, coordinated support]]</h3>
+   <p>[[Im Entwurf behält die örtliche Einsatzleitung die Führung. Die regionalen Betreiber verantworten den IT-Betrieb. Länderübergreifend werden nur freigegebene Lageauszüge mit Zweck, Empfänger und Gültigkeit geteilt. Ein zentrales Archiv der Rohbilder ist nicht vorgesehen.|Local incident commanders retain command in this proposal. Regional operators run the IT. Only approved extracts with a stated purpose, recipient and validity period cross state boundaries. The design has no central raw image archive.]]</p>
+   <p>[[Für die Koordinierung von Hilfsmaßnahmen nach § 16 Abs. 2 ZSKG braucht es ein Ersuchen der betroffenen Länder. Den Umfang vereinbaren Bund und betroffene Länder. Die operative Zuständigkeit bleibt bei den Ländern.|Under section 16(2) ZSKG, federal coordination of relief requires a request from the affected states. Federal and affected state authorities agree on its scope. The states retain operational responsibility.]]</p>
+   <p class="refs"><a href="https://www.gesetze-im-internet.de/zsg/__16.html">§ 16 ZSKG</a></p></div>
+   <div><h3>[[Erst den Mehrwert belegen|Demonstrate the benefit first]]</h3>
+   <p>[[Dieselben fiktiven Fälle mit dem bisherigen Verfahren, einer einfachen Warteschlange und Kubernetes vergleichen. Zuerst Fehlzuordnungen und übersehene Widerrufe zählen. Schon ein solcher Fehler stoppt den Versuch. Dann Verzögerung bis zum langsamsten Fall, Zusatzarbeit je Rolle und Kosten je geprüftem Vorgang vergleichen.|Compare current practice, a simple queue and Kubernetes on identical fictional cases. Check misrouting and missed withdrawals first. Either error stops the trial. Then compare delays including the slowest case, extra work per role and cost per reviewed case.]]</p>
+   <p>[[Vor einer Entscheidung des Bundes fehlen für die Wirtschaftlichkeitsuntersuchung belastbare Mengen je Land, Angebote, abgezinste Zahlungsreihen der Alternativen und die Risikoverteilung. Der Rechner addiert undiskontierte Planwerte.|A federal economic appraisal still needs validated volumes per state, quotes, discounted cash flows for each option and an allocation of risk. The calculator adds undiscounted planning estimates.]]</p>
+   <p class="refs"><a href="https://www.gesetze-im-internet.de/bho/__7.html">§ 7 BHO</a> · <a href="#fahrplan">[[Abnahmekriterien|Acceptance criteria]] ↓</a></p></div>
+  </div>
+ </details>
+</section>

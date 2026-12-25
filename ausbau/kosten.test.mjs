@@ -80,3 +80,34 @@ test('Gebäudebrand · drei Bilder pro Anfrage und nur ein Transkript',()=>{
   for(const bad of [{minutes:0},{seconds:0},{cameras:1.5},{context:Infinity}])
     assert.throws(()=>brandlast({...p,...bad}));
 });
+
+test('Deutschland mit getrennten Gruppen je Land ersetzt die bundesweite Gruppierung',()=>{
+  const base=vorgabe('bund'),p={...base,laender:true};
+  const b=kosten(base),s=kosten(p);
+  assert.equal(base.laender,false);
+  assert.equal(b.groups,48);
+  assert.deepEqual(b.verteilung,[]);
+  assert.deepEqual(s.verteilung,[...Array(8).fill(14),...Array(8).fill(16)]);
+  assert.deepEqual([s.groups,s.sites,s.nodes,s.gpus,s.fte],[56,112,224,896,554]);
+  assert.deepEqual([s.first,s.year,s.ramp,s.total,s.aiTotal],[537262500,165708048,497124144,1862926884,273791680]);
+  assert.deepEqual([s.first-b.first,s.year-b.year,s.ramp-b.ramp,s.total-b.total],[10500000,10326864,30980592,93114912]);
+  assert.deepEqual(s.rows.map(row=>row.label),b.rows.map(row=>row.label));
+  assert.equal(kosten(p,'en').total,s.total);
+  assert.equal(kosten({...p,dienst:true}).year-s.year,56*(6.5*130000-180000));
+  for(const key of ['land','region'])assert.throws(()=>kosten({...vorgabe(key),laender:true}));
+  for(const laender of ['1',1,0,null])assert.throws(()=>kosten({...base,laender}));
+});
+
+test('Länderverteilung ist für alle zulässigen Mengen vollständig und rundet je Land auf',()=>{
+  for(let zentren=16;zentren<=400;zentren++){
+    const p={...vorgabe('bund'),zentren};
+    const b=kosten(p),s=kosten({...p,laender:true});
+    assert.equal(s.verteilung.length,16);
+    assert(s.verteilung.every(n=>Number.isSafeInteger(n)&&n>=1));
+    assert.equal(s.verteilung.reduce((sum,n)=>sum+n,0),zentren);
+    assert.equal(s.groups,s.verteilung.reduce((sum,n)=>sum+Math.ceil(n/5),0));
+    assert(s.groups>=b.groups);
+    assert.equal(s.total-b.total,(s.groups-b.groups)*11639364);
+  }
+  for(const zentren of [15,401,239.5])assert.throws(()=>kosten({...vorgabe('bund'),zentren,laender:true}));
+});
