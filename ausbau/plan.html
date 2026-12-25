@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b1014">
 @icon@
 <title>November · Architektur und Kosten</title>
-<meta name="description" content="Ein KI-Cluster für fünf Leitstellen. Was ein Landesversuch in Sachsen, der Ausbau und der Betrieb kosten könnten.">
+<meta name="description" content="Kubernetes im Übungsnetz für fünf Leitstellen. Was ein Landesversuch in Sachsen, der Ausbau und der Betrieb kosten könnten.">
 <script>
 'use strict';
 const en=new URLSearchParams(location.search).get('lang')==='en';
@@ -28,7 +28,8 @@ if(en)document.title='November · Architecture and costs';
 <section class="wrap intro">
  <div><div class="eyebrow">[[Zivile Einsatzassistenz · Ausbauplan|Civil emergency response · Rollout plan]]</div>
  <h1>[[Ein Freistaat.<br>Zwei Standorte|One state.<br>Two sites]]<em>.</em></h1>
- <p>[[Fünf Leitstellen. Ein eigener KI-Cluster. Der Vorschlag für Sachsen beginnt mit 24 Monaten im Übungsnetz. Was kostet es, aus vielen gleichzeitigen Meldungen einen verlässlichen Satz für die richtige Person zu machen?|Five dispatch centres. A dedicated AI cluster. The proposal for Saxony starts with a 24-month trial on an isolated network. What would it cost to turn simultaneous reports into one reliable sentence for the right person?]]</p></div>
+ <p>[[Fünf Leitstellen. Je ein Kubernetes-Cluster an zwei Standorten. Der Vorschlag für Sachsen beginnt mit 24 Monaten im Übungsnetz. Was kostet es, aus vielen gleichzeitigen Meldungen einen verlässlichen Satz für die richtige Person zu machen?|Five dispatch centres. A Kubernetes cluster at each of two sites. The proposal for Saxony starts with a 24-month trial on an isolated network. What would it cost to turn simultaneous reports into one reliable sentence for the right person?]]</p>
+ <p><a href="#kubernetes">[[Wie Kubernetes einen Einsatz verarbeitet|How Kubernetes processes an incident]] ↓</a></p></div>
  <figure class="scheme">
  <svg viewBox="0 0 360 244" aria-hidden="true">
  <defs>
@@ -67,6 +68,8 @@ if(en)document.title='November · Architecture and costs';
  </div>
  <label id="brand-row"><input type="checkbox" id="brand">[[Bildversuch mit drei Kameras einrechnen|Include the three-camera fire trial]]</label>
  <div id="brand-note"><span id="brand-delta"></span> <a href="#brandkosten">[[Aufwand und Preis je Einsatz berechnen|Estimate workload and cost per incident]] ↓</a></div>
+ <label id="laender-row" hidden><input type="checkbox" id="laender" aria-describedby="laender-note">[[Betriebsgruppen je Bundesland berechnen|Calculate operating groups per state]]</label>
+ <div id="laender-note" hidden>[[Fiktive Verteilung auf 16 Länder. Jedes Land bildet eigene Gruppen mit bis zu fünf Leitstellen.|Illustrative distribution across 16 states. Each state forms its own groups of up to five centres.]]</div>
  <label id="duty-row"><input type="checkbox" id="dienst">[[Eigener 24/7-IT-Platz je Gruppe|Dedicated 24/7 IT desk per group]]</label>
  </div>
  <details id="settings"><summary>[[Planwerte anpassen|Adjust assumptions]]</summary>
@@ -90,6 +93,7 @@ if(en)document.title='November · Architecture and costs';
  </div>
  <div class="controls"><button id="save">[[Kalkulation als CSV|Download CSV]] ↓</button><button id="print">[[Drucken / PDF|Print / PDF]]</button><button id="reset">[[Zurücksetzen|Reset values]] ↺</button></div>
  <p id="assumptions"></p>
+ <p id="laender-delta" aria-live="polite" hidden></p>
  <p id="range"></p>
  <details class="fold" id="entries"><summary>[[Alle Mengen, Einzelpreise und Summen|All quantities, unit rates and totals]]</summary><div id="rows"></div></details>
  </div>
@@ -97,6 +101,7 @@ if(en)document.title='November · Architecture and costs';
  <div class="columns"><div>
  <h3>[[Einmal entwickeln, vor Ort integrieren|Build once, integrate locally]]</h3>
  <p>[[Ein Personentag umfasst acht Stunden zu je 100 €. Wir rechnen mit 250 Tagen je Testanbindung oder 800 Tagen je regulärer Integration. Hinzu kommen 100 Tage Vertretung je Leitstelle zu 480 €. Das Betriebsteam kostet im Modell 130.000 € pro Vollzeitstelle und Jahr inklusive Gemeinkosten. Die DFG nennt zum Vergleich 88.200 € Arbeitgeberkosten für eine wissenschaftliche Stelle im Postdoc-Bereich. Die Differenz ist eine Annahme für Fachpersonal, Ausstattung und Gemeinkosten.|A project day is eight hours at €100/h. Allow 250 days for each trial interface or 800 for a full integration plus 100 days of staff cover at €480 per centre. The model budgets €130,000 per operational FTE annually including overheads. DFG lists €88,200 in employer costs for a postdoctoral position. Our additional allowance covers specialist roles, equipment and overheads.]]</p>
+ <p>[[Für Deutschland rechnen wir zuerst mit mindestens 16 Gruppen und runden die Zahl der Leitstellen geteilt durch fünf auf. Die Länder-Variante verteilt die Leitstellen gleichmäßig auf 16 fiktive Länder. Die ersten Länder erhalten je eine der übrigen Leitstellen. Ab 32 Leitstellen geben die ersten acht Länder je eine an die letzten acht ab. Dann runden wir für jedes Land einzeln auf. Beide Varianten enthalten Plattformbetrieb, Netze und Sicherung. Ein zusätzlicher Kubernetes-Aufschlag entfällt.|For Germany we divide the number of centres by five, round up and use at least 16 groups. The state scenario divides centres evenly across 16 fictional states, assigning any remainder one each to the first states. From 32 centres, the first eight states each transfer one to the last eight. We then round up separately per state. Both scenarios include platform operations, networking and backup. There is no separate Kubernetes surcharge.]]</p>
  <p>[[Ein Vertrag über 180.000 € pro Gruppe und Jahr setzt einen bestehenden Schichtdienst voraus. Alternativ kalkulieren wir 6,5 Vollzeitstellen je ständig besetztem IT-Platz für 8.760 Stunden, Übergaben und Ausfälle. Der Betreiber muss die Schichtplanung vor Ort belegen.|A €180,000 annual service contract per group assumes an existing shift team. For a dedicated IT desk we budget 6.5 full-time positions to cover 8,760 hours, handovers and absences. Operators must validate staffing locally.]]</p></div>
  <div><h3>[[Betrieb während der Einführung|Operations during rollout]]</h3>
  <p>[[Im Landesversuch rechnen wir vorsichtig mit zwei vollen Jahren Testbetrieb ab Projektstart, parallel zur Entwicklung. Die beiden Ausbauvarianten enthalten ihre eigene Entwicklung. Der Betrieb wächst über zwei oder sechs Jahre rechnerisch von null auf volle Last. Dazu kommen fünf volle Jahre. Jeder Posten wird auf Euro gerundet. Die Reserve gilt nur für den Aufbau.|The trial budgets two full years of test operations alongside development from day one. The two rollout scenarios include their own development. Operating costs ramp linearly over two or six years, followed by five full years. Each line is rounded to euros. Contingency applies to setup only.]]</p>
@@ -108,6 +113,7 @@ if(en)document.title='November · Architecture and costs';
  <p class="refs"><a href="https://www.bevoelkerungsschutz.sachsen.de/notfall-notruf-3974.html">Sachsen · 112</a> · <a href="https://oeffentlichevergabe.de/api/notices/3fb45313-8175-49df-b975-0f03ac2e2244?format=pdf">Universität Koblenz · 4-BS32-01/26</a> · <a href="https://www.dfg.de/resource/blob/368644/60-12-2026-de.pdf">DFG 2026</a> · <a href="https://dserver.bundestag.de/brd/2026/0255-26.pdf#page=54">Bundesrat · 255/26</a> · <a href="https://www.freelancermap.de/files/survey/freelancer-kompass-2026.pdf#page=17">Freelancer-Kompass 2026</a> · <a href="https://itc.drk.de/ueber-uns/spell-ki-in-der-vernetzten-leitstelle-der-zukunft">DRK · SPELL</a></p>
  </details>
 </div></section>
+@kubernetes@
 <section id="brandkosten" class="wrap block">
 <div class="eyebrow">[[Gebäudebrand · Rechenbeispiel|Building fire · worked example]]</div>
 <h2>[[Was kostet eine Stunde an Fenster B?|What does one hour at window B cost?]]</h2>
@@ -258,7 +264,7 @@ if(en)document.title='November · Architecture and costs';
 <h2>[[Was vor dem nächsten Schritt zählen muss|When to move forward]]</h2>
 <ol class="path">
 <li><div><h3>[[Freistaat und Träger · vor dem Start|State and operators · before launch]]</h3><p>[[Zuständigkeiten, Angebote für Schnittstellen und zwei Rechenzentren klären. Mit Fachkräften festlegen, wann die Stimme schweigen muss. Nur synthetische Daten zulassen.|Confirm responsibilities, interface quotes and two data centre sites. Define silence conditions with responders. Admit synthetic data only.]]</p></div></li>
-<li><div><h3>[[Monate 1–6 · Entwicklungsteam|Months 1–6 · engineering]]</h3><p>[[Den Cluster im Übungsnetz in Betrieb nehmen. Im Testnetz 1.000 strukturierte Eingänge in zehn Sekunden einspielen. Ziel sind mindestens 950 sichtbare Aktualisierungen unter 500 ms ab Servereingang. Fehlende Anzeigen als Fehler zählen. Sprachverarbeitung, Freigabe und Empfang getrennt messen. Falsche Zuordnung oder ein wirkungsloser Widerruf stoppen den Versuch.|Commission the cluster on the exercise network. Inject 1,000 structured events in ten seconds. Target at least 950 visible updates within 500 ms of server receipt. Count missing updates as failures. Measure speech, approval and receipt separately. Stop for cross-incident errors or failed revocation.]]</p></div></li>
+<li><div><h3>[[Monate 1–6 · Entwicklungsteam|Months 1–6 · engineering]]</h3><p>[[Beide Cluster im Übungsnetz in Betrieb nehmen. Im Testnetz 1.000 strukturierte Eingänge in zehn Sekunden einspielen. Ziel sind mindestens 950 sichtbare Aktualisierungen unter 500 ms ab Servereingang. Fehlende Anzeigen als Fehler zählen. Sprachverarbeitung, Freigabe und Empfang getrennt messen. Falsche Zuordnung oder ein wirkungsloser Widerruf stoppen den Versuch.|Commission both clusters on the exercise network. Inject 1,000 structured events in ten seconds. Target at least 950 visible updates within 500 ms of server receipt. Count missing updates as failures. Measure speech, approval and receipt separately. Stop for cross-incident errors or failed revocation.]]</p></div></li>
 <li><div><h3>[[Monate 7–18 · Leitstelle, Hersteller und unabhängige Prüfer|Months 7–18 · dispatch, vendor and independent reviewers]]</h3><p>[[Teams erproben fiktive Paralleleinsätze mit Stromausfall, verspäteten Bildern, Sprachfehlern und Schichtwechsel. Je Rolle Zeit, Rückfragen und ausgelassene Korrekturen mit und ohne Assistenz erfassen. Bei mehr Fehlern in einer Rolle untersuchen wir zuerst die Ursache.|Teams test simultaneous fictional incidents with power loss, late images, speech errors and handovers. Measure time, follow-up questions and missed corrections by role with and without assistance. Investigate any increase in errors before going further.]]</p></div></li>
 <li><div><h3>[[Monate 19–24 · unabhängige Auswertung|Months 19–24 · independent review]]</h3><p>[[Einen Standort abschalten. Widerruf, Wiederanlauf und Modellwechsel prüfen. Haben Teams weniger übersehen, ohne wichtige Meldungen zu verpassen? Ergebnisse je Rolle offenlegen und über Abbruch, Überarbeitung oder eine neue Prüfung entscheiden. Ein Realbetrieb braucht eine eigene Freigabe.|Take one site offline. Test revocation, recovery and model changes. Did teams miss fewer details without losing critical messages? Report by role and decide whether to stop, revise or retest. Live use requires separate approval.]]</p></div></li>
 </ol>

@@ -56,6 +56,21 @@ Der Prüfversuch verwendet keinen Produktivzugang. Vor dem ersten Versuch mit ec
 - **Größenvergleich.** Der Landesverbund mit 50 Wachen und 150 Fahrzeugen kostet im Modell 35.838.773 €. Deutschland mit 240 Leitstellen, 2.000 Rettungswachen und rund 22.000 Fahrzeugen nach [Drucksache 255/26](https://dserver.bundestag.de/brd/2026/0255-26.pdf#page=54) kommt mit 48 Gruppen, 96 Standorten und 768 GPUs auf 1.769.811.972 €. Das ist keine Inventarliste. Die Standorte sind logische Betriebsorte und können vorhandene Rechenzentren nutzen.
 - Der gestaffelte Ausbau rechnet mit halber Jahreslast über zwei bzw. sechs Jahre. Bis zur ersten Abnahme stecken die Projektkosten im Aufbau. Anschließend fallen nach Vollausbau fünf volle Betriebsjahre an. Das ist eine undiskontierte Planung in konstanten Preisen. Für eine verbindliche Planung sind tatsächlicher Hochlauf, Ersatzzyklen, Umsatzsteuer, Tarifänderungen und Vorfinanzierung jahrweise anzusetzen.
 
+### [Deutschland mit getrennten Betriebsgruppen je Land](https://alexanderr1991.github.io/November/ausbau/?stufe=bund&laender=1#kosten)
+
+Die bundesweite Rechnung verwendet `max(16, ceil(Leitstellen / 5))`. Die Variante `kosten({...vorgabe('bund'),laender:true})` teilt die Leitstellen zunächst gleichmäßig auf 16 fiktive Länder auf. Den Rest erhalten die ersten Länder, je eine Leitstelle. Ab 32 Leitstellen geben die ersten acht Länder je eine an die letzten acht ab. Für jedes Land wird die Zahl der Leitstellen durch fünf geteilt und einzeln aufgerundet. Die Summe ergibt den Bedarf an Betriebsgruppen. Die Verteilung ist ein Beispiel. Für die Planung sind die tatsächlichen Landeszahlen und Lastprofile einzusetzen.
+
+Bei 240 Leitstellen ergeben acht Länder mit je 14 und acht mit je 16 Leitstellen insgesamt 8 × 3 + 8 × 4 = 56 Gruppen. Das Modell sieht dafür 112 Standorte, 224 KI-Server, 896 GPUs und 554 Vollzeitstellen vor.
+
+| Planwert in Euro netto 2026 | 48 Gruppen bundesweit | 56 Gruppen nach Ländern | Mehrkosten |
+| --- | ---: | ---: | ---: |
+| Aufbau inkl. Reserve | 526.762.500 | 537.262.500 | 10.500.000 |
+| Betrieb im sechsjährigen Ausbau | 466.143.552 | 497.124.144 | 30.980.592 |
+| Je volles Betriebsjahr | 155.381.184 | 165.708.048 | 10.326.864 |
+| Gesamt mit fünf vollen Betriebsjahren | 1.769.811.972 | 1.862.926.884 | 93.114.912 |
+
+Die zusätzlichen acht Standortpaare erhöhen die bestehenden Mengen für Hardware, Netze, Personal, Service und Energie. Plattformbetrieb, Absicherung und Bereitschaft sind bereits angesetzt. Es gibt keine zusätzliche Kubernetes-Pauschale und keine Gebühr je Einsatzcontainer. Die 16 Länderverfahren und die Leitstellenanbindungen werden in beiden Varianten jeweils einmal veranschlagt. Bei der Auswahl ändern sich Kosten, CSV und Druckansicht gemeinsam.
+
 ### [Gebäudebrand · drei Kameras und Funk](https://alexanderr1991.github.io/November/ausbau/#brandkosten)
 
 Der Grundversuch umfasst Sprache und Text. Mit `kosten({...vorgabe('land'),brand:true})` kommen einmalig 500 Personentage (120 Synchronisation und Kalibrierung, 160 Bildmodell und Belege, 120 Übungsdaten, 100 Integration und Ausfälle), 20.000 € Labortechnik und 40.000 € externe Prüfung hinzu. Bei 800 € pro Tag und 25 % Reserve ergibt das 575.000 €. Pro Jahr zusätzlich eine halbe Stelle und 5.000 € für Energie und Wartung am Prüfstand. Der gesamte Zusatzaufwand von 715.000 € gehört zur Bild-KI. Ein einzelner Prüfstand mit drei simulierten Quellen genügt für diese Kalkulation. Die Zahl der Fahrzeuge verändert diesen Posten nicht.

@@ -24,9 +24,9 @@ Erst zusammen machen diese Meldungen eine Lücke sichtbar. Eine KI könnte in vi
 
 ## Was in zwei Jahren entstehen soll
 
-### Monate 1 bis 6 · Den Cluster aufbauen
+### Monate 1 bis 6 · Zwei Standorte einrichten
 
-An zwei unabhängigen Rechenzentrumsstandorten laufen je zwei KI-Server mit vier GPUs. Ein getrennter Dienst verwaltet den Stand pro Einsatz, die Herkunft jeder Aussage und die zulässigen Empfänger. Ein Sprachmodell darf einen Widerspruch vorschlagen. Die Übungsleitung prüft den Wortlaut und bestimmt, welche Fassung wen erreichen darf.
+Jeder Standort erhält einen eigenen Kubernetes-Cluster mit zwei KI-Servern zu je vier GPUs. Nur ein Standort darf schreiben. November bündelt die Prüfungen je Einsatz. Für jeden Prüfschritt läuft ein eigener Job mit dem Prüfprogramm im Container. Die Übungsleitung prüft Quellen und Wortlaut und gibt die Fassung für bestimmte Empfänger frei.
 
 ### Monate 7 bis 18 · Dilemmata nachspielen
 
@@ -65,7 +65,7 @@ Die Auswertung erfasst Fallzahlen, Ausfälle, Median, 95. Perzentil und längste
 
 1.000 strukturierte Meldungen in zehn Sekunden einspeisen. Mindestens 950 sollen innerhalb von 500 Millisekunden ab Servereingang auf der Prüfansicht stehen. Fehlende Anzeigen als Fehler zählen. Sprachverarbeitung, menschliche Prüfung und Empfang im Fahrzeug separat messen.
 
-Parallel zehn fiktive Textfälle mit je einem Entwurf alle zehn Sekunden einspielen. Bei Ausfall eines Standorts muss der andere zunächst eine Anfrage pro Sekunde, danach die dreifache Last bewältigen. Das sind Testziele. Für den KI-Cluster liegen keine Messwerte vor.
+Parallel zehn fiktive Textfälle mit je einem Entwurf alle zehn Sekunden einspielen. Bei Ausfall eines Standorts muss der andere zunächst eine Anfrage pro Sekunde, danach die dreifache Last bewältigen. Das sind Testziele. Für die beiden Cluster liegen keine Messwerte vor.
 
 ---
 

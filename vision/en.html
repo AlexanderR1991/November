@@ -13,7 +13,7 @@
 <p>“All four reports came from the same caller. We still don’t know if anyone is missing.” While you kneel beside the injured person, November could keep track of what others are seeing. You can stay with them.</p>
 <h3>The idea behind November</h3>
 <p>AI could follow more connections at once than one person can. At a fire, in an ambulance, in policing or technical relief, on a mountain or at sea, the aim is to bring you the one detail you’re missing. You decide whether to listen.</p>
-<p>Explore <a href="../?lang=en#stimme">six fictional situations</a> or try the <a href="../?lang=en#lage">incident map</a>. Today’s examples follow fixed rules. The AI cluster is a proposal for Saxony.</p>
+<p>Explore <a href="../?lang=en#stimme">six fictional situations</a> or try the <a href="../?lang=en#lage">incident map</a>. Today’s examples follow fixed rules. The two AI clusters are a proposal for Saxony.</p>
 <!-- page -->
 <h2>From the first call to handover</h2>
 <p class="lead">A dispatcher handles the conversation. A provisional picture takes shape in parallel. The response can continue even when November is silent.</p>
@@ -97,7 +97,7 @@
 <p>The facilitator reviews only group results and deletes exercise logs after evaluation. Any other use calls for prior review of privacy, access, retention, IT security and operating responsibilities. The EU AI Act lists evaluation of emergency calls and prioritisation of emergency response in <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3">Annex III, point 5(d)</a>. Assess classification under <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6">Article 6</a> for each intended function. This exercise provides no authority for operational use.</p>
 <!-- page -->
 <h2>A state trial for Saxony</h2>
-<p class="lead">What would responders need to challenge this idea under pressure? We propose two years of testing with a dedicated AI cluster.</p>
+<p class="lead">What would responders need to challenge this idea under pressure? We propose two years of testing with two dedicated AI clusters.</p>
 <h3>Five dispatch centres at the table</h3>
 <p>Saxony lists <a href="https://www.bevoelkerungsschutz.sachsen.de/notfall-notruf-3974.html">five regional dispatch centres</a>. We would invite them to run fictional incidents with ten stations and 30 exercise vehicles. These are planning assumptions. Neither the state nor the operators have committed to the project.</p>
 <dl class="budget">
@@ -126,20 +126,20 @@
 <p>An independent team evaluates new models on cases held out of training. It counts false claims of vehicle access, missed obstacles and unnecessary requests for clarification. A similar trial could test whether a ground robot recognises and reports that a passage is too narrow for it.</p>
 <p class="note"><strong>Separate approval for research.</strong> November collects no real incident data today. For future research we intend to use only anonymised descriptions specifically approved for that purpose. Approval to share an update during an incident does not cover research. Names, exact addresses, emergency call recordings and original images stay out of training. If a case can still be identified, we exclude it.</p>
 <!-- page -->
-<h2>A dedicated AI cluster</h2>
-<p class="lead">November defines the architecture. Operators choose their own model, test it on local examples and can withdraw it. The incident map must remain usable when the AI service is unavailable.</p>
+<h2>How Kubernetes runs the checks</h2>
+<p class="lead">In this design, November groups checks by incident ID. Each step has its own Kubernetes Job. Each attempt starts a Pod with one container running the check.</p>
 <h3>What passes between systems</h3>
-<p>An isolated interface initially accepts fictional reports. Live use would require a read-only feed from the dispatch system vendor. A report identifies the operator, incident, source and revision and includes observation and arrival times. Command can trace every update to its source.</p>
+<p>We start with fictional reports. Live use would require a read-only feed from the dispatch system. Operator, incident, source, revision, observation time and arrival time make each change traceable.</p>
 <figure>
 <figcaption>Three services with separate permissions</figcaption>
 <ol class="steps compact">
-<li><h3>Maintain the incident record</h3>A regional server receives reports and checks for duplicates. A database records changes. Structured updates remain visible when the AI service fails.</li>
-<li><h3>Draft an update</h3>The model receives selected excerpts and returns a statement with evidence or flags uncertainty. Each source correction triggers a fresh check. The model version is recorded.</li>
-<li><h3>Share a correction</h3>A person approves a particular revision for specific recipients. The devices connect over a separate IP network. After losing connectivity the tablet first checks for withdrawn information.</li>
+<li><h3>Maintain the incident record</h3>A regional service detects duplicates. The database records changes. The incident map remains usable if the AI service fails.</li>
+<li><h3>Draft an update</h3>The operator selects and tests the model. It receives selected excerpts and returns a statement with evidence or flags uncertainty. Each source correction triggers a fresh check. The model version is recorded.</li>
+<li><h3>Share a correction</h3>A successful Job grants no approval. Incident command approves a specific revision for named recipients. On reconnection the tablet first checks for withdrawn information.</li>
 </ol>
 </figure>
 <h3>Two sites per group</h3>
-<p>Up to five centres share two data centre sites in our plan. Each site hosts two AI servers with four GPUs each. If one site fails, the other must carry the test load alone. Writes are suspended if consistency is uncertain. Dispatch and emergency radio continue independently.</p>
+<p>Up to five dispatch centres share a pair of sites. Each site runs its own Kubernetes cluster on two AI servers with four GPUs each. Either site must handle the full test load alone. Only one site may write. If authority is unclear, both block writes. Dispatch and emergency radio continue independently.</p>
 <p class="note"><a href="../ausbau/?lang=en#architektur">Simulate an interruption</a> · <a href="../ausbau/?lang=en#ki">Compare servers and model sizes</a></p>
 <!-- page -->
 <h2>When the connection drops</h2>
@@ -155,19 +155,20 @@
 <p class="note"><a href="../ausbau/?lang=en#geraete">Equipment, field reports and prices</a> · <a href="../ausbau/?lang=en#fahrplan">Acceptance criteria</a></p>
 <!-- page -->
 <h2>What would it cost to scale?</h2>
-<p class="lead">The trial asks whether the idea works. A network needs interfaces, training, support and acceptance at each centre.</p>
+<p class="lead">These estimates are not federal budget allocations. They assume existing data centres and 2026 prices excluding VAT, with a 25% contingency for setup.</p>
 <dl class="budget">
 <div><dt>Saxony · 24-month trial, 30 vehicles</dt><dd>@land.total@</dd></div>
 <div><dt>State network · 50 stations, 150 vehicles</dt><dd>@region.total@</dd></div>
-<div><dt>Germany · 240 centres, 22,000 vehicles</dt><dd>@bund.total@</dd></div>
+<div><dt>Germany · 240 dispatch centres, 48 site pairs</dt><dd>@bund.total@</dd></div>
 </dl>
-<p>These alternatives include setup and operations over different time horizons. The two networks allow two and six years of rollout respectively at half the annual rate on average, followed by five full years. All figures in 2026 euros excluding VAT with 25% setup contingency.</p>
-<h3>Germany as a planning scenario</h3>
-<p><a href="https://dserver.bundestag.de/brd/2026/0255-26.pdf#page=54">Federal Council document 255/26</a> estimates 240 dispatch centres, 2,000 ambulance stations and around 22,000 vehicles. We assume 48 groups with two sites each and a total of 192 AI servers. Their capacity needs testing.</p>
+<p>Rollout takes two years for the state network and six nationwide. We assume half the annual operating cost on average during rollout, then five full years of operation.</p>
+<h3>Germany over eleven years</h3>
+<p><a href="https://dserver.bundestag.de/brd/2026/0255-26.pdf#page=54">Federal Council document 255/26</a> estimates 240 dispatch centres, 2,000 ambulance stations and around 22,000 vehicles. At up to five dispatch centres per pair of sites, the theoretical minimum is 48 pairs.</p>
 <dl class="budget">
 <div><dt>Setup including contingency</dt><dd>@bund.first@</dd></div>
 <div><dt>Operations during rollout</dt><dd>@bund.ramp@</dd></div>
 <div><dt>One year at full scale</dt><dd>@bund.year@</dd></div>
 </dl>
-<p>Existing data centres are assumed. Before a decision, we need interface quotes, measured peak loads and local shift plans.</p>
+<p><strong>Planning separately in each state</strong> can increase costs. Suppose eight states have 14 dispatch centres each and eight have 16 each. That still makes 240 centres. Rounding up to three or four pairs per state gives 56 pairs and <strong>@split.total@</strong> over eleven years, excluding VAT.</p>
+<p>Before a decision, we need interface quotes, measured peak loads and local shift plans.</p>
 <p class="note"><a href="../ausbau/?lang=en&amp;stufe=bund#kosten">Change assumptions and download the estimate</a></p>

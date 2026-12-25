@@ -13,7 +13,7 @@
 <p>„Die vier Meldungen stammen von derselben Anruferin. Ob jemand fehlt, ist noch offen.“ Während du neben dem Verletzten kniest, könnte November weiterverfolgen, was die anderen sehen. Du kannst bei ihm bleiben.</p>
 <h3>Die Idee hinter November</h3>
 <p>Eine KI könnte mehr Zusammenhänge gleichzeitig im Blick behalten als ein Mensch allein. Beim Brand, im Rettungswagen, bei Polizei und THW, am Berg und auf See soll daraus genau der Hinweis werden, der dir gerade fehlt. Du entscheidest, ob du ihn hören willst.</p>
-<p>Heute kannst du <a href="../#stimme">sechs fiktive Situationen</a> erkunden und auf der <a href="../#lage">Lagekarte</a> Entscheidungen erproben. Die Beispiele folgen festen Regeln. Der KI-Cluster ist ein Vorschlag für Sachsen.</p>
+<p>Heute kannst du <a href="../#stimme">sechs fiktive Situationen</a> erkunden und auf der <a href="../#lage">Lagekarte</a> Entscheidungen erproben. Die Beispiele folgen festen Regeln. Die beiden KI-Cluster sind ein Vorschlag für Sachsen.</p>
 <!-- page -->
 <h2>Vom Anruf bis zur Übergabe</h2>
 <p class="lead">Die Leitstelle führt das Gespräch. Parallel entsteht eine erste, korrigierbare Übersicht. Der Einsatz läuft auch dann weiter, wenn November schweigt.</p>
@@ -97,7 +97,7 @@
 <p>Die Moderation erfasst nur Gruppenergebnisse und löscht die Übungsprotokolle nach der Auswertung. Für andere Zwecke sind Datenschutz, Zugriffe, Löschfristen, IT-Sicherheit und betriebliche Verantwortung vorab zu klären. Die EU-KI-Verordnung nennt die Notrufbewertung und die Priorisierung von Rettungsdiensten in <a href="https://ai-act-service-desk.ec.europa.eu/de/ai-act/annex-3">Anhang III Nr. 5 d</a>. Die Einstufung nach <a href="https://ai-act-service-desk.ec.europa.eu/de/ai-act/article-6">Artikel 6</a> ist für die konkrete Funktion zu prüfen. Die Übung gibt keinen Realbetrieb frei.</p>
 <!-- page -->
 <h2>Ein Landesversuch für Sachsen</h2>
-<p class="lead">Was müsste der Freistaat bereitstellen, damit Einsatzkräfte diese Idee unter Zeitdruck widerlegen können? Wir schlagen einen zweijährigen Versuch mit eigenem KI-Cluster vor.</p>
+<p class="lead">Was müsste der Freistaat bereitstellen, damit Einsatzkräfte diese Idee unter Zeitdruck widerlegen können? Wir schlagen einen zweijährigen Versuch mit zwei eigenen KI-Clustern vor.</p>
 <h3>Fünf Leitstellen an einem Tisch</h3>
 <p>Sachsen nennt <a href="https://www.bevoelkerungsschutz.sachsen.de/notfall-notruf-3974.html">fünf Integrierte Regionalleitstellen</a>. Wir würden sie einladen, mit zehn Wachen und 30 Übungsfahrzeugen fiktive Lagen durchzuspielen. Die Zahlen sind Planannahmen. Es gibt keine Zusage des Landes oder der Träger.</p>
 <dl class="budget">
@@ -126,20 +126,20 @@
 <p>Ein unabhängiges Team prüft neue Modelle an Fällen, die im Training nie vorkamen. Es zählt falsche Angaben zur Befahrbarkeit, übersehene Hindernisse und unnötige Rückfragen. Für einen Bodenroboter ließe sich ähnlich prüfen, ob er einen zu schmalen Durchgang erkennt und seine Grenze meldet.</p>
 <p class="note"><strong>Getrennte Freigabe für die Forschung.</strong> November sammelt heute keine echten Einsatzdaten. Für die spätere Forschung wollen wir nur eigens freigegebene, anonymisierte Beschreibungen verwenden. Die Freigabe eines Hinweises im Einsatz gilt dafür nicht. Namen, genaue Adressen, Notrufmitschnitte und Originalbilder bleiben außerhalb des Trainings. Bleibt ein Fall erkennbar, entfällt er.</p>
 <!-- page -->
-<h2>Ein Cluster für die eigene KI</h2>
-<p class="lead">November beschreibt die Architektur. Der Betreiber wählt ein Modell, prüft es mit eigenen Testfällen und kann es wieder aus dem Verkehr ziehen. Die Lagekarte muss auch ohne diesen Dienst funktionieren.</p>
+<h2>Wie Kubernetes die Prüfung steuert</h2>
+<p class="lead">Im Entwurf bündelt November alle Prüfschritte unter der Einsatzkennung. Jeder Schritt erhält einen Kubernetes-Job. Für jeden Versuch startet ein Pod mit einem Container, in dem das Prüfprogramm läuft.</p>
 <h3>Was zwischen den Systemen fließt</h3>
-<p>Eine getrennte Schnittstelle übernimmt zunächst erfundene Meldungen. Im späteren Betrieb müsste der Hersteller des Einsatzleitsystems eine lesende Ausleitung ermöglichen. Eine Meldung trägt die Kennung von Betreiber, Einsatz und Quelle sowie Fassung, Beobachtungszeit und Eingangszeit. Die Einsatzleitung kann jede Änderung bis zur Quelle zurückverfolgen.</p>
+<p>Zunächst nutzen wir fiktive Meldungen. Später wäre ein lesender Zugang zum Einsatzleitsystem nötig. Betreiber, Einsatz, Quelle, Fassung, Beobachtungszeit und Eingangszeit machen jede Änderung nachvollziehbar.</p>
 <figure>
 <figcaption>Drei Dienste mit getrennten Rechten</figcaption>
 <ol class="steps compact">
-<li><h3>Lage führen</h3>Ein regionaler Server nimmt die Meldungen entgegen und gleicht Kopien ab. Die Datenbank hält Änderungen fest. Bei einem Ausfall des KI-Dienstes zeigt sie weiter die strukturierten Meldungen an.</li>
-<li><h3>Einen Entwurf erzeugen</h3>Das Modell erhält ausgewählte Textausschnitte. Es liefert eine Aussage mit Belegen oder kennzeichnet eine offene Frage. Jede Korrektur der Quelle löst eine neue Prüfung aus. Die Modellversion bleibt nachvollziehbar.</li>
-<li><h3>Eine Änderung weitergeben</h3>Nur ein Mensch gibt die Fassung für bestimmte Empfänger frei. Ein getrenntes IP-Netz verbindet die Geräte. Nach einem Funkloch prüft das Tablet zuerst, ob eine alte Angabe inzwischen widerrufen wurde.</li>
+<li><h3>Lage führen</h3>Ein regionaler Dienst erkennt doppelte Meldungen. Die Datenbank hält Änderungen fest. Die Lagekarte bleibt auch bei Ausfall der KI nutzbar.</li>
+<li><h3>Einen Entwurf erzeugen</h3>Der Betreiber wählt und prüft das Modell. Es erhält ausgewählte Textstellen und liefert eine Aussage mit Belegen oder eine offene Frage. Jede Korrektur löst eine neue Prüfung aus. Die Modellversion bleibt nachvollziehbar.</li>
+<li><h3>Eine Änderung weitergeben</h3>Ein erfolgreicher Job erteilt keine Freigabe. Die Einsatzleitung bestimmt Fassung und Empfänger. Nach einem Funkloch prüft das Tablet zuerst, ob Hinweise widerrufen wurden.</li>
 </ol>
 </figure>
 <h3>Zwei Standorte pro Betriebsgruppe</h3>
-<p>Bis zu fünf Leitstellen teilen sich im Plan zwei Rechenzentrumsstandorte. Jeder Standort erhält zwei Server mit je vier GPUs. Fällt ein Standort aus, muss der andere die Testlast allein bewältigen. Bei unklarer Datenlage bleibt der Schreibzugriff gesperrt. Leitstelle und BOS-Funk führen den Einsatz unabhängig weiter.</p>
+<p>Bis zu fünf Leitstellen teilen ein Standortpaar. Jeder Standort hat einen eigenen Kubernetes-Cluster mit zwei KI-Servern zu je vier GPUs und muss die Testlast allein tragen können. Nur ein Standort darf schreiben. Ist das Schreibrecht unklar, sperren beide alle Schreibzugriffe. Leitstelle und BOS-Funk bleiben unabhängig.</p>
 <p class="note"><a href="../ausbau/#architektur">Den Verbindungsabbruch durchspielen</a> · <a href="../ausbau/#ki">Server und Modellgrößen vergleichen</a></p>
 <!-- page -->
 <h2>Wenn die Verbindung abreißt</h2>
@@ -155,19 +155,20 @@
 <p class="note"><a href="../ausbau/#geraete">Geräte, Praxisberichte und Einzelpreise</a> · <a href="../ausbau/#fahrplan">Abnahmekriterien</a></p>
 <!-- page -->
 <h2>Was kostet der größere Maßstab?</h2>
-<p class="lead">Der Landesversuch prüft, ob die Idee trägt. Ein Verbund braucht eigene Schnittstellen, Schulungen, Betreuung und eine Abnahme an jedem Standort.</p>
+<p class="lead">Aus diesen Planwerten folgt keine Mittelzusage aus dem Bundeshaushalt. Wir rechnen netto zu Preisen von 2026 mit bestehenden Rechenzentren und 25 % Reserve für den Aufbau.</p>
 <dl class="budget">
 <div><dt>Sachsen · 24 Monate Versuch, 30 Fahrzeuge</dt><dd>@land.total@</dd></div>
 <div><dt>Landesverbund · 50 Wachen, 150 Fahrzeuge</dt><dd>@region.total@</dd></div>
-<div><dt>Deutschland · 240 Leitstellen, 22.000 Fahrzeuge</dt><dd>@bund.total@</dd></div>
+<div><dt>Deutschland · 240 Leitstellen, 48 Standortpaare</dt><dd>@bund.total@</dd></div>
 </dl>
-<p>Die drei Alternativen umfassen Aufbau und Betrieb über unterschiedliche Zeiträume. Die beiden Verbünde rechnen mit zwei bzw. sechs Jahren Einführung bei durchschnittlich halben Betriebskosten, danach mit fünf vollen Jahren. Alle Beträge netto, Preisstand 2026, 25 % Aufbaureserve.</p>
-<h3>Deutschland als Rechenbeispiel</h3>
-<p>Die <a href="https://dserver.bundestag.de/brd/2026/0255-26.pdf#page=54">Drucksache 255/26</a> schätzt 240 Leitstellen, 2.000 Rettungswachen und rund 22.000 Fahrzeuge. Wir bilden daraus 48 Betriebsgruppen. Je zwei Standorte ergeben insgesamt 192 KI-Server. Wie viel Last sie bewältigen, muss ein Versuch zeigen.</p>
+<p>Die Einführung dauert im Landesverbund zwei, bundesweit sechs Jahre. In dieser Zeit rechnen wir im Mittel mit halben Betriebskosten, danach mit fünf vollen Betriebsjahren.</p>
+<h3>Deutschland über elf Jahre</h3>
+<p>Die <a href="https://dserver.bundestag.de/brd/2026/0255-26.pdf#page=54">Drucksache 255/26</a> schätzt 240 Leitstellen, 2.000 Rettungswachen und rund 22.000 Fahrzeuge. Bei bis zu fünf Leitstellen pro Standortpaar sind 48 Paare die rechnerische Untergrenze.</p>
 <dl class="budget">
 <div><dt>Aufbau mit Reserve</dt><dd>@bund.first@</dd></div>
 <div><dt>Betrieb während der Einführung</dt><dd>@bund.ramp@</dd></div>
 <div><dt>Ein Jahr bei vollem Betrieb</dt><dd>@bund.year@</dd></div>
 </dl>
-<p>Die Rechnung setzt vorhandene Rechenzentren voraus. Vor einer Entscheidung fehlen vor allem Angebote für die Schnittstellen, gemessene Spitzenlasten und die örtlichen Schichtpläne.</p>
+<p><strong>Getrennte Planung je Land.</strong> In unserem fiktiven Beispiel haben acht Länder je 14 und acht je 16 Leitstellen. Zusammen sind es wieder 240. Jedes Land braucht drei oder vier Paare. Das ergibt 56 Standortpaare und <strong>@split.total@</strong> netto über elf Jahre.</p>
+<p>Vor einer Entscheidung fehlen Angebote für die Schnittstellen, gemessene Spitzenlasten und örtliche Schichtpläne.</p>
 <p class="note"><a href="../ausbau/?stufe=bund#kosten">Annahmen ändern und Kalkulation herunterladen</a></p>

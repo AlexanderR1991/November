@@ -14,6 +14,43 @@ module.exports=async function(p,root){
     for(const lang of ['de','en']){
       const suffix=lang==='en'?'?lang=en':'';
       await p.goto(root+suffix);
+      await Promise.all([p.waitForEvent('load'),enter('#cluster-plan')]);
+      assert.equal(new URL(p.url()).hash,'#kubernetes');
+      assert.equal(await q('html').getAttribute('lang'),lang);
+      assert.equal(await total(),1769811972);
+      for(const [i,state,runs,drafts] of [[0,'pruefen',1,1],[1,'doppelt',2,1],[2,'widerruf',1,0],[3,'gesperrt',1,0]]){
+        await q('.k-switch button').nth(i).press('Enter');
+        assert.equal(await q('#k-lab').getAttribute('data-case'),state);
+        assert.equal(await q('.k-switch [aria-pressed=true]').count(),1);
+        assert.equal(await q('#k-runs').innerText(),String(runs));
+        assert.equal(await q('#k-drafts').innerText(),String(drafts));
+        assert.equal(await q('.k-readout dd').last().innerText(),'0');
+        await fit('Kubernetes '+state+' '+width);
+      }
+      await Promise.all([p.waitForEvent('load'),enter('#k-split')]);
+      assert.equal(await q('html').getAttribute('lang'),lang);
+      assert(await q('#laender').isChecked());
+      assert.equal(await total(),1862926884);
+      assert.match(await q('#assumptions').innerText(),/896 GPUs/);
+      assert.match(await q('#laender-delta').innerText(),/93[.,]114[.,]912/);
+      if(width===390){
+        const [file]=await Promise.all([p.waitForEvent('download'),enter('#save')]);
+        const csv=await fs.readFile(await file.path(),'utf8');
+        assert(csv.includes('1862926884')&&csv.includes('93114912')&&csv.includes('8 × 14 + 8 × 16'));
+        await Promise.all([p.waitForEvent('load'),enter('#lang')]);
+        assert.equal(await total(),1862926884);
+        await Promise.all([p.waitForEvent('load'),enter('#lang')]);
+      }
+      await q('#laender').press('Space');
+      assert.equal(await total(),1769811972);
+      await q('#laender').press('Space');
+      await q('#zentren').fill('15');
+      assert(await q('#laender-delta').isHidden());
+      assert(await q('#save').isDisabled());
+      await enter('#reset');
+      assert.equal(await total(),1769811972);
+      assert(!(await q('#laender').isChecked()));
+      await p.goto(root+suffix);
       await Promise.all([p.waitForEvent('load'),enter('#plan')]);
       assert.equal(p.url(),root+'ausbau/'+suffix);
       assert.equal(await q('html').getAttribute('lang'),lang);
@@ -89,6 +126,7 @@ module.exports=async function(p,root){
       await p.goto(root+'vision/'+suffix+'#ausbau');
       const budgets=q('#ausbau .budget:visible');
       assert.equal(await budgets.count(),2);
+      assert.match(await q('#ausbau').innerText(),/1[.,]862[.,]926[.,]884/);
       assert.match(await budgets.first().innerText(),/13[.,]461[.,]791/);
       assert.match(await budgets.first().innerText(),/1[.,]769[.,]811[.,]972/);
       assert.match(await budgets.last().innerText(),/526[.,]762[.,]500/);
