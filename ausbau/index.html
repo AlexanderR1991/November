@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b1014">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%230b0c0e'/%3E%3Cpath d='M5 33V7l23 26V7M9 33V7l23 26V7M13 33V7l23 26V7' fill='none' stroke='%23f4f3ef' stroke-width='1.3'/%3E%3C/svg%3E">
 <title>November · Architektur und Kosten</title>
-<meta name="description" content="Ein KI-Cluster für fünf Leitstellen. Was ein Landesversuch in Sachsen, der Ausbau und der Betrieb kosten könnten.">
+<meta name="description" content="Kubernetes im Übungsnetz für fünf Leitstellen. Was ein Landesversuch in Sachsen, der Ausbau und der Betrieb kosten könnten.">
 <script>
 'use strict';
 const en=new URLSearchParams(location.search).get('lang')==='en';
@@ -242,6 +242,51 @@ td{white-space:nowrap;text-align:right}
 @media screen and (max-width:940px){.fire-grid{grid-template-columns:1fr}.fire-input{display:contents}.fire-sample{order:1;margin-top:0}}
 @media(max-width:480px){.fire-prices{grid-template-columns:1fr;gap:8px}.fire-prices>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}.fire-options{gap:12px}}
 @media print{.fire-grid{display:block}.fire-input,.fire-results,.fire-story article{break-inside:avoid}.fire-grid p,.fire-detail,.fire-options label,.fire-options select{font-size:10pt}.fire-results{margin:10px 0;padding:12px}.fire-story{margin-top:20px}}
+#laender-note{margin:5px 0 0 28px;color:var(--soft);font-size:14px}
+#laender-delta{font-size:14px;border-left:2px solid var(--mint);padding-left:16px;max-width:90ch}
+#kubernetes{border-bottom:1px solid var(--line)}
+#kubernetes>.fine{max-width:95ch}
+.k-lab{--signal:var(--mint);margin-top:28px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+.k-switch{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border-bottom:1px solid var(--line);background:var(--line)}
+.k-switch button{border:0;border-radius:0;padding:14px 5px;background:var(--bg);font-size:15px}
+.k-switch button[aria-pressed=true]{color:var(--signal);box-shadow:inset 0 3px var(--signal);background:var(--panel);font-weight:bold}
+.k-switch button:focus-visible{outline-offset:-4px}
+.k-lab:is([data-case=widerruf],[data-case=gesperrt]){--signal:var(--orange)}
+.k-copy,.k-cut,.k-lab[data-case=gesperrt] .k-cross{display:none}
+.k-lab[data-case=doppelt] .k-copy,.k-lab[data-case=gesperrt] .k-cut{display:inline}
+.k-console,.k-bill{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.k-console figure{text-align:center;padding:clamp(10px,2vw,30px);color:var(--signal)}
+.k-console svg{display:block;width:100%;max-width:530px;margin:0 auto 10px}
+.k-readout{padding:clamp(20px,3vw,42px);border-left:1px solid var(--line)}
+.k-readout small{color:var(--signal)}
+.k-readout h3,.k-bill h3{margin-top:10px;font-size:clamp(22px,2vw,32px)}
+.k-readout p,.k-bill p{font-size:15px}
+.k-readout dl{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.k-readout dd{font:23px/1.5 var(--mono);color:var(--ink)}
+.k-bill{gap:5%;border-top:1px solid var(--line);padding-top:32px}
+.k-totals{background:var(--panel);padding:clamp(16px,2vw,28px);border-radius:6px;border:1px solid var(--line)}
+.k-totals>a,.k-totals>div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border-bottom:1px solid var(--line);padding:10px 0;text-decoration:none}
+.k-totals>a:hover strong{text-decoration:underline}
+.k-totals strong{font-size:clamp(17px,1.56vw,23px);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.k-totals .fine{font-size:13px}
+@media screen and (max-width:850px){
+ .k-console,.k-bill{grid-template-columns:1fr;gap:16px}
+ .k-readout{border-left:0;border-top:1px solid var(--line)}
+}
+@media screen and (max-width:560px){
+ .k-switch{grid-template-columns:1fr 1fr}
+ .k-switch button,.k-readout dl{font-size:13px}
+ .k-totals>a,.k-totals>div{font-size:14px}
+}
+@media print{
+ .k-switch,.k-console figure{display:none}
+ .k-console,.k-bill{display:block}
+ .k-lab,.k-bill,.k-totals{break-inside:avoid}
+ .k-totals,.k-lab{margin-top:12px}
+ .k-readout,.k-totals{padding:12px}
+ .k-bill h3,.k-readout h3,.k-totals strong{font-size:13pt}
+ .k-bill p,.k-readout p,#laender-note,#laender-delta{font-size:9.5pt}
+}
 </style>
 <style>.nvs{margin:0 auto;width:min(94%,1140px);box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 clamp(16px,5vw,86px);padding:24px 0;border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);font:500 clamp(13px,1.3vw,16px)/1.2 Inter,system-ui,sans-serif;letter-spacing:-.02em}
 .nvs a,.nvs>span{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;color:inherit}
@@ -262,7 +307,8 @@ td{white-space:nowrap;text-align:right}
 <section class="wrap intro">
  <div><div class="eyebrow"><span lang="de">Zivile Einsatzassistenz · Ausbauplan</span><span lang="en">Civil emergency response · Rollout plan</span></div>
  <h1><span lang="de">Ein Freistaat.<br>Zwei Standorte</span><span lang="en">One state.<br>Two sites</span><em>.</em></h1>
- <p><span lang="de">Fünf Leitstellen. Ein eigener KI-Cluster. Der Vorschlag für Sachsen beginnt mit 24 Monaten im Übungsnetz. Was kostet es, aus vielen gleichzeitigen Meldungen einen verlässlichen Satz für die richtige Person zu machen?</span><span lang="en">Five dispatch centres. A dedicated AI cluster. The proposal for Saxony starts with a 24-month trial on an isolated network. What would it cost to turn simultaneous reports into one reliable sentence for the right person?</span></p></div>
+ <p><span lang="de">Fünf Leitstellen. Je ein Kubernetes-Cluster an zwei Standorten. Der Vorschlag für Sachsen beginnt mit 24 Monaten im Übungsnetz. Was kostet es, aus vielen gleichzeitigen Meldungen einen verlässlichen Satz für die richtige Person zu machen?</span><span lang="en">Five dispatch centres. A Kubernetes cluster at each of two sites. The proposal for Saxony starts with a 24-month trial on an isolated network. What would it cost to turn simultaneous reports into one reliable sentence for the right person?</span></p>
+ <p><a href="#kubernetes"><span lang="de">Wie Kubernetes einen Einsatz verarbeitet</span><span lang="en">How Kubernetes processes an incident</span> ↓</a></p></div>
  <figure class="scheme">
  <svg viewBox="0 0 360 244" aria-hidden="true">
  <defs>
@@ -303,6 +349,8 @@ td{white-space:nowrap;text-align:right}
  </div>
  <label id="brand-row"><input type="checkbox" id="brand"><span lang="de">Bildversuch mit drei Kameras einrechnen</span><span lang="en">Include the three-camera fire trial</span></label>
  <div id="brand-note"><span id="brand-delta"></span> <a href="#brandkosten"><span lang="de">Aufwand und Preis je Einsatz berechnen</span><span lang="en">Estimate workload and cost per incident</span> ↓</a></div>
+ <label id="laender-row" hidden><input type="checkbox" id="laender" aria-describedby="laender-note"><span lang="de">Betriebsgruppen je Bundesland berechnen</span><span lang="en">Calculate operating groups per state</span></label>
+ <div id="laender-note" hidden><span lang="de">Fiktive Verteilung auf 16 Länder. Jedes Land bildet eigene Gruppen mit bis zu fünf Leitstellen.</span><span lang="en">Illustrative distribution across 16 states. Each state forms its own groups of up to five centres.</span></div>
  <label id="duty-row"><input type="checkbox" id="dienst"><span lang="de">Eigener 24/7-IT-Platz je Gruppe</span><span lang="en">Dedicated 24/7 IT desk per group</span></label>
  </div>
  <details id="settings"><summary><span lang="de">Planwerte anpassen</span><span lang="en">Adjust assumptions</span></summary>
@@ -326,6 +374,7 @@ td{white-space:nowrap;text-align:right}
  </div>
  <div class="controls"><button id="save"><span lang="de">Kalkulation als CSV</span><span lang="en">Download CSV</span> ↓</button><button id="print"><span lang="de">Drucken / PDF</span><span lang="en">Print / PDF</span></button><button id="reset"><span lang="de">Zurücksetzen</span><span lang="en">Reset values</span> ↺</button></div>
  <p id="assumptions"></p>
+ <p id="laender-delta" aria-live="polite" hidden></p>
  <p id="range"></p>
  <details class="fold" id="entries"><summary><span lang="de">Alle Mengen, Einzelpreise und Summen</span><span lang="en">All quantities, unit rates and totals</span></summary><div id="rows"></div></details>
  </div>
@@ -333,6 +382,7 @@ td{white-space:nowrap;text-align:right}
  <div class="columns"><div>
  <h3><span lang="de">Einmal entwickeln, vor Ort integrieren</span><span lang="en">Build once, integrate locally</span></h3>
  <p><span lang="de">Ein Personentag umfasst acht Stunden zu je 100 €. Wir rechnen mit 250 Tagen je Testanbindung oder 800 Tagen je regulärer Integration. Hinzu kommen 100 Tage Vertretung je Leitstelle zu 480 €. Das Betriebsteam kostet im Modell 130.000 € pro Vollzeitstelle und Jahr inklusive Gemeinkosten. Die DFG nennt zum Vergleich 88.200 € Arbeitgeberkosten für eine wissenschaftliche Stelle im Postdoc-Bereich. Die Differenz ist eine Annahme für Fachpersonal, Ausstattung und Gemeinkosten.</span><span lang="en">A project day is eight hours at €100/h. Allow 250 days for each trial interface or 800 for a full integration plus 100 days of staff cover at €480 per centre. The model budgets €130,000 per operational FTE annually including overheads. DFG lists €88,200 in employer costs for a postdoctoral position. Our additional allowance covers specialist roles, equipment and overheads.</span></p>
+ <p><span lang="de">Für Deutschland rechnen wir zuerst mit mindestens 16 Gruppen und runden die Zahl der Leitstellen geteilt durch fünf auf. Die Länder-Variante verteilt die Leitstellen gleichmäßig auf 16 fiktive Länder. Die ersten Länder erhalten je eine der übrigen Leitstellen. Ab 32 Leitstellen geben die ersten acht Länder je eine an die letzten acht ab. Dann runden wir für jedes Land einzeln auf. Beide Varianten enthalten Plattformbetrieb, Netze und Sicherung. Ein zusätzlicher Kubernetes-Aufschlag entfällt.</span><span lang="en">For Germany we divide the number of centres by five, round up and use at least 16 groups. The state scenario divides centres evenly across 16 fictional states, assigning any remainder one each to the first states. From 32 centres, the first eight states each transfer one to the last eight. We then round up separately per state. Both scenarios include platform operations, networking and backup. There is no separate Kubernetes surcharge.</span></p>
  <p><span lang="de">Ein Vertrag über 180.000 € pro Gruppe und Jahr setzt einen bestehenden Schichtdienst voraus. Alternativ kalkulieren wir 6,5 Vollzeitstellen je ständig besetztem IT-Platz für 8.760 Stunden, Übergaben und Ausfälle. Der Betreiber muss die Schichtplanung vor Ort belegen.</span><span lang="en">A €180,000 annual service contract per group assumes an existing shift team. For a dedicated IT desk we budget 6.5 full-time positions to cover 8,760 hours, handovers and absences. Operators must validate staffing locally.</span></p></div>
  <div><h3><span lang="de">Betrieb während der Einführung</span><span lang="en">Operations during rollout</span></h3>
  <p><span lang="de">Im Landesversuch rechnen wir vorsichtig mit zwei vollen Jahren Testbetrieb ab Projektstart, parallel zur Entwicklung. Die beiden Ausbauvarianten enthalten ihre eigene Entwicklung. Der Betrieb wächst über zwei oder sechs Jahre rechnerisch von null auf volle Last. Dazu kommen fünf volle Jahre. Jeder Posten wird auf Euro gerundet. Die Reserve gilt nur für den Aufbau.</span><span lang="en">The trial budgets two full years of test operations alongside development from day one. The two rollout scenarios include their own development. Operating costs ramp linearly over two or six years, followed by five full years. Each line is rounded to euros. Contingency applies to setup only.</span></p>
@@ -344,6 +394,129 @@ td{white-space:nowrap;text-align:right}
  <p class="refs"><a href="https://www.bevoelkerungsschutz.sachsen.de/notfall-notruf-3974.html">Sachsen · 112</a> · <a href="https://oeffentlichevergabe.de/api/notices/3fb45313-8175-49df-b975-0f03ac2e2244?format=pdf">Universität Koblenz · 4-BS32-01/26</a> · <a href="https://www.dfg.de/resource/blob/368644/60-12-2026-de.pdf">DFG 2026</a> · <a href="https://dserver.bundestag.de/brd/2026/0255-26.pdf#page=54">Bundesrat · 255/26</a> · <a href="https://www.freelancermap.de/files/survey/freelancer-kompass-2026.pdf#page=17">Freelancer-Kompass 2026</a> · <a href="https://itc.drk.de/ueber-uns/spell-ki-in-der-vernetzten-leitstelle-der-zukunft">DRK · SPELL</a></p>
  </details>
 </div></section>
+<section id="kubernetes" class="wrap block" aria-labelledby="k8s-title">
+ <div class="head"><div class="eyebrow"><span lang="de">Kubernetes · Einsatz N-17</span><span lang="en">Kubernetes · Incident N-17</span></div>
+ <div class="stamp"><span lang="de">Architekturentwurf · fiktive Übung</span><span lang="en">Proposed architecture · fictional exercise</span></div></div>
+ <h2 id="k8s-title"><span lang="de">Ein Einsatz, zwei Standorte, eine gültige Fassung</span><span lang="en">One incident, two sites, one current revision</span></h2>
+ <p class="lead"><span lang="de">Um 14:08 Uhr meldet ein Trupp eine mögliche Person an Fenster B. Was passiert, wenn der Rechner die Meldung zweimal verarbeitet oder der Trupp sie inzwischen zurückzieht?</span><span lang="en">At 14:08 a crew reports a possible sighting of a person at window B. What if the system processes the report twice or the crew withdraws it in the meantime?</span></p>
+ <div class="k-lab" id="k-lab" hidden>
+  <div class="k-switch" role="group" aria-label="N-17">
+   <button type="button" aria-pressed="true"><span lang="de">Sichtung</span><span lang="en">Sighting</span></button>
+   <button type="button" aria-pressed="false"><span lang="de">Doppelstart</span><span lang="en">Duplicate run</span></button>
+   <button type="button" aria-pressed="false"><span lang="de">Widerruf</span><span lang="en">Withdrawal</span></button>
+   <button type="button" aria-pressed="false"><span lang="de">Netz getrennt</span><span lang="en">Network split</span></button>
+  </div>
+  <div class="k-console">
+   <figure>
+    <svg viewBox="0 0 450 222" aria-hidden="true">
+     <defs>
+      <g id="k-pod" fill="#15272b" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M0-12 11-6V6L0 12-11 6V-6Z"/><path d="M-11-6 0 0 11-6M0 0V12"/></g>
+      <pattern id="k-wall" width="21" height="25" patternUnits="userSpaceOnUse"><path fill="#19262c" stroke="#51616b" d="M3 4H15V19H3Z"/></pattern>
+     </defs>
+     <rect width="450" height="222" fill="url(#grid)"/>
+     <g fill="none" stroke="#6b7b86"><path d="M14 157H107M21 157V49H98V157M17 49L59 26 102 49"/><rect x="22" y="51" width="75" height="104" fill="url(#k-wall)"/></g>
+     <path stroke="var(--orange)" fill="#6c3e30" d="M66 79H78V94H66Z"/>
+     <path stroke="var(--orange)" fill="none" d="M61 84V74H71M83 89V99H73M83 86H184"/>
+     <g fill="none" stroke="currentColor" stroke-width="1.6">
+      <path class="k-cross" d="M236 109L298 145 360 109" stroke-dasharray="4 4"/>
+      <path d="M218 116V144L172 170M172 170H119"/>
+      <path class="k-copy" d="M218 144L263 170H293"/>
+     </g>
+     <use href="#server" x="218" y="86"/>
+     <use href="#server" x="378" y="86" color="#9bafbf"/>
+     <use href="#k-pod" x="172" y="170"/>
+     <use href="#k-pod" class="k-copy" x="263" y="170"/>
+     <path class="k-cut" d="M290 137L306 153M306 137L290 153" stroke="currentColor" stroke-width="3"/>
+     <g font-size="13" font-family="monospace" text-anchor="middle" fill="#d8e6ec">
+      <text x="60" y="181">14:08</text><text x="131" y="74">F-02</text>
+      <text x="218" y="27">CLUSTER A</text><text x="378" y="27">CLUSTER B</text>
+      <text x="172" y="204">POD 01</text><text x="263" y="204" class="k-copy">POD 02</text>
+      <text x="378" y="157" id="k-backup"></text>
+     </g>
+    </svg>
+    <figcaption id="k-cap"></figcaption>
+   </figure>
+   <div class="k-readout" role="status" aria-atomic="true">
+    <small id="k-status"></small>
+    <h3 id="k-result"></h3>
+    <p id="k-explain"></p>
+    <dl><div><dt><span lang="de">Pod-Starts</span><span lang="en">Pod starts</span></dt><dd id="k-runs"></dd></div>
+     <div><dt><span lang="de">Entwürfe</span><span lang="en">Drafts</span></dt><dd id="k-drafts"></dd></div>
+     <div><dt><span lang="de">Versendet</span><span lang="en">Sent</span></dt><dd>0</dd></div></dl>
+   </div>
+  </div>
+ </div>
+ <script>
+ (()=>{
+   const runs=[{"grund":"pruefen","entwuerfe":1,"versuche":1},{"grund":"doppelt","entwuerfe":1,"versuche":2},{"grund":"widerruf","entwuerfe":0,"versuche":1},{"grund":"gesperrt","entwuerfe":0,"versuche":1}];
+   const box=document.getElementById('k-lab');
+   const keys=[...box.querySelectorAll('button')];
+   const say=(id,s)=>document.getElementById('k-'+id).textContent=s;
+   const output={
+    pruefen:[t('Zur Prüfung','For review'),t('Sichtung um 14:08 Uhr','Sighting at 14:08'),t('Fenster B, zweite Etage. Ob dort noch jemand ist, bleibt offen. Die Leitstelle prüft Quelle, Zeitpunkt und Empfänger vor jeder Freigabe.','Window B, second floor. It is unknown whether anyone is still there. Dispatch checks source, time and recipient before any release.')],
+    doppelt:[t('Gleiche Quelle','Same source'),t('Zwei Pods, ein Beleg','Two pods, one report'),t('Ein zweiter Pod liefert dasselbe Ergebnis. Der Lagekern erkennt den Auftrag wieder. Die Wiederholung bestätigt die Sichtung nicht unabhängig.','A second pod returns the same result. The incident store recognises the job. A retry provides no independent confirmation.')],
+    widerruf:[t('Fassung 8 · zurückgezogen','Revision 8 · withdrawn'),t('Das späte Ergebnis verfällt','The late result expires'),t('Der Trupp zieht die Zuordnung zu Fenster B zurück. Der Pod liefert noch Fassung 7. Der Lagekern sperrt den Entwurf. Ob das Fenster frei ist, bleibt unbekannt.','The crew retracts the link to window B. The pod returns revision 7. The store blocks the draft. Whether the window is clear remains unknown.')],
+    gesperrt:[t('Schreibrecht ungeklärt','Write authority unknown'),t('Beide Standorte lesen nur','Both sites are read-only'),t('Die Verbindung bricht ab. November hält neue Ausgaben an. Der IT-Dienst muss Datenstand und Schreibrecht klären. Der reguläre Funkbetrieb bleibt unabhängig.','The link fails. November suspends new output. IT staff must verify the data and write authority. Regular radio operations remain independent.')]
+   };
+   function showProbe(i){
+     const x=runs[i], [state,title,reason]=output[x.grund];
+     keys.forEach((key,j)=>key.setAttribute('aria-pressed',String(i===j)));
+     box.dataset.case=x.grund;
+     say('backup',x.grund==='gesperrt'?t('GESPERRT','LOCKED'):t('RESERVE','STANDBY'));
+     say('cap',x.grund==='gesperrt'?t('A und B · Lesemodus','A and B · read only'):t('A schreibt · B hält eine Kopie','A writes · B holds a copy'));
+     say('status',state);say('result',title);say('explain',reason);
+     say('runs',x.versuche);say('drafts',x.entwuerfe);
+   }
+   keys.forEach((key,i)=>key.onclick=()=>showProbe(i));
+   showProbe(0);box.hidden=false;
+ })();
+ </script>
+ <p class="fine"><span lang="de">Die vier Fälle wurden mit festen Regeln durchgerechnet. Diese Seite zeigt die Ergebnisse lokal. Sie ist mit keiner Leitstelle und keinem laufenden Cluster verbunden.</span><span lang="en">The four cases were calculated using fixed rules. This page displays the results locally and connects to no dispatch centre or running cluster.</span></p>
+ <div class="specs">
+  <article><small>01 &nbsp; / &nbsp; <span lang="de">Einsatz</span><span lang="en">Incident</span></small><h3><span lang="de">Was bleibt</span><span lang="en">What persists</span></h3>
+   <p><span lang="de">Der Einsatz N-17 hat eine feste Kennung. Im regionalen Lagekern bleiben Quelle, Zeitpunkt, Fassung und Widerruf zusammen. Bei einem Neustart liest der nächste Pod nur die für seinen Auftrag erlaubten Belege.</span><span lang="en">Incident N-17 has a stable ID. A regional record keeps source, time, revision and withdrawal together. After a restart the next pod reads only the evidence authorised for its task.</span></p></article>
+  <article><small>02 &nbsp; / &nbsp; <span lang="de">Rechenauftrag</span><span lang="en">Workload</span></small><h3><span lang="de">Was im Container läuft</span><span lang="en">What runs in a container</span></h3>
+   <p><span lang="de">Für einen begrenzten Prüfschritt startet ein Kubernetes-Job einen Pod mit dem Prüfprogramm im Container. Er darf erneut starten. Längere Audio- und Bildströme verarbeiten eigene Dienste mit begrenzten Warteschlangen.</span><span lang="en">For each bounded check a Kubernetes Job starts a pod running the check in a container. Retries are possible. Separate services with bounded queues process longer audio and video streams.</span></p></article>
+  <article><small>03 &nbsp; / &nbsp; <span lang="de">Freigabe</span><span lang="en">Approval</span></small><h3><span lang="de">Wer entscheidet</span><span lang="en">Who decides</span></h3>
+   <p><span lang="de">November liefert einen Entwurf. Eine befugte Person prüft die konkrete Fassung für den benannten Empfänger. Eine Änderung macht die Freigabe ungültig. Bereits informierte Teams brauchen eine Korrektur mit Empfangsbestätigung.</span><span lang="en">November produces a draft. An authorised person checks the exact revision and intended recipient. A change invalidates approval. Teams already informed need a correction with acknowledgement.</span></p></article>
+ </div>
+ <div class="k-bill">
+  <div><div class="eyebrow"><span lang="de">Deutschland · Modellrechnung</span><span lang="en">Germany · cost model</span></div>
+   <h3><span lang="de">Was Ländergrenzen kosten können</span><span lang="en">What state boundaries can cost</span></h3>
+   <p><span lang="de">Eine Betriebsgruppe versorgt bis zu fünf Leitstellen von zwei Standorten aus. Jeder Standort hat einen eigenen Cluster. Bei 240 Leitstellen sind 48 Paare die rechnerische Untergrenze. Verteilen wir sie beispielhaft auf acht Länder mit je 14 und acht mit je 16 Leitstellen, brauchen wir bei getrennter Planung 8 × 3 + 8 × 4 = 56 Paare.</span><span lang="en">Each group serves up to five dispatch centres across two sites with one cluster per site. For 240 centres the theoretical minimum is 48 pairs. In a fictional distribution with 14 centres in eight states and 16 in each of the other eight, planning separately takes 8 × 3 + 8 × 4 = 56 pairs.</span></p>
+  </div>
+  <div class="k-totals">
+   <small><span lang="de">Grundwerte · 11 Jahre · EUR 2026 netto</span><span lang="en">Defaults · 11 years · 2026 EUR excl. VAT</span></small>
+   <a id="k-base" href="?stufe=bund#kosten"><span><span lang="de">48 Paare</span><span lang="en">48 pairs</span></span><strong><span lang="de">1.769.811.972 €</span><span lang="en">€1,769,811,972</span> ↗</strong></a>
+   <a id="k-split" href="?stufe=bund&amp;laender=1#kosten"><span><span lang="de">56 Paare</span><span lang="en">56 pairs</span></span><strong><span lang="de">1.862.926.884 €</span><span lang="en">€1,862,926,884</span> ↗</strong></a>
+   <div><span><span lang="de">Mehrkosten</span><span lang="en">Difference</span></span><strong>+ <span lang="de">93.114.912 €</span><span lang="en">€93,114,912</span></strong></div>
+   <p class="fine"><span lang="de">Ein Betrag öffnet den Rechner mit den jeweiligen Grundwerten.</span><span lang="en">Select an amount to load that scenario’s defaults in the calculator.</span></p>
+  </div>
+ </div>
+ <p class="fine"><span lang="de">Die Differenz umfasst 16 weitere Standorte, 32 zusätzliche KI-Server und den zugehörigen Betrieb. Personal für die Plattform, Bereitschaft und Wartung sind schon enthalten. Zusätzliche Lizenz- oder Supportkosten wären durch Angebote zu belegen. Die Summe gilt für das Gesamtsystem über sechs Ausbaujahre und fünf volle Betriebsjahre. Die Finanzierung zwischen Bund, Ländern und Trägern ist offen.</span><span lang="en">The difference covers 16 additional sites, 32 more AI servers and associated operations. The estimate already includes platform staff, on-call cover and maintenance. Additional licensing or support would require quotes. Totals cover the whole system over six rollout years and five full operating years. Funding shares across federal, state and local bodies remain open.</span></p>
+ <details class="fold"><summary><span lang="de">Betrieb und Sicherheit der beiden Cluster</span><span lang="en">Operating and securing the two clusters</span></summary>
+  <div class="columns"><div><h3><span lang="de">Zugriff je Auftrag</span><span lang="en">Access per job</span></h3>
+   <p><span lang="de">Jeder Betreiber erhält einen getrennten Bereich. Ein Namespace allein reicht zur Trennung nicht aus. Wir planen minimale Rollen und Dienstkonten, im Netz zunächst gesperrte Verbindungen mit gezielten Ausnahmen sowie CPU-, Speicher- und GPU-Limits. Für unvereinbare Schutzbedarfe sind eigene Cluster zu kalkulieren.</span><span lang="en">Each operator has a separate environment. Namespace isolation alone is insufficient. We propose least-privilege roles and service accounts, default-deny network policies with explicit exceptions, and CPU, memory and GPU limits. Incompatible protection requirements call for separately costed clusters.</span></p>
+   <p><span lang="de">Nur technische Kennungen in Jobnamen und Protokollen. Nach Abschluss oder Abbruch werden Job und Pods bereinigt. Für Belege, Sicherungen und das Freigabeprotokoll gelten eigene Löschfristen, die vor dem Versuch festzulegen sind.</span><span lang="en">Only technical IDs appear in job names and logs. Jobs and pods are cleaned up on completion or cancellation. Evidence, backups and approval records require separate retention periods agreed before the trial.</span></p></div>
+   <div><h3><span lang="de">Ein Schreibrecht für beide Standorte</span><span lang="en">One writer across both sites</span></h3>
+   <p><span lang="de">Der Lagekern prüft Betreiber, Einsatz, Quelle, Prüfschritt, Fassung und gültiges Schreibrecht in derselben Transaktion. Gleiche Rückläufer werden zusammengeführt. Bei abweichenden Ergebnissen bleibt die Ausgabe bis zur Klärung gesperrt. Vor der Übernahme muss die bisherige Schreibstelle nachweislich gesperrt sein.</span><span lang="en">The store checks operator, incident, source, task, revision and write authority in one transaction. Identical results collapse into one. Conflicting results block output pending review. Before a takeover the former writer must be verifiably fenced off.</span></p>
+   <p><span lang="de">Je Standort sind Steuerungsebene, gesicherte Schlüssel, Netzregeln und die Wiederherstellung aus unabhängigen Sicherungen zu testen. Die Übung oben prüft nur die Entscheidungslogik. Ein Nachweis nach BSI-Grundschutz steht aus.</span><span lang="en">Each site must test its control plane, protected keys, network policies and restoration from independent backups. The exercise above covers decision logic only. BSI IT-Grundschutz conformity has yet to be demonstrated.</span></p></div>
+  </div>
+  <p class="refs"><a href="https://kubernetes.io/docs/concepts/workloads/controllers/job/">Kubernetes · Jobs</a> · <a href="https://kubernetes.io/docs/concepts/security/multi-tenancy/">Multi-tenancy</a> · <a href="https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/06_APP_Anwendungen/APP_4_4_Kubernetes_Edition_2023.pdf?__blob=publicationFile&amp;v=4">BSI · APP.4.4 Kubernetes (2023)</a></p>
+ </details>
+ <details class="fold"><summary><span lang="de">Wer über einen Ausbau entscheidet und was vorher zu prüfen ist</span><span lang="en">Responsibilities and evidence required for rollout</span></summary>
+  <div class="columns"><div><h3><span lang="de">Örtliche Führung, abgestimmte Hilfe</span><span lang="en">Local command, coordinated support</span></h3>
+   <p><span lang="de">Im Entwurf behält die örtliche Einsatzleitung die Führung. Die regionalen Betreiber verantworten den IT-Betrieb. Länderübergreifend werden nur freigegebene Lageauszüge mit Zweck, Empfänger und Gültigkeit geteilt. Ein zentrales Archiv der Rohbilder ist nicht vorgesehen.</span><span lang="en">Local incident commanders retain command in this proposal. Regional operators run the IT. Only approved extracts with a stated purpose, recipient and validity period cross state boundaries. The design has no central raw image archive.</span></p>
+   <p><span lang="de">Für die Koordinierung von Hilfsmaßnahmen nach § 16 Abs. 2 ZSKG braucht es ein Ersuchen der betroffenen Länder. Den Umfang vereinbaren Bund und betroffene Länder. Die operative Zuständigkeit bleibt bei den Ländern.</span><span lang="en">Under section 16(2) ZSKG, federal coordination of relief requires a request from the affected states. Federal and affected state authorities agree on its scope. The states retain operational responsibility.</span></p>
+   <p class="refs"><a href="https://www.gesetze-im-internet.de/zsg/__16.html">§ 16 ZSKG</a></p></div>
+   <div><h3><span lang="de">Erst den Mehrwert belegen</span><span lang="en">Demonstrate the benefit first</span></h3>
+   <p><span lang="de">Dieselben fiktiven Fälle mit dem bisherigen Verfahren, einer einfachen Warteschlange und Kubernetes vergleichen. Zuerst Fehlzuordnungen und übersehene Widerrufe zählen. Schon ein solcher Fehler stoppt den Versuch. Dann Verzögerung bis zum langsamsten Fall, Zusatzarbeit je Rolle und Kosten je geprüftem Vorgang vergleichen.</span><span lang="en">Compare current practice, a simple queue and Kubernetes on identical fictional cases. Check misrouting and missed withdrawals first. Either error stops the trial. Then compare delays including the slowest case, extra work per role and cost per reviewed case.</span></p>
+   <p><span lang="de">Vor einer Entscheidung des Bundes fehlen für die Wirtschaftlichkeitsuntersuchung belastbare Mengen je Land, Angebote, abgezinste Zahlungsreihen der Alternativen und die Risikoverteilung. Der Rechner addiert undiskontierte Planwerte.</span><span lang="en">A federal economic appraisal still needs validated volumes per state, quotes, discounted cash flows for each option and an allocation of risk. The calculator adds undiscounted planning estimates.</span></p>
+   <p class="refs"><a href="https://www.gesetze-im-internet.de/bho/__7.html">§ 7 BHO</a> · <a href="#fahrplan"><span lang="de">Abnahmekriterien</span><span lang="en">Acceptance criteria</span> ↓</a></p></div>
+  </div>
+ </details>
+</section>
+
 <section id="brandkosten" class="wrap block">
 <div class="eyebrow"><span lang="de">Gebäudebrand · Rechenbeispiel</span><span lang="en">Building fire · worked example</span></div>
 <h2><span lang="de">Was kostet eine Stunde an Fenster B?</span><span lang="en">What does one hour at window B cost?</span></h2>
@@ -542,7 +715,7 @@ td{white-space:nowrap;text-align:right}
 <h2><span lang="de">Was vor dem nächsten Schritt zählen muss</span><span lang="en">When to move forward</span></h2>
 <ol class="path">
 <li><div><h3><span lang="de">Freistaat und Träger · vor dem Start</span><span lang="en">State and operators · before launch</span></h3><p><span lang="de">Zuständigkeiten, Angebote für Schnittstellen und zwei Rechenzentren klären. Mit Fachkräften festlegen, wann die Stimme schweigen muss. Nur synthetische Daten zulassen.</span><span lang="en">Confirm responsibilities, interface quotes and two data centre sites. Define silence conditions with responders. Admit synthetic data only.</span></p></div></li>
-<li><div><h3><span lang="de">Monate 1–6 · Entwicklungsteam</span><span lang="en">Months 1–6 · engineering</span></h3><p><span lang="de">Den Cluster im Übungsnetz in Betrieb nehmen. Im Testnetz 1.000 strukturierte Eingänge in zehn Sekunden einspielen. Ziel sind mindestens 950 sichtbare Aktualisierungen unter 500 ms ab Servereingang. Fehlende Anzeigen als Fehler zählen. Sprachverarbeitung, Freigabe und Empfang getrennt messen. Falsche Zuordnung oder ein wirkungsloser Widerruf stoppen den Versuch.</span><span lang="en">Commission the cluster on the exercise network. Inject 1,000 structured events in ten seconds. Target at least 950 visible updates within 500 ms of server receipt. Count missing updates as failures. Measure speech, approval and receipt separately. Stop for cross-incident errors or failed revocation.</span></p></div></li>
+<li><div><h3><span lang="de">Monate 1–6 · Entwicklungsteam</span><span lang="en">Months 1–6 · engineering</span></h3><p><span lang="de">Beide Cluster im Übungsnetz in Betrieb nehmen. Im Testnetz 1.000 strukturierte Eingänge in zehn Sekunden einspielen. Ziel sind mindestens 950 sichtbare Aktualisierungen unter 500 ms ab Servereingang. Fehlende Anzeigen als Fehler zählen. Sprachverarbeitung, Freigabe und Empfang getrennt messen. Falsche Zuordnung oder ein wirkungsloser Widerruf stoppen den Versuch.</span><span lang="en">Commission both clusters on the exercise network. Inject 1,000 structured events in ten seconds. Target at least 950 visible updates within 500 ms of server receipt. Count missing updates as failures. Measure speech, approval and receipt separately. Stop for cross-incident errors or failed revocation.</span></p></div></li>
 <li><div><h3><span lang="de">Monate 7–18 · Leitstelle, Hersteller und unabhängige Prüfer</span><span lang="en">Months 7–18 · dispatch, vendor and independent reviewers</span></h3><p><span lang="de">Teams erproben fiktive Paralleleinsätze mit Stromausfall, verspäteten Bildern, Sprachfehlern und Schichtwechsel. Je Rolle Zeit, Rückfragen und ausgelassene Korrekturen mit und ohne Assistenz erfassen. Bei mehr Fehlern in einer Rolle untersuchen wir zuerst die Ursache.</span><span lang="en">Teams test simultaneous fictional incidents with power loss, late images, speech errors and handovers. Measure time, follow-up questions and missed corrections by role with and without assistance. Investigate any increase in errors before going further.</span></p></div></li>
 <li><div><h3><span lang="de">Monate 19–24 · unabhängige Auswertung</span><span lang="en">Months 19–24 · independent review</span></h3><p><span lang="de">Einen Standort abschalten. Widerruf, Wiederanlauf und Modellwechsel prüfen. Haben Teams weniger übersehen, ohne wichtige Meldungen zu verpassen? Ergebnisse je Rolle offenlegen und über Abbruch, Überarbeitung oder eine neue Prüfung entscheiden. Ein Realbetrieb braucht eine eigene Freigabe.</span><span lang="en">Take one site offline. Test revocation, recovery and model changes. Did teams miss fewer details without losing critical messages? Report by role and decide whether to stop, revise or retest. Live use requires separate approval.</span></p></div></li>
 </ol>
@@ -560,7 +733,7 @@ const stufen=[
 ];
 function vorgabe(key){
   const [,de,en,zentren,wachen,wagen]=stufen.find(s=>s[0]===key);
-  return {key,de,en,zentren,wachen,wagen,brand:false,dienst:false,satz:100,strom:0.25,reserve:25,
+  return {key,de,en,zentren,wachen,wagen,brand:false,dienst:false,laender:false,satz:100,strom:0.25,reserve:25,
     knoten:2,preis:140000,leistung:2.5,stelle:130000};
 }
 function kosten(p,lang='de'){
@@ -568,12 +741,17 @@ function kosten(p,lang='de'){
   const {key,zentren:z,wachen:w,wagen:v,dienst,satz,strom,reserve,knoten,preis,leistung,stelle}=p;
   const pilot=key==='land',bund=key==='bund';
   if((p.brand!==undefined&&typeof p.brand!=='boolean')||(p.brand&&!pilot))throw Error('Brandversuch');
+  if((p.laender!==undefined&&typeof p.laender!=='boolean')||(p.laender&&!bund))throw Error('Länderverteilung');
   if(!stufen.some(s=>s[0]===key)||typeof dienst!=='boolean'||
     ![[z,bund?16:2,400],[w,0,30000],[v,0,120000],[satz,40,250],[reserve,0,60],
       [knoten,2,16],[preis,50000,500000],[stelle,80000,250000]]
       .every(([n,min,max])=>Number.isSafeInteger(n)&&n>=min&&n<=max)
     ||!Number.isFinite(strom)||strom<0.05||strom>1||!Number.isFinite(leistung)||leistung<0.5||leistung>10)throw Error('Parameter');
-  const r=Math.max(bund?16:1,Math.ceil(z/5)), sites=r*2, nodes=sites*knoten, gpus=nodes*4, rows=[];
+  // Fiktive Verteilung. Ab 32 Leitstellen erhält die zweite Hälfte je zwei mehr.
+  const verteilung=p.laender?Array.from({length:16},(_,i)=>
+    Math.floor(z/16)+Number(i<z%16)+(z<32?0:i<8?-1:1)):[];
+  const r=p.laender?verteilung.reduce((n,k)=>n+Math.ceil(k/5),0):Math.max(bund?16:1,Math.ceil(z/5));
+  const sites=r*2, nodes=sites*knoten, gpus=nodes*4, rows=[];
   const td=t('PT','days'),units=t('Stk.','units'),fte=t('Stellen','FTE');
   function add(gr,de,en,n,price,unit=units,ai=false){
     if(n===0)return;
@@ -638,7 +816,7 @@ function kosten(p,lang='de'){
   const aiYear=sum('Y',true),aiFirst=sum('B',true)+margin-Math.round((build-sum('B',true))*reserve/100);
   const aiTotal=aiFirst+aiYear*years+ramp-Math.round((year-aiYear)*rampYears/2);
   return {rows,build,margin,first,year,years,rampYears,ramp,total,aiFirst,aiYear,aiTotal,
-    groups:r,sites,nodes,gpus,hardware:nodes*preis,fte:rows.filter(l=>l.unit===fte).reduce((n,l)=>n+l.n,0)};
+    groups:r,verteilung,sites,nodes,gpus,hardware:nodes*preis,fte:rows.filter(l=>l.unit===fte).reduce((n,l)=>n+l.n,0)};
 }
 
 // Vergleichskosten in USD. Nur Rechenbeispiel, keine Verbindung zu einem Dienst.
@@ -671,6 +849,7 @@ for(const a of document.querySelectorAll('a[href^="../"]:not([download])')){
   if(en)a.setAttribute('href',a.getAttribute('href').replace(/#|$/,m=>'?lang=en'+m));
 }
 if(en)el('fire-plan').href='?lang=en&brand=1#kosten';
+if(en)for(const id of ['k-base','k-split'])el(id).search+='&lang=en';
 const inputs=['zentren','wachen','wagen','satz','reserve','strom','knoten','preis','leistung','stelle'];
 const selectors=[...document.querySelectorAll('[data-key]')];
 const esc=v=>'"'+String(v).replaceAll('"','""')+'"';
@@ -680,6 +859,7 @@ function read(){
   for(const name of inputs)p[name]=el(name).valueAsNumber;
   p.brand=route==='land'&&el('brand').checked;
   p.dienst=el('dienst').checked;
+  p.laender=route==='bund'&&el('laender').checked;
   return p;
 }
 function url(){
@@ -694,6 +874,7 @@ function draw(){
   for(const id of inputs)el(id).setAttribute('aria-invalid',String(bad.includes(id)));
   el('warning').hidden=ok;
   el('brand-delta').hidden=!ok;
+  el('laender-delta').hidden=!ok||route!=='bund';
   for(const id of ['valid','assumptions','entries','range'])el(id).hidden=!ok;
   el('print').disabled=el('save').disabled=!ok;
   if(!ok){
@@ -703,11 +884,37 @@ function draw(){
   const q=new URLSearchParams(en?'lang=en':'');
   if(route!=='land')q.set('stufe',route);
   const base=vorgabe(route);
-  for(const name of [...inputs,'dienst','brand'])if(p[name]!==base[name])q.set(name,String(+p[name]));
+  for(const name of [...inputs,'dienst','brand','laender'])if(p[name]!==base[name])q.set(name,String(+p[name]));
   for(const field of fireFields)if(el(field).value!==el(field).querySelector('option[selected]').value)q.set(field,el(field).value);
   if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(q.size?'?'+q:'')+location.hash);
   url();
   const c=kosten(p,lang);
+  const comparison=[];
+  if(route==='bund'){
+    const baseCost=p.laender?kosten({...p,laender:false},lang):c;
+    const split=p.laender?c:kosten({...p,laender:true},lang);
+    const counts={};
+    for(const n of split.verteilung)counts[n]=(counts[n]||0)+1;
+    const distribution=Object.entries(counts).map(([n,count])=>count+' × '+n).join(' + ');
+    const mode=p.laender?t('Je Bundesland','Per state'):t('Bundesweit','Nationwide');
+    const diff=[
+      [t('Aufbau inkl. Reserve','Setup incl. contingency'),split.first-baseCost.first],
+      [t('Betrieb im Ausbau','Rollout operations'),split.ramp-baseCost.ramp],
+      [t('Betrieb pro vollem Jahr','Per full operating year'),split.year-baseCost.year],
+      [t('Gesamt','Total'),split.total-baseCost.total]
+    ];
+    text('laender-delta',t('Gewählte Gruppierung · ','Selected grouping · ')+mode+'. '+
+      t('Bundesweit ergeben sich ','Nationwide grouping gives ')+baseCost.groups+
+      t(' Gruppen. Bei getrennter Planung für ',' groups. Grouping ')+distribution+
+      t(' Leitstellen nach Ländern ergeben sich ',' centres by state gives ')+split.groups+
+      t(' Gruppen. Mehrkosten der Länder-Variante · ',' groups. Additional costs by state · ')+
+      diff.map(([label,amount])=>label+' '+money(amount)).join(' · ')+'.');
+    comparison.push([t('Gewählte Gruppierung','Selected grouping'),mode],
+      [t('Fiktive Verteilung auf 16 Länder','Illustrative split across 16 states'),distribution],
+      [t('Gruppen bundesweit','Nationwide groups'),baseCost.groups],
+      [t('Gruppen nach Ländern','Groups by state'),split.groups],
+      ...diff.map(([label,amount])=>[t('Mehrkosten nach Ländern · ','Additional costs by state · ')+label,amount]));
+  }
   const lines=[
     [t('Aufbau inkl. Reserve','Setup incl. reserve'),c.first],
     ...(c.ramp?[[t('Betrieb im Ausbau','Rollout operations'),c.ramp]]:[]),
@@ -739,7 +946,7 @@ function draw(){
     [t('Volle Betriebsjahre','Full operating years'),c.years],
     [t('Ausbaujahre bei halber Last','Rollout years at half cost'),c.rampYears],
     [t('Brandversuch im Gesamtbetrag','Fire trial included'),p.brand?t('Ja','Yes'):t('Nein','No')],
-    [t('Reserve %','Contingency %'),p.reserve],[]
+    ...comparison,[t('Reserve %','Contingency %'),p.reserve],[]
   ];
   for(const g of ['B','Y']){
     if(g==='Y'&&!c.year)continue;
@@ -767,6 +974,8 @@ function choose(id,custom){
   for(const name of inputs)el(name).value=p[name];
   el('brand-row').hidden=el('brand-note').hidden=id!=='land';
   el('brand').checked=id==='land'&&custom?.get('brand')==='1';
+  el('laender-row').hidden=el('laender-note').hidden=id!=='bund';
+  el('laender').checked=id==='bund'&&custom?.get('laender')==='1';
   el('dienst').checked=custom?.get('dienst')==='1';
   if(custom)for(const name of inputs)if(custom.has(name)&&!el(name).readOnly&&!el(name).parentElement.closest('[hidden]')){
     el(name).value=custom.get(name);
