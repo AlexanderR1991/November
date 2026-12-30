@@ -25,7 +25,6 @@ header{background:#0b0f12;border-bottom:1px solid var(--line);position:relative;
 .vera-project:before{content:"";width:22px;height:1px;background:linear-gradient(to right,transparent,var(--accent));opacity:.5}
 .vera-project svg{color:var(--fg)}
 .vera-project i{font:italic 1.24rem/1 Georgia,serif;color:var(--accent);letter-spacing:0}
-.mil .vera-project i{color:#ffc597}
 .vera-project:is(:hover,:focus-visible) i{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
 @media(prefers-reduced-motion:no-preference){
   .vera-project svg{transition:transform .45s ease}
