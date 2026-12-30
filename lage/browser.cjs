@@ -10,6 +10,13 @@ module.exports=async function pruefeLage(p,root){
   };
   const avatar=async lang=>{
     await marke();
+    const vera=p.getByRole('link',{name:'a Vera Project',exact:true});
+    assert(await vera.isVisible());
+    assert.equal(await vera.getAttribute('href'),'https://alexanderr1991.github.io/Vera/'+lang+'/');
+    assert.equal(await vera.getAttribute('hreflang'),lang);
+    await q('header .brand').focus();
+    await p.keyboard.press('Tab');
+    assert(await vera.evaluate(a=>a.matches(':focus-visible') && a.offsetHeight>=44));
     const taste=q('#bewegung');
     const status=()=>taste.getAttribute('aria-label');
     const starten=lang==='en'?'Play animation':'Avatar starten';

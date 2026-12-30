@@ -123,7 +123,16 @@ ${mil?['militaer','schicht','mandat'].map(name=>read(name+'.css')).join('\n'):re
 <svg class="defs" aria-hidden="true" width="0" height="0"><defs>${icons}</defs></svg>
 <a href="#inhalt" class="skip">${both('Zum Inhalt','Skip to content')}</a>
 <header><div class="wrap top">
-<a class="brand" href="${root}">${logo} NOVEMBER</a>
+<div class="identity">
+  <a class="brand" href="${root}">${logo} NOVEMBER</a>
+  <a class="vera-project" href="https://alexanderr1991.github.io/Vera/de/" hreflang="de" lang="en-GB" aria-label="a Vera Project">
+    <svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" aria-hidden="true">
+      <circle r="10" stroke="currentColor" stroke-width="1.25" pathLength="360" stroke-dasharray="326 34" transform="rotate(-28)"/>
+      <circle cx="7.07" cy="-7.07" r="1.9" fill="var(--accent)"/>
+    </svg>
+    <span><span>a </span><i>Vera</i><span> Project</span></span>
+  </a>
+</div>
 <nav>${mil?nav(root,'Zivile Nutzung','Civilian use'):nav('#halt-finden','Soforthilfe','Quick guide')}${mil?'':nav('#pilot','Pilotprojekt','Pilot project')}${nav(root+'militaer/','Militärische Nutzung','Military use',mil)}</nav>
 <div class="tools">${mil?'':`<a class="pilot-link" href="./ausbau/"><span class="langplan">${both('Ausbau & Kosten','Plan & costs')}</span><span class="kurzplan">${both('Kosten','Costs')}</span>${icon('extern')}</a>`}
 <a id="lang" href="?lang=en">${icon('welt')} ${both('EN','DE')}</a></div>
@@ -144,6 +153,11 @@ for(const a of document.querySelectorAll('a[href]')){
   if(en){const h=a.getAttribute('href');a.setAttribute('href',h.replace(/#|$/,m=>(h.includes('?')?'&':'?')+'lang=en'+m))}
 }
 const language=document.getElementById('lang');
+if(en){
+  const vera=document.querySelector('.vera-project');
+  vera.href='https://alexanderr1991.github.io/Vera/en/';
+  vera.hreflang='en';
+}
 language.setAttribute('aria-label', t('English','Deutsch'));
 language.hreflang=t('en','de');
 function sprachlink(hash=location.hash){language.href=t('?lang=en','?lang=de')+hash}
